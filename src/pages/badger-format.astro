@@ -351,6 +351,21 @@ const description =
           <td>Gym this day defaults to. The gym is created on import if the name is new.</td>
         </tr>
         <tr>
+          <td><code>weekday_gyms</code></td>
+          <td>array of objects</td>
+          <td>
+            A different gym for some of the day's scheduled weekdays, sorted by weekday. Each is
+            <code>&#123; "weekday": 3, "gym_name": "Office Gym" &#125;</code>, where
+            <code>weekday</code> counts like <code>scheduled_days</code> (1 is Monday, 7 is Sunday)
+            and the gym is named, never numbered. A weekday with no entry trains at
+            <code>default_gym_name</code>. Each gym name is resolved the way
+            <code>default_gym_name</code> is, and a gym that is new on the receiving phone is
+            created. An entry with a weekday outside 1 to 7, with no gym name, or listed twice for
+            the same weekday (the first wins) is dropped. Leave the key out when every day trains
+            at the default. Needs Badger 1.1.20 or later.
+          </td>
+        </tr>
+        <tr>
           <td><code>cycle_length</code></td>
           <td>integer</td>
           <td>
@@ -582,6 +597,21 @@ const description =
             <code>percent_of_reference</code>, <code>week_index</code> and
             <code>is_progression_driver</code>. Needs Badger 1.1.20 or later; an older app ignores
             the key.
+          </td>
+        </tr>
+        <tr>
+          <td><code>gym_swaps</code></td>
+          <td>array of objects</td>
+          <td>
+            Swaps kept for this slot at a specific gym, in order: at that gym the slot starts as the
+            swap's exercise instead. Each is
+            <code>&#123; "gym_name": "Hotel Gym", "exercise": &#123; "exercise_name": "...", "exercise_type": "..." &#125; &#125;</code>.
+            The <code>exercise</code> is matched by the same rules as an entry of
+            <code>alternatives</code>, so it needs a definition in the payload's
+            <code>exercises</code> list, and an unmatched one is skipped and counted in the import
+            preview's warning. The gym is matched by name against the gyms the receiving phone has
+            (including any the file's days created); a swap for a gym it cannot find is skipped.
+            Leave the key out for a slot with no kept swaps. Needs Badger 1.1.20 or later.
           </td>
         </tr>
         <tr>

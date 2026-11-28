@@ -206,10 +206,19 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <h3>Day options</h3>
   <p>Open a day's <strong>Day options</strong>:</p>
   <ul>
-    <li><strong>Default gym</strong> - The gym this day is done at.</li>
+    <li><strong>Gym</strong> - The gym this day is done at. See <a href="#gym-per-weekday">A different gym on some days</a>.</li>
     <li><strong>Notes</strong> - Shown as a banner at the top of the training screen when you start the day, such as "Focus on pause reps today". Dismissing it hides it for that workout only.</li>
     <li><strong>Wave</strong> - Run the day as a cycle of weeks. See <a href="/help/progression/#waves">Waved days</a>.</li>
   </ul>
+
+  <h3 id="gym-per-weekday">A different gym on some days</h3>
+  <p>Train Monday at the office gym and Friday at home? The day can name a gym for each weekday.</p>
+  <ol>
+    <li>Set the day's <a href="#schedule-a-day">Scheduled days</a>.</li>
+    <li>In <strong>Day options</strong>, tap the <strong>Gym</strong> row (<strong>Every day</strong>).</li>
+    <li>Untick the days that train somewhere else, and pick the gym for the rest.</li>
+  </ol>
+  <p>The section then shows a row per gym, such as <strong>Mon, Wed</strong> and <strong>Any other day</strong>. Tap a row to change its gym. A workout started on Monday starts at Monday's gym, with any <a href="/help/gyms/#gym-swaps">swaps saved for that gym</a>.</p>
 
   <h3 id="routine-notes">Routine notes</h3>
   <p>The <strong>Notes</strong> section on the routine detail screen holds notes for the whole routine: why you chose it, the current cycle, a target date. Tap it (or <strong>Add notes</strong>) to open the editor. Routine notes go with the routine when you share it as a <code>.badger</code> file.</p>

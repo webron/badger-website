@@ -27,11 +27,26 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <h3>Gym</h3>
   <p>Badger picks the gym when the workout starts:</p>
   <ul>
-    <li>Started from a routine day that has a <strong>Default gym</strong>: that gym.</li>
+    <li>Started from a routine day with a gym set: the gym for today's weekday. See <a href="/help/routines/#gym-per-weekday">A different gym on some days</a>.</li>
     <li>Otherwise, your default gym, or your only gym if you have one.</li>
     <li>Several gyms and no default: no gym until you pick one.</li>
   </ul>
   <p>To change it, tap <strong>⋮ → Change gym…</strong>.</p>
+
+  <h3 id="change-gym-replan">When the new gym lacks something</h3>
+  <p>If the gym you change to can't do some of the workout's lifts, a card at the top of the Track tab lists them, each with a swap, such as <strong>Leg Press → Goblet Squat</strong>.</p>
+  <p>A lift fits when the gym's <a href="#equipment-here">Equipment here</a> ticks allow it. The swap is the exercise's <a href="/help/routines/#alternatives">alternative</a> that fits, else the first fitting suggestion from <a href="/help/routines/#swap-exercise">Swap exercise</a>.</p>
+  <ul>
+    <li><strong>Change</strong> on a row picks a different swap for that lift.</li>
+    <li><strong>Swap</strong> (or <strong>Swap both</strong>, <strong>Swap all</strong>) swaps every listed lift.</li>
+    <li><strong>Keep as is</strong> closes the card and changes nothing.</li>
+  </ul>
+  <p>Nothing changes until you tap Swap. Lifts you've already logged a set on are left off the card, and so is a past workout you're editing.</p>
+  <p>For a workout started from a routine, <strong>Use these swaps at &lt;gym&gt; next time</strong> is ticked. It saves the swaps for that gym, so the routine starts with them there. Untick it to swap for today only.</p>
+
+  <h3 id="gym-swaps">Swaps saved for a gym</h3>
+  <p>When you start a routine day at a gym with saved swaps, the workout starts with them. The routine's preview lists them under <strong>Your swaps for &lt;gym&gt;</strong>; tap <strong>Undo</strong> on one to train the routine's own lift today.</p>
+  <p>The gym's page lists every saved swap under <strong>Saved swaps</strong>, with the routine and day. Tap <strong>×</strong> to remove one.</p>
 
   <h3>Machine and attachment</h3>
   <p>Tap <strong>Machine</strong> in the Setup sheet, or <strong>⋮ → Set machine…</strong>. Machines marked compatible with the exercise at your current gym come first. <strong>Other machines at this gym</strong> lists the rest, and picking one there marks it compatible for next time.</p>
@@ -64,7 +79,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <h3 id="routine-defaults">Setting equipment ahead in a routine</h3>
   <p>A routine can preselect the equipment so each session starts with it picked:</p>
   <ul>
-    <li><strong>Default gym</strong> - on the routine day.</li>
+    <li><strong>Gym</strong> - on the routine day, one for each weekday if you like.</li>
     <li><strong>Default machine</strong>, <strong>Default attachment</strong>, <strong>Default bar</strong>, <strong>Default grip</strong> and <strong>Default accessories</strong> - on the exercise's sets screen in the routine editor.</li>
   </ul>
 
