@@ -171,6 +171,22 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>A session you started from a routine names its day at the end of the line under the date, for example <em>2 working sets · Upper A</em>. If two of your routines have a day with the same name, each one adds its routine's name in parentheses.</p>
   <p>Tap a session's header to open that workout's summary.</p>
   <p><strong>To fix a set, tap its row.</strong> An edit sheet opens where you can change the weight, reps, time, distance, RPE, RIR, warmup flag and comment, and turn on <a href="/help/progress/#leave-out-set">Leave out of records</a> for that set. Changes save straight away and update your graphs.</p>
+  <h3 id="rep-records">Rep records</h3>
+  <p>Mid-workout, the History tab opens with a table of your rep records for the exercise: the most weight you've lifted for each rep count, from 1 to 12 reps, or further when you've done more.</p>
+  <ul>
+    <li><strong>A bold number</strong> was lifted for exactly that many reps.</li>
+    <li><strong>A plain number</strong> comes from a set with more reps. 100 kg for 5 is also your best for 3 and 4 reps.</li>
+    <li><strong>A gray number with &asymp;</strong> is an estimate from your best set, shown where it's higher than what you've lifted. It's a hint, never a record.</li>
+  </ul>
+  <p>The outlined cell is your next set's rep count. The line under the table says what makes a record there, for example "More weight at 8 reps, or more reps at 85 kg, is a record." Tap any cell to read that rep count instead, with the date and the set it came from.</p>
+  <p>The table follows the <a href="/help/progress/#prs">PR</a> rules: it counts the setup you're on today, and sets you <a href="/help/progress/#leave-out">left out of records</a> don't count. A machine or bar is named beside the heading.</p>
+  <p>After <a href="/help/progress/#start-again">Start records again</a>, the heading reads "Best since" the restart date, and your earlier best stays on a line under the table.</p>
+  <h3 id="rep-records-kinds">Rep records for other exercises</h3>
+  <ul>
+    <li><strong>Bodyweight with added weight</strong> shows "+20" for 20 added and "BW" for none.</li>
+    <li><strong>One arm at a time</strong> shows a left and a right weight in each cell, with no estimates.</li>
+    <li><strong>Exercises without weight and reps</strong>, such as a plank or push-ups, show one line instead of a table: your record and what beats it, for example "Record 2m 15s, Oct 1. 2m 16s is a record."</li>
+  </ul>
   <h3 id="history-filters">Filter one exercise's history</h3>
   <p>If you've trained the exercise on more than one machine or bar, or with and without accessories, filter rows appear at the top of the list so you can narrow it to one. They work like the <a href="/help/progress/#chart-filters">chart filters</a>.</p>
   <p id="by-day"><strong>To compare one routine day's sessions, pick the day.</strong> When the exercise is on two or more of your routine days, a day row appears under the equipment rows. Pick a day to see only its sessions, or <strong>No routine</strong> for workouts you started empty. The day row filters this list only; the graph and records still count every session.</p>
