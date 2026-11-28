@@ -98,6 +98,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong>Rep maxes</strong> - best weight for each rep count over time.</li>
     <li><strong>Max distance / Total distance / Max time / Total time</strong> - for distance and timed exercises.</li>
     <li><strong><a href="#pace">Best pace</a></strong> (or <strong>Best speed</strong>) - for walking, running, treadmill, hiking, bikes and rowers.</li>
+    <li><strong><a href="#left-right-graph">Left and right</a></strong> - each arm on its own line, once you've logged left and right sets.</li>
   </ul>
 
   <h3 id="pace">Pace and speed</h3>
@@ -108,6 +109,15 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong>Rowing machine and Ski Erg</strong> - time per 500 m, for example <em>2:05 /500 m</em>. The line goes down as you get faster.</li>
   </ul>
   <p>The number at the top of the page is your best pace and the day you set it. Badger does not track incline, level or floors, so put those in the set note. Your own exercises count too when the name says what they are, such as "Trail run" or "Spin bike". Carries, sled work and swimming do not get a pace.</p>
+
+  <h3 id="left-right-graph">Left and right</h3>
+  <p>If you log an exercise <a href="/help/logging/#left-right">left and right</a>, a <strong>Left and right</strong> chip shows up among the graph chips, on this screen and on the training screen's Graph tab. It draws one line per arm for each session:</p>
+  <ul>
+    <li><strong>Left</strong> is the solid line with filled dots.</li>
+    <li><strong>Right</strong> is the dashed line with hollow dots.</li>
+  </ul>
+  <p>On a weight + reps exercise each line is that arm's best estimated 1RM, from the set's weight and that arm's reps. An exercise without weight plots each arm's best reps, and a timed one each arm's longest time.</p>
+  <p>The line under the chart gives the numbers for the last session, or the one you tap, for example <em>Last session at 25 kg: Left 10 &middot; Right 9</em>. Only left and right sets count. Warmups and both-arms sets don't, and the chart filters and time range apply. The chart has no PR markers or best line; your one-arm records are in the <a href="#prs">records</a> list.</p>
 
   <h3 id="chart-range">Time range</h3>
   <p>The chips above the chart pick how far back it reaches: <strong>3M</strong> (the last three months), <strong>1Y</strong> (the last year) or <strong>All</strong>. It opens on 1Y. If you have fewer than two sessions in the last year, it opens on All instead. Your pick stays as you move between exercises, and the training screen's Graph tab uses the same range.</p>
