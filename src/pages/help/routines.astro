@@ -255,10 +255,14 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>The <strong>Suggestions</strong> section lists up to eight substitutes:</p>
   <ul>
     <li>They share a <strong>primary muscle</strong> with the exercise you're replacing.</li>
-    <li>They're <strong>available where you are</strong>. A machine exercise appears only when a machine linked to it is at your workout's gym. Barbell, dumbbell, cable, band, kettlebell and bodyweight exercises always appear, and so does every machine exercise when the workout has no gym.</li>
+    <li>They're <strong>available where you are</strong>. A machine exercise linked only to machines at other gyms is left out. A machine exercise with no machines linked still shows.</li>
+    <li>They fit the gym's <a href="/help/gyms/#equipment-here">Equipment here</a> ticks. The header reads <strong>Fits &lt;gym&gt;</strong>; tap <strong>Show all</strong> to see every kind until you close the sheet. An exercise with no equipment type set always shows, tagged <strong>Equipment not set</strong>.</li>
     <li>Exercises you've marked <strong>avoided</strong> are left out, as are the other exercises in the same superset.</li>
-    <li>Exercises <strong>you've done</strong> come first, most recent first, with a "last done" date. Matches on equipment type sort ahead of the rest.</li>
+    <li>Exercises <strong>you've done</strong> come first, most recent first. Matches on equipment type sort ahead of the rest.</li>
   </ul>
+  <h4 id="swap-rows">What each suggestion shows</h4>
+  <p>Each row names its equipment and the muscles it shares with the exercise you're replacing, for example "Dumbbell · Quads, glutes". The second line is your last top set and its date, such as "24 kg × 10 · Oct 12", or "not done yet".</p>
+  <p>A saved alternative the gym can't serve stays in the list with a "not at &lt;gym&gt;" line, so you can still pick it.</p>
   <p>Nothing fits? Tap <strong>Browse library</strong> at the bottom to open the full exercise picker. Every swap works the same way: this workout only, with the substitute's own recent weights.</p>
 
   <h4>If you've already completed sets</h4>
