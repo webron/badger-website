@@ -571,6 +571,17 @@ const description =
             <code>exercise_name</code> required, and is matched by the same rules as the slot itself,
             so each needs a definition in the payload's <code>exercises</code> list. An unmatched
             alternative is skipped and counted in the import preview's warning.
+            <br /><br />
+            An alternative can also carry <code>predefined_sets</code>, an array of
+            <a href="#predefined-set"><code>PredefinedSet</code></a> objects: its own plan, which a
+            mid-workout swap to it loads. Leave the key out and the alternative uses the slot's
+            sets. Import keeps an alternative's own plan only when the slot has no
+            <code>progression</code> rule, no <code>progression_group_key</code>, no percentage,
+            week or driver sets, and lends no reference weight to another slot; otherwise the
+            alternative arrives without it. An alternative's sets ignore
+            <code>percent_of_reference</code>, <code>week_index</code> and
+            <code>is_progression_driver</code>. Needs Badger 1.1.20 or later; an older app ignores
+            the key.
           </td>
         </tr>
         <tr>
