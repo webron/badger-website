@@ -119,7 +119,7 @@ footer.end{padding-block:36px 56px;color:var(--muted);font-size:15px}
   <div class="kicker">badger.fit &middot; design audit &middot; 29 November 2026</div>
   <h1 style="margin-top:14px">The site is fast and careful. <em>Its reading pages are not selling.</em></h1>
   <div class="stripe"></div>
-  <p class="lede">I audited the live site at desktop (1280 px) and phone (390 px) width, in light and dark, on home, promise, about, programs, the 5/3/1 calculator, three guides, the logging help page and the changelog, with Lighthouse, axe and a design critic. Performance and accessibility are close to perfect. The problems are about what a visitor sees: the guides, where most search visitors land, never show the app or a way to install it, and their text is small and grey.</p>
+  <p class="lede">I audited the live site at desktop (1280 px) and phone (390 px) width, in light and dark, on home, promise, about, programs, the 5/3/1 calculator, three guides, the logging help page and the changelog, with Lighthouse, axe and a design critic. Performance and accessibility are close to perfect. The problems are about what a visitor sees: the guides, where visitors from search land, never show the app or a store badge, and their text is small and grey.</p>
   <p class="meta">Everything below is a proposal. No live page changed and nothing is merged. The prototypes are on branch <code>claude/design-audit-e8dad6</code>.</p>
   <div class="asks">
     <div class="ask"><div class="n">Decision 1</div><h3>Which quick wins to apply now</h3><p>Seventeen fixes that need no direction decision, from one line to half a day each. My pick is in the table.</p></div>
@@ -160,16 +160,16 @@ footer.end{padding-block:36px 56px;color:var(--muted);font-size:15px}
   </div>
 
   <article class="f" data-sev="High">
-    <div class="txt"><span class="rank">01</span><h3>Guides never show the app or a way to install it</h3><br><span class="sev High">High</span>
-    <p>Guides are the pages people find from search ("StrongLifts 5x5 app", "Strong alternative"). They wear the help-centre shell: a 40-link sidebar, then text. There is no screenshot of the app and no store badge until a "Next steps" list at the very bottom.</p>
-    <p class="where"><code>HelpLayout.astro</code> around line 303 (<code>.next-steps</code>), shared by every guide.</p></div>
-    <button class="shot" type="button"><img src="img/f1-guide-fold.jpg" width="1100" height="688" alt="StrongLifts guide at 1280 px: sidebar, small text, no app picture above the fold" loading="lazy"></button>
+    <div class="txt"><span class="rank">01</span><h3>Guides never show the app or a store badge</h3><br><span class="sev High">High</span>
+    <p>Guides are the pages people find from search ("StrongLifts 5x5 app", "Strong alternative"). They wear the help-centre shell: a sidebar of about 15 group labels plus the open group's pages, then text. Apart from the "Get the app" button in the header, the page never shows the app: no screenshot, no store badge, and the closing "Next" links send the visitor away, to another guide, the programs page and the home page's download section.</p>
+    <p class="where"><code>HelpLayout.astro</code>, shared by every guide (it has no <code>StoreBadges</code>; the end block is <code>.next-steps</code> at line 79).</p></div>
+    <button class="shot" type="button"><img src="img/f1-guide-fold.jpg" width="1100" height="688" alt="Strong switching guide at 1280 px: sidebar, small text, no app picture above the fold" loading="lazy"></button>
   </article>
 
   <article class="f" data-sev="High">
     <div class="txt"><span class="rank">02</span><h3>Reading text is small and grey</h3><br><span class="sev High">High</span>
     <p>Guide, help, glossary and calculator body text is 14.5 px in the secondary colour <code>rgb(90,83,68)</code>, with 95 to 115 characters per line at 1280 px. Common guidance is 16 px or more and 60 to 75 characters. H1 on these pages is 30 px, smaller than on promise or about (38 px).</p>
-    <p class="where"><code>src/styles/global.css:551</code> (<code>.prose p</code>), max width 720 px in <code>HelpLayout.astro</code>.</p></div>
+    <p class="where"><code>src/styles/global.css:537</code> (<code>.prose p</code>, 14.5 px), max width 720 px in <code>HelpLayout.astro</code>.</p></div>
     <button class="shot" type="button"><img src="img/f2-small-text.jpg" width="1000" height="380" alt="Close crop of guide body text at 14.5 px in grey-brown" loading="lazy"></button>
   </article>
 
@@ -190,14 +190,14 @@ footer.end{padding-block:36px 56px;color:var(--muted);font-size:15px}
     <div class="txt"><span class="rank">05</span><h3>The logging help page is a wall</h3><br><span class="sev High">High</span>
     <p>19,768 px tall at 1280 and 30,221 px on a phone. H3 is 17 px against 14.5 px text, so sections barely separate. The changelog has the same length problem (20,117 px).</p>
     <p class="where"><code>src/pages/help/logging.astro</code>; H3 size in <code>global.css:429</code>.</p></div>
-    <button class="shot" type="button"><img src="img/f6-help-wall.jpg" width="1100" height="1031" alt="Logging help page zoomed out: long uniform text" loading="lazy"></button>
+    <button class="shot" type="button"><img src="img/f6-help-wall.jpg" width="1100" height="1031" alt="Logging help page: long uniform text" loading="lazy"></button>
   </article>
 
   <article class="f" data-sev="High">
     <div class="txt"><span class="rank">06</span><h3>Programs page: an intro wall, and Download is not a button</h3><br><span class="sev High">High</span>
-    <p>The visitor reads several paragraphs before the first program. Each program's download is a plain text link, and four "More" links say nothing about where they go (this is the only SEO deduction on the site, 92).</p>
-    <p class="where"><code>src/pages/programs.astro:260</code> and <code>:273</code>.</p></div>
-    <button class="shot" type="button"><img src="img/f5-programs.jpg" width="1100" height="688" alt="Programs page at 1280 px: long intro, text-link downloads" loading="lazy"></button>
+    <p>The visitor reads several paragraphs before the first program. Each program's download is a plain text link, and four links all read just "More". They have aria-labels, but Lighthouse still fails them on link text (the only SEO deduction on the site, 92).</p>
+    <p class="where"><code>src/pages/programs.astro:306</code> (downloads) and <code>:369</code> ("More").</p></div>
+    <button class="shot" type="button"><img src="img/f5-programs.jpg" width="1100" height="688" alt="Programs page at 1280 px: the long intro before the first program" loading="lazy"></button>
   </article>
 
   <article class="f" data-sev="Medium">
@@ -233,9 +233,9 @@ footer.end{padding-block:36px 56px;color:var(--muted);font-size:15px}
   </article>
 
   <article class="f noimg" data-sev="Medium">
-    <div class="txt"><span class="rank">11</span><h3>Twenty to forty labels per page are under 12 px</h3><br><span class="sev Medium">Medium</span>
+    <div class="txt"><span class="rank">11</span><h3>Labels and eyebrows are under 12 px</h3><br><span class="sev Medium">Medium</span>
     <p>Eyebrows are 11 px, callout labels 10 px, footer and sidebar group labels 10 to 11 px. They are readable on a desktop and hard on a phone in a gym.</p>
-    <p class="where"><code>.kicker</code> <code>global.css:350</code>; <code>.callout .caps</code>; <code>Footer.astro:110</code>, <code>:154</code>, <code>:162</code>; <code>HelpSidebar.astro:411</code>, <code>:565</code>.</p></div>
+    <p class="where"><code>.kicker</code> <code>global.css:350</code>; <code>.callout .caps</code>; <code>Footer.astro:110</code> (10.5 px), <code>:162</code> (11 px); <code>HelpSidebar.astro:565</code> (11 px).</p></div>
   </article>
 
   <article class="f" data-sev="Medium">
@@ -262,12 +262,12 @@ footer.end{padding-block:36px 56px;color:var(--muted);font-size:15px}
     <div class="txt"><span class="rank">15</span><h3>The footer's loudest things are not ours</h3><br><span class="sev Medium">Medium</span>
     <p>The full-colour Instagram icon and the white AppTierList pill are the brightest elements on an earth-toned page. The column labels do not line up.</p>
     <p class="where"><code>src/components/Footer.astro</code>.</p></div>
-    <button class="shot" type="button"><img src="img/f14-footer.jpg" width="1100" height="533" alt="Footer with gradient Instagram icon and white pill" loading="lazy"></button>
+    <button class="shot" type="button"><img src="img/f14-footer.jpg" width="1100" height="533" alt="Footer with the full-colour Instagram icon" loading="lazy"></button>
   </article>
 
-  <article class="f" data-sev="Medium">
-    <div class="txt"><span class="rank">16</span><h3>Guides index: the link is far from the title</h3><br><span class="sev Medium">Medium</span>
-    <p>Each card's only link is a "Read this guide" line at the bottom; the title itself is not clickable.</p>
+  <article class="f" data-sev="Low">
+    <div class="txt"><span class="rank">16</span><h3>Guides index: the rows do not look clickable</h3><br><span class="sev Low">Low</span>
+    <p>The whole row is the link, but the title is in body ink and only the small "Read this guide" text is in link colour, so the rows read as a list of text.</p>
     <p class="where"><code>src/pages/guides/index.astro:168</code>.</p></div>
     <button class="shot" type="button"><img src="img/f16-guides-index.jpg" width="1100" height="688" alt="Guides index cards" loading="lazy"></button>
   </article>
@@ -301,8 +301,8 @@ footer.end{padding-block:36px 56px;color:var(--muted);font-size:15px}
     <p>About, programs and the guides are text only. One real screenshot each would show what the page is about.</p></div>
   </article>
   <article class="f noimg" data-sev="Low">
-    <div class="txt"><span class="rank">22</span><h3>The help sidebar shows the whole tree</h3><br><span class="sev Low">Low</span>
-    <p>About 40 links open at once on every help and guide page.</p>
+    <div class="txt"><span class="rank">22</span><h3>The help sidebar lists every group</h3><br><span class="sev Low">Low</span>
+    <p>Every help and guide page lists about 15 group labels down the left, with the current group open. It is a long column of navigation beside a short answer.</p>
     <p class="where"><code>src/components/HelpSidebar.astro</code>.</p></div>
   </article>
   <article class="f noimg" data-sev="Low">
@@ -323,7 +323,7 @@ footer.end{padding-block:36px 56px;color:var(--muted);font-size:15px}
 <section id="quick"><div class="wrap">
   <div class="kicker">Decision 1</div>
   <h2>Quick wins</h2>
-  <p class="sec-lede">None of these depends on a direction; every direction keeps them. Effort: XS is under an hour, S is a few hours, M is about a day. Three touch files that the guides and tools sessions are editing now, so they wait for those to merge.</p>
+  <p class="sec-lede">None of these depends on a direction; every direction keeps them. Effort: XS is under an hour, S is a few hours, M is about a day. Four touch files that the guides and tools sessions are editing now, so they wait for those to merge.</p>
   <div class="tbl"><table>
     <thead><tr><th>Fix</th><th>Finding</th><th>Effort</th><th>Touches</th><th>When</th></tr></thead>
     <tbody>
@@ -339,7 +339,7 @@ footer.end{padding-block:36px 56px;color:var(--muted);font-size:15px}
       <tr><td>Programs: bullets, descriptive "More" links, Download as a button</td><td>06, 20</td><td class="e">S</td><td><code>programs.astro</code></td><td><span class="tag">Now</span></td></tr>
       <tr><td>Fold older changelog releases</td><td>18</td><td class="e">S</td><td><code>changelog.astro</code></td><td><span class="tag">Now</span></td></tr>
       <tr><td>Reading text 17 px in the body ink colour, H1 and H3 larger</td><td>02, 05</td><td class="e">S</td><td><code>global.css</code> (<code>.prose</code>)</td><td><span class="tag wait">After guides merge</span></td></tr>
-      <tr><td>Guides index: the title is the link</td><td>16</td><td class="e">S</td><td><code>guides/index.astro</code></td><td><span class="tag wait">After guides merge</span></td></tr>
+      <tr><td>Guides index: title in link colour, hover state on the row</td><td>16</td><td class="e">S</td><td><code>guides/index.astro</code></td><td><span class="tag wait">After guides merge</span></td></tr>
       <tr><td>Calculator: fix the layout shift, explain before the controls</td><td>17</td><td class="e">S</td><td><code>tools/531-calculator.astro</code></td><td><span class="tag wait">After tools merge</span></td></tr>
       <tr><td>One page grid: same left edge and widths everywhere</td><td>09</td><td class="e">S-M</td><td><code>HelpLayout</code>, page wrappers</td><td><span class="tag">Now</span></td></tr>
       <tr><td>Phones: one "Browse" control, title first</td><td>03</td><td class="e">M</td><td><code>HelpLayout.astro</code></td><td><span class="tag">Now</span></td></tr>
@@ -450,7 +450,7 @@ footer.end{padding-block:36px 56px;color:var(--muted);font-size:15px}
 </main>
 
 <footer class="end"><div class="wrap">
-  Method: Lighthouse 12 (mobile), axe-core (WCAG 2.2 AA), measured type, colour, width and target sizes on 12 pages, 96 screenshots, one design critic and one independent check of every claim. Full data and screenshots on the branch in <code>docs/design-audit/</code>.
+  Method: Lighthouse 12 (mobile), axe-core (WCAG 2.2 AA), measured type, colour, width and target sizes on 12 pages, 93 screenshots, one design critic and one independent check of every claim. Full data and screenshots on the branch in <code>docs/design-audit/</code>.
 </div></footer>
 
 <dialog id="lb" aria-label="Enlarged screenshot"><button type="button" autofocus>Close</button><img alt=""></dialog>

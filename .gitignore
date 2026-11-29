@@ -33,3 +33,8 @@ docs/design-audit/proto-shots/
 docs/design-audit/shots/
 docs/design-audit/crops/
 docs/design-audit/data/lh/
+docs/design-audit/video/wav/
+docs/design-audit/video/rec/
+docs/design-audit/video/clips/
+docs/design-audit/video/frames/
+docs/design-audit/video/*.mp4

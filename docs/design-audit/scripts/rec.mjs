@@ -29,7 +29,7 @@ for (const seg of plan.segments) {
     viewport: size, deviceScaleFactor: m ? 2 : 1, colorScheme: seg.scheme || 'light',
     isMobile: m, hasTouch: m,
     userAgent: m ? 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' : undefined,
-    recordVideo: { dir: OUT + '/raw', size: m ? { width: 390 * 2, height: 844 * 2 } : size },
+    recordVideo: { dir: OUT + '/raw', size },
   });
   const css = CAP_CSS(seg.cap || 'bottom', m);
   await ctx.addInitScript((c) => {
@@ -61,8 +61,10 @@ for (const seg of plan.segments) {
     tl.push({ line: st.line, t: start });
     const dur = durs[String(st.line)] || 3;
     const until = Date.now() + (dur + 0.15 + 0.55 + (st.hold || 0)) * 1000;
-    if (st.click) { await page.waitForTimeout(600); await page.click(st.click).catch((e) => console.error('click', e.message)); }
     if ((st.sel || st.y || st.dy) && !st.url_only) { await page.waitForTimeout(st.delay ?? 500); await scrollTo(page, st, false, st.ms); }
+    if (st.open) { await page.waitForTimeout(700); await page.evaluate(({ sel, from, to }) => { const d = [...document.querySelectorAll(sel)]; d.slice(from, to).forEach((x) => (x.open = true)); }, st.open);
+      if (st.after_dy) { await page.waitForTimeout(400); await scrollTo(page, { dy: st.after_dy }, false, 900); } }
+    if (st.click) { await page.waitForTimeout(700); await page.click(st.click).catch((e) => console.error('click', e.message)); if (st.after_dy) { await page.waitForTimeout(300); await scrollTo(page, { dy: st.after_dy }, false, 900); } }
     const left = until - Date.now();
     if (left > 0) await page.waitForTimeout(left);
   }

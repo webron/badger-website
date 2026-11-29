@@ -1,0 +1,223 @@
+{
+ "segments": [
+  {
+   "name": "now",
+   "vp": "d",
+   "scheme": "light",
+   "steps": [
+    {
+     "line": 1,
+     "caption": "This is the StrongLifts guide on the site today. Visitors from search land on pages like this one.",
+     "url": "/guides/stronglifts-5x5-tracker/"
+    },
+    {
+     "line": 2,
+     "caption": "The text is small and grey. Apart from the button in the header, there's no picture of the app and no store badge.",
+     "sel": ".next-steps",
+     "y": 200,
+     "delay": 2600,
+     "ms": 1800
+    }
+   ]
+  },
+  {
+   "name": "a-home",
+   "vp": "d",
+   "scheme": "light",
+   "steps": [
+    {
+     "line": 3,
+     "caption": "Direction A, Sharper paper, keeps the look you approved in November, and fixes what's underneath.",
+     "url": "/review/redesign-7f3k/a/"
+    },
+    {
+     "line": 4,
+     "caption": "On a computer, a QR code sits next to the store badges, so a visitor can get the app onto their phone."
+    },
+    {
+     "line": 5,
+     "caption": "The small phones become large crops of the real screens, so you can read the app.",
+     "sel": "main > section:nth-of-type(2)",
+     "y": 30
+    },
+    {
+     "line": 6,
+     "caption": "The two half-empty sections become one band. The page is more than a quarter shorter.",
+     "sel": "main > section:nth-of-type(3)",
+     "y": 30
+    }
+   ]
+  },
+  {
+   "name": "a-guide",
+   "vp": "d",
+   "scheme": "light",
+   "steps": [
+    {
+     "line": 7,
+     "caption": "The guide becomes an article. The text is larger and darker, and the help sidebar is gone.",
+     "url": "/review/redesign-7f3k/a/stronglifts-5x5-tracker/"
+    },
+    {
+     "line": 8,
+     "caption": "Right under the answer, a card shows the routine in the app, with the store badges and the program file.",
+     "sel": ".a-run",
+     "y": 120
+    },
+    {
+     "line": 9,
+     "caption": "On wide screens, a rail on the right keeps the contents and an install card in view.",
+     "sel": "#rules",
+     "y": 120
+    }
+   ]
+  },
+  {
+   "name": "a-guide-m",
+   "vp": "m",
+   "scheme": "dark",
+   "cap": "bottom",
+   "steps": [
+    {
+     "line": 10,
+     "caption": "On a phone, the title comes first. Only the breadcrumb sits above it.",
+     "url": "/review/redesign-7f3k/a/stronglifts-5x5-tracker/"
+    }
+   ]
+  },
+  {
+   "name": "b-home",
+   "vp": "d",
+   "scheme": "dark",
+   "steps": [
+    {
+     "line": 11,
+     "caption": "Direction B follows what app sites usually do: a dark page, a centered headline, and one large phone.",
+     "url": "/review/redesign-7f3k/b/"
+    },
+    {
+     "line": 12,
+     "caption": "The badges are bigger, and the QR code is here too."
+    },
+    {
+     "line": 13,
+     "caption": "A strip links six of the programs to their guides.",
+     "sel": "#programs-h",
+     "y": 60
+    },
+    {
+     "line": 14,
+     "caption": "Then four big feature rows, one phone each. They make the page longer than today's.",
+     "sel": ".pb-feature",
+     "y": 40
+    }
+   ]
+  },
+  {
+   "name": "b-home-m",
+   "vp": "m",
+   "scheme": "dark",
+   "cap": "top",
+   "steps": [
+    {
+     "line": 15,
+     "caption": "On a phone, an install bar appears once the hero scrolls away.",
+     "url": "/review/redesign-7f3k/b/",
+     "sel": "#programs-h",
+     "y": 80
+    },
+    {
+     "line": 16,
+     "caption": "It shows the store for the visitor's phone. On this iPhone, that's the App Store.",
+     "dy": 500
+    }
+   ]
+  },
+  {
+   "name": "b-guide",
+   "vp": "d",
+   "scheme": "dark",
+   "steps": [
+    {
+     "line": 17,
+     "caption": "The guide opens with a band: the answer, the badges, and a real StrongLifts screen.",
+     "url": "/review/redesign-7f3k/b/stronglifts-5x5-tracker/"
+    },
+    {
+     "line": 18,
+     "caption": "An install card with a QR code follows the second section.",
+     "sel": ".pb-install",
+     "y": 140
+    }
+   ]
+  },
+  {
+   "name": "c-home",
+   "vp": "d",
+   "scheme": "light",
+   "steps": [
+    {
+     "line": 19,
+     "caption": "Direction C turns the page into a lifter's logbook.",
+     "url": "/review/redesign-7f3k/c/"
+    },
+    {
+     "line": 20,
+     "caption": "The hero is a drawn StrongLifts session: squat at 70 kg with its plates, then bench and row, with the real rest bar below."
+    },
+    {
+     "line": 21,
+     "caption": "Every drawn number follows the program's rules, and each drawing has the real screen one tap away.",
+     "sel": "#h-bar",
+     "y": 90,
+     "after_dy": 380,
+     "open": {
+      "sel": "details.lb-real",
+      "from": 1,
+      "to": 4
+     }
+    },
+    {
+     "line": 22,
+     "caption": "Real screenshots appear as attachments, clipped to the page.",
+     "sel": "#h-after",
+     "y": 140
+    }
+   ]
+  },
+  {
+   "name": "c-guide",
+   "vp": "d",
+   "scheme": "light",
+   "steps": [
+    {
+     "line": 23,
+     "caption": "The guide opens with the first two weeks as a program sheet, then the answer.",
+     "url": "/review/redesign-7f3k/c/stronglifts-5x5-tracker/"
+    },
+    {
+     "line": 24,
+     "caption": "The install card is a torn-off ticket, with the badges and the program file.",
+     "sel": ".lb-ticket",
+     "y": 160
+    }
+   ]
+  },
+  {
+   "name": "end",
+   "vp": "d",
+   "scheme": "light",
+   "steps": [
+    {
+     "line": 25,
+     "caption": "My recommendation is A, with B's program links and C's program sheet.",
+     "url": "/review/redesign-7f3k/a/"
+    },
+    {
+     "line": 26,
+     "caption": "The report has the ranked findings and seventeen quick wins you can approve on their own."
+    }
+   ]
+  }
+ ]
+}
