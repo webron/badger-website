@@ -29,7 +29,7 @@ program-runner). Those keep their brand headlines.
    is: no warm-up, no "this page covers".
 3. **Define each term where it first appears**, in a short parenthesis: CSV, RPE, PR,
    estimated 1RM, drop set, superset, failure, top set, AMRAP. Link the glossary or a help
-   anchor where one exists.
+   anchor where one exists. The At a glance box (rule 4) is the one exception.
 4. **An "At a glance" box** right under the opening: `<div class="callout">` with
    `<span class="caps">At a glance</span>` and 4 to 6 short facts (export path, import path,
    comes across, stays behind, what a second import does; for a program, days per week,
