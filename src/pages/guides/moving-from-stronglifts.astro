@@ -45,6 +45,8 @@ import FaqSchema from '../../components/FaqSchema.astro';
  *   help/getting-started#importing-stronglifts-continue (live).
  * - re-import skips a session that started in the same minute; "Import them anyway" brings
  *   them in: import_overlap.dart (v1.1.18), help/getting-started#importing-again.
+ * - StrongLifts export steps (Settings > Export Data, share the CSV; Contact Support route when
+ *   stuck): support.stronglifts.com/article/131-export, checked by hand in Chrome 2026-11-29.
  * No claim about StrongLifts' pricing; the Power Pack line only repeats StrongLifts' own
  * support article.
  */
@@ -171,7 +173,7 @@ const faq = [
 
   <ul>
     <li>
-      <strong>Warmup and failure markers.</strong> The export file has no column for them, so every set
+      <strong>Warmup and failure markers:</strong> The export file has no column for them, so every set
       arrives as a working set (one that counts toward your records), and a missed set of five arrives as
       the reps you did.
     </li>
@@ -218,11 +220,10 @@ const faq = [
     <li>
       <strong>"Required columns not found."</strong> Badger reads StrongLifts files with English column
       names, such as <code>Date</code>, <code>Exercise</code> and <code>Set 1 (Reps)</code>. Open the CSV
-      in a spreadsheet and check the first row. If the headers are in another language, Badger cannot read
-      that file yet.
+      in a spreadsheet and check the first row: the column names need to be in English.
     </li>
     <li>
-      <strong>A row was skipped.</strong> The result lists each one with the row number. A date that is
+      <strong>A row was skipped:</strong> The result lists each one with the row number. A date that is
       not in the <code>yyyy/mm/dd</code> form is the usual cause.
     </li>
   </ul>

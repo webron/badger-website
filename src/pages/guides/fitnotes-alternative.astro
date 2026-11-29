@@ -68,7 +68,7 @@ import FaqSchema from '../../components/FaqSchema.astro';
  *   #importing-again).
  * - "eleven graphs per exercise" was not true and is gone; graphs named are the ones on
  *   help/progress (estimated 1RM, weekly volume, muscle balance, plateau detection).
- * - FitNotes backup steps: fitnotesapp.com/settings/ (loaded 2026-11-29), Settings -> Backup,
+ * - FitNotes backup steps: fitnotesapp.com/settings/ (checked by hand in Chrome 2026-11-29), Settings -> Backup,
  *   then Save Backup or Share Backup. Android only: fitnotesapp.com (loaded 2026-11-29).
  */
 
@@ -116,7 +116,7 @@ const faq = [
   <h1>Is there a FitNotes alternative that can import my backup?</h1>
 
   <p>
-    Yes. Badger reads the <code>.fitnotes</code> backup file directly, on Android or iPhone, and brings
+    Yes, Badger reads the <code>.fitnotes</code> backup file directly, on Android or iPhone, and brings
     across your exercises, every set, your routines, goals, body weight and measurements. Make the
     backup in FitNotes under <strong>Settings &rarr; Backup</strong>, then import it in Badger.
   </p>
@@ -129,7 +129,7 @@ const faq = [
       <li><strong>Comes across:</strong> categories, exercises, every set, routines, supersets, goals, body weight, measurements.</li>
       <li><strong>Stays behind:</strong> the bar list, the plate inventory and warmup markers.</li>
       <li><strong>Import again later:</strong> only the new sets are added.</li>
-      <li><strong>Phones:</strong> Android and iPhone.</li>
+      <li><strong>Phones:</strong> Android phones and iPhones.</li>
     </ul>
   </div>
 
@@ -186,8 +186,8 @@ const faq = [
     </li>
     <li><strong>Your body weight history and custom measurements</strong>, each with its unit.</li>
     <li>
-      <strong>Exercise settings.</strong> Bar weight comes across. Weight increment, rest time and
-      favorite fill in only where the Badger exercise has none of its own. Your FitNotes rest timer
+      <strong>Exercise settings:</strong> bar weight comes across, and weight increment, rest time
+      and favorite fill in only where the Badger exercise has none of its own. Your FitNotes rest timer
       setting comes across while Badger's own is still at its default.
     </li>
     <li><strong>Your PRs</strong> (personal records), worked out again from the imported history.</li>
@@ -197,7 +197,7 @@ const faq = [
 
   <ul>
     <li>
-      <strong>Warmup markers.</strong> FitNotes does not mark warmups, so every set arrives as a working
+      <strong>Warmup markers:</strong> FitNotes does not mark warmups, so every set arrives as a working
       set, one that counts toward your records. You can flag warmups yourself afterward.
     </li>
     <li>
@@ -215,23 +215,21 @@ const faq = [
       each weight from their rules.
     </li>
     <li>
-      <strong>Gym and machine tracking</strong>, with PRs kept per machine.
-      <a href="/help/gyms/">How that works</a>.
+      <strong>Gym and machine tracking</strong>, with PRs kept per machine (<a href="/help/gyms/">how that works</a>).
     </li>
     <li>
       <strong>A plate calculator and a warmup generator</strong> that work from the plates your gym owns.
     </li>
     <li>
       <strong>Graphs</strong> including estimated 1RM (e1RM, the most you could likely lift once, worked
-      out from your sets), weekly volume, muscle balance and plateau detection.
-      <a href="/help/progress/">What it tracks</a>.
+      out from your sets), weekly volume, muscle balance and plateau detection (<a href="/help/progress/">what it tracks</a>).
     </li>
   </ul>
 
   <h2 id="getting-out">Can I take my log out again?</h2>
 
   <p>
-    Yes. Every set exports to CSV, and the whole database backs up to a file you keep. Routines,
+    Yes, every set exports to CSV, and the whole database backs up to a file you keep. Routines,
     exercises and equipment share as <code>.badger</code> files, a <a href="/badger-format/">documented
     format</a> you can read in any text editor.
   </p>

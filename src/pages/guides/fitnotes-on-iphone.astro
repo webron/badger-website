@@ -63,7 +63,7 @@ import FaqSchema from '../../components/FaqSchema.astro';
  * - FitNotes is Android only: fitnotesapp.com says it is only available on Android (loaded
  *   2026-11-29).
  * - FitNotes backup steps: fitnotesapp.com/settings/ (Settings -> Backup, Save Backup or Share
- *   Backup; loaded 2026-11-29).
+ *   Backup; checked by hand in Chrome 2026-11-29, as were fitnotesapp.com and Apple 118670).
  * - Move to iOS: support.apple.com/en-us/118670 lists what it transfers (contacts, messages,
  *   photos and videos, and so on) and FitNotes data is not on it; the page says only that.
  *   The old "AirDrop will not work from Android" line went: unverified for every phone.
@@ -119,7 +119,7 @@ const faq = [
   <h1>Is there a FitNotes app for iPhone?</h1>
 
   <p>
-    No. FitNotes is an Android app, and <a href="https://www.fitnotesapp.com/" rel="noopener">its own
+    No, FitNotes is an Android app, and <a href="https://www.fitnotesapp.com/" rel="noopener">its own
     site</a> says so. Your log can still come with you: Badger is on the App Store and imports the
     FitNotes backup file on the iPhone.
   </p>
@@ -152,7 +152,7 @@ const faq = [
     </li>
     <li><strong>Install Badger</strong> from the App Store.</li>
     <li>
-      <strong>Import.</strong> Open <strong>Settings &rarr; Backup, import and export &rarr; Import from
+      <strong>Import:</strong> Open <strong>Settings &rarr; Backup, import and export &rarr; Import from
       another app &rarr; FitNotes</strong>, or pick FitNotes during first-launch setup. Tap
       <strong>Choose file</strong> and pick the file.
     </li>
@@ -207,13 +207,13 @@ const faq = [
   <h2 id="requirements">What does the iPhone need?</h2>
 
   <p>
-    iOS 15 or later. Badger is an iPhone app only, with no iPad version.
+    It needs iOS 15 or later. Badger is an iPhone app only, with no iPad version.
   </p>
 
   <h2 id="back-to-android">Can I move back to Android later?</h2>
 
   <p>
-    Yes. Badger is on Google Play too, and Google Drive backup or a Badger backup file moves your whole
+    Yes, Badger is on Google Play too, and Google Drive backup or a Badger backup file moves your whole
     log between the two. <a href="/help/phone-migration/#cloud-backup">Moving between iPhone and
     Android</a> has the steps.
   </p>
