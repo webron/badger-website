@@ -1,6 +1,7 @@
 ---
 import HelpLayout from '../../layouts/HelpLayout.astro';
 import ArticleSchema from '../../components/ArticleSchema.astro';
+import FaqSchema from '../../components/FaqSchema.astro';
 
 /**
  * SEO / compatibility page, same shape and same rules as
@@ -50,18 +51,59 @@ import ArticleSchema from '../../components/ArticleSchema.astro';
  * (`_importWeightUnit`, defaulting to the app's unit since 1.1.16). Only `_parseTrainingLog`, the legacy
  * table, reads a per-row unit column. Both this page and
  * /guides/fitnotes-on-iphone now say which is which.
+ *
+ * Answer-first rewrite 2026-11-29 (same rules as hevy-alternative.astro): H1 is the searcher's
+ * question, the first two sentences answer it, an "At a glance" box, one question per H2, terms
+ * defined at first use (working set, PR, e1RM), 4 FAQs from one array feeding FaqSchema. The
+ * "What it costs" section and the "fast, free and offline" opening went (decisions.md standing
+ * rule 1). Facts checked 2026-11-29:
+ * - goals now show: lift goals with target dates, body weight and measurement goals, goals
+ *   already met counted (fitnotes_importer.dart goals mapping at v1.1.18;
+ *   help/goals#fitnotes and help/getting-started#importing-fitnotes, live). Supersedes the
+ *   2026-10-23 note above.
+ * - FitNotes rest timer setting carried when Badger's default is untouched:
+ *   help/getting-started#importing-fitnotes (live).
+ * - "Import each backup once" was stale: a newer backup adds only the sets that are new
+ *   (fitnotes_set_match.dart, import_overlap.dart at v1.1.18; help/getting-started
+ *   #importing-again).
+ * - "eleven graphs per exercise" was not true and is gone; graphs named are the ones on
+ *   help/progress (estimated 1RM, weekly volume, muscle balance, plateau detection).
+ * - FitNotes backup steps: fitnotesapp.com/settings/ (checked by hand in Chrome 2026-11-29), Settings -> Backup,
+ *   then Save Backup or Share Backup. Android only: fitnotesapp.com (loaded 2026-11-29).
+ *
+ * H1 is a statement since 2026-11-29 (Ron): an "Is there an app" question reads oddly to someone
+ * already on badger.fit. Answer-first skill, rule 1. The ArticleSchema headline matches it.
  */
 
 const description =
-  'Move to Badger from FitNotes without losing anything. Your .fitnotes backup brings the library across: exercises, sets, routines, body weight and measurements.';
+  'Badger imports your .fitnotes backup on Android or iPhone: exercises, every set, routines, goals, body weight and measurements. What comes across and what stays.';
 
-const modified = '2026-09-24';
+const modified = '2026-11-29';
+
+const faq = [
+  {
+    q: 'Does Badger work on iPhone?',
+    a: 'Yes. Badger is on the App Store and Google Play, and it reads a .fitnotes backup the same way on both. FitNotes itself is Android only.',
+  },
+  {
+    q: 'What if I keep using FitNotes for a while?',
+    a: 'Import a newer backup later and Badger adds only the sets that are new since last time. Sets it already has are skipped.',
+  },
+  {
+    q: 'Will my log stay in pounds?',
+    a: 'Yes, if you say so on the preview. The weight unit starts on your app\'s unit, so change it if your backup used the other one. A backup from before 2018 carries its own unit on each set.',
+  },
+  {
+    q: 'Do I need an account?',
+    a: 'No. Badger needs no account or sign-in to use, and your log lives on your phone.',
+  },
+];
 ---
 
 <HelpLayout title="FitNotes alternative that imports your backup" description={description}>
   <ArticleSchema
     slot="head"
-    headline="Moving to Badger from FitNotes"
+    headline="Badger is a FitNotes alternative that imports your backup"
     description={description}
     dateModified={modified}
     about={['FitNotes', 'Workout tracking']}
@@ -70,141 +112,143 @@ const modified = '2026-09-24';
       { name: 'Switching to Badger', url: '/guides/switching/' },
     ]}
   />
+  <FaqSchema slot="head" faq={faq} />
 
   <p class="crumb"><a href="/guides/switching/">Switching to Badger</a></p>
 
-  <h1>Moving to Badger from FitNotes</h1>
+  <h1>Badger is a FitNotes alternative that imports your backup</h1>
 
   <p>
-    If you like FitNotes for being fast, free and offline, Badger is all three. Your
-    <code>.fitnotes</code> backup brings your whole library across along with your sets. Here is
-    exactly what comes with it and what you gain.
+    The <code>.fitnotes</code> backup file opens directly in Badger, on Android or iPhone, and brings
+    across your exercises, every set, your routines, goals, body weight and measurements. Make the
+    backup in FitNotes under <strong>Settings &rarr; Backup</strong>, then import it in Badger.
   </p>
 
-  <h2 id="import">What the backup file carries across</h2>
+  <div class="callout">
+    <span class="caps">At a glance</span>
+    <ul>
+      <li><strong>Back up in FitNotes:</strong> Settings &rarr; Backup &rarr; Save Backup or Share Backup.</li>
+      <li><strong>Import in Badger:</strong> Settings &rarr; Backup, import and export &rarr; Import from another app &rarr; FitNotes.</li>
+      <li><strong>Comes across:</strong> categories, exercises, every set, routines, supersets, goals, body weight, measurements.</li>
+      <li><strong>Stays behind:</strong> the bar list, the plate inventory and warmup markers.</li>
+      <li><strong>Import again later:</strong> only the new sets are added.</li>
+      <li><strong>Phones:</strong> Android phones and iPhones.</li>
+    </ul>
+  </div>
+
+  <h2 id="how">How do I move my FitNotes log?</h2>
+
+  <ol>
+    <li>
+      In FitNotes, open <strong>Settings &rarr; Backup</strong> and tap <strong>Save Backup</strong> or
+      <strong>Share Backup</strong>, as FitNotes' own
+      <a href="https://www.fitnotesapp.com/settings/" rel="noopener">settings guide</a> describes. You get
+      a <code>.fitnotes</code> file.
+    </li>
+    <li>Put the file somewhere the phone you train with can open it.</li>
+    <li>
+      In Badger, open <strong>Settings &rarr; Backup, import and export &rarr; Import from another app
+      &rarr; FitNotes</strong> and tap <strong>Choose file</strong>.
+    </li>
+    <li>
+      On the preview, check the weight unit. It starts on your app's unit; change it if your backup used
+      the other one.
+    </li>
+  </ol>
 
   <p>
-    A <code>.fitnotes</code> backup is a full database, not a flattened CSV, so far more than your
-    sets comes across. Badger reads it on your phone.
+    The full steps are in <a href="/help/getting-started/#importing-fitnotes">importing from
+    FitNotes</a>.
+  </p>
+
+  <h2 id="import">What comes across from the backup?</h2>
+
+  <p>
+    A <code>.fitnotes</code> backup is a full database, so far more than your sets comes across.
   </p>
 
   <ul>
     <li>
-      <strong>Your categories, with their colors.</strong> A category you already have in Badger is
-      reused instead of duplicated.
+      <strong>Your categories, with their colors</strong>, and your exercises inside them. Each exercise
+      keeps its FitNotes type (weight and reps, cardio, and so on), so the logging screen shows the right
+      fields.
     </li>
     <li>
-      <strong>Your exercise library, in those categories</strong>, instead of an "Imported" bucket.
-      Each exercise keeps its FitNotes type (weight and reps, cardio, and so on), so the logging
-      screen shows the right fields.
+      <strong>Every set</strong>, with its date, weight, reps, distance, time and comment. Backups from
+      before 2018, when FitNotes changed its database layout, come across too.
     </li>
     <li>
-      <strong>Every set</strong>, with its date, weight, reps, distance, time, and any comment you
-      left on it.
+      <strong>Your routines</strong>, with their days, exercises and planned sets, and supersets
+      (exercises you alternate between) on workouts and routine days.
     </li>
+    <li><strong>Workout comments</strong> and each workout's start and end time.</li>
     <li>
-      <strong>Backups from before 2018</strong>, when FitNotes changed its database layout. On those,
-      Badger turns the stored kilograms back into the unit you typed, so a pounds log stays in pounds.
+      <strong>Your goals</strong>: lift goals with their target dates, and body weight and measurement
+      goals. Goals your history already met are counted. See
+      <a href="/help/goals/#fitnotes">goals from FitNotes</a>.
     </li>
+    <li><strong>Your body weight history and custom measurements</strong>, each with its unit.</li>
     <li>
-      <strong>Your routines</strong>, with their days, exercises and planned sets. A routine with
-      the same name as one already in Badger is skipped.
+      <strong>Exercise settings:</strong> bar weight comes across, and weight increment, rest time
+      and favorite fill in only where the Badger exercise has none of its own. Your FitNotes rest timer
+      setting comes across while Badger's own is still at its default.
     </li>
-    <li>
-      <strong>Supersets</strong>, on your past workouts and on routine days.
-    </li>
-    <li>
-      <strong>Workout comments and times.</strong> The comment you left on a day becomes the
-      workout's note, and each workout shows when it started and ended.
-    </li>
-    <li>
-      <strong>Exercise settings.</strong> Each exercise's bar weight comes across. Weight
-      increment, rest time and favorite fill in only where the Badger exercise has no value of its
-      own, and favorite can only be turned on.
-    </li>
-    <li><strong>Your body weight history</strong>, added to Badger's body weight track.</li>
-    <li>
-      <strong>Your custom measurements</strong> (waist, arms, whatever you tracked), each as its own
-      measurement type with its unit.
-    </li>
-    <li>
-      <strong>Your PRs</strong>, worked out again from the imported history, so your records and
-      graphs start out full.
-    </li>
+    <li><strong>Your PRs</strong> (personal records), worked out again from the imported history.</li>
   </ul>
 
-  <p><strong>What does not come across:</strong></p>
+  <h2 id="stays">What stays behind?</h2>
 
   <ul>
     <li>
-      <strong>Warmups, as warmups.</strong> FitNotes does not mark them, so every set arrives as a
-      working set. You can flag warmups yourself afterward.
+      <strong>Warmup markers:</strong> FitNotes does not mark warmups, so every set arrives as a working
+      set, one that counts toward your records. You can flag warmups yourself afterward.
     </li>
     <li>
-      <strong>Your bar list and plate inventory.</strong> The plate calculator keeps its own; set
-      your plates in Badger once.
+      <strong>Your bar list and plate inventory.</strong> Badger's plate calculator keeps its own, so set
+      your plates once.
     </li>
   </ul>
 
-  <h2 id="how">Doing it</h2>
-
-  <p>
-    In FitNotes, go to <strong>Settings &rarr; Backup</strong> to write a <code>.fitnotes</code>
-    file, move it to the phone you train with, then open <strong>Settings &rarr; Backup, import and export &rarr;
-    Import from another app &rarr; FitNotes</strong> in Badger. Import each backup once. The full steps are in
-    <a href="/help/getting-started/#importing">importing from another app</a>.
-  </p>
-
-  <p>
-    On the preview, check the weight unit. It starts on your app's unit; change it if your backup used
-    the other one. A pre-2018 backup carries its own unit on each set.
-  </p>
-
-  <h2 id="whats-different">What you get that you did not have</h2>
+  <h2 id="whats-different">What does Badger add on top of logging?</h2>
 
   <ul>
     <li>
-      <strong>Routines that pre-fill.</strong> Build your program once and each session opens with
-      your exercises and last weights in place.
-      <a href="/programs/">Eleven programs ship built in</a>, including StrongLifts 5x5, GZCLP and PPL.
+      <strong>Routines that pre-fill</strong> each session with your exercises and last weights, and
+      <a href="/programs/">built-in programs</a> such as StrongLifts 5x5, GZCLP and 5/3/1 that propose
+      each weight from their rules.
     </li>
     <li>
-      <strong>Gym and machine tracking.</strong> Record which gym and machine a set was done on, with
-      PRs kept per machine. <a href="/help/gyms/">How that works</a>.
+      <strong>Gym and machine tracking</strong>, with PRs kept per machine (<a href="/help/gyms/">how that works</a>).
     </li>
     <li>
-      <strong>A plate calculator and a warmup generator</strong> that work from the plates your gym
-      owns and round to loads you can make.
-    </li>
-    <li><strong>A rest timer that starts itself</strong> when you complete a set, set per exercise.</li>
-    <li>
-      <strong>More graphs.</strong> Estimated 1RM, eleven graphs per exercise, an activity heatmap,
-      weekly volume by muscle group, and plateau detection.
-      <a href="/help/progress/">What it tracks</a>.
+      <strong>A plate calculator and a warmup generator</strong> that work from the plates your gym owns.
     </li>
     <li>
-      <strong>An iPhone version.</strong> Badger is on Google Play and the App Store, so a new phone
-      does not mean a new app. <a href="/guides/fitnotes-on-iphone/">FitNotes on iPhone</a> covers
-      getting the backup from an Android phone to an iPhone.
+      <strong>Graphs</strong> including estimated 1RM (e1RM, the most you could likely lift once, worked
+      out from your sets), weekly volume, muscle balance and plateau detection (<a href="/help/progress/">what it tracks</a>).
     </li>
   </ul>
 
-  <p>What stays the same: no account, no sign-in, and your log lives on your phone.</p>
-
-  <h2 id="getting-out">Getting back out again</h2>
+  <h2 id="getting-out">Can I take my log out again?</h2>
 
   <p>
-    You can take your log with you if you leave. Every set exports to CSV, and the whole database
-    backs up to a file you keep. Routines, exercises and equipment share as <code>.badger</code>
-    files, a <a href="/badger-format/">documented format</a> you can read in any text editor.
+    Yes, every set exports to CSV (a spreadsheet file), and the whole database backs up to a file you keep. Routines,
+    exercises and equipment share as <code>.badger</code> files, a <a href="/badger-format/">documented
+    format</a> you can read in any text editor.
   </p>
 
-  <h2 id="cost">What it costs</h2>
+  <h2 id="questions">Questions</h2>
+
+  {faq.map((f) => (
+    <>
+      <h3>{f.q}</h3>
+      <p>{f.a}</p>
+    </>
+  ))}
 
   <p>
-    Nothing: no subscription, no ads, and no cap on routines or history.
-    <a href="/guides/workout-tracker-no-subscription/">The no-subscription guide</a> compares what
-    free means across the trackers people usually weigh up.
+    Moving to an iPhone at the same time? <a href="/guides/fitnotes-on-iphone/">FitNotes on iPhone</a>
+    covers getting the backup off the Android phone.
   </p>
 
   <h2 id="trademark">About the name</h2>
