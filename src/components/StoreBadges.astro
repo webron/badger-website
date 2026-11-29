@@ -26,8 +26,8 @@
  * Both hrefs come from src/store-links.ts. Both listings are live: Google Play
  * since the Android release, the App Store since 2026-09-09.
  *
- * The Play badge sits in a 60px box whose PNG carries about 33% built-in
- * padding, so its visible button is 40px tall, the same as Apple's.
+ * The Play badge sits in a 59.5px box whose PNG carries built-in padding (the
+ * button is 168 of its 250 px rows), so its visible button is 40px tall, the same as Apple's.
  */
 import { appStoreUrl, campaignFor, playUrl } from '../store-links';
 
@@ -134,9 +134,10 @@ const campaign = campaignFor(Astro.url.pathname);
 
   .badge-play img {
     display: block;
-    /* The PNG carries about 33% built-in padding, so 60px of image shows a
-       40px button, the same as Apple's. */
-    height: 60px;
+    /* The PNG is 646x250 and its non-transparent button spans rows 41 to 208,
+       168 of 250 px (0.672). 40 / 0.672 = 59.5px renders a 40px button, the
+       same as Apple's. */
+    height: 59.5px;
     width: auto;
   }
 </style>

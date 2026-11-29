@@ -154,9 +154,12 @@ const navLinks = mainNav.map((l) => ({ ...l, active: l.match(path) }));
   }
 
   .site-nav {
-    max-width: 1060px;
+    /* The shared page grid, so the wordmark sits on the same left edge as the
+       page content. Border-box: the max width includes the side padding. */
+    box-sizing: border-box;
+    max-width: calc(var(--page-max) + 2 * var(--page-pad));
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 var(--page-pad);
     height: 60px;
     display: flex;
     align-items: center;
@@ -356,8 +359,15 @@ const navLinks = mainNav.map((l) => ({ ...l, active: l.match(path) }));
        narrowest phone in common use, so the spacing tightens rather than a
        control being dropped. */
     .site-nav {
-      padding: 0 16px;
+      padding: 0 var(--page-pad);
       gap: 8px;
+    }
+
+    /* The narrowest phones need the extra 8px for the four controls. */
+    @media (max-width: 380px) {
+      .site-nav {
+        padding: 0 16px;
+      }
     }
 
     .wordmark {

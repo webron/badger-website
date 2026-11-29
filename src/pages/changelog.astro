@@ -709,6 +709,20 @@ const releases = [
     }
   </main>
 
+  <script is:inline>
+    // A link to a folded release opens it. Runs on load and when the hash changes.
+    function openTarget() {
+      var el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      var d = el && el.closest('details');
+      if (d && !d.open) {
+        d.open = true;
+        el.scrollIntoView();
+      }
+    }
+    openTarget();
+    addEventListener('hashchange', openTarget);
+  </script>
+
   <Footer />
 </BaseLayout>
 
