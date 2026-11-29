@@ -38,7 +38,7 @@ const description =
 const faq = [
   {
     q: 'What training max should I start with?',
-    a: 'The usual advice is 85 to 90% of a recent best. When you make the routine active, Badger asks for one per lift. Pick "I know my 1-rep max" and it stores 90% of what you type, or enter a training max as it is.',
+    a: 'When you make the routine active, Badger asks for one per lift. Pick "I know my 1-rep max" and it stores 90% of what you type, or enter a training max as it is.',
   },
   {
     q: 'Can I start in the middle of a cycle?',
@@ -50,7 +50,7 @@ const faq = [
   },
   {
     q: 'Is the light fourth week built in?',
-    a: 'Yes. Week 4 is three sets of five at 40, 50 and 60% of the training max, with no plus set. The cycle ends after it and the training maxes go up.',
+    a: 'Yes. Week 4 is three sets of five at 40, 50 and 60% of the training max, with no plus set. The cycle ends after it, and each training max goes up unless you missed a plus set\'s minimum.',
   },
 ];
 ---
@@ -69,7 +69,8 @@ const faq = [
   <h1>Is there a 5/3/1 app that does the percentages for me?</h1>
 
   <p>
-    Yes, Badger runs Jim Wendler's 5/3/1 Boring But Big from a training max for each lift, works out
+    Yes, Badger runs Jim Wendler's 5/3/1 Boring But Big from a training max for each lift (a number set a little below your
+    one-rep max), works out
     every set as a percentage of it, and rounds each load to the plates your gym has. You set the four
     training maxes once, and Badger raises them after each four-week cycle.
   </p>

@@ -47,6 +47,8 @@ import SheetDownload from '../../components/SheetDownload.astro';
  *     next of A and B, and makes the program active (stronglifts_continue.dart and
  *     stronglifts_import_screen.dart:508 at v1.1.18; help/getting-started
  *     #importing-stronglifts-continue)
+ *   - the routine rests 3:00 after work sets: seed_programs.dart (v1.1.18, 180 s per slot) and
+ *     help/routines ("New copies rest 3:00 after work sets")
  *   - Madcow, GZCLP, 5/3/1 BBB and nSuns in the Intermediate Programs folder: help/progression
  *     #stages and the program pages
  * Source for the program: stronglifts.com/5x5/ (the program page, loaded 2026-11-29); the
@@ -102,7 +104,7 @@ const faq = [
       <li><strong>Schedule:</strong> two workouts, A and B, alternating three days a week.</li>
       <li><strong>Progression:</strong> +2.5 kg a session, +5 kg on deadlift.</li>
       <li><strong>Stalls:</strong> three misses in a row: -10%, and 5x5 becomes 3x5, then 1x5.</li>
-      <li><strong>Rest timer:</strong> starts itself after each working set, two minutes by default.</li>
+      <li><strong>Rest timer:</strong> starts itself after each working set, 3:00 in this routine.</li>
       <li><strong>Your history:</strong> imports from the StrongLifts CSV export.</li>
       <li><strong>Where:</strong> You &rarr; Routines &rarr; Beginner Programs, or <code>stronglifts-5x5.badger</code>.</li>
     </ul>
@@ -126,7 +128,7 @@ const faq = [
     The days are not pinned to weekdays, so the Today screen leads with whichever workout comes next.
   </p>
 
-  <h2 id="rules">How does the weight go up, and what happens when I miss?</h2>
+  <h2 id="rules">How does the weight change from one session to the next?</h2>
 
   <p>
     Each lift carries the StrongLifts rule as a sentence: <em>After 3 misses, drop 10%. When all working
@@ -168,12 +170,15 @@ const faq = [
   <h2 id="import">Can I bring my StrongLifts history?</h2>
 
   <p>
-    Yes: in StrongLifts, go to <strong>Settings &rarr; Export Data</strong> to get a CSV file, then open
+    Yes: in StrongLifts, go to <strong>Settings &rarr; Export Data</strong> to get a CSV file (StrongLifts'
+    <a href="https://support.stronglifts.com/article/131-export" rel="noopener">export page</a> has the
+    steps), then open
     <strong>Settings &rarr; Backup, import and export &rarr; Import from another app &rarr;
     StrongLifts</strong> in Badger. </p>
 
   <p>
-    When the import finishes, tap <strong>Continue StrongLifts 5&times;5</strong>: it sets each lift to
+    When the file has StrongLifts' Workout A and B, the import's last screen offers <strong>Continue
+    StrongLifts 5&times;5</strong>. It sets each lift to
     the weight the program would give next, makes your next workout the other one of A and B, and
     makes the routine active.
   </p>
