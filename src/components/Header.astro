@@ -209,7 +209,10 @@ const navLinks = mainNav.map((l) => ({ ...l, active: l.match(path) }));
 
   .nav-link.active {
     color: var(--accent-ink);
-    font-weight: 600;
+    /* No weight change: a bolder active item is wider and shifts the nav. */
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
   }
 
   /* .btn-accent itself is a shared primitive in global.css (the promise page's

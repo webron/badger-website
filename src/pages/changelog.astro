@@ -23,6 +23,10 @@ import Footer from '../components/Footer.astro';
 // heading over each run of bullets. Use groups when a release has too many
 // lines to scan flat. 1.1.15's grouped list is the full account; the in-app
 // card is an eight-line cut of it.
+// The newest few releases start open; older ones fold. Each release is a
+// <details> carrying its #v1-1-x id, so every jump link still lands on it.
+const openCount = 3;
+
 const releases = [
   {
     version: '1.1.19',
@@ -670,14 +674,16 @@ const releases = [
 
     {
       releases.map((r, i) => (
-        <article class="release" id={`v${r.version.replace(/\./g, '-')}`}>
-          <div class="release-head">
-            <h2>Version {r.version}</h2>
-            {i === 0 && <span class="release-latest">Latest</span>}
-            <span class="release-date">{r.date}</span>
-          </div>
+        <details class="release" id={`v${r.version.replace(/\./g, '-')}`} open={i < openCount}>
+          <summary class="release-summary">
+            <div class="release-head">
+              <h2>Version {r.version}</h2>
+              {i === 0 && <span class="release-latest">Latest</span>}
+              <span class="release-date">{r.date}</span>
+            </div>
 
-          {r.headline && <p class="release-headline">{r.headline}</p>}
+            {r.headline && <p class="release-headline">{r.headline}</p>}
+          </summary>
 
           {r.highlights && (
             <ul class="release-notes">
@@ -698,7 +704,7 @@ const releases = [
                 </ul>
               </section>
             ))}
-        </article>
+        </details>
       ))
     }
   </main>
@@ -707,10 +713,16 @@ const releases = [
 </BaseLayout>
 
 <style>
+  /* The shared page grid (--page-max, --page-pad, --read-max in global.css):
+     one left edge on every page, with the text in a reading column. */
   .doc {
-    max-width: 760px;
+    max-width: calc(var(--page-max) + 2 * var(--page-pad));
     margin: 0 auto;
-    padding: 60px 24px 0;
+    padding: 60px var(--page-pad) 0;
+  }
+
+  .doc > * {
+    max-width: var(--read-max);
   }
 
   .kicker {
@@ -742,7 +754,7 @@ const releases = [
 
   .jump a {
     display: inline-block;
-    padding: 2px 8px;
+    padding: 4px 8px;
     font-size: 13px;
     font-variant-numeric: tabular-nums;
     color: var(--text-secondary);
@@ -782,6 +794,42 @@ const releases = [
     border-top: 2px solid var(--ink);
   }
 
+  /* The summary is the whole release header, so the fold control is the full
+     row. The marker is drawn at the right edge instead of the browser's. */
+  .release-summary {
+    display: block;
+    position: relative;
+    padding-right: 28px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .release-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .release-summary::after {
+    content: '';
+    position: absolute;
+    right: 6px;
+    top: 9px;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--text-muted);
+    border-bottom: 2px solid var(--text-muted);
+    transform: rotate(45deg);
+  }
+
+  .release[open] > .release-summary::after {
+    transform: rotate(-135deg);
+    top: 13px;
+  }
+
+  .release-summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
   .release-head {
     display: flex;
     align-items: baseline;
@@ -801,7 +849,7 @@ const releases = [
   }
 
   .release-latest {
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.13em;
     text-transform: uppercase;
@@ -830,7 +878,7 @@ const releases = [
 
   .release-group h3 {
     margin: 0;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.13em;
     text-transform: uppercase;
@@ -853,7 +901,7 @@ const releases = [
 
   @media (max-width: 640px) {
     .doc {
-      padding: 44px 20px 0;
+      padding: 44px var(--page-pad) 0;
     }
 
     .doc h1 {

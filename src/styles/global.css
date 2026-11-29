@@ -124,6 +124,12 @@
 :root {
   color-scheme: dark;
 
+  /* One page grid for every page wrapper: content width, side padding, and the
+     reading column. */
+  --page-max: 1120px;
+  --page-pad: 24px;
+  --read-max: 680px;
+
   --bg: var(--badger-slate-background);
   --surface: var(--badger-slate-surface);
   --panel: var(--badger-slate-surface-variant);
@@ -344,10 +350,16 @@ a:hover {
   font-variant-numeric: tabular-nums;
 }
 
+@media (max-width: 639px) {
+  :root {
+    --page-pad: 20px;
+  }
+}
+
 /* Section label. Caps, tracked, sans: never serif. */
 .kicker,
 .caps {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -401,9 +413,9 @@ a:hover {
 
 .prose h1 {
   font-family: var(--font-serif);
-  font-size: 30px;
+  font-size: 36px;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.15;
   /* The mockup pairs the title with a 14px muted page-subtitle and tightens this
      to 6px. No real page has a subtitle: they all open straight into body copy,
      and inventing 17 of them is copy work, not a restyle. So the title keeps the
@@ -415,7 +427,7 @@ a:hover {
 /* The ledger section top. */
 .prose h2 {
   font-family: var(--font-serif);
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 600;
   line-height: 1.25;
   margin: 38px 0 10px;
@@ -426,10 +438,10 @@ a:hover {
 
 .prose h3 {
   font-family: var(--font-serif);
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 600;
   line-height: 1.3;
-  margin: 26px 0 8px;
+  margin: 28px 0 8px;
   color: var(--text);
 }
 
@@ -534,9 +546,10 @@ a:hover {
 
 .prose p {
   margin: 0 0 14px;
-  font-size: 14.5px;
+  font-size: 17px;
   line-height: 1.7;
-  color: var(--text-secondary);
+  color: var(--text);
+  max-width: 66ch;
 }
 
 /* Tailwind's preflight strips list markers globally, so prose lists have been
@@ -548,8 +561,9 @@ a:hover {
 .prose ol {
   margin: 0 0 14px 20px;
   padding: 0;
-  font-size: 14.5px;
-  color: var(--text-secondary);
+  font-size: 17px;
+  color: var(--text);
+  max-width: 66ch;
 }
 
 .prose ul {
@@ -634,7 +648,7 @@ a:hover {
 
 .prose th {
   text-align: left;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -654,15 +668,20 @@ a:hover {
    ------------------------------------------------------------------------ */
 
 .callout {
-  background: var(--surface);
-  border: 1px solid var(--hair);
-  border-left: 3px solid var(--accent);
-  border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--hair));
+  border-radius: 8px;
   padding: 12px 16px;
   margin: 20px 0;
-  font-size: 13.5px;
+  font-size: 15px;
   line-height: 1.65;
   color: var(--text-secondary);
+}
+
+/* No trailing gap: the last block inside ends flush with the padding. */
+.callout > :last-child,
+.callout > :last-child > :last-child {
+  margin-bottom: 0;
 }
 
 /* Callouts sit inside .prose, whose paragraph rules would otherwise put a
@@ -686,13 +705,13 @@ a:hover {
    pages lead with an inline <strong> instead and are left alone here. */
 .callout .caps {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--accent-ink);
   margin-bottom: 0.2rem;
 }
 
 .callout.warning {
-  border-left-color: var(--warning);
+  border-color: color-mix(in srgb, var(--warning) 40%, var(--hair));
   background: var(--warning-wash);
 }
 
