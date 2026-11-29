@@ -27,7 +27,9 @@ import FaqSchema from '../../components/FaqSchema.astro';
  *     (import/data/import_undo_ledger.dart, presentation/import_undo_actions.dart)
  *   - routines come only from a FitNotes backup; 11 built-in programs
  *     (seeded_program_catalog.dart)
- *   - one workout per session, a FitNotes backup one workout per day
+ *   - one workout per session; a FitNotes backup's sets join the day's first workout
+ *   - a CSV with a workout length is deduped like Lyfta (csv_columns.dart); the safety copy can
+ *     fail and then asks Import anyway (import_safety_backup_gate.dart:31-35)
  * Each app's export steps are cited to that app's own help article; the links were checked
  * by hand on 2026-11-29 for the four app pages this one links to.
  */
@@ -44,12 +46,12 @@ const fromApps = [
   {
     app: 'Strong',
     href: '/guides/strong-alternative/',
-    note: 'A CSV that brings your RPE and your notes with it, and warmups and failure sets when the export marks them.',
+    note: 'A CSV that brings your RPE (how hard each set felt) and your notes with it, and warmups and failure sets (sets taken until you could not do another rep) when the export marks them.',
   },
   {
     app: 'Hevy',
     href: '/guides/hevy-alternative/',
-    note: 'A CSV that marks each set\'s type, so warmups, drop sets and supersets arrive as they were.',
+    note: 'A CSV that marks each set\'s type, so warmups, drop sets (one set carried on at a lighter weight) and supersets (exercises done back to back) arrive as they were.',
   },
   {
     app: 'StrongLifts',
@@ -76,11 +78,11 @@ const fromApps = [
 const faq = [
   {
     q: 'What happens if I import the same file twice?',
-    a: 'Badger skips what it already has, and the preview says how many sessions or sets it will skip. From Strong, Hevy, StrongLifts and Lyfta, a session that started in the same minute as one in Badger is skipped; from FitNotes, only sets that are new since last time come in. Fitbod and other CSV files come in again, so use Undo import if that was a mistake.',
+    a: 'Badger skips what it already has, and the preview says how many sessions or sets it will skip. From Strong, Hevy, StrongLifts and Lyfta, a session that started in the same minute as one in Badger is skipped; from FitNotes, only sets that are new since last time come in. Fitbod files, and CSV files with no workout length column, come in again, so use Undo import if that was a mistake.',
   },
   {
     q: 'Can I undo an import?',
-    a: 'Yes. Tap Undo import when the import finishes, or later use Undo last import in Settings, Backup, import and export. It stays there for 30 days or until your next import, and it keeps everything you had before.',
+    a: 'Yes. Tap Undo import when the import finishes, or later use Undo last import in Settings, Backup, import and export. It stays there for 30 days or until your next import. It keeps everything you had before, and any imported workout you changed since.',
   },
   {
     q: 'My old app is not on the list. Can I still bring my history?',
@@ -88,7 +90,7 @@ const faq = [
   },
   {
     q: 'Do I need an account to use Badger?',
-    a: 'No. Your log lives on your phone, and there is nothing to sign in to.',
+    a: 'No. Your log lives on your phone, and Badger has no account to sign in to.',
   },
 ];
 ---
@@ -123,7 +125,7 @@ const faq = [
       <li><strong>Import in Badger:</strong> Settings &rarr; Backup, import and export &rarr; Import from another app, or the import page when you first open the app.</li>
       <li><strong>Comes across:</strong> every set, plus whatever else your app's file holds: RPE, warmups, notes, session times, body weight.</li>
       <li><strong>Stays behind:</strong> routines, unless you come from FitNotes.</li>
-      <li><strong>Import twice:</strong> sessions Badger already has are skipped (not for Fitbod or other CSV files).</li>
+      <li><strong>Import twice:</strong> sessions Badger already has are skipped (a Fitbod file, or a CSV with no workout length, comes in again).</li>
       <li><strong>Changed your mind:</strong> Undo import takes it back for 30 days.</li>
     </ul>
   </div>
@@ -148,7 +150,8 @@ const faq = [
     </li>
     <li>
       Tap <strong>Import</strong>. Badger first saves a safety copy of your log, listed on the Backup
-      screen as <strong>Before destructive action</strong>.
+      screen as <strong>Before destructive action</strong>. If it can't, it asks whether to import
+      anyway.
     </li>
   </ol>
 
@@ -197,9 +200,9 @@ const faq = [
   <h2 id="existing">What happens to workouts I already logged in Badger?</h2>
 
   <p>
-    Nothing: an import only adds. Each session in the file becomes its own workout, so a day you already
-    logged gains a second workout. A FitNotes backup is the exception: it has no sessions, so it arrives
-    as one workout per day.
+    Nothing you logged is overwritten. Each session in the file becomes its own workout, so a day you
+    already logged gains a second workout. A FitNotes backup is the exception: it has no sessions, so its
+    sets join that day's first workout.
   </p>
 
   <h2 id="next">Which guide do I read once my history is in?</h2>

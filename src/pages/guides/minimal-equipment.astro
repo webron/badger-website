@@ -19,7 +19,8 @@ import FaqSchema from '../../components/FaqSchema.astro';
  *   - trigger default 3, targets 8 reps and 30 s, the hint text, Swap to, today only
  *     (app_settings.dart:579, bodyweight_progression_logic.dart, bodyweight_progression_hint.dart)
  *   - Progressive overload trigger in Settings > Coaching (coaching_settings_page.dart:45)
- *   - the ladders (bodyweight_ladders.dart:50-147); reps-only and time-only types
+ *   - the ladders (bodyweight_ladders.dart:50-147); reps-only and time-only types; off a ladder the
+ *     line ends Add reps or weight. / Hold longer or add weight. (bodyweight_progression_logic.dart:206)
  *   - +25 lbs x 6 and BW x 8, records on the added weight, assisted lighter-is-better
  *     (set_format.dart, added_weight.dart, seed_exercises_v86.dart:160-169)
  *
@@ -46,7 +47,7 @@ const faq = [
   },
   {
     q: 'Do I need an account to use Badger?',
-    a: 'No. Your log lives on your phone, and there is nothing to sign in to.',
+    a: 'No. Your log lives on your phone, and Badger has no account to sign in to.',
   },
 ];
 ---
@@ -67,8 +68,8 @@ const faq = [
   <p>
     Log push-ups, pull-ups and dips as reps, and holds such as a plank as time. Badger tells you when
     to progress: once every <a href="/glossary/#working-set">working set</a> (a set that is not a
-    warm-up) reaches its target for 3 sessions running, it offers the next harder version, such as
-    Decline Push-Up after Push-Up.
+    warm-up) of a move reaches its target for 3 sessions running, it offers the next harder version on
+    that move's ladder, such as Decline Push-Up after Push-Up.
   </p>
   <p>
     A belt, a vest or an assisted machine logs as the weight it adds or takes off.
@@ -130,7 +131,9 @@ const faq = [
   </ul>
   <p>
     Dips, rows, pistols, glute bridges, leg raises and side planks have ladders too. All of them are
-    listed under <a href="/help/progression/#bodyweight-ladders">The harder versions</a>.
+    listed under <a href="/help/progression/#bodyweight-ladders">The harder versions</a>. A move with
+    no ladder gets <strong>Add reps or weight.</strong> instead (<strong>Hold longer or add
+    weight.</strong> on a hold).
   </p>
 
   <h2 id="holds">How do I time a plank or a dead hang?</h2>
