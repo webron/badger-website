@@ -33,7 +33,8 @@ program-runner). Those keep their brand headlines.
 4. **An "At a glance" box** right under the opening: `<div class="callout">` with
    `<span class="caps">At a glance</span>` and 4 to 6 short facts (export path, import path,
    comes across, stays behind, what a second import does; for a program, days per week,
-   progression, equipment).
+   progression, equipment). The box is a summary: a term in it may wait for its definition
+   in the body.
 5. **Every H2 is one question** ("What stays behind?", "Can I take my log out of Badger
    later?"). Keep the existing `id`s where other pages link to them; check with
    `grep -rn 'page-name/#' src/`.
