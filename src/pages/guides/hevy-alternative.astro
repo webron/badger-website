@@ -1,6 +1,7 @@
 ---
 import HelpLayout from '../../layouts/HelpLayout.astro';
 import ArticleSchema from '../../components/ArticleSchema.astro';
+import FaqSchema from '../../components/FaqSchema.astro';
 
 /**
  * Sibling of fitnotes-alternative.astro and strong-alternative.astro. Read the
@@ -25,138 +26,191 @@ import ArticleSchema from '../../components/ArticleSchema.astro';
  *   - description: the workout description lands in the workout's note, after
  *     the title (hevy_importer.dart:231-236, combineWorkoutComment)
  *   - failure sets were already kept as failure sets
+ *
+ * Answer-first rewrite (2026-11-28, approved by Ron 2026-11-29; rules in
+ * .claude/skills/answer-first-guides/SKILL.md): the H1 is the lifter's question,
+ * the first two sentences answer it, terms are defined where they first appear, a fact box
+ * sits under the lead, each H2 asks one question, and four FAQs end the page (FaqSchema).
+ * New claims checked against the app on 2026-11-28: 11 built-in programs
+ * (seeded_program_catalog.dart; the old "ten" was stale), re-import skips a session that
+ * started in the same minute (import_overlap.dart, help/getting-started#importing-again),
+ * RPE halves rounded and the Export Measurements file imported into Body
+ * (help/getting-started#importing-hevy, hevy_measurements_importer.dart), warmups out of PRs
+ * and volume (help/progress, and the old page). Hevy's export path is cited to Hevy's own help article, checked by
+ * hand on 2026-11-29: Profile > Settings > Export & Import Data > Export Data > Export Workouts.
+ * Every import claim above is in the live 1.1.18 and 1.1.19 tags.
+ * No claim about Hevy's pricing or feature set, per the Strong page's rule.
  */
 
 const description =
-  'Move to Badger from Hevy and keep the detail. The CSV is the richest of the lot: warmups arrive as warmups, RPE comes along, and your log needs no account.';
+  'Export your Hevy workouts as a CSV and import them into Badger. Every set, your RPE, warmups, drop sets, supersets and session times come across.';
+
+const faq = [
+  {
+    q: 'Will my Hevy warmup sets count toward my PRs?',
+    a: 'No. They arrive marked as warmups, and Badger leaves warmups out of your PRs and volume.',
+  },
+  {
+    q: 'What happens if I import the same Hevy file twice?',
+    a: 'Badger skips any session that started in the same minute as a workout it already has, and the preview says how many it will skip. Turn on Import them anyway to bring them in regardless.',
+  },
+  {
+    q: 'Can I bring my Hevy body weight and measurements too?',
+    a: 'Yes. Use Export Measurements in the same Hevy menu and import that file the same way. Body weight, body fat and body measurements go into Body, in the units in the file.',
+  },
+  {
+    q: 'Do I need an account to use Badger?',
+    a: 'No. Your log lives on your phone, and there is nothing to sign in to.',
+  },
+];
 ---
 
 <HelpLayout title="Hevy alternative that imports your Hevy CSV" description={description}>
   <ArticleSchema
     slot="head"
-    headline="Moving to Badger from Hevy"
+    headline="Can I move my Hevy workouts to another app?"
     description={description}
-    dateModified="2026-09-24"
+    dateModified="2026-11-28"
     about={['Hevy', 'Workout tracking']}
     breadcrumb={[
       { name: 'Guides', url: '/guides/' },
       { name: 'Switching to Badger', url: '/guides/switching/' },
     ]}
   />
+  <FaqSchema slot="head" faq={faq} />
 
   <p class="crumb"><a href="/guides/switching/">Switching to Badger</a></p>
 
-  <h1>Moving to Badger from Hevy</h1>
+  <h1>Can I move my Hevy workouts to another app?</h1>
 
   <p>
-    If you want the same log without an account behind it or a subscription on top, your Hevy export
-    comes with you. Here is what it brings across and what changes.
+    Yes: export your workouts from Hevy as a CSV file (a spreadsheet file with one row per set) and
+    import it into Badger, and every set comes across with its date, weight, reps, RPE (how hard the
+    set felt) and set type. Your routines stay behind, since the export holds your history only.
   </p>
 
-  <h2 id="import">What the CSV carries across</h2>
+  <div class="callout">
+    <span class="caps">At a glance</span>
+    <ul>
+      <li><strong>Export in Hevy:</strong> Profile &rarr; Settings &rarr; Export &amp; Import Data &rarr; Export Data &rarr; Export Workouts.</li>
+      <li><strong>Import in Badger:</strong> Settings &rarr; Backup, import and export &rarr; Import from another app &rarr; Hevy.</li>
+      <li><strong>Comes across:</strong> every set, RPE, warmup, failure and drop sets, supersets, exercise notes, workout titles and descriptions, start and end times, kg or lbs, km or miles.</li>
+      <li><strong>Stays behind:</strong> routines.</li>
+      <li><strong>Import twice:</strong> sessions Badger already has are skipped.</li>
+    </ul>
+  </div>
+
+  <h2 id="import">What comes across from Hevy's CSV?</h2>
 
   <p>
-    Hevy's CSV is the most detailed of the exports Badger reads, so after a FitNotes backup it is the
-    one that brings the most across.
+    Every set, with its type, RPE, notes and times. This is what Badger keeps from the file:
   </p>
 
   <ul>
+    <li><strong>Every set</strong>, with its date, exercise, weight, reps, distance and time.</li>
     <li>
-      <strong>Warmups stay warmups.</strong> Hevy's export marks set type, so your ramp-up sets
-      arrive flagged and stay out of your PRs and volume. Failure sets stay failure sets too.
+      <strong>Your RPE</strong> (rate of perceived exertion: how hard a set felt, from 1 to 10) on
+      each set. Badger stores whole numbers, so 7.5 becomes 8 and the import says so.
     </li>
     <li>
-      <strong>Drop sets join up.</strong> Rows Hevy marks <code>dropset</code> arrive as the drops
-      of one <a href="/help/set-types/#importing">drop set</a>.
+      <strong>Warmup and failure sets</strong>, since Hevy marks each set's type: your ramp-up sets
+      arrive as <a href="/glossary/#warm-up">warmups</a> and sets taken to failure (until you could
+      not do another rep) arrive as failure sets.
     </li>
     <li>
-      <strong>Supersets, as supersets.</strong> Exercises you grouped in Hevy arrive grouped in
-      Badger.
-    </li>
-    <li><strong>Every set</strong>, with its date, exercise, weight, reps, distance, and time.</li>
-    <li><strong>Your RPE</strong>, on each set.</li>
-    <li>
-      <strong>Your exercise notes</strong>, on the exercise they belong to, and each workout's title
-      and description as the note on that session.
+      <strong>Drop sets</strong>, where one set carries on at a lighter weight with no rest. Rows
+      Hevy marks <code>dropset</code> join the set they drop from, as
+      <a href="/help/set-types/#importing">one drop set</a>.
     </li>
     <li>
-      <strong>Session times.</strong> Imported workouts show when they started and how long they ran.
+      <strong>Supersets</strong>, exercises done back to back with no rest between them, arrive
+      grouped as they were in Hevy.
     </li>
     <li>
-      <strong>Kilograms or pounds, kilometers or miles</strong>, read from the file's column names and
-      kept in the unit you logged. A miles export stays in miles, and Badger shows it in your distance unit.
+      <strong>Your notes</strong>: each workout's title and description become the note on that
+      session, and an exercise with no note in Badger takes its latest note from the file.
+    </li>
+    <li><strong>Session times</strong>, so each workout shows when it started and how long it ran.</li>
+    <li>
+      <strong>Your units</strong>: kilograms or pounds and kilometers or miles are read from the
+      file's column names and kept as you logged them.
     </li>
     <li>
-      <strong>Your PRs</strong>, worked out from the imported history, so your records and graphs
-      start out full.
-    </li>
-  </ul>
-
-  <p><strong>What does not come across:</strong></p>
-
-  <ul>
-    <li>
-      <strong>Your routines.</strong> The export holds history only. Start from one of Badger's ten
-      built-in programs or build your own.
-    </li>
-    <li>
-      <strong>Your folders and categories.</strong> New exercises land in an "Imported" category for
-      you to sort. An exercise already in your Badger library is matched by name.
+      <strong>Your PRs</strong> (personal records), worked out from the imported history, so your
+      records and graphs start out full.
     </li>
   </ul>
 
-  <h2 id="how">Doing it</h2>
+  <h2 id="left-behind">What stays behind?</h2>
 
   <p>
-    In Hevy, go to <strong>Profile &rarr; Settings &rarr; Export &amp; Import Data &rarr; Export Data &rarr; Export Workouts</strong>
-    (Export Measurements has no workouts in it), save the file on the phone you train with, then open <strong>Settings &rarr; Backup, import and export &rarr;
-    Import from another app &rarr; Hevy</strong> in Badger. Import each file once. The full steps are in
+    Your routines, since the export holds your history only. Start from one of Badger's 11 built-in
+    programs or build your own routine. New exercises land in an "Imported" category for you to sort,
+    and an exercise already in your Badger library is matched by name.
+  </p>
+
+  <h2 id="how">How do I export from Hevy and import into Badger?</h2>
+
+  <ol>
+    <li>
+      In Hevy, go to <strong>Profile &rarr; Settings &rarr; Export &amp; Import Data &rarr; Export
+      Data &rarr; Export Workouts</strong>. Hevy's own steps are in its help article,
+      <a href="https://help.hevyapp.com/hc/en-us/articles/43708290987415-Exporting-Your-Data-from-Hevy" rel="noopener">Exporting your data from Hevy</a>.
+    </li>
+    <li>Save the file on the phone you train with.</li>
+    <li>
+      In Badger, open <strong>Settings &rarr; Backup, import and export &rarr; Import from another
+      app &rarr; Hevy</strong>, choose the file, check the preview and tap <strong>Import</strong>.
+    </li>
+  </ol>
+
+  <p>
+    The full steps, including how exercise names are matched, are in
     <a href="/help/getting-started/#importing">importing from another app</a>.
   </p>
 
-  <h2 id="what-you-get">What you get, and what you give up</h2>
-
-  <p><strong>What you get:</strong></p>
-
-  <ul>
-    <li>
-      <strong>No account.</strong> Your log lives on your phone, with nothing to sign in to.
-    </li>
-    <li>
-      <strong>No paywall.</strong> No cap on routines, history or graphs, and exporting is free.
-      <a href="/guides/workout-tracker-no-subscription/">The no-subscription guide</a> compares the
-      trackers people usually weigh up.
-    </li>
-    <li>
-      <strong>Gym and machine tracking</strong>, with PRs kept per machine.
-      <a href="/help/gyms/">How it works</a>.
-    </li>
-    <li>
-      <strong>More per-exercise analysis</strong>: estimated 1RM, eleven graphs per exercise, muscle
-      balance and plateau detection. <a href="/help/progress/">What it tracks</a>.
-    </li>
-  </ul>
-
-  <p><strong>What you give up:</strong></p>
-
-  <ul>
-    <li>
-      <strong>The social side.</strong> No feed, no followers, no shared workouts. If that is what
-      keeps you training, Badger is the wrong move.
-    </li>
-    <li>
-      <strong>Sync between devices.</strong> Your log lives on one phone. Moving to a new one means
-      carrying a backup file across: <a href="/help/phone-migration/">moving to a new phone</a>.
-    </li>
-  </ul>
-
-  <h2 id="getting-out">Getting back out again</h2>
+  <h2 id="give-up">What doesn't Badger do?</h2>
 
   <p>
-    Leaving is as easy as arriving. Every set exports to CSV, and the whole database backs up to a
-    file you keep. Routines, exercises and equipment share as <code>.badger</code> files, a
+    It has no feed, followers or shared workouts, and it doesn't sync between devices. Your log lives
+    on one phone, and a cloud backup or a backup file carries it to a new one:
+    <a href="/help/phone-migration/">moving to a new phone</a>.
+  </p>
+
+  <h2 id="what-you-get">What does Badger track that I can use?</h2>
+
+  <ul>
+    <li>
+      <strong>Gyms and machines</strong>, with PRs kept per machine (<a href="/help/gyms/">how gyms
+      work</a>).
+    </li>
+    <li>
+      <strong>Per-exercise analysis</strong>: estimated 1RM (the most you could lift once, worked out
+      from a set's weight and reps), graphs per exercise, muscle balance and plateau detection
+      (<a href="/help/progress/">what it tracks</a>).
+    </li>
+    <li>
+      <strong>A plate calculator and warmup sets</strong> worked out from the plates your gym owns
+      (<a href="/help/tools/">tools and calculators</a>).
+    </li>
+  </ul>
+
+  <h2 id="getting-out">Can I take my log out of Badger later?</h2>
+
+  <p>
+    Yes, every set exports to CSV, and the whole database backs up to a file you keep. Routines,
+    gyms and machines share as <code>.badger</code> files, a
     <a href="/badger-format/">documented format</a> you can read in any text editor.
   </p>
+
+  <h2 id="questions">Questions</h2>
+
+  {faq.map((f) => (
+    <>
+      <h3>{f.q}</h3>
+      <p>{f.a}</p>
+    </>
+  ))}
 
   <h2 id="trademark">About the name</h2>
 
