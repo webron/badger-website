@@ -130,7 +130,7 @@
    screens cropped to the part that matters, and no label laid over a screen. */
 
 .home {
-  --home-gap: 96px;
+  --home-gap: 72px;
   font-size: 17px;
   line-height: 1.6;
   color: var(--home-body);
