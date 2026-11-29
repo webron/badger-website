@@ -219,6 +219,16 @@
   text-align: center;
 }
 
+/* The path strip is a short row, so it gets less air than a feature section. */
+.home .sec.sec-tight {
+  padding-block: calc(var(--home-gap) / 3);
+}
+
+/* The closing band meets the footer directly. */
+.home + .site-footer {
+  margin-top: 0;
+}
+
 /* ---- Hero ----------------------------------------------------------------- */
 
 .home .hero {
@@ -230,7 +240,7 @@
   grid-template-columns: 1.05fr 0.95fr;
   gap: 48px;
   align-items: center;
-  padding-block: 32px 48px;
+  padding-block: 24px 40px;
 }
 
 .home .hero-copy {
