@@ -2,10 +2,10 @@
 import HelpLayout from '../../layouts/HelpLayout.astro';
 ---
 
-<HelpLayout title="Drop sets, myo-reps and rest-pause" description="How to log drop sets, myo-reps and rest-pause in Badger: pick the set type, add each drop or bout, use the 15 second pause timer, and see how they count.">
-  <h1>Drop sets, myo-reps and rest-pause</h1>
+<HelpLayout title="Set types and rep styles" description="How to log drop sets, myo-reps, rest-pause, 1½ reps, paused reps and styles you name yourself in Badger, and how each one counts toward records.">
+  <h1>Set types and rep styles</h1>
 
-  <p>Badger logs a drop set, a myo-reps set or a rest-pause set as one set with its extra bouts attached. Pick the type before you save the set, or add a drop to a set you already saved.</p>
+  <p>Badger logs a drop set, a myo-reps set or a rest-pause set as one set with its extra bouts attached. Pick the type before you save the set, or add a drop to a set you already saved. A rep style (1½ reps, paused, or one you name) is a second choice that works with any of them.</p>
 
   <hr />
 
@@ -17,6 +17,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong>Reps-only</strong> (bodyweight) exercises offer myo-reps and rest-pause. There is no weight to drop.</li>
     <li><strong>Timed and distance</strong> exercises offer none.</li>
   </ul>
+  <p>Below a line, the menu also has <strong>Rep style</strong> and the <strong>Warm-up calculator</strong>. Neither is a set type. See <a href="#rep-style">Rep style</a>.</p>
   <p>The menu leaves the three types out while <a href="/help/logging/#left-right">Left and right</a> is on for the set. A set is one of warm-up, working or a type, never two. <a href="/help/logging/#to-failure">To failure</a> works with any of them.</p>
 
   <h2 id="drop-sets">Log a drop set</h2>
@@ -58,6 +59,25 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li>Fix the count after the bout if it differs, and save the set after the last one.</li>
   </ol>
 
+  <h2 id="rep-style">Rep style: 1½ reps, paused and your own</h2>
+  <p>A rep style says how each rep was done: <strong>Paused</strong> (a hold at the bottom), <strong>1¼ reps</strong>, <strong>1⅓ reps</strong>, <strong>1½ reps</strong>, or a style you name, such as a pin squat or a deficit pull. Each style keeps its own records, so a 1½ squat never competes with your plain squat.</p>
+  <ol>
+    <li>Tap the set type in the header and choose <strong>Rep style: Full</strong>.</li>
+    <li>Pick a style. Under <strong>Your styles</strong> you find the ones you named before. Tap <strong>+ New style</strong> to name another.</li>
+    <li>The weight fills from your last set in that style, when you have one. The header reads <strong>Working &middot; 1½ reps</strong>, and the Last line shows your last set in the same style.</li>
+  </ol>
+  <p>The style stays on for the next sets of that exercise in the workout until you change it. Choose <strong>Full reps</strong> to go back. Warm-ups and exercises with no reps have no rep style.</p>
+  <p>A style combines with a set type, so a paused rest-pause set is one set with both labels. In the set list, your history and the workout summary, a styled set has a muted second line such as <strong>1½ REPS</strong> or <strong>REST-PAUSE +3 +2 &middot; PAUSED</strong>. On a <a href="/help/history/#share">share card</a> it reads like <strong>155 &times; 8 (1½)</strong>.</p>
+
+  <h3 id="rep-style-counts">How a styled set counts</h3>
+  <ul>
+    <li><strong>Records:</strong> each style is its own pool. The first workout in a new style starts the pool without a record flag; records start from the next one.</li>
+    <li><strong>Last and the weight it fills:</strong> follow the style. Plain sets read plain sets, and 1½ sets read 1½ sets.</li>
+    <li><strong>Add-weight hints:</strong> read plain sets only.</li>
+    <li><strong>Volume and set counts:</strong> as logged. Eight reps are eight reps, and the set counts once for its muscles.</li>
+    <li><strong>Routine rules:</strong> a planned set can carry a style. A plain slot ignores styled sets, so they never add weight or count as a miss. A slot planned in 1½ reps progresses on its 1½ sets.</li>
+  </ul>
+
   <h2 id="how-it-counts">How each type counts</h2>
   <p>A typed set is one set in every set count, and its first bout is what your records see.</p>
   <ul>
@@ -88,5 +108,6 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>Workouts you imported before this version keep their drop sets as separate sets. Neither app exports myo-reps or rest-pause. See <a href="/help/getting-started/#importing">Import from another app</a>.</p>
 
   <h2 id="export">CSV export</h2>
-  <p>The CSV export keeps one line per set, and a typed set gets three extra columns: <code>set_style</code> (<code>drop</code>, <code>myo</code> or <code>rest_pause</code>), <code>steps</code> and <code>steps_volume</code>. <code>steps</code> lists the extra bouts, such as <code>110x8;80x7</code> for a drop set or <code>5;4;4</code> for myo-reps. Add <code>steps_volume</code> to weight &times; reps for the set's full volume. See <a href="/help/settings/#export">Export</a>.</p>
+  <p>The CSV export keeps one line per set, and a typed set gets three extra columns: <code>set_style</code> (<code>drop</code>, <code>myo</code> or <code>rest_pause</code>), <code>steps</code> and <code>steps_volume</code>. <code>steps</code> lists the extra bouts, such as <code>110x8;80x7</code> for a drop set or <code>5;4;4</code> for myo-reps. Add <code>steps_volume</code> to weight &times; reps for the set's full volume.</p>
+  <p>A styled set fills the last column, <code>rep_style</code> (<code>paused</code>, <code>oneAndQuarter</code>, <code>oneAndThird</code>, <code>oneAndHalf</code>, or <code>u:</code> and the name you gave it); it is empty for full reps. See <a href="/help/settings/#export">Export</a>.</p>
 </HelpLayout>

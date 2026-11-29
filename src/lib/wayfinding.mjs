@@ -77,7 +77,7 @@ export function browseLabel(p) {
 export const helpOrder = [
   ['/help/getting-started/', 'Getting started'],
   ['/help/logging/', 'Logging workouts'],
-  ['/help/set-types/', 'Drop sets, myo-reps and rest-pause'],
+  ['/help/set-types/', 'Set types and rep styles'],
   ['/help/exercises/', 'Exercises'],
   ['/help/routines/', 'Routines'],
   ['/help/progression/', 'Progression'],
