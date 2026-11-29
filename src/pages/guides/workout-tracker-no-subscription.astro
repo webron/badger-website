@@ -44,6 +44,9 @@ import FaqSchema from '../../components/FaqSchema.astro';
  *   help/phone-migration (live)
  * - importers FitNotes, Strong, Hevy, StrongLifts, Fitbod, Lyfta and any CSV:
  *   help/getting-started#importing-steps (live), lib/features/import/ at v1.1.18
+ *
+ * H1 is a statement since 2026-11-29 (Ron): an "Is there an app" question reads oddly to someone
+ * already on badger.fit. Answer-first skill, rule 1. The ArticleSchema headline matches it.
  */
 
 const description =
@@ -88,17 +91,17 @@ const faq = [
 <HelpLayout title="Workout tracker with no subscription" description={description}>
   <ArticleSchema
     slot="head"
-    headline="Is there a workout tracker with no subscription?"
+    headline="Badger is a workout tracker with no subscription"
     description={description}
     dateModified="2026-11-29"
     about={['Workout tracking', 'Free software']}
   />
   <FaqSchema slot="head" faq={faq} />
 
-  <h1>Is there a workout tracker with no subscription?</h1>
+  <h1>Badger is a workout tracker with no subscription</h1>
 
   <p>
-    Yes, Badger has no subscription, no paid tier and no in-app purchase, and it needs no account.
+    There is no paid tier and no in-app purchase, and you need no account.
     Routines, built-in programs, graphs and export are all in the one download, on Google Play and the
     App Store.
   </p>

@@ -23,6 +23,9 @@ import SheetDownload from '../../components/SheetDownload.astro';
  * Source: Madcow's own write-up, mirrored at violentzen.com/MadCow (loaded 2026-11-29), which
  * says the program is not his own and credits Bill Starr, Mark Rippetoe and Glenn Pendlay. The
  * original host (madcow.hostzi.com) is gone. Who "Madcow" was is not known, so no full name.
+ *
+ * H1 is a statement since 2026-11-29 (Ron): an "Is there an app" question reads oddly to someone
+ * already on badger.fit. Answer-first skill, rule 1. The ArticleSchema headline matches it.
  */
 
 const description =
@@ -47,7 +50,7 @@ const faq = [
 <HelpLayout title="Madcow 5x5 app that works out each day's weights" description={description}>
   <ArticleSchema
     slot="head"
-    headline="Is there a Madcow 5x5 app that keeps the percentages straight?"
+    headline="Badger runs Madcow 5x5 and keeps the percentages straight"
     description={description}
     dateModified="2026-11-29"
     about={['Madcow 5x5', 'Weekly progression']}
@@ -55,10 +58,10 @@ const faq = [
   />
   <FaqSchema slot="head" faq={faq} />
 
-  <h1>Is there a Madcow 5x5 app that keeps the percentages straight?</h1>
+  <h1>Badger runs Madcow 5x5 and keeps the percentages straight</h1>
 
   <p>
-    Yes, Badger ships Madcow 5x5 with every set written as a percentage of the lift's top set, the
+    Every set is written as a percentage of the lift's top set, the
     heaviest set it works toward. All the days of a lift share that one number, so when it moves once
     a week, the whole week moves with it.
   </p>

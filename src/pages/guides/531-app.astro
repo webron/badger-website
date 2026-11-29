@@ -30,6 +30,9 @@ import SheetDownload from '../../components/SheetDownload.astro';
  *     help/getting-started#importing-steps, badger-fit v1.1.18 lib/features/import/
  *   - source: jimwendler.com (loaded 2026-11-29; sells the 5/3/1 books). It has no free BBB
  *     article, and the 2009 T-Nation article URL returned 404, so the page links his site only.
+ *
+ * H1 is a statement since 2026-11-29 (Ron): an "Is there an app" question reads oddly to someone
+ * already on badger.fit. Answer-first skill, rule 1. The ArticleSchema headline matches it.
  */
 
 const description =
@@ -58,7 +61,7 @@ const faq = [
 <HelpLayout title="5/3/1 BBB app that tracks your training max" description={description}>
   <ArticleSchema
     slot="head"
-    headline="Is there a 5/3/1 app that does the percentages for me?"
+    headline="Badger runs 5/3/1 and does the percentages for you"
     description={description}
     dateModified="2026-11-29"
     about={['5/3/1', 'Boring But Big']}
@@ -66,12 +69,12 @@ const faq = [
   />
   <FaqSchema slot="head" faq={faq} />
 
-  <h1>Is there a 5/3/1 app that does the percentages for me?</h1>
+  <h1>Badger runs 5/3/1 and does the percentages for you</h1>
 
   <p>
-    Yes, Badger runs Jim Wendler's 5/3/1 Boring But Big from a training max for each lift (a number set a little below your
-    one-rep max), works out
-    every set as a percentage of it, and rounds each load to the plates your gym has. You set the four
+    The built-in routine is Jim Wendler's 5/3/1 Boring But Big, run from a training max for each lift (a
+    number set a little below your one-rep max): every set is a percentage of it, rounded to the plates
+    your gym has. You set the four
     training maxes once, and Badger raises them after each four-week cycle.
   </p>
 

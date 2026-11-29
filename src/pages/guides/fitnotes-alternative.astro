@@ -70,6 +70,9 @@ import FaqSchema from '../../components/FaqSchema.astro';
  *   help/progress (estimated 1RM, weekly volume, muscle balance, plateau detection).
  * - FitNotes backup steps: fitnotesapp.com/settings/ (checked by hand in Chrome 2026-11-29), Settings -> Backup,
  *   then Save Backup or Share Backup. Android only: fitnotesapp.com (loaded 2026-11-29).
+ *
+ * H1 is a statement since 2026-11-29 (Ron): an "Is there an app" question reads oddly to someone
+ * already on badger.fit. Answer-first skill, rule 1. The ArticleSchema headline matches it.
  */
 
 const description =
@@ -100,7 +103,7 @@ const faq = [
 <HelpLayout title="FitNotes alternative that imports your backup" description={description}>
   <ArticleSchema
     slot="head"
-    headline="Is there a FitNotes alternative that can import my backup?"
+    headline="Badger is a FitNotes alternative that imports your backup"
     description={description}
     dateModified={modified}
     about={['FitNotes', 'Workout tracking']}
@@ -113,10 +116,10 @@ const faq = [
 
   <p class="crumb"><a href="/guides/switching/">Switching to Badger</a></p>
 
-  <h1>Is there a FitNotes alternative that can import my backup?</h1>
+  <h1>Badger is a FitNotes alternative that imports your backup</h1>
 
   <p>
-    Yes, Badger reads the <code>.fitnotes</code> backup file directly, on Android or iPhone, and brings
+    The <code>.fitnotes</code> backup file opens directly in Badger, on Android or iPhone, and brings
     across your exercises, every set, your routines, goals, body weight and measurements. Make the
     backup in FitNotes under <strong>Settings &rarr; Backup</strong>, then import it in Badger.
   </p>

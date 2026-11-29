@@ -24,6 +24,9 @@ import SheetDownload from '../../components/SheetDownload.astro';
  * Programs folder: stronglifts-5x5-tracker.astro and help/progression#stages (live).
  * Source: startingstrength.com (Mark Rippetoe's site; seen in search 2026-11-29, it returns
  * 403 to scripts). The book is "Starting Strength: Basic Barbell Training".
+ *
+ * H1 is a statement since 2026-11-29 (Ron): an "Is there an app" question reads oddly to someone
+ * already on badger.fit. Answer-first skill, rule 1. The ArticleSchema headline matches it.
  */
 
 const description =
@@ -48,7 +51,7 @@ const faq = [
 <HelpLayout title="Starting Strength app that adds weight for you" description={description}>
   <ArticleSchema
     slot="head"
-    headline="Is there a Starting Strength app that adds the weight for me?"
+    headline="Badger runs Starting Strength and adds the weight for you"
     description={description}
     dateModified="2026-11-29"
     about={['Starting Strength', 'Linear progression']}
@@ -56,10 +59,10 @@ const faq = [
   />
   <FaqSchema slot="head" faq={faq} />
 
-  <h1>Is there a Starting Strength app that adds the weight for me?</h1>
+  <h1>Badger runs Starting Strength and adds the weight for you</h1>
 
   <p>
-    Yes, Badger ships Mark Rippetoe's Starting Strength with a progression rule on each lift: hit every
+    The built-in routine is Mark Rippetoe's Starting Strength, with a progression rule on each lift: hit every
     set and the next session proposes 5 kg more for squat and deadlift, or 2.5 kg more for bench, press
     and row. The rule that fired is shown above the sets, and you can type over any weight.
   </p>

@@ -24,6 +24,9 @@ import SheetDownload from '../../components/SheetDownload.astro';
  * (Reddit blocks fetches, archive search found only later posts), so the page names the
  * author's handle, which the program is named for, and links nothing. The 5/3/1 link is to
  * Jim Wendler's site (loaded 2026-11-29).
+ *
+ * H1 is a statement since 2026-11-29 (Ron): an "Is there an app" question reads oddly to someone
+ * already on badger.fit. Answer-first skill, rule 1. The ArticleSchema headline matches it.
  */
 
 const description =
@@ -48,7 +51,7 @@ const faq = [
 <HelpLayout title="nSuns LP app that sets the weekly increase" description={description}>
   <ArticleSchema
     slot="head"
-    headline="Is there an nSuns app that does the percentages for me?"
+    headline="Badger runs nSuns 531LP and does the percentages for you"
     description={description}
     dateModified="2026-11-29"
     about={['nSuns 531LP', '5/3/1']}
@@ -56,10 +59,10 @@ const faq = [
   />
   <FaqSchema slot="head" faq={faq} />
 
-  <h1>Is there an nSuns app that does the percentages for me?</h1>
+  <h1>Badger runs nSuns 531LP and does the percentages for you</h1>
 
   <p>
-    Yes, Badger ships nSuns 531LP with every main set written as a percentage of a training max (a
+    Every main set is written as a percentage of a training max (a
     number set a little below your one-rep max), each load rounded to your plates. Log your reps on
     the 1+ set, taken for as many reps as you can, and Badger raises the training max from them.
   </p>

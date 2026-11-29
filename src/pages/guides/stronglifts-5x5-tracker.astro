@@ -54,6 +54,9 @@ import SheetDownload from '../../components/SheetDownload.astro';
  * Source for the program: stronglifts.com/5x5/ (the program page, loaded 2026-11-29); the
  * author's name, Mehdi Hadim, is on stronglifts.com/stronglifts-5x5/history/ (loaded
  * 2026-11-29). No claim about StrongLifts' pricing or app features.
+ *
+ * H1 is a statement since 2026-11-29 (Ron): an "Is there an app" question reads oddly to someone
+ * already on badger.fit. Answer-first skill, rule 1. The ArticleSchema headline matches it.
  */
 
 const description =
@@ -82,18 +85,18 @@ const faq = [
 <HelpLayout title="StrongLifts 5x5 tracker that imports your history" description={description}>
   <ArticleSchema
     slot="head"
-    headline="Is there an app that runs StrongLifts 5x5 and adds the weight for me?"
+    headline="Badger runs StrongLifts 5x5 and adds the weight for you"
     description={description}
     dateModified="2026-11-29"
     about={['StrongLifts 5x5', '5x5 strength training']}
   />
   <FaqSchema slot="head" faq={faq} />
 
-  <h1>Is there an app that runs StrongLifts 5x5 and adds the weight for me?</h1>
+  <h1>Badger runs StrongLifts 5x5 and adds the weight for you</h1>
 
   <p>
-    Yes, Badger ships a StrongLifts 5x5 routine with the program's rules: hit all your sets and the next
-    session proposes 2.5 kg more (5 kg on deadlift), and three misses in a row drop the weight 10%. It
+    The built-in StrongLifts 5x5 routine carries the program's rules: hit all your sets and the next
+    session proposes 2.5 kg more (5 kg on deadlift), and three misses in a row drop the weight 10%. Badger
     also imports your StrongLifts history, so you can carry on from your last workout.
   </p>
 

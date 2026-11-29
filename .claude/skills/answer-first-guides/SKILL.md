@@ -22,9 +22,14 @@ program-runner). Those keep their brand headlines.
 
 ## The structure
 
-1. **H1 is the reader's question**, in their words. Take it from Search Console queries when
-   there are any ("strong app export data" gave "How do I export my Strong app data and keep
-   using it?"). The `ArticleSchema` `headline` is the same text.
+1. **H1 uses the reader's words.** Take them from Search Console queries when there are any
+   ("strong app export data" gave "How do I export my Strong app data and keep using it?").
+   A how-to question, or one whose answer is news ("Is there a FitNotes app for iPhone?": no),
+   stays a question. An "Is there an app that..." question becomes a statement that answers it
+   ("Badger runs Madcow 5x5 and keeps the percentages straight"): on badger.fit the answer is
+   always "yes, this one", which reads oddly to someone who came from the menu (Ron, 2026-11-29).
+   The opening then does not repeat the H1 or start with "Yes". The `ArticleSchema` `headline`
+   is the same text as the H1.
 2. **The first two sentences answer it.** The export path, what comes across, what the program
    is: no warm-up, no "this page covers".
 3. **Define each term where it first appears**, in a short parenthesis: CSV, RPE, PR,
@@ -74,7 +79,7 @@ expected. Score the page against the rubric below and put the before and after i
 
 ## Rubric (0 to 2 each, out of 14)
 
-1. H1 is a lifter's phrase. 2. The first two sentences answer it. 3. Terms are defined.
+1. H1 is a lifter's phrase (2 for a question that follows rule 1, 1 for a statement H1). 2. The first two sentences answer it. 3. Terms are defined.
 4. A dense fact summary near the top. 5. Named sources. 6. One question per H2.
 7. 3 or 4 FAQs plus FAQPage JSON-LD.
 

@@ -27,6 +27,9 @@ import SheetDownload from '../../components/SheetDownload.astro';
  * Source: Cody Lefever's blog post "The GZCL Method, Simplified" (swoleateveryheight.blogspot.com,
  * 2014-07-13, loaded 2026-11-29). That post sets out the GZCL Method; it does not use the
  * name GZCLP, so the page calls GZCLP his linear-progression version of the method.
+ *
+ * H1 is a statement since 2026-11-29 (Ron): an "Is there an app" question reads oddly to someone
+ * already on badger.fit. Answer-first skill, rule 1. The ArticleSchema headline matches it.
  */
 
 const description =
@@ -51,7 +54,7 @@ const faq = [
 <HelpLayout title="GZCLP app with automatic stage progression" description={description}>
   <ArticleSchema
     slot="head"
-    headline="Is there a GZCLP app that moves the stages for me?"
+    headline="Badger runs GZCLP and moves the stages for you"
     description={description}
     dateModified="2026-11-29"
     about={['GZCLP', 'Linear progression']}
@@ -59,11 +62,11 @@ const faq = [
   />
   <FaqSchema slot="head" faq={faq} />
 
-  <h1>Is there a GZCLP app that moves the stages for me?</h1>
+  <h1>Badger runs GZCLP and moves the stages for you</h1>
 
   <p>
-    Yes, Badger runs GZCLP with the stages (set-and-rep schemes) of its T1 and T2 lifts, the heavy main
-    lift and the second lift of each day, written as rules. A missed lift moves to its next stage on its
+    The stages (set-and-rep schemes) of its T1 and T2 lifts, the heavy main lift and the second lift of
+    each day, are written as rules. A missed lift moves to its next stage on its
     own, and the next session shows the new sets with the rule that fired.
   </p>
 
