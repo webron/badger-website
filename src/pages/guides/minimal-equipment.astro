@@ -27,6 +27,10 @@ import FaqSchema from '../../components/FaqSchema.astro';
  * The move-up rule is compared with the ACSM position stand (Med Sci Sports Exerc
  * 2009;41(3):687-708, PubMed 19204579), read on PubMed 2026-11-29: raise the load once the
  * current one can be done for one or two reps over the target.
+ *
+ * Re-checked against badger-fit main for release 1.1.20 (2026-11-29): a swap in a routine
+ * workout can be kept in the routine day when the workout ends (Just today, Alternative or
+ * Replace; routine_keep_card.dart, badger-fit PR 282). Everything else above is unchanged.
  */
 
 const description =
@@ -39,7 +43,7 @@ const faq = [
   },
   {
     q: 'Does the swap change my routine?',
-    a: 'No. It changes the exercise for today\'s workout only. Your routine keeps the move it had.',
+    a: 'Only if you say so. The swap is for today\'s workout. When you finish a workout started from a routine, Badger offers to keep it: Just today is the default, or keep the new move as an alternative or in place of the old one.',
   },
   {
     q: 'Can I change how many sessions it waits?',
@@ -109,8 +113,10 @@ const faq = [
     <strong>8 reps on every set, 3 sessions running. Ready for a harder version.</strong>
   </p>
   <p>
-    Under it, <strong>Swap to Decline Push-Up</strong> changes the exercise for today only. Where a
-    weighted version exists, a second link offers that too.
+    Under it, <strong>Swap to Decline Push-Up</strong> changes the exercise for today. Where a
+    weighted version exists, a second link offers that too. In a workout started from a routine,
+    Badger asks when you finish whether to keep the swap in that day of the routine. See
+    <a href="/help/routines/#keep-changes">Keep today's changes in the routine</a>.
   </p>
   <p>
     The idea matches the American College of

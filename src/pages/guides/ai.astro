@@ -35,8 +35,9 @@ import FaqSchema from '../../components/FaqSchema.astro';
  *     (training_notes_screen.dart:151); the briefing's sections and its cap of ten sessions
  *     (ai_context_document.dart:31-63, ai_context_budget.dart:18)
  *   - Send routine file and Share gym (routine_detail_screen.dart:260, gym_detail_screen.dart:160)
- * release/1.1.20 renames "active program" to "active routine" and Export workout data to
- * Export to CSV; keep the 1.1.19 words here until that release ships.
+ * Re-checked against badger-fit main for release 1.1.20 (2026-11-29): "active routine", the
+ * Export to CSV sheet with a Workouts box (data_settings_page.dart:456, csv_export_sheet.dart),
+ * and three more CSV columns, attachment, grip and rep_style (36 in all).
  */
 
 const description =
@@ -213,7 +214,7 @@ const faq = [
     <span class="caps">At a glance</span>
     <ul>
       <li><strong>Quickest start:</strong> Settings &rarr; Backup, import and export &rarr; Copy context for AI, then paste it into the chat.</li>
-      <li><strong>Full history:</strong> Settings &rarr; Backup, import and export &rarr; Export workout data, a CSV with one row per set.</li>
+      <li><strong>Full history:</strong> Settings &rarr; Backup, import and export &rarr; Export to CSV with Workouts checked, a CSV with one row per set.</li>
       <li><strong>A program back:</strong> the AI writes a <code>.badger</code> file and you open it with Badger.</li>
       <li><strong>Before it saves:</strong> a preview lists any new exercises and machines.</li>
       <li><strong>Who sees your data:</strong> the company running the chat. Badger sends nothing.</li>
