@@ -309,7 +309,7 @@ const faq = [
     saved = JSON.parse(localStorage.getItem(STORE) || '{}') || {};
   } catch {}
   const valid = (list: unknown): list is Plate[] =>
-    Array.isArray(list) && list.every((p) => p && p.weight > 0 && Number.isInteger(p.quantity) && p.quantity >= 0);
+    Array.isArray(list) && list.every((p) => p && p.weight > 0 && Number.isInteger(p.quantity) && p.quantity >= 0 && p.quantity <= MAX_PER_SIDE);
 
   const state = {
     unit: (saved.unit === 'lb' || saved.unit === 'kg'
