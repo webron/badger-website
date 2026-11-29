@@ -1,6 +1,7 @@
 ---
 import HelpLayout from '../../layouts/HelpLayout.astro';
 import ArticleSchema from '../../components/ArticleSchema.astro';
+import FaqSchema from '../../components/FaqSchema.astro';
 
 /**
  * Migration walkthrough for someone leaving the StrongLifts app. The program
@@ -30,49 +31,103 @@ import ArticleSchema from '../../components/ArticleSchema.astro';
  * - Power Pack: support.stronglifts.com/article/148-power-pack (seen
  *   2026-11-05) says "We retired Power Pack in 2025" and that it unlocked
  *   warmup, plate calculator and assistance work.
+ *
+ * Answer-first rewrite 2026-11-29 (same rules as hevy-alternative.astro): H1 is the
+ * searcher's question, the first two sentences answer it, an "At a glance" box, one question
+ * per H2 (the numbered step labels became questions), terms defined at first use (CSV, PR,
+ * working set), 4 FAQs from one array feeding FaqSchema.
+ * New facts checked 2026-11-29:
+ * - Continue StrongLifts 5x5 on the done screen: sets each main lift to the weight the program
+ *   gives next (last weight, +1 step if every rep was made, same after a miss, -10% after
+ *   three misses in a row), sets the next workout to the other of A and B, and makes the
+ *   program active; asks first if the program already has progress. badger-fit v1.1.18
+ *   stronglifts_continue.dart and stronglifts_import_screen.dart:508;
+ *   help/getting-started#importing-stronglifts-continue (live).
+ * - re-import skips a session that started in the same minute; "Import them anyway" brings
+ *   them in: import_overlap.dart (v1.1.18), help/getting-started#importing-again.
+ * - StrongLifts export steps (Settings > Export Data, share the CSV; Contact Support route when
+ *   stuck): support.stronglifts.com/article/131-export, checked by hand in Chrome 2026-11-29.
+ * No claim about StrongLifts' pricing; the Power Pack line only repeats StrongLifts' own
+ * support article.
  */
 
 const description =
-  'Export your StrongLifts CSV, import it into Badger, check the preview and keep your 5x5 going. What carries across and what to do if the file will not load.';
+  'Export your StrongLifts CSV, import it into Badger and tap Continue StrongLifts 5x5 to carry on from your last workout. What comes across and what to do if it fails.';
+
+const faq = [
+  {
+    q: 'What happens if I import the same file twice?',
+    a: 'Badger skips any session that started in the same minute as a workout it already has, and the preview says how many. Turn on Import them anyway to bring them in regardless.',
+  },
+  {
+    q: 'My StrongLifts log is in pounds. Will it stay in pounds?',
+    a: 'Yes. Badger reads the unit from the column headers, so a pounds export stays in pounds and a kilograms export stays in kilograms, with no rounding.',
+  },
+  {
+    q: 'Can I undo the import?',
+    a: 'Yes. Badger saves a safety copy of your log first. Tap Undo import when it finishes, or use Undo last import in the same settings screen, which stays there for 30 days or until your next import.',
+  },
+  {
+    q: 'Do I have to keep running 5x5?',
+    a: 'No. Your history works with any routine. Pick another built-in program, such as Madcow 5x5 or GZCLP, or build your own.',
+  },
+];
 ---
 
 <HelpLayout title="Moving from StrongLifts" description={description}>
   <ArticleSchema
     slot="head"
-    headline="Moving from StrongLifts to Badger"
+    headline="How do I export my StrongLifts data and keep my 5x5 going?"
     description={description}
-    dateModified="2026-11-05"
+    dateModified="2026-11-29"
     about={['StrongLifts', 'Workout data export']}
     breadcrumb={[{ name: 'Guides', url: '/guides/' }]}
   />
+  <FaqSchema slot="head" faq={faq} />
 
-  <h1>Moving from StrongLifts to Badger</h1>
+  <h1>How do I export my StrongLifts data and keep my 5x5 going?</h1>
 
   <p>
-    Export a CSV from StrongLifts, import it into Badger, and your sets, PRs and graphs are in place
-    in about five minutes. Then set the 5x5 routine active and carry on from your last session.
+    In StrongLifts, open <strong>Settings</strong> and tap <strong>Export Data</strong> to get a CSV file
+    (a spreadsheet file with one row per exercise in each workout). Import it into Badger and tap
+    <strong>Continue StrongLifts 5&times;5</strong> when it finishes, and your next workout starts at the
+    weight the program would have given you.
   </p>
 
-  <h2 id="export">1. Export from StrongLifts</h2>
+  <div class="callout">
+    <span class="caps">At a glance</span>
+    <ul>
+      <li><strong>Export in StrongLifts:</strong> Settings &rarr; Export Data.</li>
+      <li><strong>Import in Badger:</strong> Settings &rarr; Backup, import and export &rarr; Import from another app &rarr; StrongLifts.</li>
+      <li><strong>Carry on:</strong> Continue StrongLifts 5&times;5 on the last screen.</li>
+      <li><strong>Comes across:</strong> every set, kg or lbs, session times, workout names, notes, body weight.</li>
+      <li><strong>Stays behind:</strong> warmup and failure markers, StrongLifts' own calculations.</li>
+      <li><strong>Import twice:</strong> sessions Badger already has are skipped.</li>
+    </ul>
+  </div>
+
+  <h2 id="export">How do I export from StrongLifts?</h2>
 
   <ol>
-    <li>In StrongLifts, open <strong>Settings</strong> and tap <strong>Export Data</strong> (the label can differ a little between versions). You get a CSV file.</li>
     <li>
-      Use the share button to put it somewhere the phone you train with can open it. On an iPhone,
-      tap <strong>Save to Files</strong>. On Android, save it to Downloads or Google Drive. Emailing it
-      to yourself works on either.
+      In StrongLifts, open <strong>Settings</strong> and tap <strong>Export Data</strong> (the label can
+      differ a little between versions). You get a CSV file.
+    </li>
+    <li>
+      Use the share button to put it somewhere the phone you train with can open it. On an iPhone, tap
+      <strong>Save to Files</strong>. On Android, save it to Downloads or Google Drive. Emailing it to
+      yourself works on either.
     </li>
   </ol>
 
   <p>
-    If the export is locked in your version of StrongLifts, its own
-    <a href="https://support.stronglifts.com/article/131-export">export page</a> describes a route
-    through Contact Support: send the pre-filled email to your own address and the CSV arrives in it.
+    StrongLifts' own <a href="https://support.stronglifts.com/article/131-export" rel="noopener">export
+    page</a> has the same steps. If the export is locked in your version, it describes a route through
+    Contact Support: send the pre-filled email to your own address and the CSV arrives in it. Make the
+    export before you uninstall StrongLifts or switch phones.
   </p>
 
-  <p>Make the export before you uninstall StrongLifts or switch phones.</p>
-
-  <h2 id="import">2. Import into Badger</h2>
+  <h2 id="import">How do I import the file into Badger?</h2>
 
   <ol>
     <li>Open <strong>Settings &rarr; Backup, import and export &rarr; Import from another app</strong> and pick <strong>StrongLifts</strong>.</li>
@@ -81,35 +136,28 @@ const description =
   </ol>
 
   <p>
-    New installs get the same import during first-launch onboarding. The full steps, including undo,
-    are in <a href="/help/getting-started/#importing">importing from another app</a>.
+    New installs get the same import during first-launch onboarding. The full steps are in
+    <a href="/help/getting-started/#importing">importing from another app</a>.
   </p>
 
-  <h2 id="preview">3. Check the preview</h2>
+  <h2 id="preview">What should I check on the preview?</h2>
 
   <ul>
     <li>
-      <strong>The weight unit</strong> comes from the file's column headers, so a pounds export stays
-      in pounds and a kilograms export stays in kilograms, with no rounding.
+      <strong>The weight unit</strong>, read from the file's column headers.
     </li>
     <li>
-      <strong>The date range</strong> under <strong>Workout days</strong> should start where your
+      <strong>The date range</strong> under <strong>Workout days</strong>, which should start where your
       StrongLifts log starts.
     </li>
     <li>
-      <strong>Exercise mapping</strong> shows how many of your exercises matched ones already in your
-      library. A match keeps that lift's history, PRs and graphs together, and
+      <strong>Exercise mapping</strong>, which shows how many of your exercises matched ones already in
+      your library. A match keeps that lift's history, PRs and graphs together, and
       <strong>Review exercise mapping</strong> lets you change any of them.
     </li>
   </ul>
 
-  <p>
-    Badger saves a safety copy of your log before it writes anything. If the result is not what you
-    expected, tap <strong>Undo import</strong> when it finishes, or use
-    <strong>Undo last import</strong> in the same settings screen, which stays there for 30 days or until your next import.
-  </p>
-
-  <h2 id="carries">What comes across</h2>
+  <h2 id="carries">What comes across?</h2>
 
   <ul>
     <li>Every set with its date, exercise, reps and weight. A row can hold five sets or fifty.</li>
@@ -117,20 +165,17 @@ const description =
     <li>The workout name (such as Workout A) as a note on that session, and each row's note on its first set.</li>
     <li>When each session started and how long it ran, when the file has them.</li>
     <li>Your body weight, as one reading per day. A day that already has a reading is skipped.</li>
-    <li>Your PRs, worked out from the imported history.</li>
+    <li>Your PRs (personal records), worked out from the imported history.</li>
     <li>Files with semicolons between the columns, which some regions export.</li>
   </ul>
 
-  <h2 id="stays">What stays behind</h2>
+  <h2 id="stays">What stays behind?</h2>
 
   <ul>
     <li>
-      <strong>Warmup and failure markers.</strong> The export file has no column for them, so every set arrives
-      as a working set, and a missed set of five arrives as the reps you did.
-    </li>
-    <li>
-      <strong>Which program a session belonged to.</strong> The import brings history. You set the
-      routine active separately, below.
+      <strong>Warmup and failure markers:</strong> The export file has no column for them, so every set
+      arrives as a working set (one that counts toward your records), and a missed set of five arrives as
+      the reps you did.
     </li>
     <li>
       <strong>StrongLifts' own calculations</strong> (estimated 1RM, volume, the SetsxReps summary).
@@ -138,42 +183,49 @@ const description =
     </li>
   </ul>
 
-  <h2 id="carry-on">4. Carry on with your program</h2>
+  <h2 id="carry-on">How do I carry on with my 5x5?</h2>
 
   <p>
-    The 5x5 routine ships in the app, under <strong>You &rarr; Routines</strong> in the Beginner
-    Programs folder. Set it active and enter the weights from your last StrongLifts session. The
-    rules then propose each weight and say why, and you can type over any of them.
-    <a href="/guides/stronglifts-5x5-tracker/">StrongLifts 5x5 in Badger</a> covers the routine, its
-    rules and the stall ladder in full.
+    Tap <strong>Continue StrongLifts 5&times;5</strong> on the import's last screen. It appears when the
+    file has StrongLifts' Workout A or Workout B in it, and it does three things:
   </p>
-
-  <h2 id="power-pack">If you used Power Pack</h2>
-
-  <p>
-    StrongLifts <a href="https://support.stronglifts.com/article/148-power-pack">retired Power Pack in 2025</a>.
-    It unlocked warmups, a plate calculator and assistance work. Badger has the first two built in: a
-    warmup generator that builds the ramp to your work weight, and a plate calculator that works from
-    the plates your gym owns. For assistance work, add any exercise to a routine day.
-  </p>
-
-  <h2 id="trouble">If the file will not load</h2>
 
   <ul>
     <li>
-      <strong>"Required columns not found."</strong> Badger reads StrongLifts files with English
-      column names, such as <code>Date</code>, <code>Exercise</code> and <code>Set 1 (Reps)</code>.
-      Open the CSV in a spreadsheet and check the first row. If the headers are in another language,
-      Badger cannot read that file yet.
+      Sets each main lift to the weight the program would give next: your last weight, one step higher if
+      you made every rep, the same after a miss, and 10% lower after three misses in a row.
+    </li>
+    <li>Makes your next workout the other one of A and B.</li>
+    <li>Makes the StrongLifts 5x5 routine your active one.</li>
+  </ul>
+
+  <p>
+    If that routine already has progress, Badger asks whether to use the imported weights or keep the
+    current ones. <a href="/guides/stronglifts-5x5-tracker/">StrongLifts 5x5 in Badger</a> covers the
+    routine, its rules and the stall ladder in full.
+  </p>
+
+  <h2 id="power-pack">What replaces Power Pack?</h2>
+
+  <p>
+    StrongLifts <a href="https://support.stronglifts.com/article/148-power-pack" rel="noopener">retired
+    Power Pack in 2025</a>. It unlocked warmups, a plate calculator and assistance work. Badger has the
+    first two built in: a warmup generator that builds the ramp to your work weight, and a plate
+    calculator that works from the plates your gym owns. For assistance work, add any exercise to a
+    routine day.
+  </p>
+
+  <h2 id="trouble">What if the file will not load?</h2>
+
+  <ul>
+    <li>
+      <strong>"Required columns not found."</strong> Badger reads StrongLifts files with English column
+      names, such as <code>Date</code>, <code>Exercise</code> and <code>Set 1 (Reps)</code>. Open the CSV
+      in a spreadsheet and check the first row: the column names need to be in English.
     </li>
     <li>
-      <strong>A row was skipped.</strong> The result lists each one with the row number. A date that is
+      <strong>A row was skipped:</strong> The result lists each one with the row number. A date that is
       not in the <code>yyyy/mm/dd</code> form is the usual cause.
-    </li>
-    <li>
-      <strong>You imported twice.</strong> Badger skips sessions that start in the same minute as one it
-      already has, and the preview says how many. See
-      <a href="/help/getting-started/#importing-again">importing the same file again</a>.
     </li>
   </ul>
 
@@ -181,6 +233,15 @@ const description =
     Coming from more than one app? <a href="/guides/switching/">Switching from another workout tracker</a>
     covers FitNotes, Strong and Hevy as well.
   </p>
+
+  <h2 id="questions">Questions</h2>
+
+  {faq.map((f) => (
+    <>
+      <h3>{f.q}</h3>
+      <p>{f.a}</p>
+    </>
+  ))}
 
   <h2 id="trademark">About the name</h2>
 

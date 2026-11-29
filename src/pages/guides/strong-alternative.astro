@@ -1,6 +1,7 @@
 ---
 import HelpLayout from '../../layouts/HelpLayout.astro';
 import ArticleSchema from '../../components/ArticleSchema.astro';
+import FaqSchema from '../../components/FaqSchema.astro';
 
 /**
  * Sibling of fitnotes-alternative.astro. Read that file's header first; the
@@ -30,141 +31,188 @@ import ArticleSchema from '../../components/ArticleSchema.astro';
  *     (:183-194): W and F are kept as warmup and failure sets, D comes in as a
  *     working set. Older exports that only number the sets import as before,
  *     all working sets. The parser never infers warmups from plain numbers.
+ *
+ * Answer-first rewrite (2026-11-28, approved by Ron 2026-11-29; rules in
+ * .claude/skills/answer-first-guides/SKILL.md): the H1 is the question lifters
+ * actually search ("strong app export data", Search Console, 2026-10-20 to 2026-11-21), the
+ * first two sentences answer it, terms are defined where they first appear, a fact box sits
+ * under the lead, each H2 asks one question, and four FAQs end the page (FaqSchema).
+ * New claims checked on 2026-11-28: 11 built-in programs (seeded_program_catalog.dart; the
+ * old "ten" was stale), re-import skips a session that started in the same minute
+ * (import_overlap.dart, help/getting-started#importing-again), D rows merged as drops
+ * (strong_parser.dart:227, mergeStrongDropRows). Column names must be English at v1.1.19
+ * (strong_parser.dart:88 warns "Ensure the Strong export language is English"), so the
+ * semicolon FAQ says so (2026-11-29). Strong's export steps follow Strong's own help
+ * article (help.strongapp.io/article/235): Settings, then Export Strong Data (Export Data on
+ * Android); the article names no file and no Profile step, so neither does this page. Still no claim about Strong's pricing,
+ * accounts or feature set.
  */
 
 const description =
-  'Move to Badger from Strong without losing your log. What the CSV export carries across, including your RPE and per-set notes, and what none of it costs.';
+  "Export your Strong app data as a CSV and import it into Badger. Your sets, RPE, per-set notes, warmups and session times come across; routines don't.";
+
+const faq = [
+  {
+    q: 'Will my RPE and per-set notes survive the move?',
+    a: 'Yes. RPE stays on each set, and a note on one set stays on that set. A note repeated on every set of an exercise arrives once, on its first set.',
+  },
+  {
+    q: 'My Strong export uses semicolons instead of commas. Will it import?',
+    a: 'Yes, as long as the column names are in English. Badger reads the separator from the first line of the file, so semicolons and commas both work. If Badger says there is no Strong data in the file, export again with Strong set to English.',
+  },
+  {
+    q: 'What happens if I import the same Strong file twice?',
+    a: 'Badger skips any session that started in the same minute as a workout it already has, and the preview says how many it will skip. Turn on Import them anyway to bring them in regardless.',
+  },
+  {
+    q: 'Do I need an account to use Badger?',
+    a: 'No. Your log lives on your phone, and there is nothing to sign in to.',
+  },
+];
 ---
 
 <HelpLayout title="Strong app alternative that imports your Strong CSV" description={description}>
   <ArticleSchema
     slot="head"
-    headline="Moving to Badger from Strong"
+    headline="How do I export my Strong app data and keep using it?"
     description={description}
-    dateModified="2026-09-24"
+    dateModified="2026-11-28"
     about={['Strong', 'Workout tracking']}
     breadcrumb={[
       { name: 'Guides', url: '/guides/' },
       { name: 'Switching to Badger', url: '/guides/switching/' },
     ]}
   />
+  <FaqSchema slot="head" faq={faq} />
 
   <p class="crumb"><a href="/guides/switching/">Switching to Badger</a></p>
 
-  <h1>Moving to Badger from Strong</h1>
+  <h1>How do I export my Strong app data and keep using it?</h1>
 
   <p>
-    If you would rather not rent your training log, or want it on your phone instead of in an
-    account, your Strong history can come with you. This page covers what the export brings across
-    and what you trade.
+    In Strong, open <strong>Settings</strong> and tap <strong>Export Strong Data</strong>
+    (<strong>Export Data</strong> on Android) to get a CSV file (a spreadsheet file with one row per
+    set) of your workout history. Import that file into Badger and your sets, RPE (how hard each
+    set felt), per-set notes and session times carry on there.
   </p>
 
-  <h2 id="import">What the CSV carries across</h2>
+  <div class="callout">
+    <span class="caps">At a glance</span>
+    <ul>
+      <li><strong>Export in Strong:</strong> Settings &rarr; Export Strong Data (Export Data on Android).</li>
+      <li><strong>Import in Badger:</strong> Settings &rarr; Backup, import and export &rarr; Import from another app &rarr; Strong.</li>
+      <li><strong>Comes across:</strong> every set, RPE, per-set and workout notes, warmup, failure and drop sets, start and end times, kg or lbs.</li>
+      <li><strong>Stays behind:</strong> routines and rest timers.</li>
+      <li><strong>Import twice:</strong> sessions Badger already has are skipped.</li>
+    </ul>
+  </div>
 
-  <p>Strong exports a CSV, and Badger keeps more of it than your sets.</p>
+  <h2 id="import">What comes across from Strong's CSV?</h2>
+
+  <p>
+    Every set, with its RPE, notes and times. This is what Badger keeps from the file:
+  </p>
 
   <ul>
-    <li><strong>Every set</strong>, with its date, exercise, weight, reps, distance, and time.</li>
+    <li><strong>Every set</strong>, with its date, exercise, weight, reps, distance and time.</li>
     <li>
-      <strong>Your RPE</strong>, on each set, so years of "how hard was that" are still there.
+      <strong>Your RPE</strong> (rate of perceived exertion: how hard a set felt, from 1 to 10) on
+      each set, so years of "how hard was that" are still there.
     </li>
     <li>
       <strong>Per-set notes, on their set.</strong> The note on one heavy triple stays with that
       triple. The workout's name, then its Workout Notes, become the note on the session.
     </li>
     <li>
-      <strong>Warmups and failure sets.</strong> When the export marks a set <code>W</code> or
-      <code>F</code> in Set Order, it arrives as a warmup or a failure set. A drop set
-      (<code>D</code>) joins the set above it as a <a href="/help/set-types/#importing">drop</a>. Older exports that only number the sets arrive as
-      working sets.
+      <strong>Warmup, failure and drop sets.</strong> Newer exports mark sets in the Set Order column:
+      <code>W</code> arrives as a <a href="/glossary/#warm-up">warmup</a>, <code>F</code> as a set
+      taken to failure, and <code>D</code> (a set continued at a lighter weight with no rest) joins the
+      set above it as a <a href="/help/set-types/#importing">drop</a>. Older exports that only number
+      the sets arrive as working sets.
+    </li>
+    <li><strong>Session times</strong>, so each workout shows when it started and how long it ran.</li>
+    <li>
+      <strong>Kilograms or pounds</strong>, read from the file's header (if it doesn't say, you pick
+      the unit when you import) and kept as logged, with no rounding.
     </li>
     <li>
-      <strong>Session times.</strong> Imported workouts show when they started and how long they ran.
-    </li>
-    <li>
-      <strong>Kilograms or pounds</strong>, read from the file's header (or your app's unit if it has none), kept as logged, with no
-      rounding.
-    </li>
-    <li>
-      <strong>Badger detects the delimiter from the header line</strong>, so the semicolon-separated
-      export Strong writes in some European locales imports as is.
-    </li>
-    <li>
-      <strong>Your PRs</strong>, worked out from the imported history, so your records and graphs
-      start out full.
+      <strong>Your PRs</strong> (personal records), worked out from the imported history, so your
+      records and graphs start out full.
     </li>
   </ul>
 
-  <p><strong>What does not come across:</strong></p>
-
-  <ul>
-    <li>
-      <strong>Your routines.</strong> The export holds history only. Start from one of Badger's ten
-      built-in programs or build your own.
-    </li>
-    <li>
-      <strong>Your exercise categories.</strong> New exercises land in an "Imported" category for you
-      to sort. An exercise already in your Badger library is matched by name.
-    </li>
-    <li>
-      <strong>Your rest timers.</strong> A file exported with rest time ticked imports the same sets,
-      without the rests between them.
-    </li>
-  </ul>
-
-  <h2 id="how">Doing it</h2>
+  <h2 id="left-behind">What stays behind?</h2>
 
   <p>
-    In Strong, go to <strong>Profile &rarr; Settings &rarr; Export Data</strong> (<strong>Export Strong Data</strong> on an iPhone) to get a
-    <code>strong.csv</code>, move it to the phone you train with, then open <strong>Settings &rarr;
-    Backup, import and export &rarr; Import from another app &rarr; Strong</strong> in Badger. Import each file once. The full steps are
-    in <a href="/help/getting-started/#importing">importing from another app</a>.
+    Your routines, since the export holds your workout history only. Start from one of Badger's 11
+    built-in programs or build your own routine. New exercises land in an "Imported" category for
+    you to sort, and an exercise already in your Badger library is matched by name. Rest timers
+    stay behind too: a file exported with rest time ticked imports the same sets, without the rests
+    between them.
   </p>
 
-  <h2 id="what-you-get">What you get, and what you give up</h2>
+  <h2 id="how">How do I export from Strong and import into Badger?</h2>
 
-  <p><strong>What you get:</strong></p>
-
-  <ul>
+  <ol>
     <li>
-      <strong>No account.</strong> Your log is on your phone, with nothing to sign in to or be locked
-      out of.
+      In Strong, open <strong>Settings</strong> and tap <strong>Export Strong Data</strong>
+      (<strong>Export Data</strong> on Android). Strong's own steps are in its help article,
+      <a href="https://help.strongapp.io/article/235-export-workout-data" rel="noopener">Export workout data</a>.
     </li>
+    <li>Save the file on the phone you train with.</li>
     <li>
-      <strong>No paywall.</strong> No cap on routines, history or graphs, and exporting is free.
-      <a href="/guides/workout-tracker-no-subscription/">The no-subscription guide</a> compares the
-      trackers people usually weigh up.
+      In Badger, open <strong>Settings &rarr; Backup, import and export &rarr; Import from another
+      app &rarr; Strong</strong>, choose the file, check the preview and tap <strong>Import</strong>.
     </li>
-    <li>
-      <strong>Gym and machine tracking</strong>, with PRs kept per machine.
-      <a href="/help/gyms/">How it works</a>.
-    </li>
-    <li>
-      <strong>A plate calculator and warmup generator</strong> that work from the plates your gym
-      owns, and <a href="/help/progress/">graphs</a> with estimated 1RM, muscle balance and plateau
-      detection.
-    </li>
-  </ul>
-
-  <p><strong>What you give up:</strong></p>
-
-  <ul>
-    <li>
-      <strong>Sync between devices.</strong> Your log lives on one phone. Moving to a new one means
-      carrying a backup file over: <a href="/help/phone-migration/">moving to a new phone</a>.
-    </li>
-    <li>
-      <strong>Social features.</strong> There is nobody to follow and nothing to post.
-    </li>
-  </ul>
-
-  <h2 id="getting-out">Getting back out again</h2>
+  </ol>
 
   <p>
-    Your numbers stay yours if you move on. Every set exports to CSV, and the whole database backs up
-    to a file you keep. Routines, exercises and equipment share as <code>.badger</code> files, a
+    The full steps, including how exercise names are matched, are in
+    <a href="/help/getting-started/#importing">importing from another app</a>.
+  </p>
+
+  <h2 id="give-up">What doesn't Badger do?</h2>
+
+  <p>
+    It doesn't sync between devices, and there is nobody to follow and nothing to post. Your log
+    lives on one phone, and a cloud backup or a backup file carries it to a new one:
+    <a href="/help/phone-migration/">moving to a new phone</a>.
+  </p>
+
+  <h2 id="what-you-get">What does Badger track that I can use?</h2>
+
+  <ul>
+    <li>
+      <strong>Gyms and machines</strong>, with PRs kept per machine (<a href="/help/gyms/">how gyms
+      work</a>).
+    </li>
+    <li>
+      <strong>A plate calculator and warmup sets</strong> worked out from the plates your gym owns
+      (<a href="/help/tools/">tools and calculators</a>).
+    </li>
+    <li>
+      <strong>Graphs</strong> with estimated 1RM (the most you could lift once, worked out from a set's
+      weight and reps), muscle balance and plateau detection (<a href="/help/progress/">what it
+      tracks</a>).
+    </li>
+  </ul>
+
+  <h2 id="getting-out">Can I take my log out of Badger later?</h2>
+
+  <p>
+    Yes, every set exports to CSV, and the whole database backs up to a file you keep. Routines,
+    gyms and machines share as <code>.badger</code> files, a
     <a href="/badger-format/">documented format</a> you can read in any text editor.
   </p>
+
+  <h2 id="questions">Questions</h2>
+
+  {faq.map((f) => (
+    <>
+      <h3>{f.q}</h3>
+      <p>{f.a}</p>
+    </>
+  ))}
 
   <h2 id="trademark">About the name</h2>
 

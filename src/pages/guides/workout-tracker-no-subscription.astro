@@ -1,6 +1,7 @@
 ---
 import HelpLayout from '../../layouts/HelpLayout.astro';
 import ArticleSchema from '../../components/ArticleSchema.astro';
+import FaqSchema from '../../components/FaqSchema.astro';
 
 /**
  * SEO / positioning page (research Part 12 P7, spec section 4 of badger-fit
@@ -25,12 +26,31 @@ import ArticleSchema from '../../components/ArticleSchema.astro';
  * page-view analytics (GoatCounter); the claim here is scoped to the app and
  * the site's own counting is stated plainly rather than omitted.
  * The "catch" section is deliberately as long as the good news.
+ * 2026-11-23: the Strong row no longer says an account is required. Strong 6.6.0
+ * notes mention guest accounts, and whether a new user can skip sign-up is not
+ * confirmed. The rest of the table was not re-checked, so its date stays.
  * 2026-09-24 voice pass: the "If free makes you suspicious" section merged into
  * "Why there is nothing to charge for"; its id sits on that paragraph.
+ *
+ * Answer-first rewrite 2026-11-29 (rules: .claude/skills/answer-first-guides/SKILL.md). The H1
+ * is the searcher's question. This page exists to answer "no subscription", so its opening
+ * answers that plainly; standing rule 1 (do not lead with free) is about pitching Badger on
+ * other pages, and a page whose query is the price cannot answer it any other way. Kept as is:
+ * the competitor table, its rows and its "Checked July 2026" line (no change to claims about
+ * other apps' pricing). Facts checked 2026-11-29:
+ * - no billing, ads or analytics package in pubspec.yaml at v1.1.19
+ * - paywall commitment: /promise ("Nothing you use moves behind a paywall")
+ * - iPhone backs up to the user's iCloud, optional Google Drive backup: /promise,
+ *   help/phone-migration (live)
+ * - importers FitNotes, Strong, Hevy, StrongLifts, Fitbod, Lyfta and any CSV:
+ *   help/getting-started#importing-steps (live), lib/features/import/ at v1.1.18
+ *
+ * H1 is a statement since 2026-11-29 (Ron): an "Is there an app" question reads oddly to someone
+ * already on badger.fit. Answer-first skill, rule 1. The ArticleSchema headline matches it.
  */
 
 const description =
-  'Badger is a workout tracker with no subscription, no account and no caps on routines or history. What free means here, where it falls short, and how rivals charge.';
+  'Badger is a workout tracker with no subscription, no account and no caps on routines or history. What it includes, where it falls short, and how other trackers charge.';
 
 const others = [
   {
@@ -43,11 +63,27 @@ const others = [
   },
   {
     name: 'Strong',
-    body: 'The long-established one. The free tier is limited to a small number of routine templates, and the rest sits behind Strong Pro. It also requires an account to use.',
+    body: 'The long-established one. The free tier is limited to a small number of routine templates, and the rest sits behind Strong Pro.',
   },
   {
     name: 'StrongLifts 5x5',
     body: "The program's own app. Now subscription-first: its store listing states the app requires a subscription to use.",
+  },
+];
+
+
+const faq = [
+  {
+    q: 'Will Badger add a paywall later?',
+    a: 'Nothing you use today will move behind one. If paid extras ever exist, they will be new things, and a feature you already rely on stays free. The Badger promise puts this in writing.',
+  },
+  {
+    q: 'Does the app collect analytics?',
+    a: 'No. The app has no analytics, ads or billing code, and your workouts stay in a database on your phone. This website counts page views without cookies.',
+  },
+  {
+    q: 'Can I take my data with me if I leave?',
+    a: 'Yes. Every set exports to CSV (a spreadsheet file), and the whole database backs up to a single file you keep.',
   },
 ];
 ---
@@ -55,73 +91,74 @@ const others = [
 <HelpLayout title="Workout tracker with no subscription" description={description}>
   <ArticleSchema
     slot="head"
-    headline="A workout tracker with no subscription"
+    headline="Badger is a workout tracker with no subscription"
     description={description}
-    dateModified="2026-09-24"
+    dateModified="2026-11-29"
     about={['Workout tracking', 'Free software']}
   />
+  <FaqSchema slot="head" faq={faq} />
 
-  <h1>A workout tracker with no subscription</h1>
-
-  <p>
-    Badger is free: no subscription, no account, no ads, and no caps on routines or history. This
-    page covers what that includes, where Badger falls short, and how other trackers charge.
-  </p>
-
-  <h2 id="what-badger-costs">What Badger costs</h2>
+  <h1>Badger is a workout tracker with no subscription</h1>
 
   <p>
-    Nothing, on Google Play or the App Store, and there is no paid tier. Free here means all five of
-    these:
+    There is no paid tier and no in-app purchase, and you need no account.
+    Routines, built-in programs, graphs and export are all in the one download, on Google Play and the
+    App Store.
   </p>
+
+  <div class="callout">
+    <span class="caps">At a glance</span>
+    <ul>
+      <li><strong>Price:</strong> no subscription, no paid tier, no ads.</li>
+      <li><strong>Account:</strong> none; install it and log.</li>
+      <li><strong>Limits:</strong> no caps on routines, history or custom exercises.</li>
+      <li><strong>Your data:</strong> on your phone, with CSV export and a full backup file.</li>
+      <li><strong>Backup:</strong> your own iCloud on iPhone; optional Google Drive.</li>
+      <li><strong>The catch:</strong> no sync between devices, no watch app, no web app.</li>
+    </ul>
+  </div>
+
+  <h2 id="what-badger-costs">What is included?</h2>
 
   <ul>
     <li>
-      <strong>No account.</strong> No sign-up, no login, no email address. Install it and start
-      logging.
+      <strong>No account:</strong> No sign-up, no login, no email address.
     </li>
     <li>
-      <strong>No subscription and no in-app purchase.</strong> No Pro version, no trial running down,
-      and nothing in the app asking you to upgrade.
+      <strong>No subscription, no in-app purchase and no ads.</strong> No Pro version, no trial running
+      down, and nothing in the app asking you to upgrade.
     </li>
-    <li><strong>No ads.</strong></li>
+    <li><strong>No caps:</strong> Unlimited routines, history and custom exercises.</li>
     <li>
-      <strong>No caps.</strong> Unlimited routines, history and custom exercises.
-    </li>
-    <li>
-      <strong>Free export.</strong> Every set exports to CSV, the whole database backs up to a single
-      file you keep wherever you like, and routines and gym setups share as plain files.
+      <strong>Free export:</strong> Every set exports to CSV (a spreadsheet file), the whole database
+      backs up to a single file you keep, and routines and gym setups share as plain files.
     </li>
   </ul>
 
   <p><a href="/promise/">The Badger promise</a> puts these commitments in writing.</p>
 
-  <h2 id="why">Why there is nothing to charge for</h2>
+  <h2 id="why">How can it have no subscription?</h2>
 
   <p>
-    It is arithmetic: Badger has no servers. No account means no user database, no sync engine and no
-    storage bill, so there is no monthly cost to recover from you. Your training sits in a database
-    on your phone, which is why the app is free and also why it does not sync between devices. The
-    same decision produces both.
+    Badger has no servers: no account means no user database, no sync engine and no storage bill, so
+    there is no monthly cost to recover from you. Your training sits in a database on your phone, which
+    is also why the app does not sync between devices. The same decision produces both.
   </p>
 
   <p id="suspicious">
-    Asking where the money comes from is the right instinct with any free app. Badger is one person's
-    project, with no investors, no advertising business and nothing to pay back. The app has no
-    analytics, and your training is not held anywhere it could be sold. (This
-    website counts page views without cookies; the <a href="/legal/privacy/#website">privacy
-    policy</a> lists what it records.)
+    Badger is one person's project, with no investors, no advertising business and nothing to pay back.
+    The app has no analytics, and your training is not held anywhere it could be sold. (This website
+    counts page views without cookies; the <a href="/legal/privacy/#website">privacy policy</a> lists
+    what it records.)
   </p>
 
-  <h2 id="the-catch">The catch</h2>
-
-  <p>Here is what you give up, so you can decide before you import years of history.</p>
+  <h2 id="the-catch">What do I give up?</h2>
 
   <ul>
     <li>
-      <strong>No sync between devices.</strong> One phone at a time. An optional backup to your own
-      Google Drive, or a database file you move yourself, carries your log to a new phone, but two
-      devices do not stay in step. See <a href="/help/phone-migration/">moving to a new phone</a>.
+      <strong>No sync between devices:</strong> One phone at a time. A backup to your own Google Drive,
+      or a database file you move yourself, carries your log to a new phone, but two devices do not
+      stay in step. See <a href="/help/phone-migration/">moving to a new phone</a>.
     </li>
     <li><strong>No web app and no desktop version.</strong> The phone is the whole product.</li>
     <li><strong>No Apple Watch or Wear OS app.</strong> You cannot log a set from your wrist.</li>
@@ -131,20 +168,18 @@ const others = [
       there is no iPad version.
     </li>
     <li>
-      <strong>No social feed</strong>, no followers, no leaderboards and no streak badges. Some people
-      want those.
+      <strong>No social feed</strong>, no followers, no leaderboards and no streak badges.
     </li>
     <li>
-      <strong>No AI coach inside the app.</strong> Instead, Badger hands you your own data in formats
-      you can give to whichever assistant you already use, with prompts to start from:
-      <a href="/guides/ai/">use your own AI</a>.
+      <strong>No AI coach inside the app.</strong> Badger hands you your own data in formats you can
+      give to whichever assistant you already use: <a href="/guides/ai/">use your own AI</a>.
     </li>
     <li>
       <strong>Support is one person and an email address</strong>, with no guaranteed reply time.
     </li>
   </ul>
 
-  <h2 id="the-others">How the other trackers charge</h2>
+  <h2 id="the-others">How do other trackers charge?</h2>
 
   <p>
     These apps made different choices about money, and for many people one of them is the right pick.
@@ -179,16 +214,16 @@ const others = [
   </p>
 
   <p>
-    What matters more than the monthly price is what happens to your history the day you stop paying.
-    Where it lives on a company's servers, that is the company's call. In Badger it lives on your phone,
-    and in any backup you choose to make.
+    What happens to your history the day you stop paying matters more than the monthly price. Where it
+    lives on a company's servers, that is the company's call. In Badger it lives on your phone, and in
+    any backup you choose to make.
   </p>
 
-  <h2 id="leaving">If you are coming from one of them</h2>
+  <h2 id="leaving">Can I bring my history from another tracker?</h2>
 
   <p>
-    Badger imports your history from FitNotes, Strong, Hevy and StrongLifts, straight from each app's
-    export file, and works out your PRs and graphs from what arrives.
+    Yes, Badger imports from FitNotes, Strong, Hevy, StrongLifts, Fitbod, Lyfta and any app that
+    exports a CSV file, and works out your PRs (personal records) and graphs from what arrives.
   </p>
 
   <ul>
@@ -205,6 +240,15 @@ const others = [
       <a href="/guides/stronglifts-5x5-tracker/">StrongLifts 5x5</a>.
     </li>
   </ul>
+
+  <h2 id="questions">Questions</h2>
+
+  {faq.map((f) => (
+    <>
+      <h3>{f.q}</h3>
+      <p>{f.a}</p>
+    </>
+  ))}
 </HelpLayout>
 
 <style>
