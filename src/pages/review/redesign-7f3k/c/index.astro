@@ -1,14 +1,14 @@
 ---
 /**
  * Prototype, direction C "Logbook": the home page as a lifter's logbook.
- * Copy is reused from src/pages/index.astro. Drawn numbers follow the program rules and
- * each drawn thing has a real screenshot one tap away ("In the app").
+ * Copy is reused from src/pages/index.astro. Anything that looks like the app is a real
+ * screenshot (Ron, 2026-11-29: a drawn session card read as a fake screen). Drawings are kept
+ * only for worked sums that are plainly not UI (plates on a bar, a 5/3/1 table).
  * Not for release: noindex, lives under /review/.
  */
 import Layout from '../../../../prototypes/c/Layout.astro';
 import StoreBadges from '../../../../components/StoreBadges.astro';
 import ArrowGlyph from '../../../../components/ArrowGlyph.astro';
-import SessionCard from '../../../../prototypes/c/SessionCard.astro';
 import PlateRow from '../../../../prototypes/c/PlateRow.astro';
 import Screen from '../../../../prototypes/c/Screen.astro';
 import Attachment from '../../../../prototypes/c/Attachment.astro';
@@ -30,11 +30,6 @@ const week3 = [
   { set: 2, reps: '3', pct: 85 },
   { set: 3, reps: '1+', pct: 95 },
 ].map((r) => ({ ...r, kg: Math.round((tm * r.pct) / 100 / 2.5) * 2.5 }));
-
-// 47 s left of a 90 s timer, as the dial ring: arc length over the circle's circumference.
-const R = 52;
-const CIRC = 2 * Math.PI * R;
-const arc = ((47 / 90) * CIRC).toFixed(1);
 ---
 
 <Layout
@@ -60,19 +55,17 @@ const arc = ((47 / 90) * CIRC).toFixed(1);
       </div>
 
       <div class="lb-hero-aside">
-        <SessionCard />
-        <p class="lb-note">
-          <svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 24C10 24 5 17 5 5"></path><path d="M1 9l4-5 4 5"></path></svg>
-          <span>+2.5 kg since Tuesday. Badger worked it out.</span>
-        </p>
-        <details class="lb-real">
-          <summary>In the app</summary>
-          <div class="lb-real-body">
-            <Screen name="training" alt="Training screen with the sets already logged below the weight and reps boxes" hScale={0.8} />
-            <Screen name="tools" alt="Plate calculator showing the plates for each side of the bar" hScale={0.95} />
-            <p>Real screens from the app, set to pounds. The card above is drawn for kilograms.</p>
-          </div>
-        </details>
+        <Attachment
+          name="training"
+          alt="Logging flat barbell bench press: weight and reps boxes, Save set, the rest setting, and the sets already logged underneath"
+          caption="Real screen: logging bench press, set to pounds."
+          tilt={-1.2}
+        />
+        <ol class="lb-notes">
+          <li data-k="a"><span>Weight and reps, then <b>Save set</b></span></li>
+          <li data-k="b"><span>Saving starts the rest timer</span></li>
+          <li data-k="c"><span>Today's sets stack underneath: the warmup marked W</span></li>
+        </ol>
       </div>
     </section>
 
@@ -88,56 +81,41 @@ const arc = ((47 / 90) * CIRC).toFixed(1);
           <article class="lb-entry">
             <p class="lb-eyebrow">Plate math</p>
             <h3>Plates, counted.</h3>
-            <div class="lb-fig">
-              <PlateRow bar={20} perSide={[25, 15, 1.25]} />
+            <div class="lb-fig-real">
+              <Screen name="tools" alt="Plate calculator showing 225 lbs on a 45 lb bar, with the plates for each side" />
             </div>
             <p>
               Type a weight and see what goes on each side, from the plates your gym has. Barbell,
               machine or single-lever.
             </p>
-            <details class="lb-real">
-              <summary>In the app</summary>
-              <div class="lb-real-body">
-                <Screen name="tools" alt="Plate calculator showing 225 lbs on a 45 lb bar, with the plates for each side" />
-                <p>The real plate calculator, set to pounds.</p>
-              </div>
-            </details>
+            <div class="lb-sketch">
+              <p class="lb-sketch-cap">The same sum in kg, worked by hand</p>
+              <PlateRow bar={20} perSide={[25, 15, 1.25]} />
+            </div>
           </article>
 
           <article class="lb-entry">
             <p class="lb-eyebrow">Timed sets</p>
             <h3>Timed sets, out loud.</h3>
-            <div class="lb-fig">
-              <div>
-                <div class="lb-ring">
-                  <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-                    <circle class="trk" cx="60" cy="60" r={R}></circle>
-                    <circle class="arc" cx="60" cy="60" r={R} stroke-dasharray={`${arc} ${CIRC.toFixed(1)}`} transform="rotate(-90 60 60)"></circle>
-                  </svg>
-                  <p class="lb-ring-t" role="img" aria-label="47 seconds left">0:47</p>
-                </div>
-                <p class="lb-fig-cap">Spoken countdown, plays over your music</p>
-              </div>
+            <div class="lb-fig-real">
+              <Screen name="set_timer" alt="Set timer counting down 47 seconds for a plank" />
             </div>
             <p>
               Planks and holds get a countdown you can hear, so the phone stays on the floor. It
               keeps going with the screen locked.
             </p>
-            <details class="lb-real">
-              <summary>In the app</summary>
-              <div class="lb-real-body">
-                <Screen name="set_timer" alt="Set timer counting down 47 seconds for a plank" />
-                <p>The real set timer, counting down a plank.</p>
-              </div>
-            </details>
           </article>
 
           <article class="lb-entry">
             <p class="lb-eyebrow">Program day</p>
             <h3>Today's weights, ready.</h3>
-            <div class="lb-fig">
+            <div class="lb-fig-real">
+              <Screen name="program_day" alt="Bench day of a 5/3/1 style program with every set's weight filled in" hScale={0.7} />
+            </div>
+            <p>Start a program day and every set already has its weight. Tick them off as you go.</p>
+            <div class="lb-sketch">
               <table class="lb-table">
-                <caption>5/3/1, week 3. Training max {tm} kg.</caption>
+                <caption>The sum behind it, by hand: 5/3/1 week 3, training max {tm} kg.</caption>
                 <thead>
                   <tr><th scope="col">Set</th><th scope="col">Reps</th><th scope="col">% TM</th><th scope="col">Weight</th></tr>
                 </thead>
@@ -148,14 +126,6 @@ const arc = ((47 / 90) * CIRC).toFixed(1);
                 </tbody>
               </table>
             </div>
-            <p>Start a program day and every set already has its weight. Tick them off as you go.</p>
-            <details class="lb-real">
-              <summary>In the app</summary>
-              <div class="lb-real-body">
-                <Screen name="program_day" alt="Bench day of a 5/3/1 style program with every set's weight filled in" />
-                <p>A real program day, set to pounds. Weights come from the training max.</p>
-              </div>
-            </details>
           </article>
         </div>
       </div>

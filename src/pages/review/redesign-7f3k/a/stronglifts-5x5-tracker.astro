@@ -24,6 +24,19 @@ const toc = [
   { id: 'questions', label: 'Questions' },
 ];
 
+// The section's pages, as in the live sidebar's "Program guides" group. On wide screens a
+// left rail; on phones and tablets the same list after the article, so the answer comes first.
+const section = [
+  { href: '/guides/stronglifts-5x5-tracker/', label: 'StrongLifts 5x5' },
+  { href: '/guides/gzclp-app/', label: 'GZCLP' },
+  { href: '/guides/531-app/', label: '5/3/1 Boring But Big' },
+  { href: '/tools/531-calculator/', label: '5/3/1 calculator' },
+  { href: '/guides/nsuns-app/', label: 'nSuns 531LP' },
+  { href: '/guides/madcow-app/', label: 'Madcow 5x5' },
+  { href: '/guides/starting-strength-app/', label: 'Starting Strength' },
+];
+const here = '/guides/stronglifts-5x5-tracker/';
+
 const faq = [
   {
     q: 'Does it work in pounds?',
@@ -224,6 +237,22 @@ const faq = [
           of the program.
         </p>
       </article>
+
+      <nav class="a-section" aria-label="Program guides">
+        <p class="a-label">Program guides</p>
+        <ol>
+          {section.map((g) => (
+            <li>
+              <a href={g.href} aria-current={g.href === here ? 'page' : undefined}>{g.label}</a>
+            </li>
+          ))}
+        </ol>
+        <p class="a-section-more">
+          <a href="/programs/">All programs</a>
+          <a href="/guides/">All guides</a>
+          <a href="/help/">Help</a>
+        </p>
+      </nav>
 
       <aside class="a-rail" aria-label="On this page and install">
         <nav aria-label="On this page">

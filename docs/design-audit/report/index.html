@@ -366,6 +366,7 @@ footer.end{padding-block:36px 56px;color:var(--muted);font-size:15px}
       <div class="facts3">
         <div><h4>What it fixes</h4><ul>
           <li>Guides: a "Run it in Badger" card with a real screen, badges and the .badger download under the answer, again near the end, and a sticky rail with contents and a QR code on wide screens (01, 04).</li>
+          <li>Navigation: the header, a breadcrumb, and the section's other program guides replace the full help sidebar. On wide screens the list is a left rail; on phones it follows the article (22).</li>
           <li>Reading: 17 px in body ink, about 66 characters a line, larger H1 and H2 (02, 05).</li>
           <li>Phones: the title comes first; contents fold under the glance box (03).</li>
           <li>Home: six large crops of real screens, app text about 10 to 12 px; no chip covers a screen; the two splits become one band; page 28% shorter, about 3,200 px (07, 08, 24).</li>
@@ -402,21 +403,21 @@ footer.end{padding-block:36px 56px;color:var(--muted);font-size:15px}
       <div class="head"><span class="letter">Direction C</span><h3>Logbook</h3></div>
       <p class="idea">App sites show gym photos and phones. Badger's product is the numbers on the bar, so the page itself becomes a lifter's logbook: ruled paper, a margin rule, numbered entries, tabular numbers, plate colours and margin notes in Literata italic. Real screens appear as attachments clipped to the page.</p>
       <div class="gallery">
-        <figure><button class="shot" type="button"><img src="img/c-home-d.jpg" width="1100" height="688" alt="Direction C home at 1280 px, light, with the drawn Workout A session card" loading="lazy"></button><figcaption>Home, desktop</figcaption></figure>
+        <figure><button class="shot" type="button"><img src="img/c-home-d.jpg" width="1100" height="688" alt="Direction C home at 1280 px, light, with a real logging screen clipped to the page" loading="lazy"></button><figcaption>Home, desktop</figcaption></figure>
         <figure><button class="shot" type="button"><img src="img/c-guide-d.jpg" width="1100" height="688" alt="Direction C guide at 1280 px, opening with a two-week program sheet" loading="lazy"></button><figcaption>Guide, desktop</figcaption></figure>
         <figure><button class="shot" type="button"><img src="img/c-home-m.jpg" width="390" height="844" alt="Direction C home on a phone, dark" loading="lazy"></button><figcaption>Home, phone, dark</figcaption></figure>
         <figure><button class="shot" type="button"><img src="img/c-guide-m.jpg" width="390" height="844" alt="Direction C guide on a phone" loading="lazy"></button><figcaption>Guide, phone</figcaption></figure>
       </div>
       <div class="facts3">
         <div><h4>What it fixes</h4><ul>
-          <li>Home: the hero is a drawn StrongLifts Workout A (squat 70 kg with its plates, bench 50, row 50) with the real rest bar, so the product is readable at full size (07, 13).</li>
-          <li>"Between sets" becomes three drawn entries: plates for 102.5 kg, the 0:47 timer, 5/3/1 week 3 at a 100 kg training max (75, 85, 95). Each has the real screenshot behind an "In the app" link (07, 24).</li>
+          <li>Home: the hero is a real screen of logging a set, clipped to the page at full size, with three margin notes (07, 13).</li>
+          <li>"Between sets" becomes three entries, each led by a real screen (plate calculator, set timer, program day). Two carry a hand-worked sum under it: plates for 102.5 kg, and 5/3/1 week 3 at a 100 kg training max (75, 85, 95) (07, 24).</li>
           <li>Guide: opens with the first two weeks as a program sheet, then the answer; 18 px body ink; a ticket-style install card with badges and the .badger download (01, 02).</li>
-          <li>Home about 3,800 px; full-border boxes; equal badges; quiet footer (08, 10, 12, 15).</li>
+          <li>Home about 4,200 px; full-border boxes; equal badges; quiet footer (08, 10, 12, 15).</li>
         </ul></div>
         <div><h4>Fit with the app's look</h4><p>Keeps the fonts, colours, stripe and rest bar, and adds a new motif. The numbered margin echoes the promise page's "No 1". The most distinctive of the three, and the only one a visitor would remember.</p>
-          <h4 style="margin-top:16px">Not fixed</h4><p>No QR code or Smart App Banner. Drawn UI is not a screenshot: every number must follow the program rules, and the drawings must be updated when the app's look changes. The real screenshots show pounds while the drawings use kg.</p></div>
-        <div><h4>Rollout cost</h4><p>About 5 days, plus ongoing care. New components (session card, plate row, program sheet, attachment, ticket), <code>index.astro</code> and <code>home.css</code> rebuilt, a guide layout, and a program sheet per program guide, each checked against its rules. Every app redesign means redrawing.</p></div>
+          <h4 style="margin-top:16px">Not fixed</h4><p>No QR code or Smart App Banner. The screenshots show pounds while the worked sums use kg, and the light and dark pages show two different real captures, so the numbers on screen change with the theme. A first version drew the workout as a session card; it read as a fake app screen, so anything that looks like the app is now a real screenshot.</p></div>
+        <div><h4>Rollout cost</h4><p>About 5 days, plus ongoing care. New components (plate row, program sheet, attachment, ticket), <code>index.astro</code> and <code>home.css</code> rebuilt, a guide layout, and a program sheet per program guide, each checked against its rules. An app redesign means new screenshots, as in A and B.</p></div>
       </div>
     </article>
     <article class="dir" id="rec" style="background:var(--accent-soft);border-color:var(--accent)">
@@ -438,8 +439,8 @@ footer.end{padding-block:36px 56px;color:var(--muted);font-size:15px}
       <tr><td>Desktop visitors</td><td>A QR code next to the store badges is the usual way across from a computer to a phone</td><td>None</td><td>Yes</td><td>Yes</td><td>No</td></tr>
       <tr><td>Store badges</td><td>Apple: at least 40 px tall. Google: Play badge the same size as other badges or larger</td><td>40 px and about 38 px</td><td>40 px both</td><td>44 px both</td><td>Equal</td></tr>
       <tr><td>Install on phones</td><td>Many app sites keep a sticky install bar; it doubles with Apple's banner on iPhone and some visitors find it pushy</td><td>None</td><td>No</td><td>Yes</td><td>No</td></tr>
-      <tr><td>Hero</td><td>Device-led, centred, the install action above the fold on a phone</td><td>Split layout, device beside the copy</td><td>Kept</td><td>Yes</td><td>Drawn card</td></tr>
-      <tr><td>Screens shown</td><td>Real app screens, readable size</td><td>Real, about 4 px text</td><td>Real crops</td><td>Real, large</td><td>Drawn, real behind a link</td></tr>
+      <tr><td>Hero</td><td>Device-led, centred, the install action above the fold on a phone</td><td>Split layout, device beside the copy</td><td>Kept</td><td>Yes</td><td>Real screen, clipped</td></tr>
+      <tr><td>Screens shown</td><td>Real app screens, readable size</td><td>Real, about 4 px text</td><td>Real crops</td><td>Real, large</td><td>Real, with worked sums</td></tr>
       <tr><td>Content pages</td><td>Search landing pages read like articles and show the product with an install action near the top</td><td>Help-centre shell</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
       <tr><td>Headline type</td><td>Most app sites use a heavy sans</td><td>Literata serif (your 15 November choice)</td><td>Serif kept</td><td>Heavy sans</td><td>Serif kept</td></tr>
     </tbody>

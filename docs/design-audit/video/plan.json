@@ -55,7 +55,7 @@
    "steps": [
     {
      "line": 7,
-     "caption": "The guide becomes an article. The text is larger and darker, and the help sidebar is gone.",
+     "caption": "The guide becomes an article, with larger, darker text. The long help sidebar becomes a short list of the program guides.",
      "url": "/review/redesign-7f3k/a/stronglifts-5x5-tracker/"
     },
     {
@@ -66,7 +66,7 @@
     },
     {
      "line": 9,
-     "caption": "On wide screens, a rail on the right keeps the contents and an install card in view.",
+     "caption": "On wide screens, that list sits on the left. A rail on the right keeps the contents and an install card in view.",
      "sel": "#rules",
      "y": 120
     }
@@ -163,23 +163,17 @@
     },
     {
      "line": 20,
-     "caption": "The hero is a drawn StrongLifts session: squat at 70 kg with its plates, then bench and row, with the real rest bar below."
+     "caption": "The hero is now a real screen of logging a set, clipped to the page, with margin notes."
     },
     {
      "line": 21,
-     "caption": "Every drawn number follows the program's rules, and each drawing has the real screen one tap away.",
+     "caption": "Every screen that looks like the app is a real screenshot. Only worked sums, like the plates on a bar, are drawn.",
      "sel": "#h-bar",
-     "y": 90,
-     "after_dy": 380,
-     "open": {
-      "sel": "details.lb-real",
-      "from": 1,
-      "to": 4
-     }
+     "y": 60
     },
     {
      "line": 22,
-     "caption": "Real screenshots appear as attachments, clipped to the page.",
+     "caption": "Further down, more real screens sit beside the copy.",
      "sel": "#h-after",
      "y": 140
     }

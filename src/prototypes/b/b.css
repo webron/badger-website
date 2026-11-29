@@ -871,9 +871,16 @@
 .pb-crumbs {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 4px 10px;
   font-size: 15px;
   color: var(--text-secondary);
+}
+
+.pb-crumbs li {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
 }
 
 .pb-crumbs li + li::before {

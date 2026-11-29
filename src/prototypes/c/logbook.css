@@ -1735,3 +1735,47 @@
     margin-inline: -13px;
   }
 }
+
+/* ---- Real screens as the figures (2026-11-29) -------------------------------------------- */
+/* Anything that looks like the app is a real screenshot; drawings stay only for worked sums. */
+
+.lb-hero-aside {
+  justify-items: center;
+}
+
+.lb-hero-aside .lb-att {
+  width: min(100%, 380px);
+}
+
+.lb-hero-aside .lb-notes {
+  width: min(100%, 380px);
+  margin-top: 14px;
+}
+
+.lb-fig-real {
+  align-self: stretch;
+  min-width: 0;
+}
+
+.lb-fig-real .lb-scr {
+  width: 100%;
+  box-shadow: 0 16px 28px -22px rgba(20, 16, 8, 0.45);
+}
+
+.lb-sketch {
+  align-self: stretch;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding: 14px 12px;
+  border: 1px dashed var(--outline);
+  border-radius: 12px;
+}
+
+.lb-main .lb-sketch-cap {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
