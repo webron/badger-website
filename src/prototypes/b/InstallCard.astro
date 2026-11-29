@@ -1,0 +1,20 @@
+---
+/** Inline install card for the guide body, after the second H2. */
+import StoreBadges from '../../components/StoreBadges.astro';
+---
+
+<aside class="pb-install" aria-labelledby="inst-h">
+  <div class="pb-install-copy">
+    <h3 id="inst-h">Run StrongLifts 5x5 in Badger</h3>
+    <p>
+      The routine is already in the app under You, Routines, Beginner Programs. Or open
+      <code>stronglifts-5x5.badger</code> on your phone.
+    </p>
+    <StoreBadges lazy />
+    <a class="pb-dl" href="/programs/stronglifts-5x5.badger" download>Download stronglifts-5x5.badger</a>
+  </div>
+  <div class="pb-qr">
+    <img src="/review/redesign-7f3k/b/qr.svg" width="104" height="104" alt="QR code for badger.fit" loading="lazy" />
+    <p>On a computer? Scan to get Badger.</p>
+  </div>
+</aside>

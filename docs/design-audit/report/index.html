@@ -1,0 +1,472 @@
+<title>badger.fit design audit</title>
+<meta name="robots" content="noindex">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,700;1,7..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1EDE3; --surface:#FAF7F0; --sunk:#E8E2D4; --ink:#1C1A16; --body:#3A352C; --muted:#655D4F;
+  --accent:#23677a; --accent-soft:rgba(46,126,144,.12); --line:rgba(28,26,22,.14); --line-strong:rgba(28,26,22,.28);
+  --high:#9b3a26; --high-bg:rgba(155,58,38,.10); --med:#80590c; --med-bg:rgba(160,112,20,.12); --low:#4d5f3d; --low-bg:rgba(77,95,61,.12);
+  --shadow:0 1px 2px rgba(28,26,22,.06),0 6px 20px rgba(28,26,22,.06);
+  --serif:'Literata',Georgia,'Times New Roman',serif; --sans:'Exo 2',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1C1A16; --surface:#25221D; --sunk:#14130F; --ink:#EEE9DD; --body:#D8D1C1; --muted:#A79E8B;
+  --accent:#4FA3B8; --accent-soft:rgba(79,163,184,.14); --line:rgba(238,233,221,.13); --line-strong:rgba(238,233,221,.26);
+  --high:#E28A73; --high-bg:rgba(226,138,115,.13); --med:#D9AE5A; --med-bg:rgba(217,174,90,.13); --low:#A9BE8E; --low-bg:rgba(169,190,142,.13);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#1C1A16; --surface:#25221D; --sunk:#14130F; --ink:#EEE9DD; --body:#D8D1C1; --muted:#A79E8B;
+  --accent:#4FA3B8; --accent-soft:rgba(79,163,184,.14); --line:rgba(238,233,221,.13); --line-strong:rgba(238,233,221,.26);
+  --high:#E28A73; --high-bg:rgba(226,138,115,.13); --med:#D9AE5A; --med-bg:rgba(217,174,90,.13); --low:#A9BE8E; --low-bg:rgba(169,190,142,.13);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark;}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--body);font:400 17px/1.6 var(--sans);margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-right))}
+h1,h2,h3{font-family:var(--serif);color:var(--ink);font-weight:700;line-height:1.15;margin:0}
+h1{font-size:clamp(34px,5vw,52px);letter-spacing:-.01em}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--accent)}
+h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:8px}
+h3{font-size:21px}
+p{margin:0 0 12px}
+a{color:var(--accent);text-underline-offset:3px}
+code{font:500 .86em/1.4 ui-monospace,'SF Mono',Menlo,monospace;background:var(--sunk);padding:1px 5px;border-radius:4px;color:var(--ink);overflow-wrap:anywhere}
+.kicker{font:700 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.stripe{width:96px;height:7px;border-top:3px solid var(--ink);border-bottom:1.5px solid var(--ink);margin:18px 0 22px}
+header.top{padding-block:56px 32px;border-bottom:1px solid var(--line)}
+header.top .lede{font-size:19px;max-width:44em;color:var(--body)}
+.meta{color:var(--muted);font-size:15px;margin-top:6px}
+section{padding-block:48px;border-bottom:1px solid var(--line)}
+.sec-lede{max-width:46em;color:var(--body);margin-bottom:28px}
+
+/* decision box */
+.asks{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:28px}
+.ask{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow)}
+.ask .n{font:800 13px/1 var(--sans);letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.ask h3{margin:8px 0 8px;font-size:20px}
+.ask p{margin:0;font-size:16px}
+
+/* scores */
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:8px}
+.score{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.score b{display:block;font:800 30px/1.1 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+.score span{font-size:14px;color:var(--muted);line-height:1.35;display:block;margin-top:4px}
+.good{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 28px;margin:24px 0 0;padding:0;list-style:none}
+.good li{padding-left:22px;position:relative;font-size:16px}
+.good li::before{content:"";position:absolute;left:0;top:.62em;width:12px;height:2px;background:var(--accent)}
+
+/* findings */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.filters button{font:600 15px/1 var(--sans);padding:10px 16px;min-height:40px;border-radius:999px;border:1px solid var(--line-strong);background:transparent;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible,.shot:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start;padding:26px 0;border-top:1px solid var(--line)}
+.f.noimg{grid-template-columns:minmax(0,1fr)}
+.f .txt{order:2}
+.f.noimg .txt{max-width:46em}
+.f .rank{font:800 15px/1 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums;margin-right:8px}
+.f h3{display:inline;font-size:20px}
+.sev{display:inline-block;font:700 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:6px;margin:10px 0 10px}
+.sev.High{color:var(--high);background:var(--high-bg)} .sev.Medium{color:var(--med);background:var(--med-bg)} .sev.Low{color:var(--low);background:var(--low-bg)}
+.f p{font-size:16px;margin-bottom:8px}
+.f .where{font-size:15px;color:var(--muted)}
+.shot{display:block;padding:0;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;background:var(--sunk);cursor:zoom-in;width:100%}
+.shot img{display:block;width:100%;height:auto}
+.shot.tall{max-width:300px}
+.pair{display:grid;grid-template-columns:1fr;gap:8px}
+@media (max-width:760px){.f{grid-template-columns:minmax(0,1fr)}.f .txt{order:0}.shot.tall{max-width:260px}}
+
+/* quick wins table */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:15.5px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 13px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td.e{font:800 15px/1.4 var(--sans);color:var(--ink);white-space:nowrap}
+.tag{display:inline-block;font:600 13px/1.2 var(--sans);padding:3px 7px;border-radius:5px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.wait{background:var(--med-bg);color:var(--med)}
+
+/* directions */
+.dirs{display:grid;gap:36px}
+.dir{background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;padding:26px;box-shadow:var(--shadow)}
+.dir .head{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-bottom:6px}
+.dir .letter{font:800 15px/1 var(--sans);letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.dir h3{font-size:28px}
+.dir .idea{font-size:17px;max-width:46em}
+.gallery{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1.6fr) minmax(0,.62fr) minmax(0,.62fr);gap:12px;margin:18px 0 20px;align-items:start}
+.gallery figure{margin:0}
+.gallery figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+@media (max-width:900px){.gallery{grid-template-columns:1fr 1fr}}
+.facts3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px 28px}
+.facts3 h4{font:700 13px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.facts3 ul{margin:0;padding-left:18px;font-size:16px}
+.facts3 li{margin-bottom:5px}
+.facts3 p{font-size:16px}
+.cmp{margin-top:8px}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1400px);max-height:94vh}
+dialog::backdrop{background:rgba(10,9,7,.82)}
+dialog img{display:block;max-width:min(96vw,1400px);max-height:90vh;height:auto;width:auto;border-radius:8px}
+dialog button{position:fixed;top:max(12px,env(safe-area-inset-top));right:16px;font:700 15px/1 var(--sans);padding:12px 16px;border-radius:999px;border:0;background:#F1EDE3;color:#1C1A16;cursor:pointer}
+footer.end{padding-block:36px 56px;color:var(--muted);font-size:15px}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="kicker">badger.fit &middot; design audit &middot; 29 November 2026</div>
+  <h1 style="margin-top:14px">The site is fast and careful. <em>Its reading pages are not selling.</em></h1>
+  <div class="stripe"></div>
+  <p class="lede">I audited the live site at desktop (1280 px) and phone (390 px) width, in light and dark, on home, promise, about, programs, the 5/3/1 calculator, three guides, the logging help page and the changelog, with Lighthouse, axe and a design critic. Performance and accessibility are close to perfect. The problems are about what a visitor sees: the guides, where most search visitors land, never show the app or a way to install it, and their text is small and grey.</p>
+  <p class="meta">Everything below is a proposal. No live page changed and nothing is merged. The prototypes are on branch <code>claude/design-audit-e8dad6</code>.</p>
+  <div class="asks">
+    <div class="ask"><div class="n">Decision 1</div><h3>Which quick wins to apply now</h3><p>Seventeen fixes that need no direction decision, from one line to half a day each. My pick is in the table.</p></div>
+    <div class="ask"><div class="n">Decision 2</div><h3>Revamp or not, and which way</h3><p>Three directions, built as real pages: A evolves what exists, B follows app-site convention, C makes the page a logbook. My pick is A with two borrowings.</p></div>
+  </div>
+</div></header>
+
+<main>
+<section><div class="wrap">
+  <div class="kicker">Where it stands</div>
+  <h2>Scores</h2>
+  <p class="sec-lede">Lighthouse mobile run, nine pages. One page and one link pull the numbers down.</p>
+  <div class="scores">
+    <div class="score"><b>98-100</b><span>Performance on 8 of 9 pages</span></div>
+    <div class="score"><b>84</b><span>5/3/1 calculator: layout shift 0.327</span></div>
+    <div class="score"><b>100</b><span>Accessibility on 8 of 9 pages (home 96)</span></div>
+    <div class="score"><b>1</b><span>axe violation site-wide: the home promise link</span></div>
+    <div class="score"><b>1.7-2.4 s</b><span>Largest paint, mobile, throttled</span></div>
+    <div class="score"><b>170-450 KB</b><span>Page weight</span></div>
+  </div>
+  <ul class="good">
+    <li>The home hero is distinctive: Literata headline, the stripe rule, the live rest bar.</li>
+    <li>Dark mode is designed, not inverted. Phone screens take the opposite theme on purpose.</li>
+    <li>The promise page ledger is the best-looking page on the site.</li>
+    <li>Fonts are self-hosted, no third-party requests, no layout shift outside the calculator.</li>
+  </ul>
+</div></section>
+
+<section id="findings"><div class="wrap">
+  <div class="kicker">Findings</div>
+  <h2>Ranked by how much a visitor would notice</h2>
+  <p class="sec-lede">Each one names the element and where it lives. Click a screenshot to enlarge it.</p>
+  <div class="filters" role="group" aria-label="Filter findings by severity">
+    <button type="button" aria-pressed="true" data-f="all">All 25</button>
+    <button type="button" aria-pressed="false" data-f="High">High</button>
+    <button type="button" aria-pressed="false" data-f="Medium">Medium</button>
+    <button type="button" aria-pressed="false" data-f="Low">Low</button>
+  </div>
+
+  <article class="f" data-sev="High">
+    <div class="txt"><span class="rank">01</span><h3>Guides never show the app or a way to install it</h3><br><span class="sev High">High</span>
+    <p>Guides are the pages people find from search ("StrongLifts 5x5 app", "Strong alternative"). They wear the help-centre shell: a 40-link sidebar, then text. There is no screenshot of the app and no store badge until a "Next steps" list at the very bottom.</p>
+    <p class="where"><code>HelpLayout.astro</code> around line 303 (<code>.next-steps</code>), shared by every guide.</p></div>
+    <button class="shot" type="button"><img src="img/f1-guide-fold.jpg" width="1100" height="688" alt="StrongLifts guide at 1280 px: sidebar, small text, no app picture above the fold" loading="lazy"></button>
+  </article>
+
+  <article class="f" data-sev="High">
+    <div class="txt"><span class="rank">02</span><h3>Reading text is small and grey</h3><br><span class="sev High">High</span>
+    <p>Guide, help, glossary and calculator body text is 14.5 px in the secondary colour <code>rgb(90,83,68)</code>, with 95 to 115 characters per line at 1280 px. Common guidance is 16 px or more and 60 to 75 characters. H1 on these pages is 30 px, smaller than on promise or about (38 px).</p>
+    <p class="where"><code>src/styles/global.css:551</code> (<code>.prose p</code>), max width 720 px in <code>HelpLayout.astro</code>.</p></div>
+    <button class="shot" type="button"><img src="img/f2-small-text.jpg" width="1000" height="380" alt="Close crop of guide body text at 14.5 px in grey-brown" loading="lazy"></button>
+  </article>
+
+  <article class="f" data-sev="High">
+    <div class="txt"><span class="rank">03</span><h3>On a phone, three controls come before the page title</h3><br><span class="sev High">High</span>
+    <p>Search, "Browse" and "On this page" stack above the H1 and take about 190 px of the first screen. A visitor from search sees navigation before the answer they came for.</p>
+    <p class="where"><code>HelpLayout.astro</code> (mobile sidebar and contents accordions).</p></div>
+    <button class="shot tall" type="button"><img src="img/f3-mobile-stack.jpg" width="420" height="909" alt="Guide at 390 px: search box, Browse and On this page above the title" loading="lazy"></button>
+  </article>
+
+  <article class="f" data-sev="High">
+    <div class="txt"><span class="rank">04</span><h3>A desktop visitor cannot get the app onto their phone</h3><br><span class="sev High">High</span>
+    <p>On a computer, the store badges open web store pages. There is no QR code to scan, and iPhone visitors get no Smart App Banner, which is Apple's own documented way to offer an app from a website: one meta tag, <code>&lt;meta name="apple-itunes-app" content="app-id=6782743069"&gt;</code>.</p>
+    <p class="where"><code>BaseLayout.astro</code> head; home hero next to <code>StoreBadges</code>.</p></div>
+  </article>
+
+  <article class="f" data-sev="High">
+    <div class="txt"><span class="rank">05</span><h3>The logging help page is a wall</h3><br><span class="sev High">High</span>
+    <p>19,768 px tall at 1280 and 30,221 px on a phone. H3 is 17 px against 14.5 px text, so sections barely separate. The changelog has the same length problem (20,117 px).</p>
+    <p class="where"><code>src/pages/help/logging.astro</code>; H3 size in <code>global.css:429</code>.</p></div>
+    <button class="shot" type="button"><img src="img/f6-help-wall.jpg" width="1100" height="1031" alt="Logging help page zoomed out: long uniform text" loading="lazy"></button>
+  </article>
+
+  <article class="f" data-sev="High">
+    <div class="txt"><span class="rank">06</span><h3>Programs page: an intro wall, and Download is not a button</h3><br><span class="sev High">High</span>
+    <p>The visitor reads several paragraphs before the first program. Each program's download is a plain text link, and four "More" links say nothing about where they go (this is the only SEO deduction on the site, 92).</p>
+    <p class="where"><code>src/pages/programs.astro:260</code> and <code>:273</code>.</p></div>
+    <button class="shot" type="button"><img src="img/f5-programs.jpg" width="1100" height="688" alt="Programs page at 1280 px: long intro, text-link downloads" loading="lazy"></button>
+  </article>
+
+  <article class="f" data-sev="Medium">
+    <div class="txt"><span class="rank">07</span><h3>Home feature phones are too small to read</h3><br><span class="sev Medium">Medium</span>
+    <p>The three "Between sets" phones are drawn about 276 px wide, so the app text inside is about 4 px. The callout chips sit on top of screen titles.</p>
+    <p class="where"><code>src/styles/home.css:297</code>, <code>:305</code>, <code>:320</code>.</p></div>
+    <button class="shot" type="button"><img src="img/f4-home-phones.jpg" width="1100" height="773" alt="Between sets section: three small phones with chips over them" loading="lazy"></button>
+  </article>
+
+  <article class="f" data-sev="Medium">
+    <div class="txt"><span class="rank">08</span><h3>Home desktop has large empty areas</h3><br><span class="sev Medium">Medium</span>
+    <p>"After the workout" and "When a lift stalls" are two half-empty splits: a lone phone and a short paragraph each. The page is 4,492 px for six ideas.</p>
+    <p class="where"><code>src/pages/index.astro:188-240</code>.</p></div>
+    <button class="shot tall" type="button"><img src="img/f10-home-gaps.jpg" width="700" height="902" alt="The two split sections with large blank areas" loading="lazy"></button>
+  </article>
+
+  <article class="f" data-sev="Medium">
+    <div class="txt"><span class="rank">09</span><h3>The content edge jumps from page to page</h3><br><span class="sev Medium">Medium</span>
+    <p>Text starts at x = 284 on promise, about and programs, 294 on guides and help, 382 on the guides index and glossary. Single-column pages leave half the screen empty at 1280 px. There are two grids where there should be one.</p>
+    <p class="where"><code>HelpLayout.astro:169</code> and <code>:276</code>, page wrappers.</p></div>
+    <div class="pair">
+      <button class="shot" type="button"><img src="img/f7a-promise.jpg" width="1100" height="430" alt="Promise page, text starts at 284" loading="lazy"></button>
+      <button class="shot" type="button"><img src="img/f7b-guides.jpg" width="1100" height="430" alt="Guides index, text starts at 382" loading="lazy"></button>
+      <button class="shot" type="button"><img src="img/f7c-guide.jpg" width="1100" height="430" alt="A guide, text starts at 294" loading="lazy"></button>
+    </div>
+  </article>
+
+  <article class="f" data-sev="Medium">
+    <div class="txt"><span class="rank">10</span><h3>Callouts use a one-sided accent border</h3><br><span class="sev Medium">Medium</span>
+    <p>A 3 px coloured left border is the most common look of generated pages and reads as template. A full hairline border on a tinted surface fits the rest of the site. The last list inside also leaves extra space at the bottom.</p>
+    <p class="where"><code>global.css:659</code> and <code>:695</code>.</p></div>
+    <button class="shot" type="button"><img src="img/f11-callout.jpg" width="1100" height="688" alt="Callout with a thick left border" loading="lazy"></button>
+  </article>
+
+  <article class="f noimg" data-sev="Medium">
+    <div class="txt"><span class="rank">11</span><h3>Twenty to forty labels per page are under 12 px</h3><br><span class="sev Medium">Medium</span>
+    <p>Eyebrows are 11 px, callout labels 10 px, footer and sidebar group labels 10 to 11 px. They are readable on a desktop and hard on a phone in a gym.</p>
+    <p class="where"><code>.kicker</code> <code>global.css:350</code>; <code>.callout .caps</code>; <code>Footer.astro:110</code>, <code>:154</code>, <code>:162</code>; <code>HelpSidebar.astro:411</code>, <code>:565</code>.</p></div>
+  </article>
+
+  <article class="f" data-sev="Medium">
+    <div class="txt"><span class="rank">12</span><h3>The two store badges are different heights</h3><br><span class="sev Medium">Medium</span>
+    <p>The App Store badge is 40 px. The Google Play image has padding built in, so it shows at about 38 px. Google's badge rules ask for it to be the same size as other badges or larger.</p>
+    <p class="where"><code>src/components/StoreBadges.astro</code>.</p></div>
+    <button class="shot" type="button"><img src="img/f8-hero.jpg" width="1100" height="688" alt="Home hero with the two badges and the hero phone" loading="lazy"></button>
+  </article>
+
+  <article class="f noimg" data-sev="Medium">
+    <div class="txt"><span class="rank">13</span><h3>The hero phone shows an empty set</h3><br><span class="sev Medium">Medium</span>
+    <p>The training screen in the hero has weight 0 and reps 0 in its input boxes (same screenshot as above). The rest bar covers the logged sets that would show progress. A screen with last session's numbers filled in would say more.</p>
+    <p class="where"><code>public/assets/screenshots/home/training-*.webp</code>.</p></div>
+  </article>
+
+  <article class="f" data-sev="Medium">
+    <div class="txt"><span class="rank">14</span><h3>The phone eyebrow leaves "iOS" alone on a line</h3><br><span class="sev Medium">Medium</span>
+    <p>At 390 px the hero eyebrow breaks before its last word. <code>text-wrap: balance</code> fixes it.</p>
+    <p class="where"><code>index.astro:95</code>.</p></div>
+    <button class="shot tall" type="button"><img src="img/f13-eyebrow.jpg" width="420" height="646" alt="Phone hero with IOS on a line of its own" loading="lazy"></button>
+  </article>
+
+  <article class="f" data-sev="Medium">
+    <div class="txt"><span class="rank">15</span><h3>The footer's loudest things are not ours</h3><br><span class="sev Medium">Medium</span>
+    <p>The full-colour Instagram icon and the white AppTierList pill are the brightest elements on an earth-toned page. The column labels do not line up.</p>
+    <p class="where"><code>src/components/Footer.astro</code>.</p></div>
+    <button class="shot" type="button"><img src="img/f14-footer.jpg" width="1100" height="533" alt="Footer with gradient Instagram icon and white pill" loading="lazy"></button>
+  </article>
+
+  <article class="f" data-sev="Medium">
+    <div class="txt"><span class="rank">16</span><h3>Guides index: the link is far from the title</h3><br><span class="sev Medium">Medium</span>
+    <p>Each card's only link is a "Read this guide" line at the bottom; the title itself is not clickable.</p>
+    <p class="where"><code>src/pages/guides/index.astro:168</code>.</p></div>
+    <button class="shot" type="button"><img src="img/f16-guides-index.jpg" width="1100" height="688" alt="Guides index cards" loading="lazy"></button>
+  </article>
+
+  <article class="f" data-sev="Medium">
+    <div class="txt"><span class="rank">17</span><h3>5/3/1 calculator: controls first, and the page jumps</h3><br><span class="sev Medium">Medium</span>
+    <p>On a phone the dropdowns come before any explanation, and a list below shifts as the page settles (layout shift 0.327, performance 84).</p>
+    <p class="where"><code>src/pages/tools/531-calculator.astro</code>, the <code>ul</code> inside <code>article.prose</code>.</p></div>
+    <button class="shot tall" type="button"><img src="img/f15-calc.jpg" width="420" height="909" alt="Calculator on a phone, dropdowns at the top" loading="lazy"></button>
+  </article>
+
+  <article class="f" data-sev="Low">
+    <div class="txt"><span class="rank">18</span><h3>Changelog: every release fully open</h3><br><span class="sev Low">Low</span>
+    <p>20,117 px at 1280. Older releases could fold into <code>&lt;details&gt;</code>.</p>
+    <p class="where"><code>src/pages/changelog.astro</code>.</p></div>
+    <button class="shot" type="button"><img src="img/f17-changelog.jpg" width="1100" height="688" alt="Changelog page" loading="lazy"></button>
+  </article>
+
+  <article class="f noimg" data-sev="Low">
+    <div class="txt"><span class="rank">19</span><h3>The home promise link is told apart by colour only</h3><br><span class="sev Low">Low</span>
+    <p>It is the site's only accessibility failure (contrast 1.19:1 against the sentence around it). An underline fixes it.</p>
+    <p class="where"><code>index.astro:261</code>.</p></div>
+  </article>
+
+  <article class="f noimg" data-sev="Low">
+    <div class="txt"><span class="rank">20</span><h3>Programs "uses" lists have no bullets</h3><br><span class="sev Low">Low</span>
+    <p class="where"><code>programs.astro</code>, <code>ul.uses</code>.</p></div>
+  </article>
+  <article class="f noimg" data-sev="Low">
+    <div class="txt"><span class="rank">21</span><h3>Inner pages have no pictures</h3><br><span class="sev Low">Low</span>
+    <p>About, programs and the guides are text only. One real screenshot each would show what the page is about.</p></div>
+  </article>
+  <article class="f noimg" data-sev="Low">
+    <div class="txt"><span class="rank">22</span><h3>The help sidebar shows the whole tree</h3><br><span class="sev Low">Low</span>
+    <p>About 40 links open at once on every help and guide page.</p>
+    <p class="where"><code>src/components/HelpSidebar.astro</code>.</p></div>
+  </article>
+  <article class="f noimg" data-sev="Low">
+    <div class="txt"><span class="rank">23</span><h3>The active nav item changes weight, so the nav shifts</h3><br><span class="sev Low">Low</span>
+    <p class="where"><code>Header.astro:199</code>, <code>:210</code>.</p></div>
+  </article>
+  <article class="f noimg" data-sev="Low">
+    <div class="txt"><span class="rank">24</span><h3>"Between sets" is three equal columns</h3><br><span class="sev Low">Low</span>
+    <p>Three ideas at the same weight; none leads. Directions A and C both change this.</p></div>
+  </article>
+  <article class="f" data-sev="Low">
+    <div class="txt"><span class="rank">25</span><h3>In dark mode the light phone screens glare</h3><br><span class="sev Low">Low</span>
+    <p>The critic flagged it. It follows your 15 November decision (phone screens take the opposite theme), so I do not recommend changing it; noted for completeness.</p></div>
+    <button class="shot" type="button"><img src="img/f20-dark-hero.jpg" width="1100" height="688" alt="Dark home hero with a light phone screen" loading="lazy"></button>
+  </article>
+</div></section>
+
+<section id="quick"><div class="wrap">
+  <div class="kicker">Decision 1</div>
+  <h2>Quick wins</h2>
+  <p class="sec-lede">None of these depends on a direction; every direction keeps them. Effort: XS is under an hour, S is a few hours, M is about a day. Three touch files that the guides and tools sessions are editing now, so they wait for those to merge.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Fix</th><th>Finding</th><th>Effort</th><th>Touches</th><th>When</th></tr></thead>
+    <tbody>
+      <tr><td>Smart App Banner meta tag for iPhone visitors</td><td>04</td><td class="e">XS</td><td><code>BaseLayout.astro</code></td><td><span class="tag">Now</span></td></tr>
+      <tr><td>Underline the promise link</td><td>19</td><td class="e">XS</td><td><code>home.css</code></td><td><span class="tag">Now</span></td></tr>
+      <tr><td>Callouts: full hairline border, tinted surface, no trailing gap</td><td>10</td><td class="e">XS</td><td><code>global.css</code></td><td><span class="tag">Now</span></td></tr>
+      <tr><td>Balanced eyebrow wrap on phones</td><td>14</td><td class="e">XS</td><td><code>home.css</code></td><td><span class="tag">Now</span></td></tr>
+      <tr><td>Same visible height for both store badges</td><td>12</td><td class="e">XS</td><td><code>StoreBadges.astro</code></td><td><span class="tag">Now</span></td></tr>
+      <tr><td>Monochrome Instagram glyph, quieter AppTierList pill</td><td>15</td><td class="e">XS</td><td><code>Footer.astro</code></td><td><span class="tag">Now</span></td></tr>
+      <tr><td>Nav: no weight change on the active item</td><td>23</td><td class="e">XS</td><td><code>Header.astro</code></td><td><span class="tag">Now</span></td></tr>
+      <tr><td>QR code next to the badges on desktop (encodes badger.fit)</td><td>04</td><td class="e">S</td><td><code>index.astro</code>, <code>home.css</code></td><td><span class="tag">Now</span></td></tr>
+      <tr><td>12 px floor for labels and eyebrows</td><td>11</td><td class="e">S</td><td><code>global.css</code>, <code>Footer</code>, <code>HelpSidebar</code></td><td><span class="tag">Now</span></td></tr>
+      <tr><td>Programs: bullets, descriptive "More" links, Download as a button</td><td>06, 20</td><td class="e">S</td><td><code>programs.astro</code></td><td><span class="tag">Now</span></td></tr>
+      <tr><td>Fold older changelog releases</td><td>18</td><td class="e">S</td><td><code>changelog.astro</code></td><td><span class="tag">Now</span></td></tr>
+      <tr><td>Reading text 17 px in the body ink colour, H1 and H3 larger</td><td>02, 05</td><td class="e">S</td><td><code>global.css</code> (<code>.prose</code>)</td><td><span class="tag wait">After guides merge</span></td></tr>
+      <tr><td>Guides index: the title is the link</td><td>16</td><td class="e">S</td><td><code>guides/index.astro</code></td><td><span class="tag wait">After guides merge</span></td></tr>
+      <tr><td>Calculator: fix the layout shift, explain before the controls</td><td>17</td><td class="e">S</td><td><code>tools/531-calculator.astro</code></td><td><span class="tag wait">After tools merge</span></td></tr>
+      <tr><td>One page grid: same left edge and widths everywhere</td><td>09</td><td class="e">S-M</td><td><code>HelpLayout</code>, page wrappers</td><td><span class="tag">Now</span></td></tr>
+      <tr><td>Phones: one "Browse" control, title first</td><td>03</td><td class="e">M</td><td><code>HelpLayout.astro</code></td><td><span class="tag">Now</span></td></tr>
+      <tr><td>Install card in every guide (screenshot, badges, QR on desktop)</td><td>01</td><td class="e">M</td><td><code>HelpLayout.astro</code></td><td><span class="tag wait">After guides merge</span></td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:16px;font-size:16px">My pick: all seventeen. The first eleven take about two days together. If a revamp is coming, the last two are part of it and can wait for it; the rest are worth doing either way.</p>
+</div></section>
+
+<section id="directions"><div class="wrap">
+  <div class="kicker">Decision 2</div>
+  <h2>Three directions for a revamp</h2>
+  <p class="sec-lede">Each direction is built as two real pages, the home page and the StrongLifts 5x5 guide, using only real app screenshots and the site's own fonts and colours. They live on the branch under an unlisted, noindex path. The video walks through all three.</p>
+  <div class="dirs">
+    <article class="dir" id="dir-a">
+      <div class="head"><span class="letter">Direction A</span><h3>Sharper paper</h3></div>
+      <p class="idea">Keep the look you approved on 15 November (paper and slate, Literata headlines with the teal italic line, the stripe rule, opposite-theme screens, the rest bar) and fix the system underneath it. A visitor should feel "same site, more confident".</p>
+      <div class="gallery">
+        <figure><button class="shot" type="button"><img src="img/a-home-d.jpg" width="1100" height="688" alt="Direction A home at 1280 px, light" loading="lazy"></button><figcaption>Home, desktop</figcaption></figure>
+        <figure><button class="shot" type="button"><img src="img/a-guide-d.jpg" width="1100" height="688" alt="Direction A guide at 1280 px, light" loading="lazy"></button><figcaption>Guide, desktop</figcaption></figure>
+        <figure><button class="shot" type="button"><img src="img/a-home-m.jpg" width="390" height="844" alt="Direction A home on a phone" loading="lazy"></button><figcaption>Home, phone</figcaption></figure>
+        <figure><button class="shot" type="button"><img src="img/a-guide-m.jpg" width="390" height="844" alt="Direction A guide on a phone, dark" loading="lazy"></button><figcaption>Guide, phone, dark</figcaption></figure>
+      </div>
+      <div class="facts3">
+        <div><h4>What it fixes</h4><ul>
+          <li>Guides: a "Run it in Badger" card with a real screen, badges and the .badger download under the answer, again near the end, and a sticky rail with contents and a QR code on wide screens (01, 04).</li>
+          <li>Reading: 17 px in body ink, about 66 characters a line, larger H1 and H2 (02, 05).</li>
+          <li>Phones: the title comes first; contents fold under the glance box (03).</li>
+          <li>Home: six large crops of real screens, app text about 10 to 12 px; no chip covers a screen; the two splits become one band; page 28% shorter, about 3,200 px (07, 08, 24).</li>
+          <li>One centred grid, full-border callouts, 12 px floor, equal badges, quiet footer (09 to 12, 15).</li>
+        </ul></div>
+        <div><h4>Fit with the app's look</h4><p>Closest of the three. Same fonts, colours, stripe rule and rest bar; the app's screens are shown larger, not restyled.</p>
+          <h4 style="margin-top:16px">Not fixed</h4><p>The hero still shows weight 0. The crops come from the 580 px home screenshots and look a little soft on retina; sharp ones need a fresh capture from the app.</p></div>
+        <div><h4>Rollout cost</h4><p>About 3 days. Changes <code>index.astro</code>, <code>home.css</code>, and <code>HelpLayout.astro</code> (or a new guide layout that all guides switch to), plus a half-day capture of sharper screens. Guides inherit the layout; each gets its own run-card screenshot over time.</p></div>
+      </div>
+    </article>
+
+    <article class="dir" id="dir-b">
+      <div class="head"><span class="letter">Direction B</span><h3>Store-standard</h3></div>
+      <p class="idea">Do what app sites commonly do, even where it is less distinctive: product first, a centred hero with one big device, the install action always one tap away. Dark page by default, light when the visitor's phone asks for light.</p>
+      <div class="gallery">
+        <figure><button class="shot" type="button"><img src="img/b-home-d.jpg" width="1100" height="688" alt="Direction B home at 1280 px, dark" loading="lazy"></button><figcaption>Home, desktop, dark</figcaption></figure>
+        <figure><button class="shot" type="button"><img src="img/b-guide-d.jpg" width="1100" height="688" alt="Direction B guide at 1280 px, dark" loading="lazy"></button><figcaption>Guide, desktop, dark</figcaption></figure>
+        <figure><button class="shot" type="button"><img src="img/b-home-m.jpg" width="390" height="844" alt="Direction B home on a phone" loading="lazy"></button><figcaption>Home, phone</figcaption></figure>
+        <figure><button class="shot" type="button"><img src="img/b-guide-m.jpg" width="390" height="844" alt="Direction B guide on a phone" loading="lazy"></button><figcaption>Guide, phone</figcaption></figure>
+      </div>
+      <div class="facts3">
+        <div><h4>What it fixes</h4><ul>
+          <li>Guides: a hero band with the answer, badges and a real StrongLifts screen, an install card with QR after the second section, a closing call to action (01, 04).</li>
+          <li>Install: QR on desktop, Apple's Smart App Banner, badges at 44 px, and on phones a sticky bar that shows the store for the visitor's phone after the hero (04, 12).</li>
+          <li>Home: devices at 360 px wide so the app is readable; "Works with your program" chips that link to six guides; switching cards; a short FAQ (07, 24).</li>
+          <li>Reading 17 to 18 px, title first on phones, one grid, quiet footer (02, 03, 09, 15).</li>
+        </ul></div>
+        <div><h4>Fit with the app's look</h4><p>Furthest from the 15 November look. Headlines move from Literata to heavy Exo 2, the stripe rule goes, and the header and footer are new. Brand colours, real screens and the rest bar stay. It reads like a well-made app site, less like Badger in particular.</p>
+          <h4 style="margin-top:16px">Not fixed</h4><p>Length: the home page is 7,027 px, longer than today. Hero still shows weight 0. Closing the install bar is not remembered between pages.</p></div>
+        <div><h4>Rollout cost</h4><p>Highest, about 5 days. New <code>Header.astro</code> and <code>Footer.astro</code> (every page changes), home rebuilt, a new guide layout, badge sizing in <code>StoreBadges.astro</code>, and a change to the 15 November headline decision in <code>badger-fit/docs/marketing/decisions.md</code>.</p></div>
+      </div>
+    </article>
+    <article class="dir" id="dir-c">
+      <div class="head"><span class="letter">Direction C</span><h3>Logbook</h3></div>
+      <p class="idea">App sites show gym photos and phones. Badger's product is the numbers on the bar, so the page itself becomes a lifter's logbook: ruled paper, a margin rule, numbered entries, tabular numbers, plate colours and margin notes in Literata italic. Real screens appear as attachments clipped to the page.</p>
+      <div class="gallery">
+        <figure><button class="shot" type="button"><img src="img/c-home-d.jpg" width="1100" height="688" alt="Direction C home at 1280 px, light, with the drawn Workout A session card" loading="lazy"></button><figcaption>Home, desktop</figcaption></figure>
+        <figure><button class="shot" type="button"><img src="img/c-guide-d.jpg" width="1100" height="688" alt="Direction C guide at 1280 px, opening with a two-week program sheet" loading="lazy"></button><figcaption>Guide, desktop</figcaption></figure>
+        <figure><button class="shot" type="button"><img src="img/c-home-m.jpg" width="390" height="844" alt="Direction C home on a phone, dark" loading="lazy"></button><figcaption>Home, phone, dark</figcaption></figure>
+        <figure><button class="shot" type="button"><img src="img/c-guide-m.jpg" width="390" height="844" alt="Direction C guide on a phone" loading="lazy"></button><figcaption>Guide, phone</figcaption></figure>
+      </div>
+      <div class="facts3">
+        <div><h4>What it fixes</h4><ul>
+          <li>Home: the hero is a drawn StrongLifts Workout A (squat 70 kg with its plates, bench 50, row 50) with the real rest bar, so the product is readable at full size (07, 13).</li>
+          <li>"Between sets" becomes three drawn entries: plates for 102.5 kg, the 0:47 timer, 5/3/1 week 3 at a 100 kg training max (75, 85, 95). Each has the real screenshot behind an "In the app" link (07, 24).</li>
+          <li>Guide: opens with the first two weeks as a program sheet, then the answer; 18 px body ink; a ticket-style install card with badges and the .badger download (01, 02).</li>
+          <li>Home about 3,800 px; full-border boxes; equal badges; quiet footer (08, 10, 12, 15).</li>
+        </ul></div>
+        <div><h4>Fit with the app's look</h4><p>Keeps the fonts, colours, stripe and rest bar, and adds a new motif. The numbered margin echoes the promise page's "No 1". The most distinctive of the three, and the only one a visitor would remember.</p>
+          <h4 style="margin-top:16px">Not fixed</h4><p>No QR code or Smart App Banner. Drawn UI is not a screenshot: every number must follow the program rules, and the drawings must be updated when the app's look changes. The real screenshots show pounds while the drawings use kg.</p></div>
+        <div><h4>Rollout cost</h4><p>About 5 days, plus ongoing care. New components (session card, plate row, program sheet, attachment, ticket), <code>index.astro</code> and <code>home.css</code> rebuilt, a guide layout, and a program sheet per program guide, each checked against its rules. Every app redesign means redrawing.</p></div>
+      </div>
+    </article>
+    <article class="dir" id="rec" style="background:var(--accent-soft);border-color:var(--accent)">
+      <div class="head"><span class="letter">My recommendation</span><h3>A, with two borrowings</h3></div>
+      <p class="idea">Build A: it fixes the most findings at the lowest cost and keeps the look you chose two weeks ago. Take B's "Works with your program" chips (six links from home into the guides) and C's two-week program sheet at the top of each program guide, the one drawn element that is easy to keep true. About 4 days, guides included. Pick C instead if you want the site to be remembered more than you want it to be cheap to keep; I would not pick B, because it gives up the identity for conventions A already has.</p>
+    </article>
+
+  </div>
+</div></section>
+
+<section id="convention"><div class="wrap">
+  <div class="kicker">Practice versus taste</div>
+  <h2>Where common practice differs from what we have</h2>
+  <p class="sec-lede">You asked for official or common practice over our own taste. These are the places they disagree, and what each direction does.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Topic</th><th>Common or official practice</th><th>badger.fit today</th><th>A</th><th>B</th><th>C</th></tr></thead>
+    <tbody>
+      <tr><td>Offer the app on iPhone</td><td>Apple documents the Smart App Banner: one meta tag, shown by Safari</td><td>None</td><td>Quick win</td><td>Yes</td><td>Quick win</td></tr>
+      <tr><td>Desktop visitors</td><td>A QR code next to the store badges is the usual way across from a computer to a phone</td><td>None</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+      <tr><td>Store badges</td><td>Apple: at least 40 px tall. Google: Play badge the same size as other badges or larger</td><td>40 px and about 38 px</td><td>40 px both</td><td>44 px both</td><td>Equal</td></tr>
+      <tr><td>Install on phones</td><td>Many app sites keep a sticky install bar; it doubles with Apple's banner on iPhone and some visitors find it pushy</td><td>None</td><td>No</td><td>Yes</td><td>No</td></tr>
+      <tr><td>Hero</td><td>Device-led, centred, the install action above the fold on a phone</td><td>Split layout, device beside the copy</td><td>Kept</td><td>Yes</td><td>Drawn card</td></tr>
+      <tr><td>Screens shown</td><td>Real app screens, readable size</td><td>Real, about 4 px text</td><td>Real crops</td><td>Real, large</td><td>Drawn, real behind a link</td></tr>
+      <tr><td>Content pages</td><td>Search landing pages read like articles and show the product with an install action near the top</td><td>Help-centre shell</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Headline type</td><td>Most app sites use a heavy sans</td><td>Literata serif (your 15 November choice)</td><td>Serif kept</td><td>Heavy sans</td><td>Serif kept</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:16px;font-size:16px">Practice and our taste only really disagree on headline type and on the sticky install bar. Everything else in the "practice" column can be added to any direction.</p>
+
+</div></section>
+</main>
+
+<footer class="end"><div class="wrap">
+  Method: Lighthouse 12 (mobile), axe-core (WCAG 2.2 AA), measured type, colour, width and target sizes on 12 pages, 96 screenshots, one design critic and one independent check of every claim. Full data and screenshots on the branch in <code>docs/design-audit/</code>.
+</div></footer>
+
+<dialog id="lb" aria-label="Enlarged screenshot"><button type="button" autofocus>Close</button><img alt=""></dialog>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), li=lb.querySelector('img');
+  document.querySelectorAll('.shot').forEach(function(b){
+    b.addEventListener('click',function(){var i=b.querySelector('img');li.src=i.currentSrc||i.src;li.alt=i.alt;
+      if(lb.showModal){lb.showModal();}});
+  });
+  lb.addEventListener('click',function(){lb.close();});
+  var btns=document.querySelectorAll('.filters button');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    var f=b.dataset.f;
+    document.querySelectorAll('#findings .f').forEach(function(a){a.hidden=!(f==='all'||a.dataset.sev===f);});
+  });});
+})();
+</script>

@@ -1,0 +1,31 @@
+---
+/**
+ * The install card, styled as a torn-off ticket (CSS only): a main part, a perforation with
+ * two bitten notches, and a stub. Store badges come from StoreBadges (links from
+ * src/store-links.ts); the stub links the real routine file in public/programs.
+ */
+import StoreBadges from '../../components/StoreBadges.astro';
+
+interface Props {
+  /** Pass false where the page already has a hero instance of the badges. */
+  lazy?: boolean;
+}
+const { lazy = true } = Astro.props;
+---
+
+<aside class="lb-ticket" aria-label="Get the StrongLifts 5x5 routine in Badger">
+  <div class="lb-ticket-main">
+    <p class="lb-eyebrow">Run it in Badger</p>
+    <p class="lb-ticket-title">The 5x5 routine is already in the app.</p>
+    <p class="lb-ticket-copy">
+      Find it under <b>You</b>, then <b>Routines</b>, in the Beginner Programs folder. Set it active
+      and it is ready.
+    </p>
+    <StoreBadges lazy={lazy} />
+  </div>
+  <div class="lb-ticket-stub">
+    <p class="lb-eyebrow">Or take the file</p>
+    <a class="lb-btn" href="/programs/stronglifts-5x5.badger" download>Download the file</a>
+    <p class="lb-ticket-fine"><code>stronglifts-5x5.badger</code>: open it on your phone and Badger imports it.</p>
+  </div>
+</aside>

@@ -1,0 +1,44 @@
+    <article class="dir" id="dir-a">
+      <div class="head"><span class="letter">Direction A</span><h3>Sharper paper</h3></div>
+      <p class="idea">Keep the look you approved on 15 November (paper and slate, Literata headlines with the teal italic line, the stripe rule, opposite-theme screens, the rest bar) and fix the system underneath it. A visitor should feel "same site, more confident".</p>
+      <div class="gallery">
+        <figure><button class="shot" type="button"><img src="img/a-home-d.jpg" width="1100" height="688" alt="Direction A home at 1280 px, light" loading="lazy"></button><figcaption>Home, desktop</figcaption></figure>
+        <figure><button class="shot" type="button"><img src="img/a-guide-d.jpg" width="1100" height="688" alt="Direction A guide at 1280 px, light" loading="lazy"></button><figcaption>Guide, desktop</figcaption></figure>
+        <figure><button class="shot" type="button"><img src="img/a-home-m.jpg" width="390" height="844" alt="Direction A home on a phone" loading="lazy"></button><figcaption>Home, phone</figcaption></figure>
+        <figure><button class="shot" type="button"><img src="img/a-guide-m.jpg" width="390" height="844" alt="Direction A guide on a phone, dark" loading="lazy"></button><figcaption>Guide, phone, dark</figcaption></figure>
+      </div>
+      <div class="facts3">
+        <div><h4>What it fixes</h4><ul>
+          <li>Guides: a "Run it in Badger" card with a real screen, badges and the .badger download under the answer, again near the end, and a sticky rail with contents and a QR code on wide screens (01, 04).</li>
+          <li>Reading: 17 px in body ink, about 66 characters a line, larger H1 and H2 (02, 05).</li>
+          <li>Phones: the title comes first; contents fold under the glance box (03).</li>
+          <li>Home: six large crops of real screens, app text about 10 to 12 px; no chip covers a screen; the two splits become one band; page 28% shorter, about 3,200 px (07, 08, 24).</li>
+          <li>One centred grid, full-border callouts, 12 px floor, equal badges, quiet footer (09 to 12, 15).</li>
+        </ul></div>
+        <div><h4>Fit with the app's look</h4><p>Closest of the three. Same fonts, colours, stripe rule and rest bar; the app's screens are shown larger, not restyled.</p>
+          <h4 style="margin-top:16px">Not fixed</h4><p>The hero still shows weight 0. The crops come from the 580 px home screenshots and look a little soft on retina; sharp ones need a fresh capture from the app.</p></div>
+        <div><h4>Rollout cost</h4><p>About 3 days. Changes <code>index.astro</code>, <code>home.css</code>, and <code>HelpLayout.astro</code> (or a new guide layout that all guides switch to), plus a half-day capture of sharper screens. Guides inherit the layout; each gets its own run-card screenshot over time.</p></div>
+      </div>
+    </article>
+
+    <article class="dir" id="dir-b">
+      <div class="head"><span class="letter">Direction B</span><h3>Store-standard</h3></div>
+      <p class="idea">Do what app sites commonly do, even where it is less distinctive: product first, a centred hero with one big device, the install action always one tap away. Dark page by default, light when the visitor's phone asks for light.</p>
+      <div class="gallery">
+        <figure><button class="shot" type="button"><img src="img/b-home-d.jpg" width="1100" height="688" alt="Direction B home at 1280 px, dark" loading="lazy"></button><figcaption>Home, desktop, dark</figcaption></figure>
+        <figure><button class="shot" type="button"><img src="img/b-guide-d.jpg" width="1100" height="688" alt="Direction B guide at 1280 px, dark" loading="lazy"></button><figcaption>Guide, desktop, dark</figcaption></figure>
+        <figure><button class="shot" type="button"><img src="img/b-home-m.jpg" width="390" height="844" alt="Direction B home on a phone" loading="lazy"></button><figcaption>Home, phone</figcaption></figure>
+        <figure><button class="shot" type="button"><img src="img/b-guide-m.jpg" width="390" height="844" alt="Direction B guide on a phone" loading="lazy"></button><figcaption>Guide, phone</figcaption></figure>
+      </div>
+      <div class="facts3">
+        <div><h4>What it fixes</h4><ul>
+          <li>Guides: a hero band with the answer, badges and a real StrongLifts screen, an install card with QR after the second section, a closing call to action (01, 04).</li>
+          <li>Install: QR on desktop, Apple's Smart App Banner, badges at 44 px, and on phones a sticky bar that shows the store for the visitor's phone after the hero (04, 12).</li>
+          <li>Home: devices at 360 px wide so the app is readable; "Works with your program" chips that link to six guides; switching cards; a short FAQ (07, 24).</li>
+          <li>Reading 17 to 18 px, title first on phones, one grid, quiet footer (02, 03, 09, 15).</li>
+        </ul></div>
+        <div><h4>Fit with the app's look</h4><p>Furthest from the 15 November look. Headlines move from Literata to heavy Exo 2, the stripe rule goes, and the header and footer are new. Brand colours, real screens and the rest bar stay. It reads like a well-made app site, less like Badger in particular.</p>
+          <h4 style="margin-top:16px">Not fixed</h4><p>Length: the home page is 7,027 px, longer than today. Hero still shows weight 0. Closing the install bar is not remembered between pages.</p></div>
+        <div><h4>Rollout cost</h4><p>Highest, about 5 days. New <code>Header.astro</code> and <code>Footer.astro</code> (every page changes), home rebuilt, a new guide layout, badge sizing in <code>StoreBadges.astro</code>, and a change to the 15 November headline decision in <code>badger-fit/docs/marketing/decisions.md</code>.</p></div>
+      </div>
+    </article>

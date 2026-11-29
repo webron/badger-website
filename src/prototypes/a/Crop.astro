@@ -1,0 +1,22 @@
+---
+/**
+ * A cropped region of a real app screen, in both app themes. The slate capture
+ * (dark app) shows on the paper page, the paper capture (light app) on the slate
+ * page, the same opposite-theme rule as home/HomeScreen. The two variants of one
+ * crop share a pixel size so the swap never shifts the layout. Files live in
+ * public/review/redesign-7f3k/a/ and are cut from public/assets/screenshots/home/.
+ */
+interface Props {
+  name: string;
+  alt: string;
+  width: number;
+  height: number;
+  eager?: boolean;
+}
+const { name, alt, width, height, eager = false } = Astro.props;
+const base = `/review/redesign-7f3k/a/${name}`;
+const loading = eager ? undefined : 'lazy';
+---
+
+<img class="a-on-paper" src={`${base}-slate.webp`} alt={alt} width={width} height={height} loading={loading} decoding="async" />
+<img class="a-on-slate" src={`${base}-paper.webp`} alt={alt} width={width} height={height} loading={loading} decoding="async" />

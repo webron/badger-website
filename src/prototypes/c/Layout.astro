@@ -1,0 +1,30 @@
+---
+/**
+ * Direction C, "Logbook": page shell for the two prototype pages.
+ *
+ * BaseLayout supplies the head essentials (CSP, fonts, theme script) and global.css.
+ * Everything visual lives under .lb in logbook.css so nothing leaks to other pages.
+ * Prototype only: noindex, and Pagefind is told to skip it.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import './logbook.css';
+
+interface Props {
+  title: string;
+  description: string;
+  fullTitle?: string;
+}
+
+const { title, description, fullTitle } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} fullTitle={fullTitle} noindex>
+  <slot name="head" slot="head" />
+  <div class="lb" data-pagefind-ignore="all">
+    <Header currentPath={Astro.url.pathname} />
+    <slot />
+    <Footer />
+  </div>
+</BaseLayout>

@@ -1,0 +1,57 @@
+---
+/**
+ * A barbell loaded with plates, drawn in HTML, for the logbook pages.
+ *
+ * Plates are IWF colors: 25 red, 20 blue, 15 yellow, 10 green, 5 white with an outline,
+ * 2.5 and smaller grey. Height follows plate size (a smaller plate is a shorter disc).
+ * perSide lists the plates for ONE side from the collar outward; the other side mirrors it.
+ * The sum line is computed, so the drawing and its arithmetic cannot disagree.
+ */
+interface Props {
+  bar: number;
+  perSide: number[];
+  compact?: boolean;
+}
+
+const { bar, perSide, compact = false } = Astro.props;
+
+const info = (kg: number) => {
+  if (kg >= 25) return { cls: 'p25', h: 68, w: 13 };
+  if (kg >= 20) return { cls: 'p20', h: 64, w: 12 };
+  if (kg >= 15) return { cls: 'p15', h: 58, w: 11 };
+  if (kg >= 10) return { cls: 'p10', h: 52, w: 10 };
+  if (kg >= 5) return { cls: 'p5', h: 44, w: 8 };
+  if (kg >= 2.5) return { cls: 'pS', h: 36, w: 7 };
+  return { cls: 'pS', h: 30, w: 6 };
+};
+
+const fmt = (n: number) => (Number.isInteger(n) ? String(n) : String(n));
+const sideSum = perSide.reduce((a, b) => a + b, 0);
+const total = bar + 2 * sideSum;
+const plates = perSide.map((kg) => ({ kg, ...info(kg) }));
+const label = `Barbell loaded to ${fmt(total)} kilograms: a ${fmt(bar)} kilogram bar and, on each side, ${perSide.map(fmt).join(', ')} kilogram plates`;
+---
+
+<div class:list={['plates', { compact }]}>
+  <div class="plates-bar" role="img" aria-label={label}>
+    <span class="cap"></span>
+    {[...plates].reverse().map((p) => <i class={`pl ${p.cls}`} style={`--ph:${p.h}px;--pw:${p.w}px`}></i>)}
+    <span class="shaft"></span>
+    {plates.map((p) => <i class={`pl ${p.cls}`} style={`--ph:${p.h}px;--pw:${p.w}px`}></i>)}
+    <span class="cap"></span>
+  </div>
+  <ul class="plates-key">
+    {
+      plates.map((p) => (
+        <li>
+          <i class={`sw ${p.cls}`}></i>
+          <span>1 &times; {fmt(p.kg)} kg</span>
+        </li>
+      ))
+    }
+    <li class="per">per side</li>
+  </ul>
+  <p class="plates-sum">
+    {fmt(bar)} + 2 &times; ({perSide.map(fmt).join(' + ')}) = <b>{fmt(total)} kg</b>
+  </p>
+</div>

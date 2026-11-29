@@ -1,0 +1,1058 @@
+/* Direction A, "Sharper paper". Everything is scoped under .a-page, so nothing here
+   touches another page. Tokens (--bg, --text, --accent-ink ...) come from global.css;
+   the extra ones below are copied from src/styles/home.css (read-only reference).
+
+   Page slate is the default, a light media query swaps to paper, and [data-theme]
+   (set pre-paint, flipped by the header toggle) beats both: same cascade as
+   global.css. Phone screens and the rest bar take the OPPOSITE theme. */
+
+.a-page {
+  --a-body: var(--badger-slate-text-body);
+  --a-edge: #4a453b;
+  --a-dim: 0.93;
+  --a-gap: 96px; /* the one vertical rhythm between sections */
+
+  --rb-surface: var(--badger-paper-surface);
+  --rb-variant: var(--badger-paper-surface-variant);
+  --rb-ink: var(--badger-paper-ink);
+  --rb-outline: var(--badger-paper-outline);
+  --rb-subtle: var(--badger-paper-outline-subtle);
+  --rb-text: var(--badger-paper-text-primary);
+  --rb-muted: var(--badger-paper-text-muted);
+  --rb-secondary: var(--badger-paper-text-secondary);
+  --rb-accent-ink: #297081;
+  --rb-warning: var(--badger-paper-warning);
+
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--a-body);
+}
+
+@media (prefers-color-scheme: light) {
+  .a-page {
+    --a-body: var(--badger-paper-text-body);
+    --a-edge: #262219;
+    --a-dim: 1;
+
+    --rb-surface: var(--badger-slate-surface);
+    --rb-variant: var(--badger-slate-surface-variant);
+    --rb-ink: var(--badger-slate-ink);
+    --rb-outline: var(--badger-slate-outline);
+    --rb-subtle: var(--badger-slate-outline-subtle);
+    --rb-text: var(--badger-slate-text-primary);
+    --rb-muted: var(--badger-slate-text-muted);
+    --rb-secondary: var(--badger-slate-text-secondary);
+    --rb-accent-ink: #3592a7;
+    --rb-warning: var(--badger-slate-warning);
+  }
+}
+
+[data-theme="dark"] .a-page {
+  --a-body: var(--badger-slate-text-body);
+  --a-edge: #4a453b;
+  --a-dim: 0.93;
+
+  --rb-surface: var(--badger-paper-surface);
+  --rb-variant: var(--badger-paper-surface-variant);
+  --rb-ink: var(--badger-paper-ink);
+  --rb-outline: var(--badger-paper-outline);
+  --rb-subtle: var(--badger-paper-outline-subtle);
+  --rb-text: var(--badger-paper-text-primary);
+  --rb-muted: var(--badger-paper-text-muted);
+  --rb-secondary: var(--badger-paper-text-secondary);
+  --rb-accent-ink: #297081;
+  --rb-warning: var(--badger-paper-warning);
+}
+
+[data-theme="light"] .a-page {
+  --a-body: var(--badger-paper-text-body);
+  --a-edge: #262219;
+  --a-dim: 1;
+
+  --rb-surface: var(--badger-slate-surface);
+  --rb-variant: var(--badger-slate-surface-variant);
+  --rb-ink: var(--badger-slate-ink);
+  --rb-outline: var(--badger-slate-outline);
+  --rb-subtle: var(--badger-slate-outline-subtle);
+  --rb-text: var(--badger-slate-text-primary);
+  --rb-muted: var(--badger-slate-text-muted);
+  --rb-secondary: var(--badger-slate-text-secondary);
+  --rb-accent-ink: #3592a7;
+  --rb-warning: var(--badger-slate-warning);
+}
+
+/* ---- Which screen shows (copied from home.css, both class sets) ------------ */
+
+.a-page .scr-on-paper,
+.a-page .a-on-paper {
+  display: none;
+}
+
+.a-page .scr-on-slate,
+.a-page .a-on-slate {
+  display: block;
+}
+
+@media (prefers-color-scheme: light) {
+  .a-page .scr-on-paper,
+  .a-page .a-on-paper {
+    display: block;
+  }
+
+  .a-page .scr-on-slate,
+  .a-page .a-on-slate {
+    display: none;
+  }
+}
+
+[data-theme="dark"] .a-page .scr-on-paper,
+[data-theme="dark"] .a-page .a-on-paper {
+  display: none;
+}
+
+[data-theme="dark"] .a-page .scr-on-slate,
+[data-theme="dark"] .a-page .a-on-slate {
+  display: block;
+}
+
+[data-theme="light"] .a-page .scr-on-paper,
+[data-theme="light"] .a-page .a-on-paper {
+  display: block;
+}
+
+[data-theme="light"] .a-page .scr-on-slate,
+[data-theme="light"] .a-page .a-on-slate {
+  display: none;
+}
+
+/* ---- Shared ---------------------------------------------------------------- */
+
+.a-skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 10;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--outline);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.a-skip:focus {
+  top: 12px;
+}
+
+.a-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-inline: 24px;
+}
+
+.a-page h1,
+.a-page h2,
+.a-page h3 {
+  font-family: var(--font-serif);
+  color: var(--text);
+  font-weight: 600;
+  margin: 0;
+  text-wrap: balance;
+  line-height: 1.15;
+}
+
+.a-page .it {
+  font-style: italic;
+  color: var(--accent-ink);
+  font-weight: 500;
+}
+
+.a-eyebrow {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+/* The journal stripe: thick over thin, as on the store screenshots. */
+.a-stripe {
+  height: 7px;
+  width: 132px;
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.a-center .a-stripe {
+  margin-inline: auto;
+}
+
+.a-page .site-footer {
+  margin-top: 0;
+}
+
+/* Footer, A version: 12px floor on its small labels and 24px tall links. */
+.a-page .footer-row-label,
+.a-page .footer-trademarks {
+  font-size: 12px;
+}
+
+.a-page .footer-links a:not(.footer-social) {
+  display: inline-block;
+  padding: 3px 0;
+}
+
+/* Footer, A version: a monochrome Instagram glyph and a quieter AppTierList badge. */
+.a-page .footer-social svg path {
+  fill: currentColor;
+}
+
+.a-page .footer-social {
+  color: var(--text-secondary);
+}
+
+.a-page .footer-social:hover {
+  color: var(--text);
+}
+
+.a-page .footer-badge img {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.a-page .footer-badge:hover img {
+  opacity: 0.9;
+}
+
+/* Store badges at one visible height. Apple's artwork is 40px with a 10px clear-space
+   pad; Google's PNG carries ~16% built-in padding, so 60px of image shows ~40px. */
+.a-page .store-badges .badge-play img {
+  height: 60px;
+}
+
+.a-page .store-badges .badge-apple img {
+  height: 40px;
+}
+
+.a-page .store-badges {
+  column-gap: 2px;
+}
+
+/* ---- Sections --------------------------------------------------------------- */
+
+.a-sec {
+  padding-block: calc(var(--a-gap) / 2);
+  border-top: 1px solid var(--outline);
+}
+
+.a-hero {
+  border-top: 0;
+  padding-block: 0;
+}
+
+.a-head {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.a-head.a-center {
+  justify-items: center;
+  text-align: center;
+}
+
+.a-page h2.a-h2 {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+}
+
+.a-page h3 {
+  font-size: 1.3rem;
+}
+
+/* ---- Hero ------------------------------------------------------------------- */
+
+.a-hero .a-wrap {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 48px;
+  align-items: center;
+  padding-block: 32px 48px;
+}
+
+.a-hero-copy {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+.a-page h1.a-h1 {
+  font-size: clamp(2.4rem, 4.6vw, 3.5rem);
+  letter-spacing: -0.01em;
+}
+
+.a-h1-wrap {
+  display: grid;
+  gap: 18px;
+}
+
+.a-lede {
+  margin: 0;
+  font-size: 1.15rem;
+  max-width: 34em;
+  color: var(--a-body);
+  text-wrap: pretty;
+}
+
+.a-get {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-left: -10px; /* the badge's own 10px clear space lines up with the text */
+}
+
+.a-get .store-badges {
+  justify-content: flex-start;
+}
+
+/* On a computer? Shown from 900px: a phone visitor is already on the right device. */
+.a-qr {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .a-qr {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 16px;
+    border-left: 1px solid var(--outline);
+  }
+}
+
+.a-qr img {
+  display: block;
+  width: 80px;
+  height: 80px;
+  border: 1px solid var(--outline);
+  border-radius: 8px;
+}
+
+.a-qr p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  max-width: 8.5em;
+}
+
+.a-qr strong {
+  display: block;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.a-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.a-facts li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.a-facts li::before {
+  content: "";
+  width: 5px;
+  height: 10px;
+  border: solid var(--accent-ink);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+/* Hero phone */
+
+.a-hero-phone {
+  position: relative;
+  max-width: 300px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.a-page .phone {
+  position: relative;
+  border-radius: 34px;
+  padding: 7px;
+  background: var(--a-edge);
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.05),
+    0 24px 48px -24px rgba(20, 16, 8, 0.45);
+}
+
+.a-page .phone img {
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+}
+
+.a-page .phone img.scr-on-slate {
+  filter: brightness(var(--a-dim));
+}
+
+/* The lock-screen chip: always paper, beside the phone so it never covers app text. */
+.a-lock {
+  position: absolute;
+  top: 10%;
+  left: calc(100% + 10px);
+  width: 150px;
+  padding: 9px 12px;
+  font-size: 13px;
+  line-height: 1.35;
+  background: var(--badger-paper-surface);
+  color: var(--badger-paper-ink);
+  border: 2px solid var(--badger-accent-petrol);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px -18px rgba(20, 16, 8, 0.55);
+}
+
+.a-lock b {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--badger-paper-text-secondary);
+}
+
+/* ---- Between sets: three crops ---------------------------------------------- */
+
+.a-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.a-card {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.a-card p {
+  margin: 0;
+}
+
+.a-shot {
+  margin-bottom: 10px;
+  border: 1px solid var(--a-edge);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--panel);
+  box-shadow: 0 20px 40px -26px rgba(20, 16, 8, 0.5);
+}
+
+.a-shot img {
+  width: 100%;
+  height: auto;
+}
+
+.a-shot img.a-on-slate {
+  filter: brightness(var(--a-dim));
+}
+
+/* ---- After the workout / When a lift stalls --------------------------------- */
+
+.a-band {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 440px));
+  justify-content: center;
+  gap: 64px;
+}
+
+.a-half {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.a-half p {
+  margin: 0;
+}
+
+.a-half .a-shot {
+  margin-bottom: 14px;
+}
+
+.a-page .a-half h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2rem);
+}
+
+.a-half .a-stripe {
+  margin-block: 2px;
+}
+
+/* ---- Bring your history ----------------------------------------------------- */
+
+.a-history {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  text-align: center;
+}
+
+.a-history .a-lede {
+  max-width: 30em;
+  text-wrap: balance;
+}
+
+.a-imports {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.a-imports a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border: 1px solid var(--outline);
+  border-radius: 999px;
+  padding: 0 20px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface);
+  text-decoration: none;
+}
+
+.a-imports a:hover {
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
+}
+
+/* ---- Final CTA --------------------------------------------------------------- */
+
+.a-cta {
+  background: var(--panel);
+  border-top: 1px solid var(--outline);
+}
+
+.a-cta .a-wrap {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  text-align: center;
+}
+
+.a-cta .a-fine {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.a-cta .a-fine a {
+  display: inline-block;
+  padding: 3px 0;
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* ============================ GUIDE ========================================== */
+
+.a-crumbs {
+  max-width: 728px; /* 680px column plus the 24px side padding */
+  margin: 0 auto;
+  padding: 24px 24px 0;
+}
+
+.a-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.a-crumbs li + li::before {
+  content: "/";
+  margin-right: 10px;
+  color: var(--text-muted);
+}
+
+.a-crumbs li {
+  padding: 4px 0;
+}
+
+.a-crumbs a {
+  display: inline-block;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.a-crumbs a:hover {
+  color: var(--text);
+}
+
+.a-guide {
+  display: block;
+  padding: 0 24px;
+}
+
+.a-article {
+  max-width: 680px;
+  margin: 0 auto;
+  padding-bottom: 48px;
+}
+
+.a-article > h1 {
+  font-size: clamp(2rem, 7vw, 2.6rem); /* 41.6px at 1280; 32px on a 320 phone */
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 18px 0 22px;
+}
+
+.a-article p,
+.a-article li {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--a-body);
+}
+
+.a-article p {
+  margin: 0 0 1.1em;
+}
+
+.a-article h2 {
+  font-size: 1.65rem; /* 26.4px */
+  line-height: 1.25;
+  margin: 2.2em 0 0.6em;
+  scroll-margin-top: 24px;
+}
+
+.a-article h3 {
+  font-size: 1.2rem;
+  line-height: 1.3;
+  margin: 1.6em 0 0.4em;
+}
+
+.a-article ul {
+  list-style: disc;
+  margin: 0 0 1.2em;
+  padding-left: 1.3em;
+}
+
+.a-article ul li::marker {
+  color: var(--text-muted);
+}
+
+.a-article li {
+  margin-bottom: 0.45em;
+}
+
+.a-article strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.a-article em {
+  font-style: italic;
+}
+
+.a-article p a,
+.a-article li a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--accent-ink) 55%, transparent);
+}
+
+.a-article p a:hover,
+.a-article li a:hover {
+  text-decoration-color: var(--accent-ink);
+}
+
+.a-article code {
+  font-family: inherit;
+  font-size: 0.92em;
+  font-variant-numeric: tabular-nums;
+  background: var(--panel);
+  border: 1px solid var(--hair);
+  border-radius: 5px;
+  padding: 1px 6px;
+  overflow-wrap: anywhere;
+}
+
+.a-article .sheet-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.a-article .sheet-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.a-article .a-fineprint {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Glance box: a full hairline border on a tinted surface. */
+.a-glance {
+  margin: 0 0 28px;
+  padding: 18px 22px 8px;
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+}
+
+.a-glance .a-label {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.a-glance ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.a-glance li {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+  padding: 8px 0;
+  border-top: 1px solid var(--hair);
+}
+
+.a-glance li:first-child {
+  border-top: 0;
+}
+
+/* Run it in Badger */
+.a-run {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  align-items: center;
+  margin: 32px 0;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 16px;
+}
+
+.a-run .a-shot {
+  margin: 0;
+}
+
+.a-run-text {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.a-article .a-run-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.a-article .a-run-text p {
+  margin: 0;
+  font-size: 16px;
+}
+
+.a-run .store-badges {
+  justify-content: flex-start;
+  margin-left: -10px;
+}
+
+.a-article a.a-download {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text);
+  border: 1px solid var(--ink);
+  border-radius: 10px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.a-article a.a-download:hover {
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
+}
+
+.a-run-cap {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Contents: a details on phones, a sticky rail from 1100px. */
+.a-toc-inline {
+  margin: 0 0 28px;
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.a-toc-inline summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 18px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text);
+  list-style: none;
+}
+
+.a-toc-inline summary::-webkit-details-marker {
+  display: none;
+}
+
+.a-toc-inline summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.a-toc-inline[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.a-toc-inline ol,
+.a-rail ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.a-toc-inline ol {
+  padding: 0 18px 10px;
+}
+
+.a-toc-inline a,
+.a-rail ol a {
+  display: block;
+  padding: 7px 0;
+  line-height: 1.35;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.a-toc-inline a {
+  font-size: 16px;
+}
+
+.a-toc-inline a:hover,
+.a-rail ol a:hover {
+  color: var(--accent-ink);
+  text-decoration: underline;
+}
+
+.a-rail {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .a-toc-inline {
+    display: none;
+  }
+
+  .a-guide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 680px minmax(0, 1fr);
+  }
+
+  .a-guide > .a-article {
+    grid-column: 2;
+    width: 100%;
+  }
+
+  .a-rail {
+    display: block;
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: start;
+    align-self: start;
+    position: sticky;
+    top: 24px;
+    width: min(220px, calc(100% - 32px));
+    margin: 168px 0 0 32px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+  }
+
+  .a-rail .a-label {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .a-rail ol a {
+    font-size: 15px;
+    padding-left: 12px;
+    border-left: 2px solid var(--hair);
+  }
+
+  .a-rail ol a:hover {
+    border-left-color: var(--accent-ink);
+  }
+}
+
+.a-rail-card {
+  margin-top: 22px;
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.a-rail-card p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.a-rail-card strong {
+  display: block;
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 17px;
+}
+
+.a-rail-card .a-qrimg {
+  display: block;
+  width: 88px;
+  height: 88px;
+  border: 1px solid var(--outline);
+  border-radius: 8px;
+}
+
+.a-rail-card .store-badges {
+  justify-content: flex-start;
+  margin-left: -10px;
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: 0;
+}
+
+.a-end-run {
+  margin-top: 40px;
+}
+
+/* ---- Narrow screens ----------------------------------------------------------- */
+
+@media (max-width: 880px) {
+  .a-hero .a-wrap {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-block: 24px 40px;
+  }
+
+  .a-hero-phone {
+    margin-bottom: 78px;
+  }
+
+  .a-lock {
+    top: calc(100% + 14px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100vw - 48px);
+  }
+
+  .a-cards {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+    margin-inline: auto;
+    gap: 48px;
+  }
+
+  .a-band {
+    grid-template-columns: minmax(0, 440px);
+    gap: 56px;
+  }
+}
+
+@media (max-width: 640px) {
+  .a-page {
+    --a-gap: 64px;
+  }
+
+  .a-wrap {
+    padding-inline: 20px;
+  }
+
+  .a-guide {
+    padding-inline: 20px;
+  }
+
+  .a-crumbs {
+    padding-inline: 20px;
+  }
+
+  .a-head {
+    margin-bottom: 28px;
+  }
+
+  .a-run {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .a-rail-card {
+    display: none;
+  }
+
+  .a-article > h1 {
+    margin-top: 12px;
+    font-size: 2.15rem;
+  }
+}

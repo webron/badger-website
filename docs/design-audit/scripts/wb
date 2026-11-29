@@ -1,0 +1,3 @@
+#!/bin/bash
+# Run a bash script (stdin) in winbox WSL, in ~/design-audit. Usage: wb <<'X' ... X
+exec ssh -o ConnectTimeout=15 -o ServerAliveInterval=15 winbox 'wsl.exe -d Ubuntu-24.04 -u ron -- bash -lc "mkdir -p ~/design-audit && cd ~/design-audit && bash -s"'

@@ -1,0 +1,11 @@
+#!/bin/bash
+# push-src [remote dir, default site] [prototype letter]: send worktree (tracked + untracked, not ignored)
+# to winbox ~/design-audit/<dir>. With a letter, other directions' prototype files are left out, so a
+# half-written file in another direction cannot break this build.
+D=${1:-site}; L=$2
+cd "$(git rev-parse --show-toplevel)"
+R='^src/(prototypes|pages/review/redesign-7f3k)/[^/]+/'
+{ git ls-files -z --cached --others --exclude-standard | grep -zvE '^docs/design-audit/(shots|crops|data|proto-shots)/' | grep -zvE "$R"
+  if [ -n "$L" ]; then git ls-files -z --cached --others --exclude-standard | grep -zE "^src/(prototypes|pages/review/redesign-7f3k)/$([ "$L" = all ] && echo "[^/]+" || echo "$L")/"; fi
+} | COPYFILE_DISABLE=1 tar --no-mac-metadata --no-xattrs --null -T - -cf - \
+  | ssh -o ConnectTimeout=15 winbox "wsl.exe -d Ubuntu-24.04 -u ron -- bash -lc \"rm -rf ~/design-audit/$D/src && mkdir -p ~/design-audit/$D && tar -xf - -C ~/design-audit/$D\""

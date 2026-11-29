@@ -1,0 +1,4 @@
+#!/bin/bash
+# pull <remote dir under ~/design-audit> <local dir>
+mkdir -p "$2"
+ssh -o ConnectTimeout=15 winbox "wsl.exe -d Ubuntu-24.04 -u ron -- tar -cf - -C /home/ron/design-audit/$1 ." | tar -xf - -C "$2"

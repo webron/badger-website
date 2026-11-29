@@ -1,0 +1,226 @@
+---
+import BLayout from '../../../../prototypes/b/BLayout.astro';
+import CtaBand from '../../../../prototypes/b/CtaBand.astro';
+import StoreBadges from '../../../../components/StoreBadges.astro';
+import HomeScreen from '../../../../components/home/HomeScreen.astro';
+import RestBar from '../../../../components/home/RestBar.astro';
+
+const description =
+  'Badger is a workout and strength tracker for Android and iOS. Log a set and the rest timer starts, the plates are counted and your program picks the weights.';
+
+const programs = [
+  { href: '/guides/stronglifts-5x5-tracker/', name: 'StrongLifts 5x5' },
+  { href: '/guides/531-app/', name: '5/3/1 Boring But Big' },
+  { href: '/guides/gzclp-app/', name: 'GZCLP' },
+  { href: '/guides/nsuns-app/', name: 'nSuns 531LP' },
+  { href: '/guides/madcow-app/', name: 'Madcow 5x5' },
+  { href: '/guides/starting-strength-app/', name: 'Starting Strength' },
+];
+
+const features = [
+  {
+    screen: 'set_timer',
+    alt: 'Set timer counting down 47 seconds for a plank',
+    eyebrow: 'Rest timer and lock screen',
+    title: 'Rest starts itself.',
+    lines: [
+      'Save a set and the rest timer starts. -15 s, +15 s and Skip work from the lock screen, without opening the app.',
+      'Planks and holds get a countdown you can hear, so the phone stays on the floor. It keeps going with the screen locked.',
+    ],
+    href: '/help/logging/',
+    link: 'How logging works',
+  },
+  {
+    anchor: 'bottom',
+    screen: 'tools',
+    alt: 'Plate calculator showing 225 lbs on a 45 lb bar, with the plates for each side',
+    eyebrow: 'Plate math',
+    title: 'Plates, counted.',
+    lines: [
+      'Type 225 and see what goes on each side, from the plates your gym has.',
+      'Barbell, machine or single-lever.',
+    ],
+    href: '/help/tools/',
+    link: 'Tools and calculators',
+  },
+  {
+    screen: 'stall',
+    alt: "Workout B with the back squat's stage changed after three misses in a row",
+    eyebrow: 'Program weights and stalls',
+    title: "Today's weights, ready.",
+    lines: [
+      'Start a program day and every set already has its weight. Tick them off as you go.',
+      'Miss a lift and the plan adjusts: change the rep scheme, deload, or reset the training max. You see what changed and why before you start.',
+    ],
+    href: '/guides/program-runner/',
+    link: 'Running a program',
+  },
+  {
+    screen: 'progress_pr',
+    alt: "Bench press progress overview: an estimated one-rep max of 306, last session's top set, and a chart of the past year with the personal record marked",
+    eyebrow: 'Progress and records',
+    title: 'Watch your strength climb.',
+    lines: [
+      "Every exercise gets a chart and its records. The summary puts today next to last time, lift by lift.",
+      'Estimated 1RM, heaviest set and rep records, kept per gym and per machine.',
+    ],
+    href: '/help/progress/',
+    link: 'Progress tracking',
+  },
+];
+
+const importers = [
+  { href: '/guides/strong-alternative/', app: 'Strong' },
+  { href: '/guides/hevy-alternative/', app: 'Hevy' },
+  { href: '/guides/fitnotes-alternative/', app: 'FitNotes' },
+  { href: '/guides/moving-from-stronglifts/', app: 'StrongLifts' },
+];
+
+const faq = [
+  {
+    q: 'Which phones does Badger run on?',
+    a: 'Android and iOS. Badger is on Google Play and the App Store.',
+  },
+  {
+    q: 'Do I need an account?',
+    a: 'No. There is no account to make, and your log stays on your phone.',
+  },
+  {
+    q: 'Does it work offline?',
+    a: 'Yes. Badger works offline, so a gym with no signal is fine.',
+  },
+  {
+    q: 'Can I bring my history from another app?',
+    a: 'Yes. Import your log from Strong, Hevy, FitNotes or StrongLifts and pick up where you left off. In Badger, open Settings, then Backup, import and export, then Import from another app.',
+    link: { href: '/guides/switching/', text: 'Read the switching guide' },
+  },
+];
+---
+
+<BLayout
+  title="Badger"
+  fullTitle="Badger - Workout & strength tracker that handles the rest"
+  description={description}
+>
+  <section class="pb-hero">
+    <div class="pb-wrap">
+      <div class="pb-hero-copy">
+        <p class="pb-eyebrow">Workout &amp; strength tracker &middot; Android &amp; iOS</p>
+        <h1>Log the set. <span class="pb-accent">Badger handles the&nbsp;rest.</span></h1>
+        <p class="pb-lede">
+          Save a set and the rest timer starts. The plates are counted, last session's numbers sit
+          above the next set, and programs like 5/3/1 and StrongLifts work out what goes on the
+          bar.
+        </p>
+        <div class="pb-get">
+          <div data-pb-cta>
+            <StoreBadges id="download" />
+          </div>
+          <div class="pb-qr">
+            <img src="/review/redesign-7f3k/b/qr.svg" width="92" height="92" alt="QR code for badger.fit" />
+            <p><strong>On a computer?</strong>Scan to get Badger on your phone.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pb-hero-device">
+        <div class="pb-device">
+          <HomeScreen
+            hero
+            name="training"
+            alt="Training screen for Flat Barbell Bench Press with the sets already logged below the weight and reps boxes"
+          />
+          <RestBar />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-programs" aria-labelledby="programs-h">
+    <div class="pb-wrap">
+      <h2 id="programs-h">Works with your program</h2>
+      <ul class="pb-chips">
+        {programs.map((p) => <li><a href={p.href}>{p.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="pb-section" aria-labelledby="tour-h">
+    <div class="pb-wrap">
+      <div class="pb-section-head">
+        <p class="pb-eyebrow">At the bar</p>
+        <h2 id="tour-h">Between sets, it does the math.</h2>
+      </div>
+      <div class="pb-features">
+        {
+          features.map((f) => (
+            <article class="pb-feature">
+              <div class:list={['pb-feature-device', { 'is-bottom': f.anchor === 'bottom' }]}>
+                <div class="pb-device">
+                  <HomeScreen name={f.screen} alt={f.alt} />
+                </div>
+              </div>
+              <div class="pb-feature-copy">
+                <p class="pb-eyebrow">{f.eyebrow}</p>
+                <h3>{f.title}</h3>
+                {f.lines.map((l) => <p>{l}</p>)}
+                <a class="pb-more" href={f.href}>{f.link} &rarr;</a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-section pb-switch" aria-labelledby="switch-h">
+    <div class="pb-wrap">
+      <div class="pb-section-head">
+        <p class="pb-eyebrow">Switching?</p>
+        <h2 id="switch-h">Switching from Strong, Hevy, FitNotes or StrongLifts?</h2>
+        <p class="pb-lede">Import your log from these four apps and pick up where you left off.</p>
+      </div>
+      <ul class="pb-cards">
+        {
+          importers.map((i) => (
+            <li>
+              <a class="pb-card" href={i.href}>
+                <h3>{i.app}</h3>
+                <span>Bring your history &rarr;</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="pb-section" aria-labelledby="faq-h">
+    <div class="pb-wrap">
+      <div class="pb-section-head">
+        <p class="pb-eyebrow">Questions</p>
+        <h2 id="faq-h">Before you install</h2>
+      </div>
+      <div class="pb-faq">
+        {
+          faq.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p class="pb-answer">
+                {f.a}
+                {f.link && (
+                  <>
+                    {' '}
+                    <a href={f.link.href}>{f.link.text}</a>.
+                  </>
+                )}
+              </p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BLayout>

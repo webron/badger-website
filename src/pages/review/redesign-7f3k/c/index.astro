@@ -1,0 +1,247 @@
+---
+/**
+ * Prototype, direction C "Logbook": the home page as a lifter's logbook.
+ * Copy is reused from src/pages/index.astro. Drawn numbers follow the program rules and
+ * each drawn thing has a real screenshot one tap away ("In the app").
+ * Not for release: noindex, lives under /review/.
+ */
+import Layout from '../../../../prototypes/c/Layout.astro';
+import StoreBadges from '../../../../components/StoreBadges.astro';
+import ArrowGlyph from '../../../../components/ArrowGlyph.astro';
+import SessionCard from '../../../../prototypes/c/SessionCard.astro';
+import PlateRow from '../../../../prototypes/c/PlateRow.astro';
+import Screen from '../../../../prototypes/c/Screen.astro';
+import Attachment from '../../../../prototypes/c/Attachment.astro';
+
+const description =
+  'Badger is a workout and strength tracker for Android and iOS. Log a set and the rest timer starts, the plates are counted and your program picks the weights.';
+
+const importers = [
+  { href: '/guides/fitnotes-alternative/', app: 'FitNotes' },
+  { href: '/guides/strong-alternative/', app: 'Strong' },
+  { href: '/guides/hevy-alternative/', app: 'Hevy' },
+  { href: '/guides/moving-from-stronglifts/', app: 'StrongLifts' },
+];
+
+// 5/3/1 week 3 for a 100 kg training max: 75, 85 and 95 percent, already on 2.5 kg steps.
+const tm = 100;
+const week3 = [
+  { set: 1, reps: '5', pct: 75 },
+  { set: 2, reps: '3', pct: 85 },
+  { set: 3, reps: '1+', pct: 95 },
+].map((r) => ({ ...r, kg: Math.round((tm * r.pct) / 100 / 2.5) * 2.5 }));
+
+// 47 s left of a 90 s timer, as the dial ring: arc length over the circle's circumference.
+const R = 52;
+const CIRC = 2 * Math.PI * R;
+const arc = ((47 / 90) * CIRC).toFixed(1);
+---
+
+<Layout
+  title="Badger"
+  fullTitle="Badger - Workout & strength tracker that handles the rest"
+  description={description}
+>
+  <main class="lb-main" id="main">
+    <section class="lb-hero lb-wrap" aria-labelledby="h-hero">
+      <div class="lb-hero-copy">
+        <p class="lb-eyebrow">Workout &amp; strength tracker &middot; Android &amp; iOS</p>
+        <h1 class="lb-h1" id="h-hero">
+          Log the set. <br /><span class="it">Badger handles the&nbsp;rest.</span>
+        </h1>
+        <p class="lb-lede">
+          Save a set and the rest timer starts. The plates are counted, last session's numbers sit
+          above the next set, and programs like 5/3/1 and StrongLifts work out what goes on the bar.
+        </p>
+        <div class="lb-hero-badges">
+          <StoreBadges id="download" />
+        </div>
+        <p class="lb-fact">Works offline</p>
+      </div>
+
+      <div class="lb-hero-aside">
+        <SessionCard />
+        <p class="lb-note">
+          <svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 24C10 24 5 17 5 5"></path><path d="M1 9l4-5 4 5"></path></svg>
+          <span>+2.5 kg since Tuesday. Badger worked it out.</span>
+        </p>
+        <details class="lb-real">
+          <summary>In the app</summary>
+          <div class="lb-real-body">
+            <Screen name="training" alt="Training screen with the sets already logged below the weight and reps boxes" hScale={0.8} />
+            <Screen name="tools" alt="Plate calculator showing the plates for each side of the bar" hScale={0.95} />
+            <p>Real screens from the app, set to pounds. The card above is drawn for kilograms.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lb-sec lb-wrap" aria-labelledby="h-bar">
+      <div class="lb-in">
+        <span class="lb-no" aria-hidden="true">No 1</span>
+        <div class="lb-head">
+          <p class="lb-eyebrow">At the bar</p>
+          <h2 id="h-bar">Between sets, <span class="it">it does the math.</span></h2>
+        </div>
+
+        <div class="lb-entries">
+          <article class="lb-entry">
+            <p class="lb-eyebrow">Plate math</p>
+            <h3>Plates, counted.</h3>
+            <div class="lb-fig">
+              <PlateRow bar={20} perSide={[25, 15, 1.25]} />
+            </div>
+            <p>
+              Type a weight and see what goes on each side, from the plates your gym has. Barbell,
+              machine or single-lever.
+            </p>
+            <details class="lb-real">
+              <summary>In the app</summary>
+              <div class="lb-real-body">
+                <Screen name="tools" alt="Plate calculator showing 225 lbs on a 45 lb bar, with the plates for each side" />
+                <p>The real plate calculator, set to pounds.</p>
+              </div>
+            </details>
+          </article>
+
+          <article class="lb-entry">
+            <p class="lb-eyebrow">Timed sets</p>
+            <h3>Timed sets, out loud.</h3>
+            <div class="lb-fig">
+              <div>
+                <div class="lb-ring">
+                  <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                    <circle class="trk" cx="60" cy="60" r={R}></circle>
+                    <circle class="arc" cx="60" cy="60" r={R} stroke-dasharray={`${arc} ${CIRC.toFixed(1)}`} transform="rotate(-90 60 60)"></circle>
+                  </svg>
+                  <p class="lb-ring-t" role="img" aria-label="47 seconds left">0:47</p>
+                </div>
+                <p class="lb-fig-cap">Spoken countdown, plays over your music</p>
+              </div>
+            </div>
+            <p>
+              Planks and holds get a countdown you can hear, so the phone stays on the floor. It
+              keeps going with the screen locked.
+            </p>
+            <details class="lb-real">
+              <summary>In the app</summary>
+              <div class="lb-real-body">
+                <Screen name="set_timer" alt="Set timer counting down 47 seconds for a plank" />
+                <p>The real set timer, counting down a plank.</p>
+              </div>
+            </details>
+          </article>
+
+          <article class="lb-entry">
+            <p class="lb-eyebrow">Program day</p>
+            <h3>Today's weights, ready.</h3>
+            <div class="lb-fig">
+              <table class="lb-table">
+                <caption>5/3/1, week 3. Training max {tm} kg.</caption>
+                <thead>
+                  <tr><th scope="col">Set</th><th scope="col">Reps</th><th scope="col">% TM</th><th scope="col">Weight</th></tr>
+                </thead>
+                <tbody>
+                  {week3.map((r) => (
+                    <tr><td>{r.set}</td><td>{r.reps}</td><td>{r.pct}%</td><td>{r.kg} kg</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p>Start a program day and every set already has its weight. Tick them off as you go.</p>
+            <details class="lb-real">
+              <summary>In the app</summary>
+              <div class="lb-real-body">
+                <Screen name="program_day" alt="Bench day of a 5/3/1 style program with every set's weight filled in" />
+                <p>A real program day, set to pounds. Weights come from the training max.</p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="lb-sec lb-wrap" aria-labelledby="h-after">
+      <div class="lb-in">
+        <span class="lb-no" aria-hidden="true">No 2</span>
+
+        <div class="lb-spread">
+          <Attachment
+            name="progress_pr"
+            alt="Bench press progress overview: an estimated one-rep max of 306, last session's top set, and a chart of the past year with the personal record marked"
+            caption="Real screen, set to pounds."
+            tilt={-1.5}
+          />
+          <div class="lb-spread-copy">
+            <p class="lb-eyebrow">After the workout</p>
+            <h2 id="h-after">Watch your <span class="it">strength climb.</span></h2>
+            <p>
+              Every exercise gets a chart and its records. The summary puts today next to last time,
+              lift by lift.
+            </p>
+            <ol class="lb-notes">
+              <li data-k="a"><span>Estimated 1RM, heaviest set, rep records</span></li>
+              <li data-k="b"><span>Records kept per gym and per machine</span></li>
+              <li data-k="c"><span>Weekly muscle balance</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="lb-spread flip">
+          <Attachment
+            name="stall"
+            alt="Workout B with the back squat's stage changed after three misses in a row"
+            caption="Real screen: Workout B, set to pounds."
+            tilt={1.4}
+          />
+          <div class="lb-spread-copy">
+            <p class="lb-eyebrow">When a lift stalls</p>
+            <h2>Miss a lift, <span class="it">the plan adjusts.</span></h2>
+            <p>
+              Programs follow their own rules for a stall: change the rep scheme, deload, or reset the
+              training max. You see what changed and why before you start.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lb-sec lb-wrap" aria-labelledby="h-history">
+      <div class="lb-in">
+        <span class="lb-no" aria-hidden="true">No 3</span>
+        <div class="lb-pair">
+          <div class="lb-stack">
+            <p class="lb-eyebrow">Switching?</p>
+            <h2 id="h-history">Bring your history <span class="it">with you.</span></h2>
+            <p class="lb-lede">Import your log from these four apps and pick up where you left off.</p>
+          </div>
+          <ul class="lb-imports">
+            {importers.map((i) => (
+              <li>
+                <a href={i.href}>{i.app}<ArrowGlyph size={16} /></a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="lb-sec lb-wrap lb-cta" aria-labelledby="h-cta">
+      <div class="lb-in">
+        <span class="lb-no" aria-hidden="true">No 4</span>
+        <div class="lb-pair">
+          <h2 id="h-cta">Your next session, <span class="it">sorted.</span></h2>
+          <div class="lb-stack">
+            <div class="lb-hero-badges">
+              <StoreBadges lazy />
+            </div>
+            <p class="lb-small">
+              Free on Android and iOS. No account needed, and your log stays on your phone.
+              <a href="/promise/">Read the Badger promise</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

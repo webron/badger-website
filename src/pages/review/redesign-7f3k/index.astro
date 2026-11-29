@@ -1,0 +1,60 @@
+---
+/**
+ * Index of the three redesign prototypes (design audit, 2026-11-29). Noindex,
+ * excluded from the sitemap (/review/) and from search (data-pagefind-ignore).
+ * Prototypes only: nothing here is linked from the live site.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const dirs = [
+  { l: 'a', name: 'Sharper paper', idea: 'Keep the 15 November look and fix the system under it.' },
+  { l: 'b', name: 'Store-standard', idea: 'Follow app-site convention: device-led, install always one tap away.' },
+  { l: 'c', name: 'Logbook', idea: 'The page is a lifter\'s logbook: ruled paper, drawn numbers, real screens as attachments.' },
+];
+---
+
+<BaseLayout title="Redesign prototypes" noindex>
+  <main class="rv" data-pagefind-ignore="all">
+    <h1>Redesign prototypes</h1>
+    <p>Three directions, each as a home page and the StrongLifts 5x5 guide. Not linked from the site.</p>
+    <ol>
+      {
+        dirs.map((d) => (
+          <li>
+            <h2>
+              {d.l.toUpperCase()}: {d.name}
+            </h2>
+            <p>{d.idea}</p>
+            <p>
+              <a href={`/review/redesign-7f3k/${d.l}/`}>Home</a> &middot;{' '}
+              <a href={`/review/redesign-7f3k/${d.l}/stronglifts-5x5-tracker/`}>StrongLifts 5x5 guide</a>
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </main>
+</BaseLayout>
+
+<style>
+  .rv {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 48px 20px 80px;
+    font-size: 17px;
+  }
+  .rv ol {
+    padding-left: 20px;
+  }
+  .rv li {
+    margin-bottom: 28px;
+  }
+  .rv h2 {
+    font-size: 24px;
+    margin: 0 0 6px;
+  }
+  .rv a {
+    display: inline-block;
+    min-height: 24px;
+  }
+</style>

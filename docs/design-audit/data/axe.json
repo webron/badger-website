@@ -1,0 +1,102 @@
+{
+ "/ 1280 light": [
+  {
+   "id": "link-in-text-block",
+   "impact": "serious",
+   "help": "Links must be distinguishable without relying on color",
+   "nodes": [
+    {
+     "t": ".small > a[href$=\"promise/\"]",
+     "s": "Fix any of the following:\n  The link has insufficient color contrast of 1.19:1 with the surrounding text. (Minimum contrast is 3:1, link text: #23677a, surrounding text: #5a5344)\n  The link has no styling (such as underl",
+     "html": "<a href=\"/promise/\">Read the Badger promise</a>"
+    }
+   ],
+   "n": 1
+  }
+ ],
+ "/promise 1280 light": [],
+ "/about 1280 light": [],
+ "/programs 1280 light": [],
+ "/tools/531-calculator 1280 light": [],
+ "/guides/ 1280 light": [],
+ "/guides/strong-alternative 1280 light": [],
+ "/help/ 1280 light": [],
+ "/help/logging 1280 light": [],
+ "/changelog 1280 light": [],
+ "/glossary 1280 light": [],
+ "/ 390 light": [
+  {
+   "id": "link-in-text-block",
+   "impact": "serious",
+   "help": "Links must be distinguishable without relying on color",
+   "nodes": [
+    {
+     "t": ".small > a[href$=\"promise/\"]",
+     "s": "Fix any of the following:\n  The link has insufficient color contrast of 1.19:1 with the surrounding text. (Minimum contrast is 3:1, link text: #23677a, surrounding text: #5a5344)\n  The link has no styling (such as underl",
+     "html": "<a href=\"/promise/\">Read the Badger promise</a>"
+    }
+   ],
+   "n": 1
+  }
+ ],
+ "/promise 390 light": [],
+ "/about 390 light": [],
+ "/programs 390 light": [],
+ "/tools/531-calculator 390 light": [],
+ "/guides/ 390 light": [],
+ "/guides/strong-alternative 390 light": [],
+ "/help/ 390 light": [],
+ "/help/logging 390 light": [],
+ "/changelog 390 light": [],
+ "/glossary 390 light": [],
+ "/ 1280 dark": [
+  {
+   "id": "link-in-text-block",
+   "impact": "serious",
+   "help": "Links must be distinguishable without relying on color",
+   "nodes": [
+    {
+     "t": ".small > a[href$=\"promise/\"]",
+     "s": "Fix any of the following:\n  The link has insufficient color contrast of 1.1:1 with the surrounding text. (Minimum contrast is 3:1, link text: #4fa3b8, surrounding text: #a89f8a)\n  The link has no styling (such as underli",
+     "html": "<a href=\"/promise/\">Read the Badger promise</a>"
+    }
+   ],
+   "n": 1
+  }
+ ],
+ "/promise 1280 dark": [],
+ "/about 1280 dark": [],
+ "/programs 1280 dark": [],
+ "/tools/531-calculator 1280 dark": [],
+ "/guides/ 1280 dark": [],
+ "/guides/strong-alternative 1280 dark": [],
+ "/help/ 1280 dark": [],
+ "/help/logging 1280 dark": [],
+ "/changelog 1280 dark": [],
+ "/glossary 1280 dark": [],
+ "/ 390 dark": [
+  {
+   "id": "link-in-text-block",
+   "impact": "serious",
+   "help": "Links must be distinguishable without relying on color",
+   "nodes": [
+    {
+     "t": ".small > a[href$=\"promise/\"]",
+     "s": "Fix any of the following:\n  The link has insufficient color contrast of 1.1:1 with the surrounding text. (Minimum contrast is 3:1, link text: #4fa3b8, surrounding text: #a89f8a)\n  The link has no styling (such as underli",
+     "html": "<a href=\"/promise/\">Read the Badger promise</a>"
+    }
+   ],
+   "n": 1
+  }
+ ],
+ "/promise 390 dark": [],
+ "/about 390 dark": [],
+ "/programs 390 dark": [],
+ "/tools/531-calculator 390 dark": [],
+ "/guides/ 390 dark": [],
+ "/guides/strong-alternative 390 dark": [],
+ "/help/ 390 dark": [],
+ "/help/logging 390 dark": [],
+ "/changelog 390 dark": [],
+ "/glossary 390 dark": []
+}

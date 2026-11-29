@@ -1,0 +1,24 @@
+#!/bin/bash
+# proto <name = prototype letter a|b|c, or any word for no prototype> <comma paths> [sizes d,m] [schemes light,dark]
+# Builds this worktree on winbox in ~/design-audit/b-<name>, serves dist, screenshots the paths,
+# brings PNGs back to docs/design-audit/proto-shots/<name>/. Never builds on the Mac.
+set -e
+N=$1; PAGES=$2; SIZES=${3:-d,m}; SCHEMES=${4:-light,dark}
+H="$(git rev-parse --show-toplevel)"; S="$H/docs/design-audit/scripts"
+"$S/push-src" "b-$N" "$N"
+PORT=$((4400 + $(printf '%s' "$N" | cksum | cut -c1-3) % 500))
+"$S/wb" <<X
+set -e
+cd b-$N
+source docs/design-audit/scripts/env.sh
+[ -d node_modules ] || cp -al ../site/node_modules node_modules
+rm -rf ../shots-$N; npx astro build > ../build-$N.log 2>&1 || { tail -30 ../build-$N.log; exit 1; }
+tail -2 ../build-$N.log
+(cd dist; timeout 600 python3 -m http.server $PORT >/dev/null 2>&1 & echo \$! > ../../srv-$N.pid)
+sleep 1
+cd ../tools; cp ../b-$N/docs/design-audit/scripts/*.mjs .; source ../b-$N/docs/design-audit/scripts/env.sh
+BASE=http://localhost:$PORT PAGES="$PAGES" SIZES=$SIZES SCHEMES=$SCHEMES node shoot.mjs ../shots-$N | tail -1
+kill \$(cat ../srv-$N.pid) 2>/dev/null || true
+X
+rm -rf "$H/docs/design-audit/proto-shots/$N"; "$S/pull" "shots-$N" "$H/docs/design-audit/proto-shots/$N"
+ls "$H/docs/design-audit/proto-shots/$N"

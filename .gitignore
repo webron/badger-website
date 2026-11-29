@@ -29,3 +29,7 @@ pnpm-debug.log*
 # Python bytecode from the stats tools
 __pycache__/
 
+docs/design-audit/proto-shots/
+docs/design-audit/shots/
+docs/design-audit/crops/
+docs/design-audit/data/lh/

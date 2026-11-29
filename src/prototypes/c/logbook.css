@@ -1,0 +1,1737 @@
+/* Direction C, "Logbook". Every rule lives under .lb (the wrapper in Layout.astro), so
+   nothing here can leak into another page of the site.
+
+   Theme state is read the way global.css reads it: slate (dark) is the default, a
+   (prefers-color-scheme: light) query swaps to paper, and [data-theme] (set pre-paint from
+   localStorage, flipped by the header toggle) beats both. The manual overrides carry the
+   extra [data-theme] selector, so they win over the media query in either order. */
+
+/* ---- Tokens ---------------------------------------------------------------------------
+   Page slate (default): app screens are PAPER, ruled lines are off, margin rule is teal.
+   The rest bar takes the theme of the screen it sits on (the opposite of the page), so its
+   --rb-* tokens are the ones src/styles/home.css defines. Copied, not imported. */
+
+.lb {
+  --lb-body: var(--badger-slate-text-body);
+  --lb-ruled: transparent; /* dark: no ruled lines */
+  --lb-margin: color-mix(in srgb, var(--badger-slate-accent-ink) 26%, transparent);
+  --lb-edge: #4a453b; /* a screen's rim on a slate page */
+  --lb-dim: 0.93; /* paper screens are a touch bright on a slate page */
+  --lb-clip: #9a9588;
+
+  --rb-surface: var(--badger-paper-surface);
+  --rb-variant: var(--badger-paper-surface-variant);
+  --rb-ink: var(--badger-paper-ink);
+  --rb-outline: var(--badger-paper-outline);
+  --rb-subtle: var(--badger-paper-outline-subtle);
+  --rb-text: var(--badger-paper-text-primary);
+  --rb-muted: var(--badger-paper-text-muted);
+  --rb-secondary: var(--badger-paper-text-secondary);
+  --rb-accent-ink: #297081;
+  --rb-warning: var(--badger-paper-warning);
+}
+
+@media (prefers-color-scheme: light) {
+  .lb {
+    --lb-body: var(--badger-paper-text-body);
+    --lb-ruled: color-mix(in srgb, var(--badger-paper-ink) 6%, transparent); /* 6% ink */
+    --lb-margin: color-mix(in srgb, var(--badger-hue-amber) 32%, transparent);
+    --lb-edge: #262219;
+    --lb-dim: 1;
+    --lb-clip: #8b867a;
+
+    --rb-surface: var(--badger-slate-surface);
+    --rb-variant: var(--badger-slate-surface-variant);
+    --rb-ink: var(--badger-slate-ink);
+    --rb-outline: var(--badger-slate-outline);
+    --rb-subtle: var(--badger-slate-outline-subtle);
+    --rb-text: var(--badger-slate-text-primary);
+    --rb-muted: var(--badger-slate-text-muted);
+    --rb-secondary: var(--badger-slate-text-secondary);
+    --rb-accent-ink: #3592a7;
+    --rb-warning: var(--badger-slate-warning);
+  }
+}
+
+[data-theme="dark"] .lb {
+  --lb-body: var(--badger-slate-text-body);
+  --lb-ruled: transparent;
+  --lb-margin: color-mix(in srgb, var(--badger-slate-accent-ink) 26%, transparent);
+  --lb-edge: #4a453b;
+  --lb-dim: 0.93;
+  --lb-clip: #9a9588;
+
+  --rb-surface: var(--badger-paper-surface);
+  --rb-variant: var(--badger-paper-surface-variant);
+  --rb-ink: var(--badger-paper-ink);
+  --rb-outline: var(--badger-paper-outline);
+  --rb-subtle: var(--badger-paper-outline-subtle);
+  --rb-text: var(--badger-paper-text-primary);
+  --rb-muted: var(--badger-paper-text-muted);
+  --rb-secondary: var(--badger-paper-text-secondary);
+  --rb-accent-ink: #297081;
+  --rb-warning: var(--badger-paper-warning);
+}
+
+[data-theme="light"] .lb {
+  --lb-body: var(--badger-paper-text-body);
+  --lb-ruled: color-mix(in srgb, var(--badger-paper-ink) 6%, transparent);
+  --lb-margin: color-mix(in srgb, var(--badger-hue-amber) 32%, transparent);
+  --lb-edge: #262219;
+  --lb-dim: 1;
+  --lb-clip: #8b867a;
+
+  --rb-surface: var(--badger-slate-surface);
+  --rb-variant: var(--badger-slate-surface-variant);
+  --rb-ink: var(--badger-slate-ink);
+  --rb-outline: var(--badger-slate-outline);
+  --rb-subtle: var(--badger-slate-outline-subtle);
+  --rb-text: var(--badger-slate-text-primary);
+  --rb-muted: var(--badger-slate-text-muted);
+  --rb-secondary: var(--badger-slate-text-secondary);
+  --rb-accent-ink: #3592a7;
+  --rb-warning: var(--badger-slate-warning);
+}
+
+/* ---- Which app screen shows ---------------------------------------------------------
+   .scr-on-paper is the slate screen (shown on a paper page), .scr-on-slate the paper
+   screen (shown on a slate page). A display:none <img loading="lazy"> is never fetched. */
+
+.lb .scr-on-paper {
+  display: none;
+}
+
+.lb .scr-on-slate {
+  display: block;
+}
+
+@media (prefers-color-scheme: light) {
+  .lb .scr-on-paper {
+    display: block;
+  }
+
+  .lb .scr-on-slate {
+    display: none;
+  }
+}
+
+[data-theme="dark"] .lb .scr-on-paper {
+  display: none;
+}
+
+[data-theme="dark"] .lb .scr-on-slate {
+  display: block;
+}
+
+[data-theme="light"] .lb .scr-on-paper {
+  display: block;
+}
+
+[data-theme="light"] .lb .scr-on-slate {
+  display: none;
+}
+
+/* ---- The ruled page --------------------------------------------------------------------
+   1 px lines every 32 px at 6% ink on paper, none on slate. The margin rule is amber on
+   paper and teal on slate, from 760 px up. Content sits to the right of it. */
+
+.lb-main {
+  position: relative;
+  display: block;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--lb-body);
+  font-variant-numeric: tabular-nums;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    var(--lb-ruled) 31px,
+    var(--lb-ruled) 32px
+  );
+}
+
+.lb-main::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 36px;
+  width: 1px;
+  background: var(--lb-margin);
+  display: none;
+  pointer-events: none;
+}
+
+.lb-wrap {
+  padding-inline: 20px;
+}
+
+@media (min-width: 520px) {
+  .lb-wrap {
+    padding-inline: 28px;
+  }
+}
+
+@media (min-width: 760px) {
+  .lb-main::before {
+    display: block;
+  }
+
+  .lb-wrap {
+    padding-left: 76px;
+    padding-right: 32px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .lb-main::before {
+    left: max(96px, calc((100% - 1120px) / 2));
+  }
+
+  .lb-wrap {
+    padding-left: max(128px, calc((100% - 1120px) / 2 + 32px));
+    padding-right: max(48px, calc((100% - 1120px) / 2 - 32px));
+  }
+}
+
+.lb-sec {
+  padding-block: 56px 8px;
+}
+
+@media (min-width: 760px) {
+  .lb-sec {
+    padding-block: 88px 8px;
+  }
+}
+
+/* A ledger section: 2 px ink on top, as on the promise page. */
+.lb-in {
+  position: relative;
+  border-top: 2px solid var(--ink);
+  padding-top: 22px;
+}
+
+/* The small "No 1" in the margin, left of the rule, from 1100 px up. Inline above the
+   heading below that. */
+.lb-no {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 1100px) {
+  .lb-no {
+    position: absolute;
+    right: calc(100% + 44px);
+    top: 24px;
+    margin: 0;
+    font-size: 20px;
+    white-space: nowrap;
+  }
+}
+
+.lb-eyebrow {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.lb-main h1,
+.lb-main h2,
+.lb-main h3 {
+  font-family: var(--font-serif);
+  color: var(--text);
+  font-weight: 600;
+  margin: 0;
+  text-wrap: balance;
+  line-height: 1.12;
+}
+
+.lb-main h2 {
+  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+  letter-spacing: -0.005em;
+}
+
+.lb-main h3 {
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+.lb-main .it {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent-ink);
+}
+
+.lb-main p {
+  margin: 0;
+}
+
+.lb-main ul,
+.lb-main ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lb-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.lb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.lb-btn:hover {
+  text-decoration: none;
+  opacity: 0.92;
+}
+
+.lb-main .arrow-glyph {
+  display: inline-block;
+  vertical-align: -1px;
+}
+
+.lb-main .lb-btn,
+.lb-main .lb-btn:hover {
+  color: var(--on-accent);
+  text-decoration: none;
+}
+
+/* Never let a stray absolutely placed margin note make the page scroll sideways. */
+.lb-main {
+  overflow-x: clip;
+}
+
+/* ---- Hero -------------------------------------------------------------------------------- */
+
+.lb-hero {
+  display: grid;
+  gap: 40px;
+  padding-block: 36px 24px;
+  align-items: start;
+}
+
+@media (min-width: 1000px) {
+  .lb-hero {
+    grid-template-columns: minmax(0, 1fr) 440px;
+    gap: 56px;
+    padding-block: 56px 40px;
+  }
+}
+
+.lb-hero-copy {
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+}
+
+.lb-hero-copy .lb-eyebrow {
+  text-wrap: balance;
+}
+
+.lb-main h1.lb-h1 {
+  font-size: clamp(2.5rem, 1.2rem + 4.6vw, 4.4rem);
+  letter-spacing: -0.012em;
+  line-height: 1.06;
+}
+
+.lb-lede {
+  font-size: 1.15rem;
+  max-width: 34em;
+  color: var(--lb-body);
+}
+
+.lb-hero-badges {
+  margin-left: -10px; /* Apple's clear space lines the badge up with the text */
+}
+
+.lb-main .store-badges {
+  justify-content: flex-start;
+}
+
+.lb-fact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.lb-fact::before {
+  content: "";
+  width: 5px;
+  height: 10px;
+  border: solid var(--accent-ink);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+/* Store badges at one height: Apple's artwork is 40 px, Google's PNG carries its own
+   padding, so the 60 px box gives a visible button of about the same 40 px. */
+.lb-main .store-badges .badge-play img {
+  height: 60px;
+}
+
+/* ---- The session card ---------------------------------------------------------------------- */
+
+.lb-hero-aside {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.lb-card {
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 14px;
+  padding: 16px 14px 14px;
+  box-shadow: 0 22px 40px -28px rgba(20, 16, 8, 0.5);
+}
+
+.lb-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.lb-card-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.lb-card-title b {
+  font-weight: 600;
+}
+
+.lb-card-title span {
+  font-size: 0.8em;
+  font-weight: 400;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+}
+
+.lb-card-tag {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.lb-setcols,
+.lb-sets {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.lb-setcols {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding-top: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.lb-lift {
+  padding-block: 12px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.lb-lift-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.lb-lift-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.lb-lift-kg {
+  white-space: nowrap;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.lb-lift-kg b {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.lb-lift-kg span {
+  margin-left: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.lb-sets li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px dashed var(--outline);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.lb-sets li.done {
+  border: 1px solid var(--accent-ink);
+  background: var(--accent-wash);
+  color: var(--accent-ink);
+}
+
+.lb-sets li.next {
+  border: 2px solid var(--accent-ink);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 0 0 3px var(--accent-wash);
+}
+
+.lb-sets .tk {
+  width: 5px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+  margin-right: 2px;
+}
+
+.lb-lift-plates {
+  margin-top: 12px;
+}
+
+/* The real rest bar, pinned under the card. Only its position changes; everything about the
+   bar itself is the component's. The card's padding is pulled back so it spans the card. */
+.lb .lb-card .rb {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  margin: 14px -4px 0;
+}
+
+.lb-main .lb-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 24em;
+  margin-left: auto;
+  padding-right: 6px;
+  transform: rotate(-1.2deg);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.3rem;
+  line-height: 1.3;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.lb-note svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--accent-ink);
+}
+
+/* ---- Plates ------------------------------------------------------------------------------ */
+
+.lb .plates {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.lb .plates-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 72px;
+  max-width: 100%;
+}
+
+.lb .pl {
+  display: block;
+  flex: none;
+  width: var(--pw);
+  height: var(--ph);
+  border-radius: 3px;
+}
+
+.lb .p25 {
+  background: #d62f2f;
+}
+
+.lb .p20 {
+  background: #1f57c4;
+}
+
+.lb .p15 {
+  background: #f2c318;
+}
+
+.lb .p10 {
+  background: #2e9b4a;
+}
+
+.lb .p5 {
+  background: #fbfaf5;
+  box-shadow: inset 0 0 0 1.5px #5b5648;
+}
+
+.lb .pS {
+  background: #8b9096;
+}
+
+.lb .plates .cap {
+  flex: none;
+  width: 8px;
+  height: 16px;
+  border-radius: 2px;
+  background: #8b9096;
+}
+
+.lb .plates .shaft {
+  flex: none;
+  width: 64px;
+  height: 8px;
+  background: linear-gradient(#b9bdc1, #8b9096);
+}
+
+.lb .plates-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.lb .plates-key li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lb .plates-key .sw {
+  display: block;
+  flex: none;
+  width: 11px;
+  height: 17px;
+  border-radius: 3px;
+}
+
+.lb .plates-key .per {
+  color: var(--text-muted);
+}
+
+.lb .plates-sum {
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.lb .plates-sum b {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* Compact: the strip beside the squat on the session card. */
+.lb .plates.compact {
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "bar key"
+    "bar sum";
+  column-gap: 16px;
+  row-gap: 4px;
+  align-items: center;
+}
+
+.lb .plates.compact .plates-bar {
+  grid-area: bar;
+  min-height: 0;
+  height: 56px;
+  gap: 1px;
+}
+
+.lb .plates.compact .pl {
+  width: calc(var(--pw) * 0.85);
+  height: calc(var(--ph) * 0.8);
+}
+
+.lb .plates.compact .cap {
+  width: 6px;
+  height: 14px;
+}
+
+.lb .plates.compact .shaft {
+  width: 24px;
+  height: 6px;
+}
+
+.lb .plates.compact .plates-key {
+  grid-area: key;
+  font-size: 13px;
+  gap: 0 12px;
+}
+
+.lb .plates.compact .plates-sum {
+  grid-area: sum;
+  font-size: 13px;
+}
+
+/* ---- "In the app": a real screen behind each drawn thing ----------------------------------- */
+
+.lb-real {
+  margin-top: auto;
+}
+
+.lb-real summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px 0 12px;
+  border: 1px solid var(--outline);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  cursor: pointer;
+  list-style: none;
+  background: var(--surface);
+}
+
+.lb-real summary::-webkit-details-marker {
+  display: none;
+}
+
+.lb-real summary::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 120ms ease;
+}
+
+.lb-real[open] summary::before {
+  transform: translateY(1px) rotate(-135deg);
+}
+
+.lb-real summary:hover {
+  border-color: var(--accent-ink);
+}
+
+.lb-real-body {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  width: min(340px, calc(100vw - 56px));
+}
+
+.lb-hero-aside .lb-real-body {
+  width: 100%;
+  max-width: 440px;
+}
+
+.lb-entry .lb-real {
+  align-self: stretch;
+}
+
+.lb-sheet-foot .lb-real {
+  flex-basis: 100%;
+}
+
+.lb-real-body p {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.lb-scr {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+  aspect-ratio: 100 / var(--h);
+  border-radius: 12px;
+  border: 1px solid var(--lb-edge);
+  background: var(--panel);
+}
+
+.lb-scr img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  margin-top: calc(var(--y) * -1cqw);
+}
+
+.lb .scr-on-slate img {
+  filter: brightness(var(--lb-dim));
+}
+
+/* ---- "At the bar": three logbook entries ------------------------------------------------ */
+
+.lb-head {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 36px;
+  max-width: 40rem;
+}
+
+.lb-entries {
+  display: grid;
+  gap: 48px;
+}
+
+@media (min-width: 1000px) {
+  .lb-entries {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 40px;
+  }
+}
+
+.lb-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+@media (max-width: 999px) {
+  .lb-entry + .lb-entry {
+    border-top: 1px solid var(--outline);
+    padding-top: 40px;
+  }
+}
+
+.lb-entry p:not(.lb-eyebrow) {
+  max-width: 30em;
+}
+
+.lb-fig {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  min-height: 188px;
+  padding: 18px 14px;
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.lb-fig .plates {
+  justify-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.lb-fig .plates-key {
+  justify-content: center;
+}
+
+.lb-fig .plates-bar {
+  min-height: 92px;
+}
+
+.lb-fig .pl {
+  width: calc(var(--pw) * 1.3);
+  height: calc(var(--ph) * 1.25);
+}
+
+/* The dial ring and its time. */
+.lb-ring {
+  position: relative;
+  width: 160px;
+  height: 160px;
+}
+
+.lb-ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lb-ring .trk {
+  fill: none;
+  stroke: var(--hair);
+  stroke-width: 5;
+}
+
+.lb-ring .arc {
+  fill: none;
+  stroke: var(--accent-ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.lb-ring-t {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.lb-main .lb-fig-cap {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.lb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  text-align: right;
+}
+
+.lb-table caption {
+  padding-bottom: 8px;
+  text-align: left;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.lb-table th,
+.lb-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--outline);
+}
+
+.lb-table thead th {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border-bottom: 2px solid var(--ink);
+}
+
+.lb-table td:last-child {
+  font-weight: 800;
+  color: var(--text);
+}
+
+.lb-table th:first-child,
+.lb-table td:first-child {
+  text-align: left;
+}
+
+/* ---- Attachments: a real screen clipped to the page ----------------------------------- */
+
+.lb-att {
+  position: relative;
+  margin: 0;
+  width: min(100%, 360px);
+  transform: rotate(var(--tilt, -1.5deg));
+  filter: drop-shadow(0 16px 18px rgba(20, 16, 8, 0.28));
+}
+
+.lb-att .lb-scr {
+  border-width: 2px;
+  border-radius: 10px;
+}
+
+.lb-clip {
+  position: absolute;
+  z-index: 2;
+  top: -24px;
+  left: 18px;
+  color: var(--lb-clip);
+  transform: rotate(6deg);
+}
+
+.lb-att figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.lb-spread {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+  padding-block: 8px 24px;
+}
+
+.lb-spread + .lb-spread {
+  margin-top: 56px;
+}
+
+.lb-spread .lb-att {
+  margin-inline: auto;
+  justify-self: center;
+}
+
+@media (min-width: 900px) {
+  .lb-spread {
+    grid-template-columns: 380px minmax(0, 1fr);
+    gap: 64px;
+  }
+
+  .lb-spread.flip {
+    grid-template-columns: minmax(0, 1fr) 380px;
+  }
+
+  .lb-spread .lb-att {
+    width: 380px;
+  }
+
+  .lb-spread.flip .lb-att {
+    order: 2;
+  }
+
+  .lb-spread .lb-att {
+    margin-inline: 0;
+  }
+}
+
+.lb-spread-copy {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+
+.lb-spread-copy p:not(.lb-eyebrow) {
+  max-width: 32em;
+}
+
+.lb-notes {
+  align-self: stretch;
+  max-width: 32em;
+  margin-top: 6px;
+  border-top: 1px solid var(--outline);
+}
+
+.lb-notes li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 6px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--outline);
+}
+
+.lb-notes li::before {
+  content: attr(data-k);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--accent-ink);
+}
+
+/* ---- History and the closing entry ------------------------------------------------------- */
+
+.lb-imports {
+  width: min(100%, 480px);
+  border-top: 1px solid var(--outline);
+}
+
+.lb-imports a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding-inline: 4px;
+  border-bottom: 1px solid var(--outline);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.lb-imports a:hover {
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+
+.lb-imports a svg {
+  color: var(--accent-ink);
+}
+
+.lb-stack {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+
+.lb-stack .lb-lede {
+  max-width: 32em;
+}
+
+.lb-pair {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .lb-pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+    gap: 56px;
+  }
+}
+
+.lb-cta {
+  padding-bottom: 72px;
+}
+
+.lb-small {
+  max-width: 34em;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.lb-small a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---- Footer: monochrome Instagram glyph, no loud pill, 12 px labels --------------------- */
+
+.lb .site-footer {
+  margin-top: 0;
+}
+
+.lb .site-footer .footer-row-label {
+  font-size: 12px;
+}
+
+.lb .site-footer .footer-links a {
+  font-size: 14px;
+}
+
+.lb .site-footer .footer-social svg path {
+  fill: var(--text-muted);
+}
+
+.lb .site-footer .footer-badge img {
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+
+/* ===========================================================================================
+   Guide
+   =========================================================================================== */
+
+.lb-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding-top: 28px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.lb-crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  color: var(--accent-ink);
+}
+
+.lb-crumbs span[aria-hidden] {
+  color: var(--text-muted);
+}
+
+.lb-guide-top {
+  padding-bottom: 8px;
+}
+
+.lb-sheet {
+  position: relative;
+  margin: 18px 0 0;
+  max-width: 740px;
+}
+
+.lb-sheet-cap {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.lb-sheet-cap p:last-child {
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.lb-sheet table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  font-size: 17px;
+  text-align: center;
+}
+
+.lb-sheet th,
+.lb-sheet td {
+  padding: 5px 2px;
+  border-bottom: 1px solid var(--outline);
+  vertical-align: middle;
+}
+
+.lb-sheet thead th {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  border-bottom: 2px solid var(--ink);
+  background: var(--panel);
+}
+
+.lb-sheet tr.wk2 > * {
+  border-top: 2px solid var(--ink);
+}
+
+.lb-sheet thead th:first-child {
+  width: 58px;
+}
+
+.lb-sheet tbody th[scope="row"] {
+  text-align: left;
+  padding-left: 10px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.lb-sheet tbody th[scope="row"] span {
+  display: inline-block;
+  width: 1.1em;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.lb-sheet td b {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.15;
+}
+
+.lb-sheet td i {
+  display: block;
+  font-style: normal;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  line-height: 1.1;
+}
+
+@media (min-width: 640px) {
+  .lb-sheet td b,
+  .lb-sheet td i {
+    display: inline;
+  }
+
+  .lb-sheet td i {
+    margin-left: 6px;
+  }
+
+  .lb-sheet thead th:first-child {
+    width: 74px;
+  }
+}
+
+.lb-sheet td.na {
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0,
+    transparent 5px,
+    var(--hair) 5px,
+    var(--hair) 6px
+  );
+}
+
+.lb-sheet-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  margin-top: 14px;
+}
+
+.lb-sheet-foot p {
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+/* The sheet's note in Literata italic, as a coach's margin note. */
+.lb-main .lb-margin-note {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+/* Narrow: a boxed note (full hairline, tinted surface). Wide: loose in the margin. */
+.lb-main .lb-margin-note {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--outline);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+/* The sheet's own note is a desktop margin note only. */
+.lb-main .lb-margin-note.out.desk {
+  display: none;
+}
+
+@media (min-width: 1240px) {
+  .lb-aside-host {
+    position: relative;
+  }
+
+  .lb-main .lb-margin-note.out.desk {
+    display: block;
+  }
+
+  .lb-main .lb-margin-note.out {
+    position: absolute;
+    left: calc(100% + 40px);
+    top: 6px;
+    width: 220px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    border-radius: 0;
+    transform: rotate(-1.4deg);
+  }
+}
+
+.lb-answer {
+  position: relative;
+  max-width: 680px;
+  padding-top: 28px;
+}
+
+@media (min-width: 1240px) {
+  .lb-answer {
+    padding-top: 40px;
+  }
+
+  .lb-main .lb-answer .lb-margin-note.out {
+    top: 52px;
+  }
+}
+
+.lb-main h1.lb-gh1 {
+  font-size: clamp(2.1rem, 1.3rem + 3.2vw, 2.9rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.lb-answer .lb-ans {
+  margin-top: 20px;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--lb-body);
+}
+
+/* At a glance: a ruled key-value list. */
+.lb-glance {
+  max-width: 680px;
+  margin-top: 36px;
+}
+
+.lb-glance h2 {
+  font-size: 1.4rem;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.lb-glance dl {
+  margin: 0;
+}
+
+.lb-glance .row {
+  display: grid;
+  gap: 2px 18px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--outline);
+}
+
+.lb-glance dt {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  padding-top: 2px;
+}
+
+.lb-glance dd {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--lb-body);
+}
+
+@media (min-width: 560px) {
+  .lb-glance .row {
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+  }
+}
+
+/* Reading column. */
+.lb-prose {
+  max-width: 680px;
+  counter-reset: sec;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--lb-body);
+}
+
+.lb-prose p,
+.lb-prose ul {
+  margin-block: 0 1em;
+}
+
+.lb-prose h2 {
+  counter-increment: sec;
+  position: relative;
+  margin: 64px 0 16px;
+  padding-top: 18px;
+  border-top: 2px solid var(--ink);
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 1.95rem);
+  line-height: 1.18;
+  scroll-margin-top: 16px;
+}
+
+.lb-prose h2::before {
+  content: "No " counter(sec);
+  content: "No " counter(sec) / "";
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 1100px) {
+  .lb-prose h2::before {
+    position: absolute;
+    right: calc(100% + 44px);
+    top: 20px;
+    margin: 0;
+    font-size: 20px;
+    white-space: nowrap;
+  }
+}
+
+.lb-prose h3 {
+  margin: 32px 0 8px;
+  font-size: 1.3rem;
+}
+
+.lb-prose ul {
+  padding-left: 0;
+}
+
+.lb-prose ul li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 0.55em;
+}
+
+.lb-prose ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.82em;
+  width: 11px;
+  height: 2px;
+  background: var(--accent-ink);
+}
+
+.lb-prose strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.lb-prose a,
+.lb-glance a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--accent-ink) 50%, transparent);
+}
+
+.lb-prose a:hover,
+.lb-glance a:hover {
+  text-decoration-color: var(--accent-ink);
+}
+
+.lb-prose code,
+.lb-glance code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--panel);
+  border: 1px solid var(--hair);
+  overflow-wrap: anywhere;
+}
+
+.lb-prose .arrow-glyph {
+  margin-inline: 2px;
+  color: var(--text-secondary);
+}
+
+.lb-prose .fineprint {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* The spreadsheet block (SheetDownload) lives in the column and takes its h2 style. */
+.lb-prose .sheet-links {
+  margin-bottom: 1em;
+}
+
+/* An attachment beside its section: loose in the right margin on wide screens, inline
+   (centred, 320 px) below that. */
+.lb-aside {
+  margin: 28px 0;
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 1240px) {
+  .lb-aside {
+    position: absolute;
+    left: calc(100% + 40px);
+    top: 8px;
+    margin: 0;
+    width: 320px;
+    display: block;
+  }
+
+  .lb-aside .lb-att {
+    width: 320px;
+  }
+}
+
+.lb-sec-rel {
+  position: relative;
+}
+
+/* ---- Torn-off ticket (CSS only) -------------------------------------------------------- */
+
+.lb-ticket {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 680px;
+  margin-block: 40px;
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  box-shadow: 0 18px 30px -24px rgba(20, 16, 8, 0.5);
+}
+
+.lb-main .lb-ticket p {
+  margin: 0;
+}
+
+.lb-ticket-main {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 22px 22px 14px;
+}
+
+.lb-ticket-title {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.lb-ticket-copy {
+  font-size: 16px;
+  max-width: 32em;
+  color: var(--lb-body);
+}
+
+.lb-ticket-copy b {
+  color: var(--text);
+}
+
+.lb-ticket-main .store-badges {
+  margin-left: -10px;
+}
+
+.lb-ticket-stub {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  align-content: center;
+  padding: 18px 22px 22px;
+  border-top: 2px dashed var(--outline);
+}
+
+.lb-ticket-fine {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* The two bites out of the perforation. Half a circle each, in the page color. */
+.lb-ticket-stub::before,
+.lb-ticket-stub::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--outline);
+}
+
+.lb-ticket-stub::before {
+  left: -11px;
+  clip-path: inset(0 0 0 50%);
+}
+
+.lb-ticket-stub::after {
+  right: -11px;
+  clip-path: inset(0 50% 0 0);
+}
+
+@media (min-width: 620px) {
+  .lb-ticket {
+    grid-template-columns: minmax(0, 1fr) 230px;
+  }
+
+  .lb-ticket-main {
+    padding: 24px 26px 18px;
+  }
+
+  .lb-ticket-stub {
+    border-top: 0;
+    border-left: 2px dashed var(--outline);
+    padding: 22px 20px;
+  }
+
+  .lb-ticket-stub::before,
+  .lb-ticket-stub::after {
+    left: -11px;
+    right: auto;
+  }
+
+  .lb-ticket-stub::before {
+    top: -11px;
+    clip-path: inset(50% 0 0 0);
+  }
+
+  .lb-ticket-stub::after {
+    top: auto;
+    bottom: -11px;
+    clip-path: inset(0 0 50% 0);
+  }
+}
+
+/* ---- Reduced motion: nothing here moves; the rest bar keeps its own behavior ------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .lb-real summary::before {
+    transition: none;
+  }
+}
+
+/* ---- Header and footer links: every link a 24 px target at least ------------------------ */
+
+/* Only above the header's own phone breakpoint, where it hides these links. */
+@media (min-width: 641px) {
+  .lb .site-header .site-nav .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+  }
+}
+
+.lb .site-footer .footer-links a:not(.footer-social) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+}
+
+/* On a phone the rest bar spans the whole card, which is as large as the real component
+   can scale (it is sized by its own width, see RestBar.astro). */
+@media (max-width: 520px) {
+  .lb .lb-card .rb {
+    margin-inline: -13px;
+  }
+}

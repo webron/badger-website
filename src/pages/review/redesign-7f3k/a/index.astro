@@ -1,0 +1,185 @@
+---
+/**
+ * Direction A, "Sharper paper", home page prototype. Copy is the live home page's
+ * (src/pages/index.astro), cut and reordered; no new claims. Noindex, not linked.
+ */
+import Layout from '../../../../prototypes/a/Layout.astro';
+import Crop from '../../../../prototypes/a/Crop.astro';
+import StoreBadges from '../../../../components/StoreBadges.astro';
+import HomeScreen from '../../../../components/home/HomeScreen.astro';
+import RestBar from '../../../../components/home/RestBar.astro';
+
+const importers = [
+  { href: '/guides/fitnotes-alternative/', app: 'FitNotes' },
+  { href: '/guides/strong-alternative/', app: 'Strong' },
+  { href: '/guides/hevy-alternative/', app: 'Hevy' },
+  { href: '/guides/moving-from-stronglifts/', app: 'StrongLifts' },
+];
+---
+
+<Layout
+  title="Badger"
+  navPath="/"
+  description="Badger is a workout and strength tracker for Android and iOS. Log a set and the rest timer starts, the plates are counted and your program picks the weights."
+>
+  <main id="main">
+    <section class="a-sec a-hero">
+      <div class="a-wrap">
+        <div class="a-hero-copy">
+          <p class="a-eyebrow">Workout tracker &middot; Android&nbsp;&amp;&nbsp;iOS</p>
+          <div class="a-h1-wrap">
+            <h1 class="a-h1">Log the set. <br /><span class="it">Badger handles the&nbsp;rest.</span></h1>
+            <div class="a-stripe"></div>
+          </div>
+          <p class="a-lede">
+            Save a set and the rest timer starts. The plates are counted, last session's numbers
+            sit above the next set, and programs like 5/3/1 and StrongLifts work out what goes on
+            the bar.
+          </p>
+          <div class="a-get">
+            <StoreBadges id="download" />
+            <div class="a-qr">
+              <img src="/review/redesign-7f3k/a/qr.svg" alt="QR code for badger.fit" width="80" height="80" />
+              <p><strong>On a computer?</strong>Scan to get Badger</p>
+            </div>
+          </div>
+          <ul class="a-facts">
+            <li>No account needed</li>
+            <li>Works offline</li>
+          </ul>
+        </div>
+
+        <div class="a-hero-phone">
+          <HomeScreen
+            hero
+            name="training"
+            alt="Training screen for Flat Barbell Bench Press with the sets already logged below the weight and reps boxes"
+          />
+          <RestBar />
+          <div class="a-lock" aria-hidden="true">
+            <b>LOCK SCREEN</b>&minus;15 s &middot; +15 s &middot; Skip, without opening the app
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="a-sec">
+      <div class="a-wrap">
+        <div class="a-head a-center">
+          <p class="a-eyebrow">At the bar</p>
+          <h2 class="a-h2">Between sets, <span class="it">it does the math.</span></h2>
+          <div class="a-stripe"></div>
+        </div>
+        <div class="a-cards">
+          <article class="a-card">
+            <div class="a-shot">
+              <Crop
+                name="tools"
+                alt="Plate calculator showing 225 lbs on a 45 lb bar, with the plates for each side"
+                width={580}
+                height={600}
+              />
+            </div>
+            <h3>Plates, counted.</h3>
+            <p>
+              Type 225 and see what goes on each side, from the plates your gym has. Barbell,
+              machine or single-lever.
+            </p>
+          </article>
+          <article class="a-card">
+            <div class="a-shot">
+              <Crop
+                name="timer"
+                alt="Set timer counting down 47 seconds for a plank"
+                width={580}
+                height={580}
+              />
+            </div>
+            <h3>Timed sets, out loud.</h3>
+            <p>
+              Planks and holds get a countdown you can hear, so the phone stays on the floor. It
+              keeps going with the screen locked.
+            </p>
+          </article>
+          <article class="a-card">
+            <div class="a-shot">
+              <Crop
+                name="day"
+                alt="Bench day of a 5/3/1 style program with every set's weight filled in"
+                width={580}
+                height={600}
+              />
+            </div>
+            <h3>Today's weights, ready.</h3>
+            <p>Start a program day and every set already has its weight. Tick them off as you go.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="a-sec">
+      <div class="a-wrap">
+        <div class="a-band">
+          <article class="a-half">
+            <div class="a-shot">
+              <Crop
+                name="pr"
+                alt="Bench press progress overview: an estimated one-rep max of 306 and a chart of the past year with the personal record marked"
+                width={580}
+                height={520}
+              />
+            </div>
+            <p class="a-eyebrow">After the workout</p>
+            <h2 class="a-h2">Watch your <span class="it">strength climb.</span></h2>
+            <div class="a-stripe"></div>
+            <p>
+              Every exercise gets a chart and its records. The summary puts today next to last
+              time, lift by lift.
+            </p>
+          </article>
+          <article class="a-half">
+            <div class="a-shot">
+              <Crop
+                name="stall"
+                alt="Workout B with the back squat's stage changed after three misses in a row"
+                width={580}
+                height={520}
+              />
+            </div>
+            <p class="a-eyebrow">When a lift stalls</p>
+            <h2 class="a-h2">Miss a lift, <span class="it">the plan adjusts.</span></h2>
+            <div class="a-stripe"></div>
+            <p>
+              Programs follow their own rules for a stall: change the rep scheme, deload, or reset
+              the training max. You see what changed and why before you start.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="a-sec">
+      <div class="a-wrap a-history">
+        <p class="a-eyebrow">Switching?</p>
+        <h2 class="a-h2">Bring your history <span class="it">with you.</span></h2>
+        <div class="a-stripe"></div>
+        <p class="a-lede">Import your log from these four apps and pick up where you left off.</p>
+        <ul class="a-imports">
+          {importers.map((i) => <li><a href={i.href}>{i.app}</a></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="a-cta">
+      <div class="a-wrap" style="padding-block: 48px">
+        <h2 class="a-h2">Your next session, <span class="it">sorted.</span></h2>
+        <div class="a-stripe"></div>
+        <StoreBadges lazy />
+        <p class="a-fine">
+          Free on Android and iOS. Your log stays on your phone.
+          <a href="/promise/">Read the Badger promise</a>
+        </p>
+      </div>
+    </section>
+  </main>
+</Layout>

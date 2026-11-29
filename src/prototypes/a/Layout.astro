@@ -1,0 +1,28 @@
+---
+/**
+ * Direction A, "Sharper paper": the shared shell for the two prototype pages.
+ * Header and footer are the live components, read-only; everything that differs
+ * lives in a.css under the .a-page wrapper.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import './a.css';
+
+interface Props {
+  title: string;
+  description: string;
+  navPath: string;
+}
+const { title, description, navPath } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} noindex>
+  <slot name="head" slot="head" />
+  <div class="a-page" data-pagefind-ignore="all">
+    <a class="a-skip" href="#main">Skip to content</a>
+    <Header currentPath={navPath} />
+    <slot />
+    <Footer />
+  </div>
+</BaseLayout>

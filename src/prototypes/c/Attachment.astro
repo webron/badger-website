@@ -1,0 +1,31 @@
+---
+/**
+ * A real screenshot clipped to the logbook page: slightly rotated, paper clip drawn in SVG.
+ * The picture is Screen.astro (a crop of the real file in both app themes); nothing is redrawn.
+ */
+import Screen from './Screen.astro';
+
+interface Props {
+  name: 'training' | 'tools' | 'set_timer' | 'program_day' | 'stall' | 'progress_pr';
+  alt: string;
+  caption?: string;
+  tilt?: number;
+  hScale?: number;
+}
+
+const { name, alt, caption, tilt = -1.5, hScale = 1 } = Astro.props;
+---
+
+<figure class="lb-att" style={`--tilt:${tilt}deg`}>
+  <svg class="lb-clip" viewBox="0 0 24 60" width="22" height="54" aria-hidden="true" focusable="false">
+    <path
+      d="M6 24V10a6 6 0 0 1 12 0v34a8 8 0 0 1-16 0V16a5 5 0 0 1 10 0v26"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+  </svg>
+  <Screen name={name} alt={alt} hScale={hScale} />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

@@ -1,0 +1,62 @@
+---
+/**
+ * A real app screenshot, cropped to the part that matters and shown at a size where the
+ * app's own text is readable. Pixel-for-pixel the files in public/assets/screenshots/home,
+ * both app themes; CSS (logbook.css, .scr-on-paper / .scr-on-slate) shows the one that is
+ * the OPPOSITE of the page theme, as home/HomeScreen does. Nothing is redrawn.
+ *
+ * y and h are in "container widths" (1 = the image's displayed width), so the crop scales
+ * with the frame. They were read off the 360 px previews of each file (px / 3.6).
+ */
+interface Props {
+  name: 'training' | 'tools' | 'set_timer' | 'program_day' | 'stall' | 'progress_pr';
+  alt: string;
+  /** Multiplies the crop height, for a shorter or taller window. */
+  hScale?: number;
+}
+
+const { name, alt, hScale = 1 } = Astro.props;
+
+const dims = {
+  training: { slate: [700, 1521], paper: [700, 1556] },
+  tools: { slate: [580, 1261], paper: [580, 1289] },
+  set_timer: { slate: [580, 1261], paper: [580, 1289] },
+  program_day: { slate: [580, 1261], paper: [580, 1289] },
+  stall: { slate: [580, 1261], paper: [580, 1289] },
+  progress_pr: { slate: [580, 1261], paper: [580, 1289] },
+} as const;
+
+// [y, h] per app theme.
+const crop = {
+  training: { slate: [91.7, 125], paper: [91.7, 125] },
+  tools: { slate: [89.4, 125], paper: [88.1, 125] },
+  set_timer: { slate: [107, 110], paper: [169.4, 50] },
+  program_day: { slate: [13.9, 116.7], paper: [11.1, 116.7] },
+  stall: { slate: [12.5, 130.6], paper: [11.1, 130.6] },
+  progress_pr: { slate: [37, 90], paper: [37, 90] },
+}[name];
+
+const variants = [
+  { cls: 'scr-on-paper', file: 'slate', theme: 'slate' as const },
+  { cls: 'scr-on-slate', file: 'paper', theme: 'paper' as const },
+];
+---
+
+{
+  variants.map((v) => {
+    const [y, h] = crop[v.theme];
+    const [w, ht] = dims[name][v.theme];
+    return (
+      <div class={`lb-scr ${v.cls}`} style={`--y:${y};--h:${(h * hScale).toFixed(1)}`}>
+        <img
+          src={`/assets/screenshots/home/${name}-${v.file}.webp`}
+          alt={alt}
+          width={w}
+          height={ht}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    );
+  })
+}

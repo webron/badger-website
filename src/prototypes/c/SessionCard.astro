@@ -1,0 +1,70 @@
+---
+/**
+ * The hero "session card": a mid-program StrongLifts 5x5 Workout A drawn as a logbook page.
+ *
+ * Numbers follow the program's rules (see the Badger StrongLifts 5x5 routine): Workout A is
+ * squat, bench press and barbell row, five sets of five. Each lift is 2.5 kg more than the
+ * last session that had it. Squat is in every session, so it moved since the last one
+ * (67.5 to 70); bench and row only appear in A, so theirs moved since the last A (47.5 to 50).
+ * Mid-session: squat sets 1 to 3 are ticked and set 4 is next, which is what the real
+ * home/RestBar underneath says ("Rest, then set 4").
+ * The plate strip is the 70 kg squat on a 20 kg bar: 25 kg a side, 20 + 5.
+ *
+ * The rest bar is the real component, untouched; logbook.css only changes where it sits.
+ */
+import RestBar from '../../components/home/RestBar.astro';
+import PlateRow from './PlateRow.astro';
+
+const lifts = [
+  { name: 'Barbell Back Squat', kg: 70, done: 3, plates: true },
+  { name: 'Flat Barbell Bench Press', kg: 50, done: 0, plates: false },
+  { name: 'Barbell Row', kg: 50, done: 0, plates: false },
+];
+const SETS = 5;
+const REPS = 5;
+---
+
+<div class="lb-card">
+  <div class="lb-card-head">
+    <p class="lb-card-title"><b>Workout A</b> <span>StrongLifts 5x5</span></p>
+    <p class="lb-card-tag">Example session</p>
+  </div>
+
+  <div class="lb-setcols" aria-hidden="true">
+    {Array.from({ length: SETS }, (_, i) => <span>Set {i + 1}</span>)}
+  </div>
+
+  {
+    lifts.map((l) => (
+      <section class="lb-lift" aria-label={`${l.name}, ${l.kg} kg, ${SETS} sets of ${REPS}`}>
+        <div class="lb-lift-top">
+          <p class="lb-lift-name">{l.name}</p>
+          <p class="lb-lift-kg">
+            <b>{l.kg}</b> kg <span>{SETS}&times;{REPS}</span>
+          </p>
+        </div>
+        <ol class="lb-sets">
+          {Array.from({ length: SETS }, (_, i) => {
+            const state = i < l.done ? 'done' : i === l.done && l.done > 0 ? 'next' : 'todo';
+            return (
+              <li class={state}>
+                <span class="lb-sr">
+                  Set {i + 1}: {state === 'done' ? 'done' : state === 'next' ? 'next' : 'to do'},{' '}
+                </span>
+                {state === 'done' && <i class="tk" aria-hidden="true" />}
+                {REPS}
+              </li>
+            );
+          })}
+        </ol>
+        {l.plates && (
+          <div class="lb-lift-plates">
+            <PlateRow bar={20} perSide={[20, 5]} compact />
+          </div>
+        )}
+      </section>
+    ))
+  }
+
+  <RestBar />
+</div>

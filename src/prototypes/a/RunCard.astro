@@ -1,0 +1,36 @@
+---
+/**
+ * "Run it in Badger": a cropped real StrongLifts workout screen, the store badges and
+ * the .badger download. Used twice on the guide (after the glance box and at the end).
+ * Copy is the guide's own: the routine is in Beginner Programs, and the same routine is
+ * a download that Badger imports.
+ */
+import StoreBadges from '../../components/StoreBadges.astro';
+import Crop from './Crop.astro';
+interface Props {
+  class?: string;
+  lazy?: boolean;
+}
+const { class: cls = '', lazy = false } = Astro.props;
+---
+
+<aside class:list={['a-run', cls]} aria-label="Run it in Badger">
+  <figure class="a-shot" style="margin:0">
+    <Crop
+      name="stall"
+      alt="Workout B in StrongLifts 5x5 on the Badger app: the back squat's stage changed to 3 sets of 5 after three misses in a row"
+      width={580}
+      height={520}
+      eager={false}
+    />
+  </figure>
+  <div class="a-run-text">
+    <p class="a-run-title">Run it in Badger</p>
+    <p>
+      The routine is already in the app, under <strong>You &rarr; Routines</strong> in the Beginner
+      Programs folder. Set it active and it is ready.
+    </p>
+    <StoreBadges lazy={lazy} />
+    <a class="a-download" href="/programs/stronglifts-5x5.badger" download>Download stronglifts-5x5.badger</a>
+  </div>
+</aside>
