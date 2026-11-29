@@ -1,37 +1,167 @@
 ---
 import HelpLayout from '../../layouts/HelpLayout.astro';
+import ArticleSchema from '../../components/ArticleSchema.astro';
+import FaqSchema from '../../components/FaqSchema.astro';
+
+/**
+ * The guide for someone who trains on the machines and finishes with cardio.
+ *
+ * Answer-first rewrite (2026-11-29; rules in .claude/skills/answer-first-guides/SKILL.md):
+ * the H1 is the reader's how-to question ("machine workout tracker app", "treadmill pace
+ * tracker"), the first two sentences answer it, a fact box sits under the lead, each H2 asks
+ * one question, and four FAQs end the page (FaqSchema).
+ *
+ * Checked against badger-fit at the live tag v1.1.19 on 2026-11-29:
+ *   - Full Body Starter in Beginner Programs, its days, sets and reps, Work toward 12 reps,
+ *     arrives by update on older installs (seed_programs.dart:106,1626-1683, set_row.dart:767,
+ *     app_database.dart:1475)
+ *   - Set as active program, Start then Start workout, + Add, End workout, the set-row tick box
+ *     (make_active_routine_card.dart:56, routine_day_row.dart, routine_log_preview_screen.dart,
+ *     training_pill_row.dart:172, today_screen.dart:971, set_row.dart:38)
+ *   - search aliases for the cardio machines and the Equipment filter (exercise_search.dart:74-94,
+ *     pick_exercise_screen.dart:309); You > Machines and the overflow Set machine item
+ *     (you_screen.dart:130, training_screen.dart:6906)
+ *   - which cardio exercises log distance and time (seed_exercises.dart:1047-1057), duration
+ *     digits (duration_input.dart), the Distance unit setting (units_equipment_settings_page.dart:68)
+ *   - Best pace, Best speed and /500 m (cardio_pace.dart), reached from the record key at the top of
+ *     the exercise page (exercise_detail_screen.dart:146)
+ *
+ * The rep range and frequency are compared with the ACSM position stand (Med Sci Sports Exerc
+ * 2009;41(3):687-708, PubMed 19204579), read on PubMed 2026-11-29: novices 8-12 RM, 2-3 days a
+ * week.
+ *
+ * Re-checked against badger-fit main for release 1.1.20 (2026-11-29): "Set as active routine"
+ * (make_active_routine_card.dart:56); the setup line above Last opens the Setup sheet with a
+ * Machine row (track_tab.dart:1184, setup_sheet.dart:197), and the overflow "Set machine..." is
+ * still there (training_screen.dart:7693).
+ */
+
+const description =
+  'Log machine workouts and cardio in Badger: a ready-made machine program, every common machine in the library, separate records per machine, and your best treadmill pace.';
+
+const faq = [
+  {
+    q: 'My gym has two leg presses that feel different. Can I keep them apart?',
+    a: 'Yes. Add each one under You, Machines, then pick the one you are on during the workout. Each machine keeps its own history and records.',
+  },
+  {
+    q: 'Can I log incline and speed on the treadmill?',
+    a: 'Not as their own fields. Put them in a set comment, using the comment icon beside the set.',
+  },
+  {
+    q: 'Does Badger use kilometers or miles?',
+    a: 'Either. Pick one under You, Settings, Units and equipment, Distance unit.',
+  },
+  {
+    q: 'Do I need an account to use Badger?',
+    a: 'No. Your log lives on your phone, and Badger has no account to sign in to.',
+  },
+];
 ---
 
-<HelpLayout title="Badger for machines and cardio" fullTitle="Badger for machines and cardio" description="Log machine work and cardio in Badger: a ready-made machine program, finding your machine, treadmill sessions and your best pace.">
-  <h1>Machines and cardio</h1>
-  <p>You train on the machines and finish on the treadmill or the bike. Badger has a ready-made program for that, every common machine in its library, and a pace chart for your cardio. This guide covers those four things.</p>
+<HelpLayout title="Badger for machines and cardio" fullTitle="Badger for machines and cardio" description={description}>
+  <ArticleSchema
+    slot="head"
+    headline="How do I log machine workouts and treadmill runs?"
+    description={description}
+    dateModified="2026-11-29"
+    about={['Machine workouts', 'Cardio', 'Workout tracking']}
+    breadcrumb={[{ name: 'Guides', url: '/guides/' }]}
+  />
+  <FaqSchema slot="head" faq={faq} />
 
-  <h2>Your first 5 minutes</h2>
+  <h1>How do I log machine workouts and treadmill runs?</h1>
+
+  <p>
+    Pick each machine by the name your gym uses, enter the weight from the stack and your reps, and
+    Badger keeps the history and records for every machine. For cardio, log the distance and the time,
+    and Badger charts your best treadmill pace (minutes per mile or kilometer), your best bike speed
+    and your rowing time per 500 m.
+  </p>
+
+  <div class="callout">
+    <span class="caps">At a glance</span>
+    <ul>
+      <li><strong>Ready-made plan:</strong> Full Body Starter, two days you alternate three times a week.</li>
+      <li><strong>Sets and reps:</strong> 3 sets of 10 to 12 on the first three exercises, 2 sets on the rest.</li>
+      <li><strong>Find a machine:</strong> search its name, or filter the list to machines.</li>
+      <li><strong>Treadmill, bike, rower:</strong> distance and time. Elliptical and stair climber: time only.</li>
+      <li><strong>Cardio progress:</strong> best pace for running, best speed for bikes, time per 500 m for rowing.</li>
+    </ul>
+  </div>
+
+  <h2 id="first-workout">How do I start my first machine workout?</h2>
+
   <ol>
     <li>Open <strong>You &rarr; Routines</strong> and pick <strong>Full Body Starter</strong> in the Beginner Programs folder.</li>
     <li>Tap <strong>Set as active routine</strong>. Its days now show on <strong>Today</strong>.</li>
-    <li>On Today, tap <strong>Day A</strong>, then <strong>Start</strong>.</li>
-    <li>Your exercises are listed with their sets. Do each set and tap the box on its left to mark it done. If your weight or reps differ from the plan, tap the set and change them first.</li>
-    <li>To add the treadmill at the end, tap <strong>+ Add</strong> at the bottom of the screen. Search "treadmill" and log your distance and time.</li>
+    <li>On Today, tap <strong>Start</strong> beside Day A, then <strong>Start workout</strong> on the preview.</li>
+    <li>Do each set and tap the box on its left to mark it done. If your weight or reps differ from the plan, tap the set and change them first.</li>
+    <li>To add the treadmill at the end, tap <strong>+ Add</strong> at the bottom of the screen, search "treadmill" and log your distance and time.</li>
     <li>Tap <strong>End workout</strong> when you are done.</li>
   </ol>
 
-  <h2>The Full Body Starter</h2>
-  <p>Two full-body days, Day A and Day B, that you alternate three times a week. Day A is leg press, chest press, lat pulldown, seated dumbbell press and a plank. Day B is goblet squat, seated cable row, dumbbell bench press, leg curl and dumbbell curl.</p>
-  <p>The first three exercises each day are 3 sets of 10 to 12 reps. The rest are 2 sets: 10 to 12 reps for the press, 12 reps for the leg curl and curl, and 30 seconds for the plank.</p>
-  <p>When every set reaches the top of its reps for a few sessions, a line above the weight field suggests a little more weight. Until then it reads <strong>Work toward 12 reps</strong>. The program is in a new install. If you installed Badger a while ago, it arrives with an update (see <a href="/help/routines/#full-body-starter">Built-in programs</a>).</p>
+  <h2 id="full-body-starter">What is in the Full Body Starter?</h2>
 
-  <h2>Find your machine in the picker</h2>
-  <p>Search by what the machine is called at your gym. "Leg press", "chest press" and "lat pulldown" find themselves, and "stationary bike", "rower", "stairmaster" and "cross trainer" find the cardio machines.</p>
-  <p>To browse instead, tap <strong>Equipment</strong> at the top of the picker and choose machine. Only machine exercises are left in the list. See <a href="/help/exercises/#picker">Pick an exercise for a workout</a>.</p>
-  <p>Does your gym have two leg presses that feel different? Add each one under <strong>You &rarr; Machines</strong>, then tap the setup line above <strong>Last</strong> during the workout and pick the one you are on. Each machine keeps its own history and records. See <a href="/help/gyms/#workout-context">Picking equipment during a workout</a>.</p>
+  <p>
+    Two full-body days, Day A and Day B, that you alternate three times a week. Day A is leg press,
+    chest press, lat pulldown, seated dumbbell press and a plank. Day B is goblet squat, seated cable
+    row, dumbbell bench press, leg curl and dumbbell curl.
+  </p>
+  <p>
+    The first three exercises each day are 3 <a href="/glossary/#set">sets</a> of 10 to 12
+    <a href="/glossary/#rep">reps</a> (repetitions). The rest are 2 sets: 10 to 12 reps for the press,
+    12 reps for the leg curl and curl, and 30 seconds for the plank.
+  </p>
+  <p>
+    That sits inside the 8 to 12 reps
+    and two to three days a week the American College of Sports Medicine recommends for people new to
+    lifting, in its
+    <a href="https://pubmed.ncbi.nlm.nih.gov/19204579/" rel="noopener">position stand on progression
+    models in resistance training</a> (2009).
+  </p>
+  <p>
+    When every set reaches the top of its reps for a few sessions, a line above the weight field
+    suggests a little more weight. Until then it reads <strong>Work toward 12 reps</strong>. The program
+    is in a new install; if you installed Badger a while ago, it arrives with an update (see
+    <a href="/help/routines/#full-body-starter">Built-in programs</a>).
+  </p>
 
-  <h2>Treadmill time and distance</h2>
-  <p>Treadmill logs a distance and a time for each set. Type the time as digits: <strong>2</strong>, <strong>5</strong>, <strong>0</strong>, <strong>0</strong> reads <strong>25:00</strong> (see <a href="/help/logging/#duration-entry">Typing a duration</a>).</p>
-  <p>Distances are in kilometers or miles, set under <strong>You &rarr; Settings &rarr; Units and equipment &rarr; Distance unit</strong>. Incline and speed have no field, so put them in a set comment, using the comment icon beside the set. The stationary bike and the rowing machine log distance and time too. The elliptical and the stair climber log time only.</p>
+  <h2 id="find-machine">How do I find my machine in the exercise list?</h2>
 
-  <h2>The Best pace chart</h2>
-  <p>Open the treadmill in the exercise library and tap the record at the top of its page. The progress screen leads with <strong>Best pace</strong>: your fastest set of each day, worked out from the distance and time you logged.</p>
+  <p>
+    Search by what the machine is called at your gym. "Leg press", "chest press" and "lat pulldown"
+    find themselves, and "stationary bike", "rower", "stairmaster" and "cross trainer" find the cardio
+    machines.
+  </p>
+  <p>
+    To browse instead, tap <strong>Equipment</strong> at the top of the picker and choose
+    machine, and only machine exercises are left in the list. See
+    <a href="/help/exercises/#picker">Pick an exercise for a workout</a>.
+  </p>
+  <p>
+    To keep two of the same machine apart, add each one under <strong>You &rarr; Machines</strong>. During
+    the workout, tap the setup line above <strong>Last</strong> and pick the one you are on under
+    <strong>Machine</strong>, or use <strong>&#8942; &rarr; Set machine&hellip;</strong>. See
+    <a href="/help/gyms/#workout-context">Picking equipment during a workout</a>.
+  </p>
+
+  <h2 id="treadmill">How do I log a treadmill session?</h2>
+
+  <p>
+    Treadmill logs a distance and a time for each set. Type the time as digits: <strong>2</strong>,
+    <strong>5</strong>, <strong>0</strong>, <strong>0</strong> reads <strong>25:00</strong> (see
+    <a href="/help/logging/#duration-entry">Typing a duration</a>). The stationary bike and the rowing
+    machine log distance and time too. The elliptical and the stair climber log time only.
+  </p>
+
+  <h2 id="pace">Where do I see my best pace?</h2>
+
+  <p>
+    On the exercise's progress screen. Open the treadmill in the exercise library and tap the record
+    at the top of its page; the screen leads with <strong>Best pace</strong>, your fastest set of each
+    day, worked out from the distance and time you logged.
+  </p>
   <ul>
     <li><strong>Treadmill, running and walking</strong> show minutes per mile or kilometer, for example <em>8:03 /mi</em>. The line goes down as you get faster.</li>
     <li><strong>Bikes</strong> show <strong>Best speed</strong> in mph or km/h. The line goes up as you get faster.</li>
@@ -39,11 +169,25 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   </ul>
   <p>The details are under <a href="/help/progress/#pace">Pace and speed</a>.</p>
 
-  <h2>Ignore the rest for now</h2>
-  <p>Bars, progression rules and training maxes are for barbell programs. You can leave them alone.</p>
+  <h2 id="ignore">What can I leave alone for now?</h2>
 
-  <h2>When you are ready</h2>
-  <p>To build your own routine around the machines you like, <a href="/guides/program-runner/">the program guide</a> shows how. To see your strength and volume over time, <a href="/guides/optimizer/">the data guide</a> shows where to look.</p>
+  <p>Bars, progression rules and training maxes. They are for barbell programs.</p>
 
-  <p>Want the full picture? See <a href="/guides/overview/">everything Badger does</a>.</p>
+  <h2 id="next">Where do I go next?</h2>
+
+  <p>
+    To build your own routine around the machines you like, <a href="/guides/program-runner/">the
+    program guide</a> shows how. To see your strength and volume over time,
+    <a href="/guides/optimizer/">the data guide</a> shows where to look. For the full picture, see
+    <a href="/guides/overview/">everything Badger does</a>.
+  </p>
+
+  <h2 id="questions">Questions</h2>
+
+  {faq.map((f) => (
+    <>
+      <h3>{f.q}</h3>
+      <p>{f.a}</p>
+    </>
+  ))}
 </HelpLayout>

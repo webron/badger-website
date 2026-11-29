@@ -1,5 +1,7 @@
 ---
 import HelpLayout from '../../layouts/HelpLayout.astro';
+import ArticleSchema from '../../components/ArticleSchema.astro';
+import FaqSchema from '../../components/FaqSchema.astro';
 
 /**
  * BYO-AI guide (M-web-4, spec: badger-fit
@@ -15,6 +17,27 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
  * The prompt bodies live in the `prompts` array so the copy button copies
  * exactly the text on the page: one source, no drift between what you read and
  * what lands on your clipboard.
+ *
+ * Answer-first rewrite (2026-11-29; rules in .claude/skills/answer-first-guides/SKILL.md):
+ * the H1 is the reader's how-to question ("can ChatGPT write me a workout program", "analyze
+ * my workout log with AI"), the first two sentences answer it, a fact box sits under the lead,
+ * each H2 asks one question, and four FAQs end the page (FaqSchema). The AI chats in the
+ * opening are generic examples, per the tone rule above: no links, no recommendation.
+ * Keep the prompts anchor id: help/routines.astro links to it.
+ *
+ * Checked against badger-fit at the live tag v1.1.19 on 2026-11-29:
+ *   - the CSV header, 33 columns in this order, and the column meanings in the analyze prompt
+ *     (settings/data/export_service.dart:121-204)
+ *   - the ten exercise types and the share payload keys in the write prompt
+ *     (exercise.dart:11-20, share_payload.dart); the reader takes share/v1 and share/v2 (:20-31)
+ *   - Copy context for AI and Export workout data in Settings > Backup, import and export
+ *     (data_settings_page.dart:444,466); Copy for AI on the training notes page
+ *     (training_notes_screen.dart:151); the briefing's sections and its cap of ten sessions
+ *     (ai_context_document.dart:31-63, ai_context_budget.dart:18)
+ *   - Send routine file and Share gym (routine_detail_screen.dart:260, gym_detail_screen.dart:160)
+ * Re-checked against badger-fit main for release 1.1.20 (2026-11-29): "active routine", the
+ * Export to CSV sheet with a Workouts box (data_settings_page.dart:456, csv_export_sheet.dart),
+ * and three more CSV columns, attachment, grip and rep_style (36 in all).
  */
 
 const description =
@@ -79,7 +102,7 @@ Do not rewrite the file yet. Tell me what you would change first, then I will as
     id: 'write',
     title: 'Write me a program as a .badger file',
     intro:
-      'Your AI writes a routine, you save it as a .badger file and open it, and Badger imports it (the steps are under Importing what the AI writes, below). Fill in the bracketed parts before sending. Optionally paste your gym\'s .badger file underneath, and the program gets planned around the machines you actually have.',
+      'Your AI writes a routine, you save it as a .badger file and open it, and Badger imports it (the steps are under How do I import a program the AI wrote?, below). Fill in the bracketed parts before sending. Optionally paste your gym\'s .badger file underneath, and the program gets planned around the machines you actually have.',
     body: `Write me a training program as a .badger file for the Badger workout tracker, so I can import it directly.
 
 The format is documented at https://badger.fit/badger-format/ and there is a small worked example at https://badger.fit/programs/example-routine.badger
@@ -143,34 +166,79 @@ What I want:
 Give me the complete JSON in one code block, then explain the program in a few sentences underneath: what progresses, how, and when I should change something.`,
   },
 ];
+
+const faq = [
+  {
+    q: 'Can ChatGPT or another AI write a program I can import?',
+    a: 'Yes. Give it the Write me a program prompt on this page, save its reply as a file ending in .badger, and open the file with Badger. You see a preview before anything is saved, and the program arrives as a new routine.',
+  },
+  {
+    q: 'What if the AI invents exercise names?',
+    a: 'The preview lists every exercise the import would create. A long list for a program of familiar lifts means the names do not match yours: fix them in the file so the program lands on the exercises you already have, with their history and records.',
+  },
+  {
+    q: 'Will importing an AI program change my training history?',
+    a: 'No. An import only adds, so a program you do not like is a routine you delete. Your logged workouts are not touched.',
+  },
+  {
+    q: 'Does Badger send my data to an AI?',
+    a: 'No. Badger sends nothing and needs no account. Every step on this page is you exporting a file and choosing where it goes.',
+  },
+];
 ---
 
 <HelpLayout title="Use your own AI" description={description}>
-  <h1>Use your own AI</h1>
+  <ArticleSchema
+    slot="head"
+    headline="How do I use an AI to analyze my workouts or write my program?"
+    description={description}
+    dateModified="2026-11-29"
+    about={['AI', 'Workout tracking', 'Training programs']}
+    breadcrumb={[{ name: 'Guides', url: '/guides/' }]}
+  />
+  <FaqSchema slot="head" faq={faq} />
+
+  <h1>How do I use an AI to analyze my workouts or write my program?</h1>
 
   <p>
-    Badger works with whichever AI you already use. Export your training as a file, give it to the
-    AI, and it can answer questions about your actual training or write you a program that Badger
-    imports.
+    Export your training from Badger as a file, paste or attach it in the AI chat you already use
+    (ChatGPT, Claude, Gemini or a model you run yourself), and start from one of the prompts on this
+    page.
+  </p>
+  <p>
+    To get a program back, ask the AI for a <code>.badger</code> file (Badger's plain-text routine
+    format), save it, and open it with Badger to import it as a routine.
   </p>
 
-  <h2 id="what-to-hand-it">What you can hand it</h2>
+  <div class="callout">
+    <span class="caps">At a glance</span>
+    <ul>
+      <li><strong>Quickest start:</strong> Settings &rarr; Backup, import and export &rarr; Copy context for AI, then paste it into the chat.</li>
+      <li><strong>Full history:</strong> Settings &rarr; Backup, import and export &rarr; Export to CSV with Workouts checked, a CSV with one row per set.</li>
+      <li><strong>A program back:</strong> the AI writes a <code>.badger</code> file and you open it with Badger.</li>
+      <li><strong>Before it saves:</strong> a preview lists any new exercises and machines.</li>
+      <li><strong>Who sees your data:</strong> the company running the chat. Badger sends nothing.</li>
+    </ul>
+  </div>
+
+  <h2 id="what-to-hand-it">What can I give the AI?</h2>
 
   <ul>
     <li>
       <strong>Your training context, as text.</strong> The easiest place to start. Settings, then
       Backup, import and export, then Copy context for AI. Badger builds a short briefing on your phone: your
-      training notes, your active routine with its current targets, your last ten sessions, your
+      training notes, your active routine with its current targets, up to your last ten sessions, your
       records, the equipment at your gym, and anything you have marked as avoided. You see all of it
       before you copy it. It is short enough to paste into a chat, and it ends with instructions
       telling the AI how to read it and how to write a routine back, so you can paste it on its own
-      and ask your question. The same action is at the bottom of your
+      and ask your question. The same action, labeled Copy for AI, is at the bottom of your
       <a href="/help/settings/#training-notes">training notes</a> page. See
       <a href="/help/settings/#ai-context">copying your context</a>.
     </li>
     <li>
-      <strong>Your training history, as CSV.</strong> Settings, then Backup, import and export, then Export to CSV with Workouts checked. One row
-      per set, every set the app holds, with dates, weights, reps, RPE, RIR, your notes, and an
+      <strong>Your training history, as CSV</strong> (a spreadsheet file). Settings, then Backup, import and export, then Export to CSV with Workouts checked. One row
+      per set, every set the app holds, with dates, weights, reps, RPE (rate of perceived exertion: how
+      hard the set felt, 1 to 10), RIR (reps in reserve: how many more you could have done), your notes, and an
       <code>is_complete</code> column saying whether you actually performed the set. A long history
       is easier to attach as a file than to paste. See <a href="/help/settings/#export">exporting
       data</a>.
@@ -191,7 +259,7 @@ Give me the complete JSON in one code block, then explain the program in a few s
     </li>
   </ul>
 
-  <h2 id="prompts">Prompts worth starting from</h2>
+  <h2 id="prompts">Which prompts should I start from?</h2>
 
   <p>
     Treat these as starting points: edit the bracketed parts, cut what does not apply, and question
@@ -210,11 +278,11 @@ Give me the complete JSON in one code block, then explain the program in a few s
     ))
   }
 
-  <h2 id="before-you-import">Importing what the AI writes</h2>
+  <h2 id="before-you-import">How do I import a program the AI wrote?</h2>
 
   <ol>
     <li>
-      <strong>Save the reply as a <code>.badger</code> file.</strong> Copy the JSON from the chat,
+      <strong>Save the reply as a <code>.badger</code> file.</strong> Copy the JSON (the program as structured text) from the chat,
       paste it into any app that can save plain text as a file, and save it with a name ending in
       <code>.badger</code>, such as <code>my-program.badger</code>. Check that the app did not add
       <code>.txt</code> to the end; Badger will not open <code>my-program.badger.txt</code>. Some chat apps can also give you
@@ -231,7 +299,7 @@ Give me the complete JSON in one code block, then explain the program in a few s
         <li>
           <strong>New exercises.</strong> A program of familiar lifts should create few or none. A
           long list means the AI invented names: fix the names in the file so the program lands on
-          the exercises you already have, with their history and PRs.
+          the exercises you already have, with their history and PRs (personal records).
         </li>
         <li>
           <strong>A warning that exercises could not be matched.</strong> A day uses a name with no
@@ -250,7 +318,7 @@ Give me the complete JSON in one code block, then explain the program in a few s
   <p>
     <strong>If the file will not open</strong>, check first that its name ends in exactly
     <code>.badger</code>. Otherwise it is malformed, or <code>badger</code> is not
-    <code>share/v1</code>, or <code>type</code> is not <code>routine</code>. Paste the error back to
+    <code>share/v1</code> or <code>share/v2</code>, or <code>type</code> is not <code>routine</code>. Paste the error back to
     the AI and ask for a corrected file.
   </p>
 
@@ -260,7 +328,7 @@ Give me the complete JSON in one code block, then explain the program in a few s
     is any good.
   </p>
 
-  <h2 id="privacy">What this costs you in privacy</h2>
+  <h2 id="privacy">Who sees my data when I paste it into a chat?</h2>
 
   <p>
     When you paste your data into a chat, it goes to the company running that chat, under their
@@ -283,6 +351,15 @@ Give me the complete JSON in one code block, then explain the program in a few s
       <strong>A model you run yourself keeps your data on your own device.</strong>
     </li>
   </ul>
+
+  <h2 id="questions">Questions</h2>
+
+  {faq.map((f) => (
+    <>
+      <h3>{f.q}</h3>
+      <p>{f.a}</p>
+    </>
+  ))}
 </HelpLayout>
 
 <script is:inline>

@@ -8,13 +8,13 @@
 export const strip = (p) => (p || '').replace(/\/$/, '') || '/';
 
 // The four header entries. `match` decides the current-section state, so Programs
-// lights on its own page and Guides also lights on the 5/3/1 calculator.
+// lights on its own page and Guides also lights on the two calculators.
 export const mainNav = [
   { href: '/help/', label: 'Help', match: (p) => p === '/help' || p.startsWith('/help/') },
   {
     href: '/guides/',
     label: 'Guides',
-    match: (p) => p === '/guides' || p.startsWith('/guides/') || p === '/tools/531-calculator',
+    match: (p) => p === '/guides' || p.startsWith('/guides/') || p === '/tools/531-calculator' || p === '/tools/plate-calculator',
   },
   { href: '/programs/', label: 'Programs', match: (p) => p === '/programs' },
   { href: '/glossary/', label: 'Glossary', match: (p) => p === '/glossary' },

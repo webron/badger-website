@@ -12,9 +12,9 @@ one source of the rules; the decision entry links here. The reference pages are
 ## Which pages
 
 Guide pages someone lands on from a search: the app alternatives (Hevy, Strong, FitNotes,
-FitNotes on iPhone), switching and import guides (moving from StrongLifts, StrongLifts 5x5
-tracker), the program pages (531, GZCLP, Madcow, nSuns, Starting Strength) and similar pages
-added later.
+FitNotes on iPhone), switching and import guides (`switching`, moving from StrongLifts,
+StrongLifts 5x5 tracker), the program pages (531, GZCLP, Madcow, nSuns, Starting Strength), the
+how-to guides (`machines-and-cardio`, `minimal-equipment`, `ai`) and similar pages added later.
 
 Not for: the home page, `/promise`, `/about`, the hubs (`guides/index`, `guides/overview`) and
 the short path pages a reader reaches from inside the guides (just-lifting, optimizer,

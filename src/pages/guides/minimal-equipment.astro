@@ -1,12 +1,98 @@
 ---
 import HelpLayout from '../../layouts/HelpLayout.astro';
+import ArticleSchema from '../../components/ArticleSchema.astro';
+import FaqSchema from '../../components/FaqSchema.astro';
+
+/**
+ * The guide for bodyweight and minimal-equipment training.
+ *
+ * Answer-first rewrite (2026-11-29; rules in .claude/skills/answer-first-guides/SKILL.md):
+ * the H1 is the reader's how-to question ("bodyweight workout tracker", "when to progress
+ * push-ups"), the first two sentences answer it, a fact box sits under the lead, each H2 asks
+ * one question, and four FAQs end the page (FaqSchema).
+ *
+ * Checked against badger-fit at the live tag v1.1.19 on 2026-11-29:
+ *   - New workout, Save set, Log as you go, Start timer, Stopwatch, Start, Stop, countdown with a
+ *     target time (today_screen.dart:648, track_tab.dart:1522, logging_mode.dart:23,
+ *     set_timer_overlay.dart)
+ *   - the spoken lead-in and whole-minute calls at default settings (set_timer_provider.dart:865-895)
+ *   - trigger default 3, targets 8 reps and 30 s, the hint text, Swap to, today only
+ *     (app_settings.dart:579, bodyweight_progression_logic.dart, bodyweight_progression_hint.dart)
+ *   - Progressive overload trigger in Settings > Coaching (coaching_settings_page.dart:45)
+ *   - the ladders (bodyweight_ladders.dart:50-147); reps-only and time-only types; off a ladder the
+ *     line ends Add reps or weight. / Hold longer or add weight. (bodyweight_progression_logic.dart:206)
+ *   - +25 lbs x 6 and BW x 8, records on the added weight, assisted lighter-is-better
+ *     (set_format.dart, added_weight.dart, seed_exercises_v86.dart:160-169)
+ *
+ * The move-up rule is compared with the ACSM position stand (Med Sci Sports Exerc
+ * 2009;41(3):687-708, PubMed 19204579), read on PubMed 2026-11-29: raise the load once the
+ * current one can be done for one or two reps over the target.
+ *
+ * Re-checked against badger-fit main for release 1.1.20 (2026-11-29): a swap in a routine
+ * workout can be kept in the routine day when the workout ends (Just today, Alternative or
+ * Replace; routine_keep_card.dart, badger-fit PR 282). Everything else above is unchanged.
+ */
+
+const description =
+  'Log bodyweight training in Badger: push-ups to pull-ups, timed holds, weighted and assisted versions, and a cue when a move is easy enough to swap for a harder one.';
+
+const faq = [
+  {
+    q: 'Do I need to plan my target reps first?',
+    a: 'No. With no plan, the target is 8 reps, or 30 seconds on a hold. A routine with planned reps or times uses those instead.',
+  },
+  {
+    q: 'Does the swap change my routine?',
+    a: 'Only if you say so. The swap is for today\'s workout. When you finish a workout started from a routine, Badger offers to keep it: Just today is the default, or keep the new move as an alternative or in place of the old one.',
+  },
+  {
+    q: 'Can I change how many sessions it waits?',
+    a: 'Yes. Set Progressive overload trigger in Settings, Coaching. The default is 3 sessions running.',
+  },
+  {
+    q: 'Do I need an account to use Badger?',
+    a: 'No. Your log lives on your phone, and Badger has no account to sign in to.',
+  },
+];
 ---
 
-<HelpLayout title="Badger for bodyweight and minimal-equipment training" fullTitle="Badger for bodyweight and minimal-equipment training" description="Log bodyweight training in Badger: push-ups to pull-ups, timed holds, and when a move is easy enough to swap for a harder version.">
-  <h1>Training with no or minimal equipment</h1>
-  <p>You train with your body weight, maybe a pull-up bar, a dip belt or an assisted machine. Badger logs reps and holds as easily as barbell sets, and it tells you when a move has become easy enough to swap for a harder one.</p>
+<HelpLayout title="Badger for bodyweight and minimal-equipment training" fullTitle="Badger for bodyweight and minimal-equipment training" description={description}>
+  <ArticleSchema
+    slot="head"
+    headline="How do I track bodyweight workouts and know when to progress?"
+    description={description}
+    dateModified="2026-11-29"
+    about={['Bodyweight training', 'Calisthenics', 'Workout tracking']}
+    breadcrumb={[{ name: 'Guides', url: '/guides/' }]}
+  />
+  <FaqSchema slot="head" faq={faq} />
 
-  <h2>Your first 5 minutes</h2>
+  <h1>How do I track bodyweight workouts and know when to progress?</h1>
+
+  <p>
+    Log push-ups, pull-ups and dips as reps, and holds such as a plank as time. Badger tells you when
+    to progress: once every <a href="/glossary/#working-set">working set</a> (a set that is not a
+    warm-up) of a move reaches its target for 3 sessions running, it offers the next harder version on
+    that move's ladder, such as Decline Push-Up after Push-Up.
+  </p>
+  <p>
+    A belt, a vest or an assisted machine logs as the weight it adds or takes off.
+  </p>
+
+  <div class="callout">
+    <span class="caps">At a glance</span>
+    <ul>
+      <li><strong>Logs:</strong> reps only for push-ups, pull-ups, chin-ups and dips; time for holds.</li>
+      <li><strong>Move-up cue:</strong> every working set at its target for 3 sessions running.</li>
+      <li><strong>Default target:</strong> 8 reps, or 30 seconds on a hold, when nothing is planned.</li>
+      <li><strong>Harder versions:</strong> short ladders for push, pull, squat, holds, dips, rows and more.</li>
+      <li><strong>Holds:</strong> a stopwatch fills in the time.</li>
+      <li><strong>Weighted or assisted:</strong> enter the weight added, or the assistance given.</li>
+    </ul>
+  </div>
+
+  <h2 id="first-workout">How do I log my first bodyweight workout?</h2>
+
   <ol>
     <li>Open the <strong>Today</strong> tab and tap <strong>New workout</strong>.</li>
     <li>Search "push-up" and pick it. Push-ups, pull-ups, chin-ups and dips log reps only, so there is no weight to fill in.</li>
@@ -15,31 +101,97 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li>Tap <strong>End workout</strong> when you are done.</li>
   </ol>
 
-  <h2>Move up a version</h2>
-  <p>When the same reps come easily, a line on the training screen tells you so. It appears once every working set reaches its target for 3 sessions running.</p>
-  <p>The target is the reps or hold time your routine plans, or 8 reps (30 seconds on a hold) when there is no plan. For example: <strong>8 reps on every set, 3 sessions running. Ready for a harder version.</strong></p>
-  <p>Under it, <strong>Swap to Decline Push-Up</strong> changes the exercise for today only. Where a weighted version exists, a second link offers that too. Each move has a short ladder, easiest first:</p>
+  <h2 id="move-up">When does Badger tell me to move up a version?</h2>
+
+  <p>
+    When the same reps come easily: once every working set reaches its target for 3 sessions running,
+    a line on the training screen says so. The target is the reps or hold time your routine plans, or
+    8 reps (30 seconds on a hold) when there is no plan.
+  </p>
+  <p>
+    For example:
+    <strong>8 reps on every set, 3 sessions running. Ready for a harder version.</strong>
+  </p>
+  <p>
+    Under it, <strong>Swap to Decline Push-Up</strong> changes the exercise for today. Where a
+    weighted version exists, a second link offers that too. In a workout started from a routine,
+    Badger asks when you finish whether to keep the swap in that day of the routine. See
+    <a href="/help/routines/#keep-changes">Keep today's changes in the routine</a>.
+  </p>
+  <p>
+    The idea matches the American College of
+    Sports Medicine's advice to make a set harder once you beat your target by one or two reps, in its
+    <a href="https://pubmed.ncbi.nlm.nih.gov/19204579/" rel="noopener">position stand on progression
+    models in resistance training</a> (2009). Badger waits for three sessions at the target instead, and
+    you can change the 3 under <strong>Settings &rarr; Coaching &rarr; Progressive overload trigger</strong>.
+  </p>
+
+  <h2 id="ladders">Which harder versions does it suggest?</h2>
+
+  <p>Each move has a short ladder, easiest first:</p>
   <ul>
     <li>Push: Knee Push-Up, Incline Push-Up, Push-Up, Decline Push-Up, Diamond Push-Up, Archer Push-Up, Weighted Push-Up</li>
     <li>Pull: Assisted Pull-Up, Negative Pull-Up, Pull-Up, Weighted Pull-Up</li>
     <li>Squat: Bodyweight Squat, Split Squat, Bulgarian Split Squat</li>
     <li>Front hold: Plank, Hollow Body Hold</li>
   </ul>
-  <p>Dips, rows, pistols, glute bridges, leg raises and side planks have ladders too. All of them are listed under <a href="/help/progression/#bodyweight-ladders">The harder versions</a>. To change the 3, set <strong>Progressive overload trigger</strong> in <strong>Settings &rarr; Coaching</strong>.</p>
+  <p>
+    Dips, rows, pistols, glute bridges, leg raises and side planks have ladders too. All of them are
+    listed under <a href="/help/progression/#bodyweight-ladders">The harder versions</a>. A move with
+    no ladder gets <strong>Add reps or weight.</strong> instead (<strong>Hold longer or add
+    weight.</strong> on a hold).
+  </p>
 
-  <h2>Holds with the stopwatch</h2>
-  <p>A plank, a dead hang or a hollow body hold logs time only. Tap <strong>Start timer</strong> under the Duration field, pick <strong>Stopwatch</strong> and tap <strong>Start</strong>. It counts you in with "3, 2, 1, Go", then calls out each whole minute you have held. <strong>Stop</strong> fills in your time, and you tap <strong>Save set</strong>.</p>
-  <p>With a target time in the Duration field, the timer opens as a countdown to that time instead. You can switch either way. See <a href="/help/logging/#stopwatch">Stopwatch or countdown</a>.</p>
+  <h2 id="holds">How do I time a plank or a dead hang?</h2>
 
-  <h2>Weighted and assisted versions</h2>
-  <p>Once you add a belt or a vest, log on the weighted version: Weighted Pull-Up, Weighted Chin-Up, Weighted Dip or Weighted Push-Up. Enter only the weight you add. A set reads <em>+25 lbs &times; 6</em>, or <em>BW &times; 8</em> with nothing added, and records count the added weight.</p>
-  <p>On an assisted machine, log Assisted Pull-Up or Assisted Dip and enter the assistance the machine gives. Less assistance is the harder set, so a lower number counts as your record. See <a href="/help/exercises/#bodyweight">Bodyweight, weighted and assisted exercises</a>.</p>
+  <p>
+    With the stopwatch. A plank, a dead hang (hanging from the bar with straight arms) or a hollow body
+    hold (lying on your back with arms and legs held just off the floor) logs time only. Tap
+    <strong>Start timer</strong> under the Duration field, pick <strong>Stopwatch</strong> and tap
+    <strong>Start</strong>.
+  </p>
+  <p>
+    It counts you in with "3, 2, 1, Go", then calls out each whole minute you
+    have held. <strong>Stop</strong> fills in your time, and you tap <strong>Save set</strong>.
+  </p>
+  <p>
+    With a target time in the Duration field, the timer opens as a countdown to that time instead. You
+    can switch either way. See <a href="/help/logging/#stopwatch">Stopwatch or countdown</a>.
+  </p>
 
-  <h2>Ignore the rest for now</h2>
-  <p>Plate calculators, bars, gyms and progression rules are for loaded training. You can leave them alone.</p>
+  <h2 id="weighted">How do I log weighted or assisted pull-ups and dips?</h2>
 
-  <h2>When you are ready</h2>
-  <p>To train the same moves on set days, <a href="/guides/program-runner/">the program guide</a> shows how to save them as a routine. To see your records and trends, <a href="/guides/optimizer/">the data guide</a> shows where they live.</p>
+  <p>
+    Once you add a belt or a vest, log on the weighted version: Weighted Pull-Up, Weighted Chin-Up,
+    Weighted Dip or Weighted Push-Up. Enter only the weight you add. A set reads <em>+25 lbs &times;
+    6</em>, or <em>BW &times; 8</em> (body weight only) with nothing added, and records count the added
+    weight.
+  </p>
+  <p>
+    On an assisted machine, log Assisted Pull-Up or Assisted Dip and enter the assistance the machine
+    gives. Less assistance is the harder set, so a lower number counts as your record. See
+    <a href="/help/exercises/#bodyweight">Bodyweight, weighted and assisted exercises</a>.
+  </p>
 
-  <p>Want the full picture? See <a href="/guides/overview/">everything Badger does</a>.</p>
+  <h2 id="ignore">What can I leave alone for now?</h2>
+
+  <p>Plate calculators, bars, gyms and progression rules. They are for loaded training.</p>
+
+  <h2 id="next">Where do I go next?</h2>
+
+  <p>
+    To train the same moves on set days, <a href="/guides/program-runner/">the program guide</a> shows
+    how to save them as a routine. To see your records and trends, <a href="/guides/optimizer/">the data
+    guide</a> shows where they live. For the full picture, see <a href="/guides/overview/">everything
+    Badger does</a>.
+  </p>
+
+  <h2 id="questions">Questions</h2>
+
+  {faq.map((f) => (
+    <>
+      <h3>{f.q}</h3>
+      <p>{f.a}</p>
+    </>
+  ))}
 </HelpLayout>
