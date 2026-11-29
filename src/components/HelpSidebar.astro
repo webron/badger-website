@@ -1,11 +1,15 @@
 ---
 import Search from 'astro-pagefind/components/Search';
-import { sectionOf, browseLabel, strip } from '../lib/wayfinding.mjs';
+import { sectionOf, strip } from '../lib/wayfinding.mjs';
 
 interface Props {
   currentPath: string;
+  /** The page's own title, for the breadcrumb of a page that is in no group. */
+  title?: string;
+  /** What to draw. 'nav' is the section list, 'crumb' the breadcrumb, 'search' the help search field. */
+  part?: 'nav' | 'crumb' | 'search';
 }
-const { currentPath } = Astro.props;
+const { currentPath, title = '', part = 'nav' } = Astro.props;
 const here = strip(currentPath);
 
 // One group per topic, in the order a new user meets them, with "Getting
@@ -233,76 +237,9 @@ const nav = [
   },
 ];
 
-// The reference group is named for itself, so it takes no section heading.
-const sectionNames = { help: 'Help', guides: 'Guides', reference: '' };
 
-// Page rows only: an anchor row never matches, so exactly one row per page is
-// current. Links carry a trailing slash so a crawler is not sent through a
-// redirect; here is already stripped of one, so strip the href to compare.
-const isPageRow = (item) => !item.href.includes('#');
-const isCurrent = (item) => isPageRow(item) && strip(item.href) === here;
-
-// The group holding the current page is the one that opens.
-const openGroup = nav.find((g) => g.items.some(isCurrent));
-
-// The reader's own section first, the rest in the order above (a stable sort).
-const mine = sectionOf(here);
-const groups = [...nav].sort((a, b) => Number(b.section === mine) - Number(a.section === mine));
-const toggleLabel = browseLabel(here);
----
-
-<aside id="help-sidebar">
-  <!-- Search pinned at top - never scrolls away -->
-  <div class="help-search-wrap">
-    <Search
-      id="help-search"
-      uiOptions={{
-        showImages: false,
-        showSubResults: true,
-        excerptLength: 12,
-        pageSize: 20,
-        translations: { placeholder: 'Search help and guides' },
-      }}
-    />
-  </div>
-  <!-- Nav: scrolls independently on desktop, collapsible on mobile -->
-  <details id="help-nav-details" open>
-    <summary class="help-nav-toggle">
-      <span class="help-nav-toggle-label">{toggleLabel}</span>
-      <svg class="help-nav-toggle-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-    </summary>
-    <nav id="help-sidebar-nav" aria-label="Help and guides">
-    {groups.map((section, i) => (
-      <>
-        {sectionNames[section.section] && (i === 0 || groups[i - 1].section !== section.section) && (
-          <p class="ssection">{sectionNames[section.section]}</p>
-        )}
-        <details class="sgroup" open={section === openGroup}>
-          <summary class="sgroup-label">{section.label}</summary>
-          <ul>
-            {section.items.map(item => {
-              const active = isCurrent(item);
-              return (
-                <li class:list={{ 'sgroup-anchor': !isPageRow(item) }}>
-                  <a
-                    class:list={['sgroup-link', { active }]}
-                    href={item.href}
-                    aria-current={active ? 'page' : undefined}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </details>
-      </>
-    ))}
-    </nav>
-  </details>
-</aside>
-
-<script is:inline>
+// The script that names the Pagefind field. It ships only where the field is.
+const searchScript = String.raw`
   // Name the Pagefind search field.
   //
   // Pagefind builds its own form and input at runtime. It labels the FORM well
@@ -349,7 +286,108 @@ const toggleLabel = browseLabel(here);
     });
     observer.observe(wrap, { childList: true, subtree: true });
   })();
-</script>
+`;
+
+// Page rows only: an anchor row never matches, so exactly one row per page is
+// current. Links carry a trailing slash so a crawler is not sent through a
+// redirect; here is already stripped of one, so strip the href to compare.
+const isPageRow = (item) => !item.href.includes('#');
+const isCurrent = (item) => isPageRow(item) && strip(item.href) === here;
+
+// The section nav lists the group that holds the current page, and nothing else.
+// A page that is in no group gets only the two links below the list. The help
+// index is in no group, so it lists the help pages, which is its own section.
+const group = nav.find((g) => g.items.some(isCurrent));
+const section = sectionOf(here);
+const isHelpIndex = here === '/help';
+const listLabel = group ? group.label : isHelpIndex ? 'Help topics' : '';
+const listItems = group
+  ? group.items
+  : isHelpIndex
+    ? nav.filter((g) => g.section === 'help').flatMap((g) => g.items.filter(isPageRow))
+    : [];
+
+// Breadcrumb: the section, then this page. The two index pages are the section.
+const currentRow = nav.flatMap((g) => g.items).find(isCurrent);
+const crumbSection = section === 'help' ? { href: '/help/', label: 'Help' } : section === 'guides' ? { href: '/guides/', label: 'Guides' } : null;
+const isSectionIndex = here === '/help' || here === '/guides';
+const crumbCurrent = isSectionIndex ? crumbSection.label : currentRow?.label ?? title;
+---
+
+{
+  part === 'crumb' && (
+    <nav class="hs-crumbs" aria-label="Breadcrumb">
+      {crumbSection && !isSectionIndex && (
+        <>
+          <a href={crumbSection.href}>{crumbSection.label}</a>
+          <span aria-hidden="true">/</span>
+        </>
+      )}
+      <span aria-current="page">{crumbCurrent}</span>
+    </nav>
+  )
+}
+
+{
+  part === 'nav' && (
+    <nav class="hs-section" aria-label="In this section">
+      {listItems.length > 0 && (
+        <>
+          <p class="hs-label">{listLabel}</p>
+          <ul class="hs-list">
+            {listItems.filter(isPageRow).map((item) => {
+              const active = isCurrent(item);
+              const anchors = active && section === 'help' ? listItems.filter((i) => !isPageRow(i) && i.href.startsWith(item.href)) : [];
+              return (
+                <li>
+                  <a href={item.href} aria-current={active ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                  {anchors.length > 0 && (
+                    <ul class="hs-sub">
+                      {anchors.map((a) => (
+                        <li>
+                          <a href={a.href}>{a.label}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
+      <ul class="hs-more">
+        <li>
+          <a href="/guides/">All guides</a>
+        </li>
+        <li>
+          <a href="/help/">Help</a>
+        </li>
+      </ul>
+    </nav>
+  )
+}
+
+{
+  part === 'search' && (
+    <div class="help-search-wrap">
+      <Search
+        id="help-search"
+        uiOptions={{
+          showImages: false,
+          showSubResults: true,
+          excerptLength: 12,
+          pageSize: 20,
+          translations: { placeholder: 'Search help and guides' },
+        }}
+      />
+    </div>
+  )
+}
+
+{part === 'search' && <script is:inline set:html={searchScript} />}
 
 <style is:global>
   /* Pagefind UI theme - mapped to the journal tokens. */
@@ -501,369 +539,144 @@ const toggleLabel = browseLabel(here);
 </style>
 
 <style>
-  /* Desktop: a sticky column that scrolls independently of the page.
-     
-     The uncapped version was broken and the breakage grew with the index. A
-     sticky element TALLER than the viewport pins its top at the offset and then
-     stays there, so everything past one screenful sat below the fold with no
-     way to reach it: measured 2987px of sidebar in an 800px viewport, which put
-     the last two thirds of the index permanently out of reach on a laptop.
-
-     An earlier attempt at a cap ran the height through a flex chain including
-     the <details> element, which does not establish a reliable flex height
-     context, and the nav spilled past the footer. This caps the STICKY BOX
-     itself instead. A sticky element sizes normally, so no flex chain is
-     involved and the footer is unaffected: the aside's height in the page flow
-     is the capped one.
-
-     The cap pairs with top: 1.5rem, leaving the same gap at the bottom. The
-     search field scrolls with the index rather than staying pinned, which is
-     the deliberate trade for not reintroducing the flex chain: the field is at
-     the top of the box and is on screen whenever the sidebar is at rest. */
-  #help-sidebar {
-    width: 220px;
-    flex-shrink: 0;
-    position: sticky;
-    top: 1.5rem;
-    max-height: calc(100vh - 3rem);
-    overflow-y: auto;
-    /* Room for the scrollbar so it never sits over a label, and a stable gutter
-       so the index does not shift sideways when the bar appears. */
-    padding-right: 6px;
-    scrollbar-gutter: stable;
-    /* Bottoming out the index should not then start scrolling the article
-       underneath it. */
-    overscroll-behavior: contain;
-  }
-
-  /* ---- the index ---- */
-
-  /* A section heading (Help, Guides) over a run of groups. */
-  .ssection {
-    margin: 18px 0 6px;
-    font-family: var(--font-serif);
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text);
-  }
-
-  .ssection:first-child {
-    margin-top: 0;
-  }
-
-  /* One group per topic, collapsed unless it holds the current page. The links
-     of a closed group stay in the DOM. */
-  .sgroup {
-    border-bottom: 1px solid var(--hair);
-  }
-
-  /* Caps label over a hairline: the group heading of a journal index. It is a
-     disclosure, so it carries a chevron and a visible focus ring. */
-  .sgroup-label {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 9px 2px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-secondary);
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .sgroup-label::-webkit-details-marker {
-    display: none;
-  }
-
-  .sgroup-label::after {
-    content: '';
-    flex: none;
-    width: 6px;
-    height: 6px;
-    border-right: 1.6px solid currentColor;
-    border-bottom: 1.6px solid currentColor;
-    transform: translateY(-2px) rotate(45deg);
-  }
-
-  .sgroup[open] > .sgroup-label::after {
-    transform: translateY(1px) rotate(-135deg);
-  }
-
-  .sgroup-label:hover {
-    color: var(--text);
-  }
-
-  .sgroup-label:focus-visible,
-  .sgroup-link:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 1px;
-  }
-
-  .sgroup[open] > .sgroup-label {
-    color: var(--text);
-  }
-
-  .sgroup ul {
-    list-style: none;
-    margin: 0 0 10px;
-    padding: 0;
-  }
-
-  /* Quiet rows. The keyline slot is reserved on every row, so marking one active
-     moves no text. */
-  .sgroup-link {
-    display: block;
-    padding: 6px 0 6px 10px;
-    font-size: 13.5px;
-    color: var(--text-secondary);
-    text-decoration: none;
-    border-left: 2px solid transparent;
-  }
-
-  /* An anchor row sits under its page row, one step in and a size down. */
-  .sgroup-anchor .sgroup-link {
-    padding: 4px 0 4px 22px;
-    font-size: 12.5px;
-  }
-
-  .sgroup-link:hover {
-    color: var(--text);
-    text-decoration: none;
-  }
-
-  .sgroup-link.active {
-    color: var(--accent-ink);
-    font-weight: 600;
-    border-left-color: var(--accent);
-  }
-
+  /* The field is the first thing under the lede on /help/. Pagefind ships this div
+     empty and injects the input at runtime, so the height is reserved up front: the
+     field is a ruled line sized by its own padding (7px + 20.8px line-box + 7px +
+     1.5px rule = 36.3px). Re-measure if the field's padding, font-size or the
+     --pagefind-ui-scale change. position: relative is the containing block of the
+     absolutely positioned results panel. */
   .help-search-wrap {
-    margin-bottom: 22px;
-    /* The containing block for the results panel, which is absolutely
-       positioned. Without it the panel resolved against #help-sidebar on
-       desktop (sticky, so positioned) and against something further up the tree
-       on mobile (static), which is why the panel could not be sized in
-       percentages and carried a hard pixel width instead. */
+    margin: 0 0 24px;
     position: relative;
-    /* Pagefind ships this div empty and injects the search input at runtime, so
-       without a reservation everything below it drops by the input's height the
-       moment the bundle lands. That shift was always here; it only became
-       measurable once the page started painting before the injection. Reserving
-       the height keeps CLS at 0.
-       Re-measured for M-web-2: the field is now a ruled line sized by its own
-       padding (7px + 20.8px line-box + 7px + 1.5px rule = 36.3px) rather than
-       the 51.19px pill pagefind pins off --pagefind-ui-scale. The line-height is
-       a fixed px value, so this holds whether or not the webfont has landed.
-       Re-measure if the field's padding, font-size, or that scale changes. */
     min-height: 36.3px;
   }
 
-  #help-nav-details > summary {
+  /* ---- Breadcrumb: the only thing above the title on a phone ---- */
+  .hs-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+    margin: 0 0 14px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--text-muted);
+  }
+
+  .hs-crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  .hs-crumbs a:hover {
+    color: var(--accent-ink);
+    text-decoration: underline;
+  }
+
+  .hs-crumbs [aria-current='page'] {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* ---- Section nav: this page's group, after the article on narrow screens ---- */
+  .hs-section {
+    max-width: 680px; /* = --read-max */
+    margin: 48px 0 0;
+    padding: 20px 0 0;
+    border-top: 2px solid var(--text);
+  }
+
+  .hs-label {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .hs-list,
+  .hs-sub,
+  .hs-more {
     list-style: none;
-    cursor: pointer;
-  }
-  #help-nav-details > summary::-webkit-details-marker {
-    display: none;
+    margin: 0;
+    padding: 0;
   }
 
-  /* Desktop: hide the summary, keep the nav always visible.
-     The inline script removes `open` on mobile - on desktop it stays open. */
-  @media (min-width: 769px) {
-    #help-nav-details > summary {
-      display: none;
-    }
+  .hs-list a {
+    display: block;
+    padding: 8px 0 8px 12px;
+    border-left: 2px solid var(--hair);
+    font-size: 16px;
+    line-height: 1.35;
+    color: var(--text-secondary);
+    text-decoration: none;
   }
 
-  /* Mobile: sidebar becomes a static, full-width block above content.
-     Summary turns into a tappable "Browse help topics" bar. */
-  @media (max-width: 768px) {
-    #help-sidebar {
-      width: 100%;
-      position: static;
-      max-height: none;
-      /* The desktop rules above make the aside its own scroll container. On
-         mobile it is a plain block above the article and must not be one, or
-         the whole index gets a second scrollbar inside the page. */
-      overflow-y: visible;
-      padding-right: 0;
-      overscroll-behavior: auto;
-      margin-bottom: 1.5rem;
+  .hs-list a:hover {
+    color: var(--accent-ink);
+    border-left-color: var(--accent-ink);
+  }
+
+  .hs-list a[aria-current='page'] {
+    color: var(--text);
+    font-weight: 600;
+    border-left-color: var(--accent-ink);
+  }
+
+  .hs-sub a {
+    padding-left: 26px;
+    font-size: 15px;
+  }
+
+  .hs-more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    margin-top: 16px;
+  }
+
+  .hs-more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .hs-crumbs a:focus-visible,
+  .hs-list a:focus-visible,
+  .hs-more a:focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
+
+  @media (min-width: 1100px) {
+    .hs-section {
+      margin: 0;
+      padding: 0;
+      border-top: 0;
     }
 
-    /* A disclosure control, so it keeps an edge: this is the one box in the
-       sidebar and it earns it by being tappable chrome rather than content. */
-    .help-nav-toggle {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.75rem 1rem;
-      background: var(--surface);
-      border: 1px solid var(--outline);
-      border-radius: 8px;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--text);
+    .hs-list a {
+      padding-block: 6px;
+      font-size: 15px;
     }
 
-    .help-nav-toggle-icon {
-      transition: transform 0.15s ease;
+    .hs-sub a {
+      font-size: 14px;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .help-nav-toggle-icon {
-        transition: none;
-      }
-    }
-
-    /* Height animation for the disclosure. The content slot of <details> is
-       styled directly, so the browser keeps handling open/closed state, focus,
-       find-in-page (a closed slot is content-visibility: hidden, which find
-       can still reach and open) and the accessibility tree. Needs both
-       ::details-content and interpolate-size; without either the panel just
-       opens and closes instantly, as before. Gated on data-ready so the
-       closed-by-default state set on load does not play a closing animation. */
-    @media (prefers-reduced-motion: no-preference) {
-      @supports selector(::details-content) {
-        #help-nav-details[data-ready] {
-          interpolate-size: allow-keywords;
-        }
-
-        #help-nav-details[data-ready]::details-content {
-          display: flow-root;
-          block-size: 0;
-          overflow: clip;
-          transition:
-            block-size 0.25s ease,
-            content-visibility 0.25s ease allow-discrete;
-        }
-
-        #help-nav-details[data-ready][open]::details-content {
-          block-size: auto;
-        }
-      }
-    }
-
-    #help-nav-details[open] .help-nav-toggle-icon {
-      transform: rotate(180deg);
-    }
-
-    #help-sidebar-nav {
-      margin-top: 0.5rem;
-      padding: 0.75rem 1rem 0.25rem;
-      max-height: 70vh;
-      overflow-y: auto;
-      border: 1px solid var(--outline);
-      border-radius: 8px;
-      background: var(--surface);
+    .hs-more {
+      flex-direction: column;
+      gap: 0;
     }
   }
 </style>
-
-<script is:inline>
-  (function () {
-    // Default the mobile disclosure to closed; leave it open on desktop.
-    const details = document.getElementById('help-nav-details');
-    if (details && window.matchMedia('(max-width: 768px)').matches) {
-      details.removeAttribute('open');
-    }
-    // Enable the height animation only once the initial state has been
-    // painted, so removing `open` above does not animate.
-    if (details) {
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          details.setAttribute('data-ready', '');
-        });
-      });
-    }
-
-    const nav = document.getElementById('help-sidebar-nav');
-    const aside = document.getElementById('help-sidebar');
-    if (!nav || !aside) return;
-
-    // WHICH element actually scrolls depends on the breakpoint, and getting it
-    // wrong is silent: writing scrollTop on a box with no overflow does
-    // nothing and throws nothing. Desktop caps the sticky ASIDE; mobile caps
-    // the NAV inside the disclosure. The media query matches the CSS.
-    function scroller() {
-      return window.matchMedia('(min-width: 769px)').matches ? aside : nav;
-    }
-
-    // Keep the index where the reader left it when they click through to
-    // another page, so the list does not jump under them.
-    const KEY = 'help-sidebar-scroll';
-
-    // Bring the current page's entry into view when it is not already there.
-    // Without this, landing deep in the index (a search result, a shared link,
-    // anything under Settings) shows the top of a list 2987px long and no hint
-    // of where you are.
-    //
-    // Runs AFTER the saved position is restored and does nothing when the entry
-    // is already visible, so the two do not fight: a click within one region
-    // keeps the list still, a jump across the index corrects it.
-    function revealActive() {
-      const box = scroller();
-      const active = box.querySelector('.sgroup-link.active');
-      if (!active) return;
-
-      const boxRect = box.getBoundingClientRect();
-      const aRect = active.getBoundingClientRect();
-      if (aRect.top >= boxRect.top && aRect.bottom <= boxRect.bottom) return;
-
-      // Prefer showing the whole group, so the entry arrives with its heading
-      // and its siblings rather than stranded against the top edge.
-      const group = active.closest('.sgroup') || active;
-      const gRect = group.getBoundingClientRect();
-      let target = box.scrollTop + (gRect.top - boxRect.top) - 12;
-
-      // A group taller than the box would leave the entry itself below the
-      // fold, which is the one thing this must not do. Center the entry then.
-      if (aRect.bottom - gRect.top > boxRect.height - 12) {
-        target =
-          box.scrollTop +
-          (aRect.top - boxRect.top) -
-          (boxRect.height - aRect.height) / 2;
-      }
-
-      // Out-of-range values are clamped by the browser, so no min/max needed.
-      box.scrollTop = target;
-    }
-
-    const saved = sessionStorage.getItem(KEY);
-    if (saved) scroller().scrollTop = parseInt(saved, 10);
-    revealActive();
-
-    // The bundled faces load after first layout and change row heights, which
-    // moves the entry we just revealed. Correct once more when they land, but
-    // not if the reader has already taken over: a list that jumps under a
-    // moving finger is worse than one that is slightly off.
-    let userScrolled = false;
-    scroller().addEventListener(
-      'wheel',
-      function () {
-        userScrolled = true;
-      },
-      { passive: true, once: true }
-    );
-    scroller().addEventListener(
-      'touchstart',
-      function () {
-        userScrolled = true;
-      },
-      { passive: true, once: true }
-    );
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () {
-        if (!userScrolled) revealActive();
-      });
-    }
-
-    nav.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        sessionStorage.setItem(KEY, scroller().scrollTop);
-      });
-    });
-  })();
-</script>
