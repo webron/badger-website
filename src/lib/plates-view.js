@@ -4,8 +4,10 @@
 // is nothing to escape.
 import { expandPlates, formatWeight as f } from './plates.js';
 
-const PLATE_MIN = 18; // px, the smallest plate in the drawing
-const PLATE_SPAN = 74; // px added for the heaviest plate on the bar
+// The drawing copies the app's plate sheet (_PlateVisual in v1.1.19 plate_calculator_sheet.dart):
+// each plate a thin bar 6 + 50 x (weight / heaviest on the bar) units tall, clamped to 6..56,
+// either side of a short bar. The page draws one unit as 1.5 px (see .pc-draw).
+const plateHeight = (w, max) => Math.min(56, Math.max(6, 6 + (50 * w) / max));
 
 /**
  * @param {object} r      the loadout from calculatePlates
@@ -46,13 +48,13 @@ export function resultHtml(r, { target, bar, unit }) {
   if (plates.length) {
     const max = Math.max(...plates.map((p) => p.weight));
     const plate = (p) =>
-      `<span class="pc-plate" style="--h:${Math.round(PLATE_MIN + (PLATE_SPAN * p.weight) / max)}px;--c:${p.color || 'var(--text-muted)'}"></span>`;
+      `<span class="pc-plate" style="--h:${+plateHeight(p.weight, max).toFixed(2)};--c:${p.color || 'var(--text-muted)'}"></span>`;
     const side = plates.map(plate).join('');
     const sideRev = plates.slice().reverse().map(plate).join('');
     const label = `${f(bar)} ${unit} bar with ${plates.map((p) => f(p.weight)).join(', ')} ${unit} on each side`;
     html +=
       `<div class="pc-draw" role="img" aria-label="${label}">` +
-      `<span class="pc-sleeve"></span>${sideRev}<span class="pc-shaft"></span>${side}<span class="pc-sleeve"></span></div>`;
+      `${sideRev}<span class="pc-shaft"></span>${side}</div>`;
   }
 
   html +=
