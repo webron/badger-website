@@ -1,6 +1,7 @@
 ---
 import HelpLayout from '../../layouts/HelpLayout.astro';
 import ArticleSchema from '../../components/ArticleSchema.astro';
+import FaqSchema from '../../components/FaqSchema.astro';
 import SheetDownload from '../../components/SheetDownload.astro';
 
 /**
@@ -12,35 +13,44 @@ import SheetDownload from '../../components/SheetDownload.astro';
  * gallery is regenerated.
  *
  * Trademark hygiene as on the 5x5 page: compatibility, never affiliation.
+ *
+ * Answer-first rewrite 2026-11-29 (same rules as hevy-alternative.astro): the H1 is the
+ * lifter's question, the first two sentences answer it, an "At a glance" box, one question
+ * per H2, terms defined at first use, and 4 FAQs from one array that also feeds FaqSchema.
+ * The two filler FAQs (cost, spreadsheet) went; the spreadsheet now has its own H2.
+ * Facts checked 2026-11-29:
+ *   - wave, plus sets, BBB 5x10 at 60%, +2.5/+5 kg per cycle, hold on a missed minimum, days
+ *     Mon/Wed/Thu/Sat: public/programs/531-bbb.badger (wave_531, cycle_missed_minimum,
+ *     cycle_complete add_absolute, scheduled_days 1/3/4/6)
+ *   - training max sheet, "I know my 1-rep max" stores 90%: help/progression#training-max
+ *     (live site), Set your training maxes sheet
+ *   - week set by hand, moves on once every day of the cycle is trained:
+ *     help/progression#which-week
+ *   - importers (FitNotes, Strong, Hevy, StrongLifts, Fitbod, Lyfta, any CSV):
+ *     help/getting-started#importing-steps, badger-fit v1.1.18 lib/features/import/
+ *   - source: jimwendler.com (loaded 2026-11-29; sells the 5/3/1 books). It has no free BBB
+ *     article, and the 2009 T-Nation article URL returned 404, so the page links his site only.
  */
 
 const description =
-  'Run 5/3/1 Boring But Big in Badger: a training max per lift, every set a percentage of it, the four-week wave, and a max that rises each cycle.';
+  'Badger runs 5/3/1 Boring But Big from a training max per lift: every set worked out as a percentage, rounded to your plates, and the max raised after each cycle.';
 
 const faq = [
   {
-    q: 'Is there a 5/3/1 app that does the percentages for me?',
-    a: 'Yes. Badger keeps a training max per lift, writes every working set as a percentage of it, and rounds each load to plates your gym has. You set the four training maxes once before the first workout.',
+    q: 'What training max should I start with?',
+    a: 'The usual advice is 85 to 90% of a recent best. When you make the routine active, Badger asks for one per lift. Pick "I know my 1-rep max" and it stores 90% of what you type, or enter a training max as it is.',
   },
   {
-    q: 'Does Badger raise my training max after a cycle?',
-    a: 'Yes. After the four-week cycle it adds 2.5 kg to press and bench and 5 kg to squat and deadlift, unless a plus set fell short of the minimum. In that case the training max holds and the preview says so.',
-  },
-  {
-    q: 'Does it include the Boring But Big sets?',
-    a: 'Yes. After the main lift each day, the routine has five sets of ten of the same lift at 60% of the training max, plus accessories.',
+    q: 'Can I start in the middle of a cycle?',
+    a: 'Yes. Set the week by hand on the routine screen. After that the routine moves to the next week once you have trained every day of the current one, in any order.',
   },
   {
     q: 'Does it work in pounds?',
     a: 'Yes. Weights can be logged in kilograms or pounds, and per exercise if you want.',
   },
   {
-    q: 'Is there a 5/3/1 spreadsheet?',
-    a: 'Yes. Download the 5/3/1 Boring But Big spreadsheet as Excel or CSV from this page. Enter a training max for each lift and it works out every set of the four-week wave and the five sets of ten behind it, for three cycles.',
-  },
-  {
-    q: 'What does Badger cost?',
-    a: 'Nothing. There is no account and no cap on routines or history.',
+    q: 'Is the light fourth week built in?',
+    a: 'Yes. Week 4 is three sets of five at 40, 50 and 60% of the training max, with no plus set. The cycle ends after it and the training maxes go up.',
   },
 ];
 ---
@@ -48,104 +58,113 @@ const faq = [
 <HelpLayout title="5/3/1 BBB app that tracks your training max" description={description}>
   <ArticleSchema
     slot="head"
-    headline="5/3/1 Boring But Big in Badger"
+    headline="Is there a 5/3/1 app that does the percentages for me?"
     description={description}
-    dateModified="2026-11-05"
+    dateModified="2026-11-29"
     about={['5/3/1', 'Boring But Big']}
     breadcrumb={[{ name: 'Guides', url: '/guides/' }]}
   />
-  <script
-    type="application/ld+json"
-    slot="head"
-    set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: faq.map((f) => ({
-        '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a },
-      })),
-    })}
-  />
+  <FaqSchema slot="head" faq={faq} />
 
-  <h1>5/3/1 Boring But Big in Badger</h1>
+  <h1>Is there a 5/3/1 app that does the percentages for me?</h1>
 
   <p>
-    Badger runs the 5/3/1 wave from a training max and moves that number up after each cycle. You
-    set the four maxes once. This page covers what the routine contains, what you still decide, and
-    how to bring your history across.
+    Yes. Badger runs Jim Wendler's 5/3/1 Boring But Big from a training max for each lift, works out
+    every set as a percentage of it, and rounds each load to the plates your gym has. You set the four
+    training maxes once, and Badger raises them after each four-week cycle.
   </p>
 
-  <h2 id="whats-in-the-box">What the routine contains</h2>
-
-  <ul>
-    <li>
-      <strong>Four days, one main lift each.</strong> Press day, deadlift day, bench day and squat
-      day, set for Monday, Wednesday, Thursday and Saturday. You can move them.
-    </li>
-    <li>
-      <strong>The four-week wave.</strong> Week 1 is 65, 75 and 85% for fives. Week 2 is 70, 80 and
-      90% for threes. Week 3 is 75, 85 and 95% for 5, 3 and 1. Week 4 is the light week at 40, 50
-      and 60%. The top set of weeks 1 to 3 is a plus set: take it as far as you can.
-    </li>
-    <li>
-      <strong>Boring But Big.</strong> After the main lift, five sets of ten of the same lift at 60%
-      of the training max, then accessories such as lateral raises, curls, leg curls and rows.
-    </li>
-    <li>
-      <strong>Loads your plates can make.</strong> Each percentage is turned into a weight using the
-      bar and plates you have set up, and the plate calculator shows what goes on each side.
-    </li>
-    <li>
-      <strong>The training max moves itself.</strong> After the four weeks it adds 2.5 kg to press
-      and bench and 5 kg to squat and deadlift. If a plus set missed the minimum, the max holds for
-      that cycle and the preview says why.
-    </li>
-  </ul>
-
-  <h2 id="what-you-decide">What you still decide</h2>
-
-  <ul>
-    <li>
-      <strong>The training maxes.</strong> Set one for each of the four lifts before your first
-      workout. The usual advice is 85 to 90% of a recent best, and the number is yours to pick. See
-      <a href="/help/progression/#training-max">training max</a>.
-    </li>
-    <li>
-      <strong>Which week you are on.</strong> Starting mid-cycle or coming back from a break? Set the
-      week by hand.
-    </li>
-    <li>
-      <strong>Every weight.</strong> The proposal is a starting point. Type over it and the rule
-      keeps running.
-    </li>
-  </ul>
-
   <div class="callout">
-    <span class="caps">The short version</span>
-    <p>
-      Set four training maxes, start week 1, and Badger shows the weight for every set, then raises
-      the maxes when the cycle ends.
-    </p>
+    <span class="caps">At a glance</span>
+    <ul>
+      <li><strong>Program:</strong> 5/3/1 Boring But Big, by <a href="https://www.jimwendler.com/" rel="noopener">Jim Wendler</a>.</li>
+      <li><strong>Schedule:</strong> four days a week, one main lift a day: press, deadlift, bench, squat.</li>
+      <li><strong>Weights:</strong> percentages of each lift's training max, rounded to your plates.</li>
+      <li><strong>Progression:</strong> after each cycle, +2.5 kg on press and bench, +5 kg on squat and deadlift.</li>
+      <li><strong>You set:</strong> four training maxes, once.</li>
+      <li><strong>Where:</strong> You &rarr; Routines &rarr; Intermediate Programs, or <code>531-bbb.badger</code>.</li>
+    </ul>
   </div>
 
-  <h2 id="get-it">Get the routine</h2>
+  <h2 id="whats-in-the-box">What is in each week of the 5/3/1 wave?</h2>
+
+  <p>
+    Three working sets of the day's main lift, each a percentage of its
+    <a href="/help/progression/#training-max">training max</a> (a number set a little below your
+    real one-rep max, which the percentages are taken from).
+  </p>
+
+  <ul>
+    <li><strong>Week 1:</strong> 65, 75 and 85% for fives.</li>
+    <li><strong>Week 2:</strong> 70, 80 and 90% for threes.</li>
+    <li><strong>Week 3:</strong> 75, 85 and 95% for 5, 3 and 1.</li>
+    <li><strong>Week 4:</strong> the light week, 40, 50 and 60% for fives.</li>
+  </ul>
+
+  <p>
+    The top set of weeks 1 to 3 is a plus set: the reps are a minimum, and you take it as far as
+    you can (an AMRAP set, as many reps as possible). The days are press, deadlift, bench and squat,
+    set for Monday, Wednesday, Thursday and Saturday, and you can move them.
+  </p>
+
+  <h2 id="bbb">What are the Boring But Big sets?</h2>
+
+  <p>
+    Five sets of ten of the same lift at 60% of its training max, straight after the main sets.
+    Accessories follow, such as lateral raises, curls, leg curls and rows, and you can swap them in
+    the routine editor.
+  </p>
+
+  <h2 id="training-max-goes-up">When does the training max go up?</h2>
+
+  <p>
+    At the end of each four-week cycle. Badger adds 2.5 kg to press and bench and 5 kg to squat and
+    deadlift. If a plus set fell short of its minimum during the cycle, that lift's training max holds
+    for the next one, and the preview says why.
+  </p>
+
+  <p>
+    Each percentage becomes a weight your bar and plates can make, and the plate calculator shows what
+    goes on each side.
+  </p>
+
+  <h2 id="what-you-decide">What do I still decide?</h2>
+
+  <ul>
+    <li>
+      <strong>The training maxes.</strong> Badger asks for one per lift when you make the routine
+      active. The number is yours to pick.
+    </li>
+    <li>
+      <strong>Which week you are on</strong>, if you start mid-cycle or come back from a break. See
+      <a href="/help/progression/#which-week">which week the routine is on</a>.
+    </li>
+    <li>
+      <strong>Every weight.</strong> The proposal is a starting point. Type over it and the rule keeps
+      running.
+    </li>
+  </ul>
+
+  <h2 id="get-it">How do I get the routine?</h2>
 
   <p>
     In the app, go to <strong>You &rarr; Routines</strong> and open the Intermediate Programs folder.
     Or download <code>531-bbb.badger</code> from the <a href="/programs/">programs page</a> and open
-    it on your phone. nSuns 531LP ships the same way if you want a higher-volume version. To see the weights
-    before you start, try the <a href="/tools/531-calculator/">5/3/1 calculator</a>.
+    it on your phone. To see the weights before you start, try the
+    <a href="/tools/531-calculator/">5/3/1 calculator</a>. For more volume around the same idea,
+    <a href="/guides/nsuns-app/">nSuns 531LP</a> ships the same way.
   </p>
 
   <SheetDownload slug="531-bbb" name="5/3/1 Boring But Big" inputs="training maxes" />
 
-  <h2 id="import">Bringing your history over</h2>
+  <h2 id="import">Can I bring my history from another app?</h2>
 
   <p>
-    Export a CSV from Strong, Hevy, FitNotes or StrongLifts, then use <strong>Settings &rarr; Backup,
-    import and export &rarr; Import from another app</strong>. The details are in
-    <a href="/guides/switching/">switching from another app</a>.
+    Yes. Export your log from FitNotes, Strong, Hevy, StrongLifts, Fitbod, Lyfta or any app that writes
+    a CSV file, then use <strong>Settings &rarr; Backup, import and export &rarr; Import from another
+    app</strong>. The steps for each app are in
+    <a href="/help/getting-started/#importing">importing from another app</a>. Import your history
+    first, then make the routine active, so Badger can suggest training maxes from it.
   </p>
 
   <h2 id="questions">Questions</h2>
@@ -160,9 +179,10 @@ const faq = [
   <h2 id="trademark">About the name</h2>
 
   <p class="fineprint">
-    5/3/1 is the work of Jim Wendler. Badger is not affiliated with, endorsed by or connected to him
-    or to his publisher. This page describes a routine written for Badger from the publicly known
-    shape of the program.
+    5/3/1 and Boring But Big are the work of Jim Wendler, whose 5/3/1 books are sold on
+    <a href="https://www.jimwendler.com/" rel="noopener">his own site</a>. Badger is not affiliated with,
+    endorsed by or connected to him or to his publisher. This page describes a routine written for
+    Badger from the publicly known shape of the program.
   </p>
 </HelpLayout>
 

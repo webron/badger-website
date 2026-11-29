@@ -1,6 +1,7 @@
 ---
 import HelpLayout from '../../layouts/HelpLayout.astro';
 import ArticleSchema from '../../components/ArticleSchema.astro';
+import FaqSchema from '../../components/FaqSchema.astro';
 
 /**
  * SEO / compatibility page, same shape and same rules as
@@ -53,18 +54,56 @@ import ArticleSchema from '../../components/ArticleSchema.astro';
  * "a FitNotes CSV export", which is wrong - it is a SQLite database. Do not
  * copy that wording onto the site to match; the site is right and the app row
  * is the thing to fix.
+ *
+ * Answer-first rewrite 2026-11-29 (same rules as hevy-alternative.astro). This is a search page,
+ * not a path page: its title targets "FitNotes for iPhone". H1 is the searcher's question, the
+ * first two sentences answer it, an "At a glance" box, one question per H2, 3 FAQs from one
+ * array feeding FaqSchema. The trademark rule above still binds: the H1 asks the question and
+ * the answer says no; nothing claims to be FitNotes on iPhone. Facts checked 2026-11-29:
+ * - FitNotes is Android only: fitnotesapp.com says it is only available on Android (loaded
+ *   2026-11-29).
+ * - FitNotes backup steps: fitnotesapp.com/settings/ (Settings -> Backup, Save Backup or Share
+ *   Backup; loaded 2026-11-29).
+ * - Move to iOS: support.apple.com/en-us/118670 lists what it transfers (contacts, messages,
+ *   photos and videos, and so on) and FitNotes data is not on it; the page says only that.
+ *   The old "AirDrop will not work from Android" line went: unverified for every phone.
+ * - "Import each backup once" and "re-importing ADDS overlapping sets" above are stale: a newer
+ *   backup adds only the new sets (fitnotes_set_match.dart, import_overlap.dart at v1.1.18;
+ *   help/getting-started#importing-again).
+ * - goals now come across (help/goals#fitnotes, v1.1.18 fitnotes_importer.dart).
+ * - iOS 15.0, iPhone only: project.pbxproj at v1.1.19 (IPHONEOS_DEPLOYMENT_TARGET = 15.0,
+ *   TARGETED_DEVICE_FAMILY = 1).
+ * - moving back to Android: help/phone-migration#cloud-backup (Google Drive backup or a backup
+ *   file, live).
+ * - "Six of them propose each session's weight" and "no subscription and no ads" went (stale
+ *   count; decisions.md standing rule 1).
  */
 
 const description =
-  'FitNotes has no iPhone version. Badger is on the App Store and reads your .fitnotes backup file directly, so the log you already have comes with you.';
+  'FitNotes is Android only. Badger is on the App Store and reads your .fitnotes backup file, so the log you already have comes with you to an iPhone.';
 
-const modified = '2026-09-24';
+const modified = '2026-11-29';
+
+const faq = [
+  {
+    q: 'Can I keep logging in FitNotes until I switch phones?',
+    a: 'Yes. Import a newer backup later and Badger adds only the sets that are new since last time.',
+  },
+  {
+    q: 'Does Badger run on iPad?',
+    a: 'No. Badger is an iPhone app, and it needs iOS 15 or later.',
+  },
+  {
+    q: 'Do I need an account to move my log?',
+    a: 'No. The backup is a file you carry over yourself, and Badger has no account or sign-in.',
+  },
+];
 ---
 
 <HelpLayout title="FitNotes for iPhone: an app that reads your backup" description={description}>
   <ArticleSchema
     slot="head"
-    headline="FitNotes on iPhone"
+    headline="Is there a FitNotes app for iPhone?"
     description={description}
     dateModified={modified}
     about={['FitNotes', 'iPhone', 'Workout tracking']}
@@ -73,83 +112,91 @@ const modified = '2026-09-24';
       { name: 'Switching to Badger', url: '/guides/switching/' },
     ]}
   />
+  <FaqSchema slot="head" faq={faq} />
 
   <p class="crumb"><a href="/guides/switching/">Switching to Badger</a></p>
 
-  <h1>FitNotes on iPhone</h1>
+  <h1>Is there a FitNotes app for iPhone?</h1>
 
   <p>
-    There is no iPhone version of FitNotes; it is an Android app. Your log does not have to stay on
-    the old phone, though. Badger is on the App Store and reads the FitNotes backup file directly.
+    No. FitNotes is an Android app, and <a href="https://www.fitnotesapp.com/" rel="noopener">its own
+    site</a> says so. Your log can still come with you: Badger is on the App Store and imports the
+    FitNotes backup file on the iPhone.
   </p>
 
-  <h2 id="your-log">Your log can come with you</h2>
+  <div class="callout">
+    <span class="caps">At a glance</span>
+    <ul>
+      <li><strong>FitNotes on iPhone:</strong> none; it is Android only.</li>
+      <li><strong>Back up first:</strong> FitNotes &rarr; Settings &rarr; Backup, on the Android phone.</li>
+      <li><strong>Move the file:</strong> email, a cloud drive or a computer.</li>
+      <li><strong>Import:</strong> Badger &rarr; Settings &rarr; Backup, import and export &rarr; Import from another app &rarr; FitNotes.</li>
+      <li><strong>Comes across:</strong> exercises, every set, routines, goals, body weight, measurements.</li>
+      <li><strong>Needs:</strong> an iPhone on iOS 15 or later.</li>
+    </ul>
+  </div>
 
-  <p>
-    FitNotes backs up to a <code>.fitnotes</code> file, and Badger imports it on the iPhone exactly
-    as it does on Android. The move is three steps: back up while you still have the Android phone,
-    get the file onto the iPhone, and import it.
-  </p>
-
-  <h2 id="how">Doing it</h2>
+  <h2 id="how">How do I get my FitNotes log onto an iPhone?</h2>
 
   <ol>
     <li>
-      <strong>Back up before you let go of the Android phone.</strong> In FitNotes, go to
-      <strong>Settings &rarr; Backup</strong> and write a <code>.fitnotes</code> file. Do it before
-      you wipe or trade in the phone: Apple's switch-to-iPhone tools do not move a third-party Android
-      app's data.
+      <strong>Back up while you still have the Android phone.</strong> In FitNotes, open
+      <strong>Settings &rarr; Backup</strong> and tap <strong>Save Backup</strong> or <strong>Share
+      Backup</strong> (FitNotes' <a href="https://www.fitnotesapp.com/settings/" rel="noopener">settings
+      guide</a> has the details). You get a <code>.fitnotes</code> file.
     </li>
     <li>
-      <strong>Move the file to the iPhone.</strong> Email it to yourself, drop it in iCloud Drive,
-      Google Drive, Dropbox or OneDrive, or copy it over with a computer. AirDrop will not work from
-      Android. Anywhere the iPhone's Files app can reach is fine.
+      <strong>Move the file to the iPhone.</strong> Email it to yourself, put it in iCloud Drive, Google
+      Drive, Dropbox or OneDrive, or copy it over with a computer. Anywhere the iPhone's Files app can
+      reach works.
     </li>
     <li><strong>Install Badger</strong> from the App Store.</li>
     <li>
-      <strong>Import.</strong> Go to <strong>Settings &rarr; Backup, import and export &rarr;
-      Import from another app &rarr; FitNotes</strong>, or pick FitNotes during first-launch onboarding and tap <strong>Import from FitNotes</strong>. Then tap <strong>Choose file</strong> to browse to the file in the
-      Files picker.
+      <strong>Import.</strong> Open <strong>Settings &rarr; Backup, import and export &rarr; Import from
+      another app &rarr; FitNotes</strong>, or pick FitNotes during first-launch setup. Tap
+      <strong>Choose file</strong> and pick the file.
     </li>
     <li>
-      <strong>Check the preview, then import.</strong> Set the weight unit the backup holds. It
-      starts on your app's unit, so change it if your backup used the other one. A backup from before
-      2018 carries its own unit on each set.
+      <strong>Check the weight unit on the preview.</strong> It starts on your app's unit, so change it
+      if your backup used the other one. A backup from before 2018 carries its own unit on each set.
     </li>
   </ol>
 
   <p>
-    Import each backup once. The full steps, including what happens when a file overlaps days you
-    already logged, are in <a href="/help/getting-started/#importing">importing from another app</a>.
+    The full steps are in <a href="/help/getting-started/#importing-fitnotes">importing from
+    FitNotes</a>.
   </p>
 
-  <h2 id="what-comes">What comes across</h2>
+  <h2 id="move-to-ios">Does Move to iOS bring my FitNotes log?</h2>
+
+  <p>
+    Apple's <a href="https://support.apple.com/en-us/118670" rel="noopener">list of what Move to iOS
+    transfers</a> covers contacts, messages, photos and the like, and FitNotes data is not on it. Make
+    the FitNotes backup yourself before you wipe or trade in the Android phone.
+  </p>
+
+  <h2 id="what-comes">What comes across?</h2>
 
   <ul>
-    <li>Your categories, with their colors, and your exercise library inside them.</li>
-    <li>Every set, with its date, weight, reps, distance, time and any comment on it.</li>
-    <li>Your body weight history, and your custom measurements with their units.</li>
-    <li>Your routines, supersets, workout comments and times, and each exercise's bar weight.</li>
+    <li>Your categories, with their colors, and your exercises inside them.</li>
+    <li>Every set, with its date, weight, reps, distance, time and comment.</li>
+    <li>Your routines, supersets, workout comments and start and end times.</li>
+    <li>Your goals, body weight history and custom measurements.</li>
     <li>Your records, worked out again from the history, so the graphs start out full.</li>
   </ul>
 
   <p>
-    Two things do not: warmups arrive as working sets, because FitNotes does not mark them, and
-    your bar list and plate inventory stay behind, since Badger's plate calculator keeps its own.
-    <a href="/guides/fitnotes-alternative/">Moving to Badger from FitNotes</a> has the full list.
+    Warmups arrive as working sets, because FitNotes does not mark them, and your bar list and plate
+    inventory stay behind, since Badger's plate calculator keeps its own.
+    <a href="/guides/fitnotes-alternative/">The FitNotes import guide</a> has the full list.
   </p>
 
-  <h2 id="what-youre-getting">What you are switching to</h2>
-
-  <p>
-    Badger is a training log with no account, no subscription and no ads. On top of logging, you get:
-  </p>
+  <h2 id="what-youre-getting">What can Badger do with the log?</h2>
 
   <ul>
     <li>
-      Routines that pre-fill each session with your last weights, and
-      <a href="/programs/">built-in programs</a>. Six of them propose each session's weight from their
-      own rules, and you have the final say.
+      Routines that pre-fill each session with your last weights, and <a href="/programs/">built-in
+      programs</a> that propose each weight from their rules.
     </li>
     <li>Records per machine and per gym.</li>
     <li>A plate calculator and a warmup generator that work from the plates your gym owns.</li>
@@ -157,25 +204,28 @@ const modified = '2026-09-24';
     <li><a href="/help/progress/">Graphs</a> for every exercise, including estimated 1RM.</li>
   </ul>
 
-  <p>
-    Every set exports to CSV, and the whole database backs up to a file you keep. Routines, exercises
-    and equipment share as <code>.badger</code> files, a <a href="/badger-format/">documented
-    format</a> you can read in any text editor.
-  </p>
-
-  <h2 id="requirements">What it needs</h2>
+  <h2 id="requirements">What does the iPhone need?</h2>
 
   <p>
-    An iPhone running iOS 15 or later. Badger is an iPhone app only; there is no iPad version. It is
-    free, with no paid tier; <a href="/guides/workout-tracker-no-subscription/">the no-subscription
-    guide</a> compares it with the trackers people usually weigh up.
+    iOS 15 or later. Badger is an iPhone app only, with no iPad version.
   </p>
 
+  <h2 id="back-to-android">Can I move back to Android later?</h2>
+
   <p>
-    Badger is on Google Play too, and its own backup file moves your whole log between the two
-    platforms if you switch again. <a href="/help/phone-migration/">Moving to a new phone</a> covers
-    that.
+    Yes. Badger is on Google Play too, and Google Drive backup or a Badger backup file moves your whole
+    log between the two. <a href="/help/phone-migration/#cloud-backup">Moving between iPhone and
+    Android</a> has the steps.
   </p>
+
+  <h2 id="questions">Questions</h2>
+
+  {faq.map((f) => (
+    <>
+      <h3>{f.q}</h3>
+      <p>{f.a}</p>
+    </>
+  ))}
 
   <h2 id="trademark">About the name</h2>
 
