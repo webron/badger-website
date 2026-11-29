@@ -1,45 +1,94 @@
 ---
 import HelpLayout from '../../layouts/HelpLayout.astro';
 import ArticleSchema from '../../components/ArticleSchema.astro';
+import FaqSchema from '../../components/FaqSchema.astro';
+
+/**
+ * The page for "how do I move my workout history to a new app": the import steps in one
+ * place, then one row per app someone arrives from. FitNotes, Strong, Hevy and StrongLifts
+ * each have their own page, because each import genuinely differs: a FitNotes backup is a
+ * database and carries the library and routines, Strong's CSV carries RPE and per-set notes,
+ * Hevy's marks set type so warmups survive, StrongLifts hands over to the 5x5 program.
+ *
+ * Answer-first rewrite (2026-11-29; rules in .claude/skills/answer-first-guides/SKILL.md):
+ * the H1 is the reader's how-to question, the first two sentences answer it, a fact box sits
+ * under the lead, each H2 asks one question, and four FAQs end the page (FaqSchema).
+ *
+ * Checked against badger-fit at the live tag v1.1.19 on 2026-11-29:
+ *   - the import list: FitNotes, Strong, Hevy, StrongLifts, Fitbod, Lyfta and Another app
+ *     (calendar/presentation/widgets/import_apps_sheet.dart, import/domain/csv_presets.dart)
+ *   - a second import skips sessions that started in the same minute (Strong, Hevy,
+ *     StrongLifts, Lyfta); Fitbod and plain CSV files come in again; a FitNotes backup adds
+ *     only new sets; Import them anyway brings them regardless (import/domain/import_overlap.dart,
+ *     widgets/import_duplicates_card.dart)
+ *   - the safety copy before an import (import/domain/import_safety_backup.dart), listed as
+ *     Before destructive action
+ *   - Undo import, and Undo last import for 30 days or until the next import
+ *     (import/data/import_undo_ledger.dart, presentation/import_undo_actions.dart)
+ *   - routines come only from a FitNotes backup; 11 built-in programs
+ *     (seeded_program_catalog.dart)
+ *   - one workout per session, a FitNotes backup one workout per day
+ * Each app's export steps are cited to that app's own help article; the links were checked
+ * by hand on 2026-11-29 for the four app pages this one links to.
+ */
 
 const description =
-  'Import your history from FitNotes, Strong, Hevy, or StrongLifts, then pick the guide that fits how you train.';
-
-// One entry per app someone arrives from. FitNotes, Strong and Hevy each have
-// a page, because each import genuinely differs: a FitNotes backup is a
-// database and carries the library and routines, Strong's CSV carries RPE and
-// per-set notes, Hevy's marks set type so warmups survive.
-// Re-checked 2026-10-23 for 1.1.15: FitNotes routines now import; Strong's
-// Set Order W/F/D markers and Workout Notes, Hevy's description and supersets,
-// and StrongLifts body weight all come across.
-//
-// StrongLifts is last. Its page is the migration walkthrough; the 5x5 program
-// and its rules live on /guides/stronglifts-5x5-tracker/, which that page links.
+  'Move your workout history to Badger from FitNotes, Strong, Hevy, StrongLifts, Fitbod, Lyfta or any app that exports a CSV. Every set comes across, and your PRs are worked out from it.';
 
 const fromApps = [
   {
     app: 'FitNotes',
     href: '/guides/fitnotes-alternative/',
     note: 'The backup is a database, so your categories, library, routines, body weight and measurements come too.',
-    full: true,
   },
   {
     app: 'Strong',
     href: '/guides/strong-alternative/',
     note: 'A CSV that brings your RPE and your notes with it, and warmups and failure sets when the export marks them.',
-    full: true,
   },
   {
     app: 'Hevy',
     href: '/guides/hevy-alternative/',
-    note: 'The richest CSV of the four. It marks set type, so your warmups arrive as warmups.',
-    full: true,
+    note: 'A CSV that marks each set\'s type, so warmups, drop sets and supersets arrive as they were.',
   },
   {
     app: 'StrongLifts',
     href: '/guides/moving-from-stronglifts/',
-    note: 'A CSV with every set, your session times and body weight. Warmups are not marked, so they arrive as working sets.',
-    full: true,
+    note: 'A CSV with every set, your session times and body weight. Afterwards, Continue StrongLifts 5×5 carries on the program.',
+  },
+  {
+    app: 'Fitbod',
+    href: '/help/getting-started/#importing-fitbod',
+    note: 'A CSV with your sets, warmups, timed sets and cardio distance. Workouts arrive with no duration.',
+  },
+  {
+    app: 'Lyfta',
+    href: '/help/getting-started/#importing-lyfta',
+    note: 'A CSV with your workout titles and times, warmups, drop sets and failure sets. You pick kg or lbs on the preview.',
+  },
+  {
+    app: 'Another app',
+    href: '/help/getting-started/#importing-csv',
+    note: 'Any CSV with one row per set. You tell Badger which column is the date, exercise, weight and reps.',
+  },
+];
+
+const faq = [
+  {
+    q: 'What happens if I import the same file twice?',
+    a: 'Badger skips what it already has, and the preview says how many sessions or sets it will skip. From Strong, Hevy, StrongLifts and Lyfta, a session that started in the same minute as one in Badger is skipped; from FitNotes, only sets that are new since last time come in. Fitbod and other CSV files come in again, so use Undo import if that was a mistake.',
+  },
+  {
+    q: 'Can I undo an import?',
+    a: 'Yes. Tap Undo import when the import finishes, or later use Undo last import in Settings, Backup, import and export. It stays there for 30 days or until your next import, and it keeps everything you had before.',
+  },
+  {
+    q: 'My old app is not on the list. Can I still bring my history?',
+    a: 'Yes, if it exports a CSV file with one row per set. Pick Another app at the bottom of the list and match the columns: date, exercise, weight and reps are needed, and warmups, notes, RPE, distance and time are optional.',
+  },
+  {
+    q: 'Do I need an account to use Badger?',
+    a: 'No. Your log lives on your phone, and there is nothing to sign in to.',
   },
 ];
 ---
@@ -47,42 +96,73 @@ const fromApps = [
 <HelpLayout title="Import Strong, Hevy, FitNotes or StrongLifts history" description={description}>
   <ArticleSchema
     slot="head"
-    headline="Switching to Badger from another workout tracker"
+    headline="How do I move my workout history from another app to Badger?"
     description={description}
-    dateModified="2026-11-04"
-    about={['FitNotes', 'Strong', 'Hevy', 'StrongLifts']}
+    dateModified="2026-11-29"
+    about={['FitNotes', 'Strong', 'Hevy', 'StrongLifts', 'Fitbod', 'Lyfta', 'Workout tracking']}
     breadcrumb={[{ name: 'Guides', url: '/guides/' }]}
   />
+  <FaqSchema slot="head" faq={faq} />
 
-  <h1>Switching to Badger</h1>
-  <p>Coming from another tracker? Bring your history over first so your PRs and graphs start out full, then pick the guide that fits how you train.</p>
+  <h1>How do I move my workout history from another app to Badger?</h1>
 
-  <h2>Your first 5 minutes</h2>
+  <p>
+    Export a file from your old app, then in Badger open <strong>Settings &rarr; Backup, import and
+    export &rarr; Import from another app</strong> and pick it. Every set comes across with its date,
+    exercise, weight and reps, and your PRs (personal records) are worked out from it.
+  </p>
+  <p>
+    Badger reads files from FitNotes, Strong, Hevy, StrongLifts, Fitbod and Lyfta, and a CSV (a
+    spreadsheet file with one row per set) from any other app.
+  </p>
+
+  <div class="callout">
+    <span class="caps">At a glance</span>
+    <ul>
+      <li><strong>Apps:</strong> FitNotes, Strong, Hevy, StrongLifts, Fitbod, Lyfta, or any CSV with one row per set.</li>
+      <li><strong>Import in Badger:</strong> Settings &rarr; Backup, import and export &rarr; Import from another app, or the import page when you first open the app.</li>
+      <li><strong>Comes across:</strong> every set, plus whatever else your app's file holds: RPE, warmups, notes, session times, body weight.</li>
+      <li><strong>Stays behind:</strong> routines, unless you come from FitNotes.</li>
+      <li><strong>Import twice:</strong> sessions Badger already has are skipped (not for Fitbod or other CSV files).</li>
+      <li><strong>Changed your mind:</strong> Undo import takes it back for 30 days.</li>
+    </ul>
+  </div>
+
+  <h2 id="how">How do I import my old app's file?</h2>
+
   <ol>
-    <li>Save an export from your old app. <a href="/help/getting-started/#importing">Importing from another app</a> says where each app keeps it.</li>
-    <li>In Badger, open the import page during first-launch onboarding, or later go to <strong>Settings → Backup, import and export → Import from another app</strong>.</li>
-    <li>Choose your old app: FitNotes, Strong, Hevy, or StrongLifts. In onboarding, the main button then reads <strong>Import from</strong> that app. The screen shows that app's export steps first; tap <strong>Choose file</strong> and pick the file.</li>
-    <li>Check the preview: exercises, workout days, sets, and the weight unit. Hevy and StrongLifts files set the unit. Strong and FitNotes show a <strong>Weight unit in this file</strong> choice to check.</li>
-    <li>Tap <strong>Import</strong>. Badger saves a safety copy of your current log first, so you can go back.</li>
+    <li>
+      Export a file from your old app and save it on the phone you train with. On an iPhone, tap
+      <strong>Save to Files</strong> in the share sheet; on Android, save it to Downloads or Google
+      Drive. Your app's row under <a href="#your-old-app">What comes across from my old app?</a>
+      links to its export steps.
+    </li>
+    <li>
+      In Badger, open <strong>Settings &rarr; Backup, import and export &rarr; Import from another
+      app</strong> and choose your old app. The screen shows that app's export steps first; tap
+      <strong>Choose file</strong> and pick the file.
+    </li>
+    <li>
+      Check the preview: exercises, workout days, sets and the weight unit. Strong and FitNotes show a
+      <strong>Weight unit in this file</strong> choice to check, and Lyfta asks you to pick one.
+    </li>
+    <li>
+      Tap <strong>Import</strong>. Badger first saves a safety copy of your log, listed on the Backup
+      screen as <strong>Before destructive action</strong>.
+    </li>
   </ol>
 
-  <h2>What carries over</h2>
-  <ul>
-    <li>Your exercises, your workouts, and every set in them.</li>
-    <li>Weights in their original unit, with no rounding or conversion.</li>
-    <li>New exercises land in an "Imported" category for you to sort. A FitNotes backup is the exception: it brings your own categories.</li>
-    <li>Strong, Hevy and StrongLifts sessions arrive as new workouts, so a day you already logged gains another workout. A FitNotes backup adds its sets to that day's workout. Nothing you logged is overwritten.</li>
-  </ul>
+  <p>
+    The full steps, including how exercise names are matched to the ones already in your library, are
+    in <a href="/help/getting-started/#importing">importing from another app</a>.
+  </p>
 
-  <h2>The 3 things to know</h2>
-  <ul>
-    <li>Your PRs are worked out from the imported history, with no extra step.</li>
-    <li>Import each file once. A second import adds its sets again on any day you already have, and the preview warns you before that happens.</li>
-    <li>Only a FitNotes backup brings routines. From any other app, start from a <a href="/help/routines/#programs">built-in program</a> or build your own.</li>
-  </ul>
+  <h2 id="your-old-app">What comes across from my old app?</h2>
 
-  <h2 id="your-old-app">Your old app</h2>
-  <p>How much comes across depends on what your old app exports.</p>
+  <p>
+    Every set, with its date, exercise, weight and reps, in the unit you logged it in. The rest depends
+    on what your old app writes into its file:
+  </p>
 
   <ul class="from-rows">
     {fromApps.map((a) => (
@@ -95,8 +175,58 @@ const fromApps = [
     ))}
   </ul>
 
-  <h2>Now pick your path</h2>
-  <p>With your history in place, choose the guide that fits how you train: <a href="/guides/just-lifting/">just lifting</a>, <a href="/guides/program-runner/">running a program</a>, or <a href="/guides/optimizer/">tracking the data</a>. Or browse <a href="/guides/overview/">everything Badger does</a>.</p>
+  <p>
+    Each app documents its own export:
+    <a href="https://www.fitnotesapp.com/settings/" rel="noopener">FitNotes' settings guide</a>,
+    <a href="https://help.strongapp.io/article/235-export-workout-data" rel="noopener">Strong's export article</a>,
+    <a href="https://help.hevyapp.com/hc/en-us/articles/43708290987415-Exporting-Your-Data-from-Hevy" rel="noopener">Hevy's export article</a>
+    and <a href="https://support.stronglifts.com/article/131-export" rel="noopener">StrongLifts' export article</a>.
+    New exercises land in an "Imported" category for you to sort; a FitNotes backup brings your own
+    categories instead.
+  </p>
+
+  <h2 id="left-behind">What stays behind?</h2>
+
+  <p>
+    Your routines, unless you come from FitNotes, since the other apps export your history only. Start
+    from one of Badger's 11 <a href="/help/routines/#programs">built-in programs</a> or build your own
+    routine. Coming from StrongLifts, <strong>Continue StrongLifts 5&times;5</strong> on the last import
+    screen sets up the program where you left off.
+  </p>
+
+  <h2 id="existing">What happens to workouts I already logged in Badger?</h2>
+
+  <p>
+    Nothing: an import only adds. Each session in the file becomes its own workout, so a day you already
+    logged gains a second workout. A FitNotes backup is the exception: it has no sessions, so it arrives
+    as one workout per day.
+  </p>
+
+  <h2 id="next">Which guide do I read once my history is in?</h2>
+
+  <p>
+    The one that fits how you train: <a href="/guides/just-lifting/">just lifting</a>,
+    <a href="/guides/program-runner/">running a program</a>, or
+    <a href="/guides/optimizer/">tracking the data</a>. Or browse
+    <a href="/guides/overview/">everything Badger does</a>.
+  </p>
+
+  <h2 id="questions">Questions</h2>
+
+  {faq.map((f) => (
+    <>
+      <h3>{f.q}</h3>
+      <p>{f.a}</p>
+    </>
+  ))}
+
+  <h2 id="trademark">About the names</h2>
+
+  <p class="fineprint">
+    FitNotes, Strong, Hevy, StrongLifts, Fitbod and Lyfta are trademarks of their owners, and Badger is
+    not affiliated with, endorsed by, sponsored by, or connected to any of them. This page describes
+    compatibility only: Badger reads the files those apps export.
+  </p>
 </HelpLayout>
 
 <style>
@@ -138,6 +268,11 @@ const fromApps = [
     font-size: 13.5px;
     line-height: 1.55;
     color: var(--text-secondary);
+  }
+
+  .fineprint {
+    font-size: 13px;
+    color: var(--text-muted);
   }
 
   @media (max-width: 560px) {
