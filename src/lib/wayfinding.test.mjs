@@ -12,9 +12,10 @@ test('strip drops one trailing slash, keeps the root, and tolerates empty input'
   assert.equal(strip(undefined), '/');
 });
 
-test('Guides lights up on the 5/3/1 calculator, Programs only on its own page', () => {
+test('Guides lights up on the calculators, Programs only on its own page', () => {
   const by = Object.fromEntries(mainNav.map((n) => [n.label, n.match]));
   assert.equal(by.Guides('/tools/531-calculator'), true);
+  assert.equal(by.Guides('/tools/plate-calculator'), true);
   assert.equal(by.Guides('/guides/ai'), true);
   assert.equal(by.Guides('/guides'), true);
   assert.equal(by.Programs('/programs'), true);

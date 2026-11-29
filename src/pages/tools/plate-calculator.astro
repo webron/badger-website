@@ -1,0 +1,920 @@
+---
+import HelpLayout from '../../layouts/HelpLayout.astro';
+import ArticleSchema from '../../components/ArticleSchema.astro';
+import FaqSchema from '../../components/FaqSchema.astro';
+import { calculatePlates, expandPlates, formatWeight as f, DEFAULT_PLATES, DEFAULT_BAR } from '../../lib/plates.js';
+import { resultHtml } from '../../lib/plates-view.js';
+
+/**
+ * Plate calculator, 2026-11-29 (approved by Ron 2026-11-29).
+ *
+ * Static page, no server. The arithmetic is src/lib/plates.js, a port of Badger's
+ * calculatePlates (badger-fit lib/features/tools/domain/plate_calculator_logic.dart) and its
+ * default plate sets (plate_calculator_models.dart), checked against the live release tag
+ * v1.1.19 on 2026-11-29; both files are unchanged on badger-fit main. src/lib/plates.test.js
+ * carries the app's own test cases (`node --test src/lib/*.test.js`) and, with badger-fit
+ * checked out next to this repo, compares the defaults with the Dart source.
+ *
+ * Claims about the app, checked 2026-11-29 against help/tools.astro on main (which describes
+ * v1.1.19) and the v1.1.19 sheet (plate_calculator_sheet.dart): opens from the training screen's
+ * menu with the working weight filled in; plates kept per gym, with a count of each and sizes
+ * turned on or off; the bar starts at 20 kg (45 lb); a remainder per side when the plates
+ * can't make the target. Left out on purpose: "From last set" (badger-fit PR 271), which is on
+ * release/1.1.20 and not in the stores yet.
+ *
+ * The picture in "In what order" is the last frame of the parked scroll trial (branch
+ * claude/trial-scroll-geo-1a07f2, 2026-11-28, renderer tool/scroll-frames/render.mjs there).
+ * The scroll animation itself was dropped on 2026-11-29 (Ron): the calculator's drawing already
+ * shows the order, and a fixed 147.5 kg animation read as part of the calculator.
+ *
+ * Answer-first shape per .claude/skills/answer-first-guides/SKILL.md.
+ */
+
+// The picture shows one load. Fail the build if it ever stops being what the calculator gives.
+const STILL = { targetKg: 147.5, barKg: 20, perSide: [25, 25, 10, 2.5, 1.25] };
+const shown = expandPlates(
+  calculatePlates({ targetWeight: STILL.targetKg, barWeight: STILL.barKg, plates: DEFAULT_PLATES.kg }).platesPerSide,
+).map((p) => p.weight);
+if (JSON.stringify(shown) !== JSON.stringify(STILL.perSide)) {
+  throw new Error(`the plate picture shows ${STILL.perSide} a side, the calculator gives ${shown}`);
+}
+const sideList = STILL.perSide.map(f).join(', ').replace(/, ([^,]*)$/, ' and $1');
+
+// The example the page ships with, drawn by the same function the browser uses.
+const EXAMPLE = { target: 100, bar: DEFAULT_BAR.kg, unit: 'kg' };
+const example = calculatePlates({ targetWeight: EXAMPLE.target, barWeight: EXAMPLE.bar, plates: DEFAULT_PLATES.kg });
+const exampleHtml = resultHtml(example, EXAMPLE);
+
+const description =
+  'Plate calculator for kg and lb. Type a target weight and get the plates for each side of the bar, heaviest first, from the plates your gym has.';
+
+const faq = [
+  {
+    q: 'How much does an Olympic barbell weigh?',
+    a: "A men's Olympic bar weighs 20 kg (45 lb in most US gyms) and a women's bar 15 kg (35 lb). Technique bars and fixed EZ bars vary, so check the end of the bar or ask the gym, then type that weight in the Bar field.",
+  },
+  {
+    q: 'How many plates is 225 lb?',
+    a: 'Two 45 lb plates on each side of a 45 lb bar: 45 + 2 x 90 = 225. If your gym also has 55 lb plates, the calculator loads a 55 and a 35 instead, since it starts from the heaviest plate. Turn the 55s off to get two 45s.',
+  },
+  {
+    q: 'Do collars count toward the weight?',
+    a: 'Only if they are heavy. Spring clips weigh a few grams and nobody counts them. Competition collars (the screw-on locks that hold plates in place) weigh 2.5 kg each, so with a pair on, add 5 kg to the bar weight.',
+  },
+  {
+    q: 'Can I use it for a leg press or another plate-loaded machine?',
+    a: "Yes. Set the bar to 0 to count the plates only, or to the sled's starting weight if you count that. The plates come out the same way: half on each side, heaviest first.",
+  },
+];
+---
+
+<HelpLayout
+  title="Plate calculator"
+  description={description}
+  next={[
+    { href: '/help/tools/#plate-calculator', label: 'Plate calculator in Badger', note: 'Your gym\'s plates, during a workout.' },
+    { href: '/tools/531-calculator/', label: '5/3/1 calculator', note: 'Every set weight in the wave.' },
+    { href: '/#download', label: 'Get the app', note: 'App Store and Google Play.' },
+  ]}
+>
+  <ArticleSchema
+    slot="head"
+    headline="Which plates go on each side of the bar?"
+    description={description}
+    dateModified="2026-11-29"
+    about={['Plate calculator', 'Barbell training']}
+    breadcrumb={[{ name: 'Guides', url: '/guides/' }]}
+  />
+  <FaqSchema slot="head" faq={faq} />
+
+  <h1>Which plates go on each side of the bar?</h1>
+
+  <p>
+    Take the bar off your target, halve what is left, and load the heaviest plates that fit on
+    each side, working down. For 100 kg on a 20 kg bar that is 40 kg a side: a 25 and a 15.
+  </p>
+  <p>
+    Type your own weight below. It uses the same rule as Badger's plate calculator, with Badger's
+    default plates or the ones your gym has.
+  </p>
+
+
+  <div class="pc" id="calculator">
+    <form class="pc-form" id="pc-form" hidden>
+      <div class="pc-row">
+        <div class="pc-field pc-target">
+          <label for="pc-target">Target weight</label>
+          <div class="pc-input">
+            <input id="pc-target" type="text" inputmode="decimal" autocomplete="off" value={f(EXAMPLE.target)} />
+            <span class="pc-u" aria-hidden="true">kg</span>
+          </div>
+        </div>
+        <div class="pc-field pc-bar">
+          <label for="pc-bar">Bar</label>
+          <div class="pc-input">
+            <input id="pc-bar" type="text" inputmode="decimal" autocomplete="off" value={f(EXAMPLE.bar)} />
+            <span class="pc-u" aria-hidden="true">kg</span>
+          </div>
+        </div>
+        <fieldset class="pc-field pc-unit">
+          <legend>Unit</legend>
+          <div class="pc-seg">
+            <label><input type="radio" name="pc-unit" value="kg" checked /><span>kg</span></label>
+            <label><input type="radio" name="pc-unit" value="lb" /><span>lb</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </form>
+
+    <div class="pc-out" id="pc-out" aria-live="polite" set:html={exampleHtml} />
+
+    <details class="pc-have" id="pc-have" hidden>
+      <summary>Plates you have <span id="pc-have-sum"></span></summary>
+      <p class="pc-hint">How many of each plate you can put on one side. Turn a size off if your gym doesn't have it.</p>
+      <ul class="pc-inv" id="pc-inv"></ul>
+      <div class="pc-add">
+        <label for="pc-add-w">Add a plate size</label>
+        <div class="pc-add-row">
+          <div class="pc-input">
+            <input id="pc-add-w" type="text" inputmode="decimal" autocomplete="off" placeholder="0.5" aria-describedby="pc-add-msg" />
+            <span class="pc-u" aria-hidden="true">kg</span>
+          </div>
+          <button type="button" id="pc-add-btn" class="pc-btn">Add</button>
+          <button type="button" id="pc-reset" class="pc-btn pc-link">Reset to the defaults</button>
+        </div>
+        <p class="pc-hint pc-add-msg" id="pc-add-msg" aria-live="polite"></p>
+      </div>
+    </details>
+    <script is:inline>
+      // Show the inputs while the page is still parsing, so they are there at first paint and
+      // nothing below them moves when the module script runs (CLS 0). Without JS they stay hidden.
+      document.getElementById('pc-form').hidden = false;
+      document.getElementById('pc-have').hidden = false;
+    </script>
+
+    <noscript>
+      <p class="pc-hint">
+        This is the example for 100 kg. Turn on JavaScript to type your own weight, or work it out
+        with the steps <a href="#how">further down</a>.
+      </p>
+    </noscript>
+  </div>
+
+  <div class="callout">
+    <span class="caps">At a glance</span>
+    <ul>
+      <li><strong>Per side:</strong> (target minus bar) divided by 2.</li>
+      <li><strong>Order:</strong> heaviest plate first, closest to the middle of the bar.</li>
+      <li><strong>Bar:</strong> 20 kg or 45 lb unless you change it.</li>
+      <li><strong>Can't make it exactly:</strong> you get the nearest load under the target and how much is missing on each side.</li>
+      <li><strong>Plates:</strong> Badger's default kg and lb sets, which you can change.</li>
+    </ul>
+  </div>
+
+  <h2 id="order">In what order do the plates go on?</h2>
+
+  <p>
+    Heaviest first, so the biggest plates sit closest to the middle and the small ones on the
+    outside, the same on both sides. The drawing under the calculator shows the same order for
+    your own weight.
+  </p>
+
+  <figure class="pc-still-fig">
+    <div class="pc-frame">
+      <img
+        src="/tools/plates/loaded-720.webp"
+        srcset="/tools/plates/loaded-720.webp 720w, /tools/plates/loaded-1200.webp 1200w"
+        sizes="(min-width: 800px) 894px, calc((100vw - 32px) * 1.24)"
+        width="1200"
+        height="720"
+        loading="lazy"
+        decoding="async"
+        alt={`A ${STILL.barKg} kg barbell loaded to ${f(STILL.targetKg)} kg: ${sideList} kg on each side.`}
+      />
+    </div>
+    <figcaption>{f(STILL.targetKg)} kg on a {f(STILL.barKg)} kg bar: {sideList} kg on each side, heaviest closest to the middle.</figcaption>
+  </figure>
+
+  <h2 id="how">How is the load worked out?</h2>
+
+  <ol>
+    <li>Take the bar off the target. 100 kg on a 20 kg bar leaves 80 kg of plates.</li>
+    <li>Halve it for each side: 40 kg.</li>
+    <li>
+      Go through your plates from the heaviest down. Load as many of each as fit in what is left,
+      up to the number you have: one 25 leaves 15, no 20 fits, and one 15 leaves nothing.
+    </li>
+    <li>Whatever is left at the end is how far short each side is.</li>
+  </ol>
+
+  <p>
+    The plate list counts plates for one side. Badger's default kg set has four 25s, four 20s,
+    two 15s, four 10s, four 5s, four 2.5s and two 1.25s a side. The lb set has four each of 55,
+    45, 35, 25, 10, 5 and 2.5, and two 15s.
+  </p>
+
+  <h2 id="short">What if my plates can't make the weight?</h2>
+
+  <p>
+    You get the heaviest load your plates make under the target, and the amount missing on each
+    side. With the default kg plates, 101 kg loads 100 kg and is 0.5 kg short a side, since the
+    smallest plate is 1.25 kg. A pair of 0.5 kg plates, added under Plates you have, closes it.
+  </p>
+  <p>
+    The calculator always takes the heaviest plate that fits and does not try other mixes. With
+    one 15 and two 10s a side, 20 kg a side comes out as the 15 and 5 kg short. Turn the 15 off
+    and it loads the two 10s.
+  </p>
+
+  <h2 id="badger">Does Badger work this out during a workout?</h2>
+
+  <p>
+    Yes. On the training screen, tap <strong>&#8942; &rarr; Plate calculator</strong> and it opens with
+    your working weight filled in. It uses the plates you set for that gym: how many of each you
+    have, and which sizes are on or off. See
+    <a href="/help/tools/#plate-calculator">Plate calculator</a> in the help.
+  </p>
+
+  <h2 id="questions">Questions</h2>
+
+  {faq.map((item) => (
+    <>
+      <h3>{item.q}</h3>
+      <p>{item.a}</p>
+    </>
+  ))}
+</HelpLayout>
+
+<script>
+  import { calculatePlates, formatWeight, parseWeight, DEFAULT_PLATES, DEFAULT_BAR, ADDED_PLATE_QUANTITY } from '../../lib/plates.js';
+  import { resultHtml } from '../../lib/plates-view.js';
+
+  type Plate = { weight: number; color?: string; quantity: number; enabled?: boolean; added?: boolean };
+  type Unit = 'kg' | 'lb';
+  const STORE = 'badger.plate-calculator.v1';
+  // The app's plate editor (plate_calculator_sheet.dart, v1.1.19): a count of 1 to 10 per side and
+  // a switch for each size. "Fewer plates" stops at 1, "More plates" at 10.
+  const MIN_PER_SIDE = 1;
+  const MAX_PER_SIDE = 10;
+  const ADDED_COLOR = '#8A8577';
+
+  const form = document.getElementById('pc-form') as HTMLFormElement;
+  const out = document.getElementById('pc-out') as HTMLElement;
+  const have = document.getElementById('pc-have') as HTMLDetailsElement;
+  const haveSum = document.getElementById('pc-have-sum') as HTMLElement;
+  const inv = document.getElementById('pc-inv') as HTMLUListElement;
+  const targetIn = document.getElementById('pc-target') as HTMLInputElement;
+  const barIn = document.getElementById('pc-bar') as HTMLInputElement;
+  const addIn = document.getElementById('pc-add-w') as HTMLInputElement;
+  const addMsg = document.getElementById('pc-add-msg') as HTMLElement;
+  const units = [...document.querySelectorAll<HTMLInputElement>('input[name="pc-unit"]')];
+
+  const defaults = (u: Unit): Plate[] => DEFAULT_PLATES[u].map((p: Plate) => ({ ...p }));
+  const DEFAULT_TARGET = { kg: 100, lb: 225 };
+
+  // Saved choices (unit, bars, plates). Storage can be off or full; the page works the same.
+  let saved: { unit?: Unit; bar?: Record<Unit, number>; plates?: Record<Unit, Plate[]> } = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(STORE) || '{}') || {};
+  } catch {}
+  const valid = (list: unknown): list is Plate[] =>
+    Array.isArray(list) && list.every((p) => p && p.weight > 0 && Number.isInteger(p.quantity) && p.quantity >= MIN_PER_SIDE && p.quantity <= MAX_PER_SIDE && (p.enabled === undefined || typeof p.enabled === 'boolean'));
+  const isOn = (p: Plate) => p.enabled !== false;
+
+  const state = {
+    unit: (saved.unit === 'lb' || saved.unit === 'kg'
+      ? saved.unit
+      : /^en-US$/i.test(navigator.language || '')
+        ? 'lb'
+        : 'kg') as Unit,
+    bar: { kg: DEFAULT_BAR.kg, lb: DEFAULT_BAR.lb, ...(saved.bar || {}) } as Record<Unit, number>,
+    plates: {
+      kg: valid(saved.plates?.kg) ? saved.plates!.kg : defaults('kg'),
+      lb: valid(saved.plates?.lb) ? saved.plates!.lb : defaults('lb'),
+    } as Record<Unit, Plate[]>,
+  };
+  const save = () => {
+    try {
+      localStorage.setItem(STORE, JSON.stringify({ unit: state.unit, bar: state.bar, plates: state.plates }));
+    } catch {}
+  };
+
+  function renderInventory() {
+    const u = state.unit;
+    const list = state.plates[u];
+    inv.innerHTML = list
+      .map((p, i) => {
+        const w = formatWeight(p.weight);
+        const on = isOn(p);
+        const sh = Math.min(28, Math.max(6, 6 + (22 * p.weight) / 25)).toFixed(1);
+        return (
+          `<li class="pc-inv-row${on ? '' : ' off'}">` +
+          `<span class="pc-sw" style="--c:${p.color || ADDED_COLOR};--sh:${sh}px"></span>` +
+          `<span class="pc-inv-w">${w} ${u}</span>` +
+          `<span class="pc-step">` +
+          `<button type="button" data-i="${i}" data-d="-1" aria-label="One fewer ${w} ${u} plate"${!on || p.quantity <= MIN_PER_SIDE ? ' disabled' : ''}>&minus;</button>` +
+          `<output aria-live="polite" aria-label="${w} ${u} plates per side">${p.quantity}</output>` +
+          `<button type="button" data-i="${i}" data-d="1" aria-label="One more ${w} ${u} plate"${!on || p.quantity >= MAX_PER_SIDE ? ' disabled' : ''}>+</button>` +
+          `</span>` +
+          `<button type="button" class="pc-sw-toggle" role="switch" aria-checked="${on}" data-on="${i}" aria-label="I have ${w} ${u} plates"><span></span></button>` +
+          (p.added ? `<button type="button" class="pc-rm" data-rm="${i}" aria-label="Remove the ${w} ${u} plate">Remove</button>` : '') +
+          `</li>`
+        );
+      })
+      .join('');
+    const inUse = list.filter(isOn).length;
+    haveSum.textContent = `(${inUse} of ${list.length} sizes, ${u})`;
+  }
+
+  function render() {
+    const u = state.unit;
+    const target = parseWeight(targetIn.value);
+    const bar = parseWeight(barIn.value);
+    targetIn.setAttribute('aria-invalid', String(targetIn.value.trim() !== '' && Number.isNaN(target)));
+    barIn.setAttribute('aria-invalid', String(Number.isNaN(bar)));
+    if (Number.isNaN(target) || Number.isNaN(bar)) {
+      if (targetIn.value.trim() === '') out.innerHTML = resultHtml({}, { target: 0, bar: 0, unit: u });
+      else out.innerHTML = `<p class="pc-empty">Type the weights as numbers, like 102.5.</p>`;
+      return;
+    }
+    const plates = state.plates[u].map((p) => ({ ...p, color: p.color || ADDED_COLOR }));
+    const r = calculatePlates({ targetWeight: target, barWeight: bar, plates });
+    out.innerHTML = resultHtml(r, { target, bar, unit: u });
+  }
+
+  function setUnit(u: Unit, fromUser: boolean) {
+    const prev = state.unit;
+    state.unit = u;
+    units.forEach((r) => (r.checked = r.value === u));
+    document.querySelectorAll('.pc .pc-u').forEach((el) => (el.textContent = u));
+    addIn.placeholder = u === 'kg' ? '0.5' : '1.25';
+    barIn.value = formatWeight(state.bar[u]);
+    // Carry the example across units; keep a weight the reader typed.
+    if (prev !== u && parseWeight(targetIn.value) === DEFAULT_TARGET[prev]) targetIn.value = String(DEFAULT_TARGET[u]);
+    if (!fromUser && parseWeight(targetIn.value) === DEFAULT_TARGET.kg && u === 'lb') targetIn.value = String(DEFAULT_TARGET.lb);
+    renderInventory();
+    render();
+    if (fromUser) save();
+  }
+
+  form.addEventListener('submit', (e) => e.preventDefault());
+  targetIn.addEventListener('input', render);
+  barIn.addEventListener('input', () => {
+    const b = parseWeight(barIn.value);
+    if (!Number.isNaN(b)) {
+      state.bar[state.unit] = b;
+      save();
+    }
+    render();
+  });
+  units.forEach((r) => r.addEventListener('change', () => r.checked && setUnit(r.value as Unit, true)));
+
+  inv.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest('button');
+    if (!btn) return;
+    const list = state.plates[state.unit];
+    if (btn.dataset.rm) {
+      list.splice(Number(btn.dataset.rm), 1);
+    } else if (btn.dataset.on) {
+      const p = list[Number(btn.dataset.on)];
+      p.enabled = !isOn(p);
+    } else {
+      const p = list[Number(btn.dataset.i)];
+      p.quantity = Math.min(MAX_PER_SIDE, Math.max(MIN_PER_SIDE, p.quantity + Number(btn.dataset.d)));
+    }
+    const focusKey = btn.dataset.rm
+      ? null
+      : btn.dataset.on
+        ? `[data-on="${btn.dataset.on}"]`
+        : `[data-i="${btn.dataset.i}"][data-d="${btn.dataset.d}"]`;
+    save();
+    renderInventory();
+    render();
+    // Keep focus on the button that was pressed (or its neighbor once it is disabled).
+    if (focusKey) {
+      const again = inv.querySelector<HTMLButtonElement>(focusKey);
+      (again && !again.disabled ? again : again?.parentElement?.querySelector<HTMLButtonElement>('button:not([disabled])'))?.focus();
+    }
+  });
+
+  function addPlate() {
+    const w = parseWeight(addIn.value);
+    if (!(w > 0)) {
+      addIn.setAttribute('aria-invalid', 'true');
+      addMsg.textContent = `Type a plate weight in ${state.unit}, like ${state.unit === 'kg' ? '0.5' : '1.25'}.`;
+      addIn.focus();
+      return;
+    }
+    addIn.setAttribute('aria-invalid', 'false');
+    const list = state.plates[state.unit];
+    const existing = list.find((p) => p.weight === w);
+    if (existing && isOn(existing)) {
+      addMsg.textContent = `${formatWeight(w)} ${state.unit} is already in the list. Change how many you have above.`;
+      return;
+    }
+    addMsg.textContent = '';
+    if (existing) {
+      existing.enabled = true;
+    } else {
+      list.push({ weight: w, quantity: ADDED_PLATE_QUANTITY, added: true });
+      list.sort((a, b) => b.weight - a.weight);
+    }
+    addIn.value = '';
+    save();
+    renderInventory();
+    render();
+  }
+  (document.getElementById('pc-add-btn') as HTMLButtonElement).addEventListener('click', addPlate);
+  addIn.addEventListener('input', () => {
+    addIn.setAttribute('aria-invalid', 'false');
+    addMsg.textContent = '';
+  });
+  addIn.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      addPlate();
+    }
+  });
+  (document.getElementById('pc-reset') as HTMLButtonElement).addEventListener('click', () => {
+    state.plates[state.unit] = defaults(state.unit);
+    state.bar[state.unit] = DEFAULT_BAR[state.unit];
+    barIn.value = formatWeight(state.bar[state.unit]);
+    save();
+    renderInventory();
+    render();
+  });
+
+  form.hidden = false;
+  have.hidden = false;
+  setUnit(state.unit, false);
+</script>
+
+<style is:global>
+  /* ── Calculator ─────────────────────────────────────────────── */
+  .pc {
+    margin: 24px 0 8px;
+    padding: 18px;
+    border: 1px solid var(--hair);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+  .pc-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: start;
+  }
+  .pc-field {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .pc-field label,
+  .pc-field legend,
+  .pc-add > label {
+    display: block;
+    margin-bottom: 4px;
+    padding: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .pc-input {
+    position: relative;
+  }
+  .pc-input input {
+    box-sizing: border-box;
+    width: 100%;
+    /* A fixed height, so the 24 px target, the 20 px bar and the 48 px kg/lb switch line up. */
+    height: 48px;
+    line-height: normal;
+    padding: 0 40px 0 12px;
+    font: inherit;
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--text-muted);
+    border-radius: 6px;
+  }
+  .pc-target .pc-input input {
+    font-size: 24px;
+    font-weight: 600;
+  }
+  .pc-input .pc-u {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    /* Fixed box, so the kg to lb swap after load moves nothing (Lighthouse counts it as CLS). */
+    width: 2ch;
+    text-align: left;
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+  .pc-input input:focus,
+  .pc-btn:focus-visible,
+  .pc-step button:focus-visible,
+  .pc-rm:focus-visible,
+  .pc-have summary:focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 1px;
+  }
+  .pc-input input[aria-invalid='true'] {
+    border-color: var(--error);
+  }
+  .pc-seg {
+    display: inline-flex;
+    border: 1px solid var(--text-muted);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .pc-seg label {
+    margin: 0;
+    position: relative;
+  }
+  .pc-seg input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+  }
+  .pc-seg span {
+    display: grid;
+    place-items: center;
+    min-width: 52px;
+    min-height: 46px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+  .pc-seg input:checked + span {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .pc-seg input:focus-visible + span {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: -3px;
+  }
+
+  /* Result */
+  .pc-out {
+    margin-top: 18px;
+    min-height: 236px;
+  }
+  .prose .pc-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    margin: 0 0 6px;
+    color: var(--text);
+  }
+  .pc-k {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  .pc-head strong {
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+  .pc-head .pc-u {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    font-weight: 400;
+  }
+  .pc-nw {
+    white-space: nowrap;
+  }
+  /* The app's plate sheet look (_PlateVisual, v1.1.19): thin flat plates, a short bar between
+     them, and a 1px ink keyline on the paper theme only, where the pale plates need an edge.
+     One app unit is 1.5 px here. */
+  .pc {
+    --pc-edge: transparent;
+    --pc-off: var(--badger-slate-outline-mid);
+  }
+  @media (prefers-color-scheme: light) {
+    .pc {
+      --pc-edge: var(--ink);
+      --pc-off: var(--badger-paper-outline-mid);
+    }
+  }
+  [data-theme='dark'] .pc {
+    --pc-edge: transparent;
+    --pc-off: var(--badger-slate-outline-mid);
+  }
+  [data-theme='light'] .pc {
+    --pc-edge: var(--ink);
+    --pc-off: var(--badger-paper-outline-mid);
+  }
+  .pc-draw {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 108px;
+    margin: 10px 0 6px;
+    padding: 0 4px;
+    overflow: hidden;
+  }
+  .pc-plate {
+    flex: 0 1 13.5px;
+    min-width: 4px;
+    height: calc(var(--h) * 1.5px);
+    margin: 0 0.75px;
+    box-sizing: border-box;
+    background: var(--c);
+    border: 1px solid var(--pc-edge);
+    border-radius: 3px;
+  }
+  .pc-shaft {
+    flex: 0 1 48px;
+    min-width: 24px;
+    height: 7.5px;
+    background: var(--hair);
+    border-radius: 3px;
+  }
+  .prose .pc-sum {
+    margin: 6px 0 10px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+  .pc-sum strong {
+    color: var(--text);
+  }
+  .prose .pc-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .prose .pc-list li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 4px 10px 4px 6px;
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    font-size: 14px;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .pc-x {
+    color: var(--text-muted);
+  }
+  .pc-sw {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 8px;
+    height: var(--sh, 16px);
+    border-radius: 2px;
+    background: var(--c);
+    border: 1px solid var(--pc-edge);
+    flex: none;
+  }
+  .prose .pc-note {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 15px;
+  }
+  .prose .pc-note.warn {
+    background: var(--warning-wash);
+    color: var(--text);
+    border: 1px solid var(--warning);
+  }
+  .prose .pc-empty {
+    margin: 8px 0;
+    color: var(--text-muted);
+  }
+
+  /* Plates you have */
+  .pc-have {
+    margin-top: 18px;
+    border-top: 1px solid var(--hair);
+    padding-top: 12px;
+  }
+  .pc-have summary {
+    cursor: pointer;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  #pc-have-sum {
+    font-weight: 400;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+  .prose .pc-hint {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin: 4px 0 10px;
+  }
+  .prose .pc-inv {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    columns: 2 270px;
+    column-gap: 20px;
+  }
+  .prose .pc-inv-row {
+    break-inside: avoid;
+    display: grid;
+    grid-template-columns: 12px 1fr auto auto;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 2px 0;
+    border-bottom: 1px solid var(--hair);
+    font-variant-numeric: tabular-nums;
+  }
+  .pc-inv-row.off .pc-inv-w,
+  .pc-inv-row.off .pc-sw,
+  .pc-inv-row.off .pc-step {
+    opacity: 0.45;
+  }
+  .pc-inv-row .pc-rm {
+    grid-column: 2 / -1;
+    justify-self: start;
+    margin: -6px 0 2px -12px;
+  }
+  /* The app's AppToggle: a 44 x 26 track, accent when on, with a 22 px knob. The button itself
+     is 44 px tall for the touch target. */
+  .pc-sw-toggle {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+  .pc-sw-toggle span {
+    position: absolute;
+    top: 9px;
+    left: 0;
+    width: 44px;
+    height: 26px;
+    border-radius: 13px;
+    background: var(--pc-off);
+    transition: background-color 150ms ease-out;
+  }
+  .pc-sw-toggle span::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    transition: transform 150ms ease-out, background-color 150ms ease-out;
+  }
+  .pc-sw-toggle[aria-checked='true'] span {
+    background: var(--accent);
+  }
+  .pc-sw-toggle[aria-checked='true'] span::after {
+    transform: translateX(18px);
+    background: var(--on-accent);
+  }
+  .pc-sw-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pc-sw-toggle span,
+    .pc-sw-toggle span::after {
+      transition: none;
+    }
+  }
+  .pc-step {
+    display: inline-flex;
+    align-items: center;
+  }
+  .pc-step button {
+    width: 44px;
+    height: 44px;
+    font: inherit;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--hair);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .pc-step button:hover:not([disabled]) {
+    background: var(--accent-wash);
+  }
+  .pc-step button[disabled] {
+    color: var(--text-disabled);
+    border-color: transparent;
+    cursor: default;
+  }
+  .pc-step output {
+    min-width: 2ch;
+    text-align: center;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .pc-rm,
+  .pc-btn {
+    font: inherit;
+    font-size: 14px;
+    min-height: 44px;
+    padding: 0 12px;
+    color: var(--accent-ink);
+    background: transparent;
+    border: 1px solid var(--outline);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .pc-rm {
+    border: 0;
+    padding: 0 6px;
+  }
+  .pc-btn.pc-link {
+    border-color: transparent;
+    text-decoration: underline;
+  }
+  .pc-add {
+    margin-top: 14px;
+  }
+  .prose .pc-add-msg {
+    margin: 6px 0 0;
+    min-height: 1.4em;
+  }
+  .pc-add-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .pc-add-row .pc-input {
+    width: 130px;
+  }
+  .pc-add-row .pc-input input {
+    font-size: 16px;
+    height: 44px;
+  }
+
+  @media (max-width: 560px) {
+    .pc {
+      padding: 14px;
+      margin-inline: -4px;
+    }
+    .pc-row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .pc-target {
+      grid-column: 1 / -1;
+    }
+    .pc-unit {
+      justify-self: start;
+    }
+    .pc-seg span {
+      min-width: 0;
+      padding: 0 16px;
+    }
+  }
+
+  /* ── Picture of the loaded bar ─────────────────────────────── */
+  .pc-still-fig {
+    margin: 20px 0 8px;
+  }
+  /* The image is transparent, with the bar in the middle 580 x 348 of the 720 x 432 frame
+     (measured with ImageMagick -trim). The frame box shows only that window, so the bar is
+     drawn about a quarter larger than the full image would allow. */
+  .pc-frame {
+    --zoom: 1.2414; /* 720 / 580 */
+    width: 100%;
+    margin: 0 auto;
+    aspect-ratio: 5 / 3;
+    overflow: hidden;
+  }
+  .pc-frame img {
+    display: block;
+    width: calc(var(--zoom) * 100%);
+    max-width: none;
+    height: auto;
+    aspect-ratio: 5 / 3;
+    margin: -6.552% 0 0 -7.931%; /* 38 / 580 and 46 / 580 of the window width */
+  }
+  .prose .pc-still-fig figcaption {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+</style>
