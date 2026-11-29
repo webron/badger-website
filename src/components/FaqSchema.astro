@@ -1,0 +1,27 @@
+---
+/**
+ * FAQPage JSON-LD from the same array the page renders, so the visible questions and
+ * the structured data cannot drift apart. Use with slot="head" inside HelpLayout:
+ *
+ *   <FaqSchema slot="head" faq={faq} />
+ *
+ * The five program pages (gzclp-app and its siblings) still paste their own block;
+ * they can move to this one when next touched.
+ */
+interface Props {
+  faq: { q: string; a: string }[];
+}
+
+const { faq } = Astro.props;
+const data = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(data)} />

@@ -1,6 +1,7 @@
 ---
 import HelpLayout from '../../layouts/HelpLayout.astro';
 import ArticleSchema from '../../components/ArticleSchema.astro';
+import FaqSchema from '../../components/FaqSchema.astro';
 import SheetDownload from '../../components/SheetDownload.astro';
 
 /**
@@ -11,35 +12,38 @@ import SheetDownload from '../../components/SheetDownload.astro';
  *
  * The .badger file's own routine notes name Mark Rippetoe as the program's
  * author, so the fine print does too. Compatibility only, never affiliation.
+ *
+ * Answer-first rewrite 2026-11-29 (same rules as hevy-alternative.astro): H1 is the lifter's
+ * question, two-sentence answer, "At a glance" box, one question per H2, terms defined at
+ * first use (linear progression, stall), 3 FAQs from one array feeding FaqSchema. Dropped
+ * FAQs: cost (filler), spreadsheet, how to get it, A and B days, stalls (own H2s now).
+ * Facts checked 2026-11-29 against public/programs/starting-strength.badger: A = squat 3x5,
+ * bench 3x5, deadlift 1x5; B = squat 3x5, press 3x5, row 3x5; unpinned days; +5 kg squat and
+ * deadlift, +2.5 kg bench, press and row; after three misses in a row -10% and the step halves;
+ * squat shares one weight and miss count across A and B. Madcow and GZCLP in the Intermediate
+ * Programs folder: stronglifts-5x5-tracker.astro and help/progression#stages (live).
+ * Source: startingstrength.com (Mark Rippetoe's site; seen in search 2026-11-29, it returns
+ * 403 to scripts). The book is "Starting Strength: Basic Barbell Training".
+ *
+ * H1 is a statement since 2026-11-29 (Ron): an "Is there an app" question reads oddly to someone
+ * already on badger.fit. Answer-first skill, rule 1. The ArticleSchema headline matches it.
  */
 
 const description =
-  'Run Starting Strength in Badger: alternating A and B days, three sets of five, and a rule on each lift that adds weight each session and handles a stall.';
+  'Badger runs Starting Strength with a rule on each lift: alternating A and B days, three sets of five, more weight each session and a stall rule built in.';
 
 const faq = [
   {
-    q: 'Is there a Starting Strength app that adds the weight for me?',
-    a: 'Yes. Badger ships Starting Strength with a progression rule on each lift. Hit every set and the next session proposes 5 kg more for squat and deadlift, or 2.5 kg more for bench, press and row. You can type over any proposed weight.',
+    q: 'Why does squat share one weight on both days?',
+    a: 'Because you squat every session. Workout A and Workout B share one weight and one miss count for it, so a squat on Wednesday picks up from Monday whichever day it is.',
   },
   {
-    q: 'What happens when I stall in Starting Strength?',
-    a: 'After three misses in a row on a lift, its weight drops 10% and its step halves. Until then a miss holds the weight where it is.',
+    q: 'Can I pick my own training days?',
+    a: 'Yes. The days are not pinned to weekdays. Train on any three days and Badger leads with whichever of A and B comes next.',
   },
   {
-    q: 'What are Workout A and Workout B in Badger?',
-    a: 'Workout A is squat, bench press and deadlift. Workout B is squat, overhead press and barbell row. You alternate them across the three training days each week.',
-  },
-  {
-    q: 'How do I get the Starting Strength routine?',
-    a: 'It is in the app under You, Routines, in the Beginner Programs folder. You can also download starting-strength.badger from the programs page and open it on your phone.',
-  },
-  {
-    q: 'Is there a Starting Strength spreadsheet?',
-    a: 'Yes. Download the Starting Strength spreadsheet as Excel or CSV from this page. Enter a starting weight for each lift and it lists the weight for every session of Workout A and Workout B.',
-  },
-  {
-    q: 'What does Badger cost?',
-    a: 'Nothing. There is no account and no cap on routines or history.',
+    q: 'What comes after Starting Strength in Badger?',
+    a: 'Madcow 5x5 and GZCLP ship in the Intermediate Programs folder, each with its own rules. Your history and graphs carry over when you switch routines.',
   },
 ];
 ---
@@ -47,106 +51,100 @@ const faq = [
 <HelpLayout title="Starting Strength app that adds weight for you" description={description}>
   <ArticleSchema
     slot="head"
-    headline="Starting Strength in Badger"
+    headline="Badger runs Starting Strength and adds the weight for you"
     description={description}
-    dateModified="2026-11-05"
+    dateModified="2026-11-29"
     about={['Starting Strength', 'Linear progression']}
     breadcrumb={[{ name: 'Guides', url: '/guides/' }]}
   />
-  <script
-    type="application/ld+json"
-    slot="head"
-    set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: faq.map((f) => ({
-        '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a },
-      })),
-    })}
-  />
+  <FaqSchema slot="head" faq={faq} />
 
-  <h1>Starting Strength in Badger</h1>
+  <h1>Badger runs Starting Strength and adds the weight for you</h1>
 
   <p>
-    Badger runs Starting Strength and adds the weight for you each session. Hit your sets and the
-    next workout proposes the heavier number, with the rule shown above the sets. This page covers
-    what the routine contains, what you still decide, and how to bring your history across.
+    The built-in routine is Mark Rippetoe's Starting Strength, with a progression rule on each lift: hit every
+    set and the next session proposes 5 kg more for squat and deadlift, or 2.5 kg more for bench, press
+    and row. The rule that fired is shown above the sets, and you can type over any weight.
   </p>
 
-  <h2 id="whats-in-the-box">What the routine contains</h2>
-
-  <ul>
-    <li>
-      <strong>Two alternating days.</strong> Workout A and Workout B, three days a week. The days
-      are not pinned to weekdays, so you pick which ones.
-    </li>
-    <li>
-      <strong>Workout A.</strong> Squat for three sets of five, bench press for three sets of five
-      and deadlift for one set of five.
-    </li>
-    <li>
-      <strong>Workout B.</strong> Squat for three sets of five, overhead press for three sets of
-      five and barbell row for three sets of five.
-    </li>
-    <li>
-      <strong>Weight added each session.</strong> When every set is met, squat and deadlift add 5
-      kg and bench, press and row add 2.5 kg.
-    </li>
-    <li>
-      <strong>Stalls.</strong> After three misses in a row on a lift, its weight drops 10% and its
-      step halves. Until then a miss holds the weight where it is.
-    </li>
-    <li>
-      <strong>Squat is one lift on both days.</strong> Workout A and Workout B share one weight and
-      one miss count for it. See
-      <a href="/help/progression/#progressing-together">lifts that progress together</a>.
-    </li>
-  </ul>
-
-  <h2 id="what-you-decide">What you still decide</h2>
-
-  <ul>
-    <li>
-      <strong>Starting weights.</strong> The routine carries the rep scheme only. Enter what you
-      lift in the first session; after that Badger proposes each weight from the last one.
-    </li>
-    <li>
-      <strong>Every proposal is editable.</strong> The preview shows the weight and the reason. Type
-      your own weight and the rule keeps running. See
-      <a href="/help/progression/#rules">progression rules</a>.
-    </li>
-    <li>
-      <strong>Which days.</strong> Pick the three weekdays that suit you and alternate A and B.
-    </li>
-  </ul>
-
   <div class="callout">
-    <span class="caps">The short version</span>
-    <p>
-      Open the routine, enter your starting weights, and alternate A and B. Badger proposes each
-      next weight and handles the stall rule.
-    </p>
+    <span class="caps">At a glance</span>
+    <ul>
+      <li><strong>Program:</strong> Starting Strength, by Mark Rippetoe.</li>
+      <li><strong>Schedule:</strong> three days a week, alternating Workout A and Workout B.</li>
+      <li><strong>Sets:</strong> three sets of five, one set of five on deadlift.</li>
+      <li><strong>Progression:</strong> every session, +5 kg on squat and deadlift, +2.5 kg on bench, press and row.</li>
+      <li><strong>Stalls:</strong> three misses in a row drop the weight 10% and halve the step.</li>
+      <li><strong>Where:</strong> You &rarr; Routines &rarr; Beginner Programs, or <code>starting-strength.badger</code>.</li>
+    </ul>
   </div>
 
-  <h2 id="get-it">Get the routine</h2>
+  <h2 id="whats-in-the-box">What are Workout A and Workout B?</h2>
+
+  <ul>
+    <li>
+      <strong>Workout A:</strong> squat for three sets of five, bench press for three sets of five and
+      deadlift for one set of five.
+    </li>
+    <li>
+      <strong>Workout B:</strong> squat for three sets of five, overhead press for three sets of five and
+      barbell row for three sets of five.
+    </li>
+  </ul>
 
   <p>
-    In the app, go to <strong>You &rarr; Routines</strong> and open the Beginner Programs folder. Or download
-    <code>starting-strength.badger</code> from the <a href="/programs/">programs page</a> and open it on your phone.
-    The file is plain text you can read first; the <a href="/badger-format/">format is documented</a>.
+    You alternate them across three training days a week. The days are not pinned to weekdays, so you
+    pick which ones.
+  </p>
+
+  <h2 id="weight">How much weight does it add each session?</h2>
+
+  <p>
+    5 kg on squat and deadlift and 2.5 kg on bench, press and row, each time every set is met. Adding
+    weight every session like this is called linear progression. See
+    <a href="/help/progression/#rules">progression rules</a>.
+  </p>
+
+  <h2 id="stalls">What happens when I stall?</h2>
+
+  <p>
+    A stall is a run of sessions where you miss the reps. A single miss holds the weight where it is.
+    After three misses in a row on a lift, its weight drops 10% and its step halves, so squat then adds
+    2.5 kg a session.
+  </p>
+
+  <h2 id="what-you-decide">What do I still decide?</h2>
+
+  <ul>
+    <li>
+      <strong>Starting weights:</strong> The routine carries the rep scheme only. Enter what you lift in
+      the first session; after that Badger proposes each weight from the last one.
+    </li>
+    <li>
+      <strong>Every weight:</strong> The preview shows the weight and the reason. Type your own weight and
+      the rule keeps running.
+    </li>
+  </ul>
+
+  <h2 id="get-it">How do I get the routine?</h2>
+
+  <p>
+    In the app, go to <strong>You &rarr; Routines</strong> and open the Beginner Programs folder. Or
+    download <code>starting-strength.badger</code> from the <a href="/programs/">programs page</a> and
+    open it on your phone. The file is plain text you can read first; the
+    <a href="/badger-format/">format is documented</a>.
   </p>
 
   <SheetDownload slug="starting-strength" name="Starting Strength" inputs="starting weights" />
 
-  <h2 id="import">Bringing your history over</h2>
+  <h2 id="import">Can I bring my history from another app?</h2>
 
   <p>
-    Export a CSV from Strong, Hevy, FitNotes or StrongLifts, then use <strong>Settings &rarr; Backup,
-    import and export &rarr; Import from another app</strong>. Steps and what each importer carries
-    are in <a href="/guides/switching/">switching from another app</a>. Import the history first, set
-    the Starting Strength routine active after.
+    Yes: export your log from FitNotes, Strong, Hevy, StrongLifts, Fitbod, Lyfta or any app that writes
+    a CSV file, then use <strong>Settings &rarr; Backup, import and export &rarr; Import from another
+    app</strong>. <a href="/help/getting-started/#importing">Importing from another app</a> has the
+    steps for each. Import the history
+    first and make the Starting Strength routine active after.
   </p>
 
   <h2 id="questions">Questions</h2>
@@ -161,9 +159,10 @@ const faq = [
   <h2 id="trademark">About the name</h2>
 
   <p class="fineprint">
-    Starting Strength is Mark Rippetoe's program. Badger is not affiliated with, endorsed by or
-    connected to him. This page describes a routine written for Badger from the publicly known
-    shape of the program.
+    Starting Strength is Mark Rippetoe's program, set out in his book <em>Starting Strength: Basic
+    Barbell Training</em> and on <a href="https://startingstrength.com/" rel="noopener">startingstrength.com</a>.
+    Badger is not affiliated with, endorsed by or connected to him. This page describes a routine
+    written for Badger from the publicly known shape of the program.
   </p>
 </HelpLayout>
 

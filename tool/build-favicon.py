@@ -42,22 +42,29 @@ ICO_SIZES = (16, 32, 48)
 
 
 def load_paths():
+    """The source paths IN PAINT ORDER as (is_head, d) pairs.
+
+    The nose is a head-colored path drawn ON TOP of the white muzzle (and its
+    highlight a white path on top of the nose). Grouping the paths by color
+    paints the nose under the muzzle and it disappears, which is how the
+    favicon and the app icon lost the nose until 2026-11-28.
+    """
     svg = SOURCE.read_text()
-    head, white = [], []
+    paths = []
     for m in re.finditer(r'<path fill="([^"]+)" d="([^"]+)"', svg):
         fill, d = m.groups()
-        (head if fill.lower() == "#2e7e90" else white).append((fill, d))
-    head = [d for f, d in head if f.lower() == "#2e7e90"]
-    white = [d for f, d in white if f.lower() == "white"]
-    if len(head) != 2 or len(white) != 8:
-        raise SystemExit(f"source vector changed: {len(head)} head / {len(white)} white paths")
-    return head, white
+        if fill.lower() not in ("#2e7e90", "white"):
+            raise SystemExit(f"source vector changed: unexpected fill {fill}")
+        paths.append((fill.lower() == "#2e7e90", d))
+    heads = sum(1 for is_head, _ in paths if is_head)
+    if heads != 2 or len(paths) - heads != 8:
+        raise SystemExit(f"source vector changed: {heads} head / {len(paths) - heads} white paths")
+    return paths
 
 
 def build_svg():
-    head, white = load_paths()
-    paths = "".join(f'\n      <path fill="{INK}" d="{d}"/>' for d in head)
-    paths += "".join(f'\n      <path fill="{PAPER}" d="{d}"/>' for d in white)
+    paths = "".join(f'\n      <path fill="{INK if is_head else PAPER}" d="{d}"/>'
+                    for is_head, d in load_paths())
     svg = (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" '
         'width="32" height="32" role="img" aria-label="Badger">\n'

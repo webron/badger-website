@@ -1,6 +1,7 @@
 ---
 import HelpLayout from '../../layouts/HelpLayout.astro';
 import ArticleSchema from '../../components/ArticleSchema.astro';
+import FaqSchema from '../../components/FaqSchema.astro';
 import SheetDownload from '../../components/SheetDownload.astro';
 
 /**
@@ -32,205 +33,214 @@ import SheetDownload from '../../components/SheetDownload.astro';
  * (stronglifts_parser.dart, body_weight_import.dart): the body weight column
  * now comes in as body weight readings, one per day, skipped on a day that
  * already has one. Warmups are still not marked by the export.
+ *
+ * Answer-first rewrite 2026-11-29 (same rules as hevy-alternative.astro). The H1 is the
+ * lifter's question; Search Console (2026-10-20 to 2026-11-21) shows "stronglifts 5x5
+ * calculator", "stronglifts spreadsheet" and "5x5 routine generator" on this topic, so the
+ * spreadsheet has its own question H2. Two-sentence answer, "At a glance" box, one question per
+ * H2, terms defined at first use (5x5, working set, stall ladder, deload), 4 FAQs from one
+ * array feeding FaqSchema. The "What it costs" section went (decisions.md standing rule 1).
+ * Facts checked 2026-11-29:
+ *   - the re-import note above is stale: since 2026-11-03 a session that started in the same
+ *     minute is skipped (import_overlap.dart, v1.1.18; help/getting-started#importing-again)
+ *   - Continue StrongLifts 5x5 on the import's done screen sets each lift's next weight, the
+ *     next of A and B, and makes the program active (stronglifts_continue.dart and
+ *     stronglifts_import_screen.dart:508 at v1.1.18; help/getting-started
+ *     #importing-stronglifts-continue)
+ *   - the routine rests 3:00 after work sets: seed_programs.dart (v1.1.18, 180 s per slot) and
+ *     help/routines ("New copies rest 3:00 after work sets")
+ *   - Madcow, GZCLP, 5/3/1 BBB and nSuns in the Intermediate Programs folder: help/progression
+ *     #stages and the program pages
+ * Source for the program: stronglifts.com/5x5/ (the program page, loaded 2026-11-29); the
+ * author's name, Mehdi Hadim, is on stronglifts.com/stronglifts-5x5/history/ (loaded
+ * 2026-11-29). No claim about StrongLifts' pricing or app features.
+ *
+ * H1 is a statement since 2026-11-29 (Ron): an "Is there an app" question reads oddly to someone
+ * already on badger.fit. Answer-first skill, rule 1. The ArticleSchema headline matches it.
  */
 
 const description =
-  'Run a 5x5 in Badger and bring your StrongLifts history along. What the built-in template does, what you decide, and what the CSV import carries across.';
+  'Badger ships a StrongLifts 5x5 routine with the program\'s rules and imports your StrongLifts history. What the template does, what you decide, what comes across.';
+
+const faq = [
+  {
+    q: 'Does it work in pounds?',
+    a: 'Yes. If you log in pounds, the steps read 5 lbs for squat, bench, row and press and 10 lbs for deadlift.',
+  },
+  {
+    q: 'Is there a plate calculator and a warmup for 5x5?',
+    a: 'Yes. The plate calculator works from the plates your gym owns and shows what goes on each side. The warmup generator builds the ramp to your work weight, rounding every step down to a load your plates can make.',
+  },
+  {
+    q: 'I installed Badger before 1.1.12. Why does my 5x5 have no rules?',
+    a: 'Older installs got the template without them. Import stronglifts-5x5.badger from the programs page to get the rules and the stall ladder, or use Set up progression on your routine, which adds the rules without the ladder.',
+  },
+  {
+    q: 'Is there a watch app?',
+    a: 'No. Badger has no watch app on either platform, and it does not sync between devices. Your log lives on the phone you train with.',
+  },
+];
 ---
 
 <HelpLayout title="StrongLifts 5x5 tracker that imports your history" description={description}>
   <ArticleSchema
     slot="head"
-    headline="StrongLifts 5x5 in Badger"
+    headline="Badger runs StrongLifts 5x5 and adds the weight for you"
     description={description}
-    dateModified="2026-09-24"
+    dateModified="2026-11-29"
     about={['StrongLifts 5x5', '5x5 strength training']}
   />
+  <FaqSchema slot="head" faq={faq} />
 
-  <h1>StrongLifts 5x5 in Badger</h1>
-
-  <p>
-    Badger runs StrongLifts 5x5 for free and imports your StrongLifts history. It proposes each
-    session's weight from the program's own rules, and you have the final say. This page covers the
-    built-in template, what you still decide, and what the import brings across.
-  </p>
-
-  <h2 id="whats-in-the-box">What Badger brings to a 5x5</h2>
-
-  <ul>
-    <li>
-      <strong>The template ships with the app.</strong> Under You &rarr; Routines, in the Beginner
-      Programs folder, the StrongLifts 5x5 routine has two alternating days. Workout A is squat, bench
-      press and barbell row, five sets of five each. Workout B is squat and overhead press, five sets
-      of five, plus one set of five deadlifts. Set it active and it is ready.
-    </li>
-    <li>
-      <strong>It alternates for you.</strong> The days are not pinned to weekdays, so the Today screen
-      leads with whichever comes next.
-    </li>
-    <li>
-      <strong>You supply the weights.</strong> The template carries the rep scheme only. In your first
-      session you enter what you lift; after that the rules propose each weight from the last session.
-    </li>
-    <li>
-      <strong>The program's rules come with it.</strong> Each lift carries the StrongLifts rule as a
-      sentence: <em>After 3 misses, drop 10%. When all working sets hit the plan, add 2.5 kg.</em> The
-      deadlift adds 5 kg. If you log in pounds, the steps read 5 lbs and 10 lbs.
-    </li>
-    <li>
-      <strong>The stall ladder is built in.</strong> Three misses in a row on a lift also move it from
-      5x5 to 3x5, then to 1x5. The deadlift is already 1x5 and stays there.
-    </li>
-    <li>
-      <strong>A rest timer that starts itself</strong> when you complete a working set: two minutes by
-      default, and each exercise can have its own.
-    </li>
-    <li>
-      <strong>A plate calculator</strong> that works from the plates your gym owns, in barbell,
-      machine or single-lever mode, and shows what goes on each side.
-    </li>
-    <li>
-      <strong>A warmup generator</strong> that builds the ramp to your work weight, rounding every rung
-      down to a load your plates can make.
-    </li>
-    <li>
-      <strong>PRs and graphs on every lift</strong>, with no cap on routines or history.
-    </li>
-  </ul>
-
-  <h2 id="what-you-decide">What you still decide yourself</h2>
-
-  <ul>
-    <li>
-      <strong>Every weight is a proposal.</strong> When you start a session, the preview shows the
-      weight the rule chose and the line that fired, for example <em>Rule met: all sets hit the plan
-      last session</em>. Type your own weight and the rule stays on. The rule never edits the routine
-      itself. See <a href="/help/progression/#rules">progression rules</a>.
-    </li>
-    <li>
-      <strong>Every number in the rule.</strong> Tap the increment, the percentage or the number of
-      misses and type a new value.
-    </li>
-    <li>
-      <strong>Installed Badger before 1.1.12?</strong> Your copy of the template has no rules. Import
-      <a href="/programs/">stronglifts-5x5.badger</a> to get the rules and the stall ladder, or use
-      <a href="/help/progression/#set-up-progression">Set up progression</a> on your routine, which
-      adds the rules without the ladder.
-    </li>
-    <li>
-      <strong>Whether to take a deload week.</strong> The app-wide deload is a separate feature, off by
-      default. It schedules a light week at half the weight with two fewer working sets, and you
-      confirm or decline it when you start that session. Both defaults are adjustable.
-    </li>
-  </ul>
+  <h1>Badger runs StrongLifts 5x5 and adds the weight for you</h1>
 
   <p>
-    Two things Badger does not have: a watch app on either platform, and sync between devices. Your
-    log lives on the phone you train with; an optional backup to your own Google Drive, or a database
-    file you move yourself, carries it to a new one. See
-    <a href="/help/phone-migration/">moving to a new phone</a>.
+    The built-in StrongLifts 5x5 routine carries the program's rules: hit all your sets and the next
+    session proposes 2.5 kg more (5 kg on deadlift), and three misses in a row drop the weight 10%. Badger
+    also imports your StrongLifts history, so you can carry on from your last workout.
   </p>
 
   <div class="callout">
-    <span class="caps">The short version</span>
-    <p>
-      Badger holds the program, proposes each weight from its rules, times your rests and shows you the
-      graph. Every proposal says why, and you can type over any of them.
-    </p>
+    <span class="caps">At a glance</span>
+    <ul>
+      <li><strong>Program:</strong> StrongLifts 5x5, by Mehdi Hadim.</li>
+      <li><strong>Schedule:</strong> two workouts, A and B, alternating three days a week.</li>
+      <li><strong>Progression:</strong> +2.5 kg a session, +5 kg on deadlift.</li>
+      <li><strong>Stalls:</strong> three misses in a row: -10%, and 5x5 becomes 3x5, then 1x5.</li>
+      <li><strong>Rest timer:</strong> starts itself after each working set; new copies of the routine rest 3:00.</li>
+      <li><strong>Your history:</strong> imports from the StrongLifts CSV export.</li>
+      <li><strong>Where:</strong> You &rarr; Routines &rarr; Beginner Programs, or <code>stronglifts-5x5.badger</code>.</li>
+    </ul>
   </div>
+
+  <h2 id="whats-in-the-box">What are Workout A and Workout B?</h2>
+
+  <p>
+    Two full-body barbell workouts you alternate. 5x5 means five sets of five reps.
+  </p>
+
+  <ul>
+    <li><strong>Workout A:</strong> squat, bench press and barbell row, five sets of five each.</li>
+    <li>
+      <strong>Workout B:</strong> squat and overhead press, five sets of five, plus one set of five
+      deadlifts.
+    </li>
+  </ul>
+
+  <p>
+    The days are not pinned to weekdays, so the Today screen leads with whichever workout comes next.
+  </p>
+
+  <h2 id="rules">How does the weight change from one session to the next?</h2>
+
+  <p>
+    Each lift carries the StrongLifts rule as a sentence: <em>After 3 misses, drop 10%. When all working
+    sets hit the plan, add 2.5 kg.</em> A working set is one of the sets that count, after any warmup.
+    The deadlift adds 5 kg.
+  </p>
+
+  <p>
+    The stall ladder is built in too. Three misses in a row on a lift move it from 5x5 to 3x5, then to
+    1x5, along with the 10% drop. The deadlift is already 1x5 and stays there. See
+    <a href="/help/progression/#stages">stage ladders</a>.
+  </p>
+
+  <h2 id="what-you-decide">What do I still decide?</h2>
+
+  <ul>
+    <li>
+      <strong>Your starting weights:</strong> The template carries the rep scheme only. Enter what you
+      lift in your first session, or import your StrongLifts history and let Badger set them.
+    </li>
+    <li>
+      <strong>Every weight:</strong> The preview shows the weight the rule chose and the line that fired,
+      for example <em>Rule met: all sets hit the plan last session</em>. Type your own weight and the rule
+      stays on. See <a href="/help/progression/#rules">progression rules</a>.
+    </li>
+    <li>
+      <strong>Every number in the rule.</strong> Tap the increment, the percentage or the number of misses
+      and type a new value.
+    </li>
+    <li>
+      <strong>Whether to take a deload week</strong>, a lighter week to recover. The app-wide deload is
+      off by default. It schedules a week at half the weight with two fewer working sets, and you confirm
+      or decline it when you start that session.
+    </li>
+  </ul>
 
   <SheetDownload slug="stronglifts-5x5" name="StrongLifts 5x5" inputs="starting weights" />
 
-  <h2 id="import">Bringing your StrongLifts history over</h2>
+  <h2 id="import">Can I bring my StrongLifts history?</h2>
 
   <p>
-    In StrongLifts, go to <strong>Settings &rarr; Export Data</strong> to get a CSV, move it
-    to the phone you train with, then open <strong>Settings &rarr; Backup, import and export &rarr; Import from
-    another app &rarr; StrongLifts</strong> in Badger. Import each file once. The full steps are in
-    <a href="/help/getting-started/#importing">importing from another app</a>, and
-    <a href="/guides/moving-from-stronglifts/">Moving from StrongLifts</a> covers the whole move.
+    Yes: in StrongLifts, go to <strong>Settings &rarr; Export Data</strong> to get a CSV file (StrongLifts'
+    <a href="https://support.stronglifts.com/article/131-export" rel="noopener">export page</a> has the
+    steps), then open
+    <strong>Settings &rarr; Backup, import and export &rarr; Import from another app &rarr;
+    StrongLifts</strong> in Badger. </p>
+
+  <p>
+    When the file has StrongLifts' Workout A or Workout B in it, the import's last screen offers <strong>Continue
+    StrongLifts 5&times;5</strong>. It sets each lift to
+    the weight the program would give next, makes your next workout the other one of A and B, and
+    makes the routine active.
   </p>
 
-  <p><strong>What comes across:</strong></p>
-
-  <ul>
-    <li>Every set, with its date, exercise, weight and reps.</li>
-    <li>Kilograms or pounds, read from the file's headers and kept in the unit you logged, with no rounding.</li>
-    <li>The workout name, as a note on that session, and each row's note, on its first set.</li>
-    <li>When each session started and how long it ran.</li>
-    <li>
-      Your body weight, from the body weight column, as one reading per day. A day that already has
-      a reading is skipped.
-    </li>
-    <li>
-      Your PRs, worked out from the imported history. New exercises land in an "Imported" category
-      for you to sort.
-    </li>
-  </ul>
-
-  <p><strong>What does not come across:</strong></p>
-
-  <ul>
-    <li>
-      <strong>Warmups.</strong> The StrongLifts export does not mark them, so every set arrives as a
-      working set.
-    </li>
-    <li>
-      <strong>Failed sets, as failures.</strong> A missed set of five comes in as the reps you did.
-    </li>
-    <li>
-      <strong>Which program a session belonged to.</strong> The import brings history; you set the
-      5x5 template active separately.
-    </li>
-  </ul>
-
-  <h2 id="the-file">The template as a file you can read</h2>
-
   <p>
-    The same 5x5 routine is a download on the <a href="/programs/">programs page</a>:
-    <code>stronglifts-5x5.badger</code>, exported from the app. Open it on your phone and Badger
-    imports it. Open it in a text editor to read or edit it first; the
-    <a href="/badger-format/">file format</a> is documented.
+    Every set comes across with its date, weight and reps, in kg or lbs as logged, plus session times,
+    workout names, notes and body weight. Warmups arrive as working sets, since the export does not mark
+    them. <a href="/guides/moving-from-stronglifts/">Moving from StrongLifts</a> covers the whole move.
   </p>
 
-  <h2 id="after-5x5">When 5x5 runs out</h2>
+  <h2 id="the-file">How do I get the routine?</h2>
 
   <p>
-    Linear progression stalls for everyone, usually within months. Here is where to go next in Badger.
+    It is already in the app, under <strong>You &rarr; Routines</strong> in the Beginner Programs folder.
+    Set it active and it is ready. The same routine is a download on the <a href="/programs/">programs
+    page</a>: open <code>stronglifts-5x5.badger</code> on your phone and Badger imports it, or open it in
+    a text editor to read it first. The <a href="/badger-format/">file format</a> is documented.
+  </p>
+
+  <h2 id="after-5x5">What do I run when 5x5 stops working?</h2>
+
+  <p>
+    Linear progression, adding weight every session, stalls for everyone sooner or later. Smaller jumps,
+    a light week and longer rests buy more time, and the stall ladder does part of that for you.
   </p>
 
   <ul>
     <li>
-      <strong>Stretch it first.</strong> The stall ladder does part of this for you. Smaller jumps, a
-      light week and longer rests buy more time.
+      <strong><a href="/guides/madcow-app/">Madcow 5x5</a></strong> is the usual next step once 1x5
+      stalls. It moves the weight once a week.
     </li>
     <li>
-      <strong>Madcow 5x5</strong> is the usual next step once 1x5 stalls. It ships in the Intermediate
-      Programs folder with weekly progression written in.
-    </li>
-    <li>
-      <strong>GZCLP, 5/3/1 BBB and nSuns 531LP</strong> ship too, with their rules. 5/3/1 and nSuns
-      work from a <a href="/help/progression/#training-max">training max</a> that Badger keeps per lift
-      and turns into loads your plates can make. All of them download from the
-      <a href="/programs/">programs page</a>.
+      <strong><a href="/guides/gzclp-app/">GZCLP</a>, <a href="/guides/531-app/">5/3/1 BBB</a> and
+      <a href="/guides/nsuns-app/">nSuns 531LP</a></strong> ship too, with their rules, in the
+      Intermediate Programs folder.
     </li>
   </ul>
 
-  <h2 id="cost">What it costs</h2>
+  <h2 id="questions">Questions</h2>
 
-  <p>
-    Nothing. Badger is free on Google Play and the App Store, with no account, no subscription, no ads
-    and no cap on routines or history. <a href="/guides/workout-tracker-no-subscription/">The
-    no-subscription guide</a> compares what free means across the trackers people usually weigh up.
-  </p>
+  {faq.map((f) => (
+    <>
+      <h3>{f.q}</h3>
+      <p>{f.a}</p>
+    </>
+  ))}
 
   <h2 id="trademark">About the name</h2>
 
   <p class="fineprint">
-    StrongLifts is a trademark of its owner. Badger is not affiliated with, endorsed by, sponsored by,
-    or connected to StrongLifts in any way. This page describes compatibility only: Badger reads the
-    CSV file that the StrongLifts app exports, and the 5x5 routine inside Badger was written for
-    Badger from the publicly known shape of the program.
+    StrongLifts 5x5 is Mehdi Hadim's program, described on
+    <a href="https://stronglifts.com/5x5/" rel="noopener">stronglifts.com</a>. StrongLifts is a trademark
+    of its owner.
+  </p>
+
+  <p class="fineprint">
+    Badger is not affiliated with, endorsed by, sponsored by, or connected to StrongLifts in any way. This page describes compatibility only: Badger reads the CSV file that the StrongLifts app
+    exports, and the 5x5 routine inside Badger was written for Badger from the publicly known shape of
+    the program.
   </p>
 </HelpLayout>
 
