@@ -210,21 +210,21 @@ const nextLinks = (next ?? defaultNext(currentPath)).slice(0, 3);
 
 <style>
   .hl-shell {
-    padding: 24px 20px 56px; /* = --page-pad below 640px */
+    padding: 24px var(--page-pad) 56px;
   }
 
   .hl-main {
     min-width: 0;
-    max-width: 680px; /* = --read-max */
+    max-width: var(--read-max);
     margin-inline: auto;
   }
 
   .hl-article {
-    max-width: 680px; /* = --read-max */
+    max-width: var(--read-max);
   }
 
   .hl-left {
-    max-width: 680px; /* = --read-max */
+    max-width: var(--read-max);
     margin-inline: auto;
   }
 
@@ -234,7 +234,7 @@ const nextLinks = (next ?? defaultNext(currentPath)).slice(0, 3);
 
   @media (min-width: 640px) {
     .hl-shell {
-      padding-inline: 24px; /* = --page-pad */
+      padding-inline: var(--page-pad);
     }
   }
 
@@ -380,7 +380,7 @@ const nextLinks = (next ?? defaultNext(currentPath)).slice(0, 3);
   /* ---- Next ---- */
 
   .next-steps {
-    max-width: 680px; /* = --read-max */
+    max-width: var(--read-max);
     margin-top: 3rem;
     padding-top: 1rem;
     border-top: 2px solid var(--ink);

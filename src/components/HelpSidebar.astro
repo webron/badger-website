@@ -583,7 +583,7 @@ const crumbCurrent = isSectionIndex ? crumbSection.label : currentRow?.label ?? 
 
   /* ---- Section nav: this page's group, after the article on narrow screens ---- */
   .hs-section {
-    max-width: 680px; /* = --read-max */
+    max-width: var(--read-max);
     margin: 48px 0 0;
     padding: 20px 0 0;
     border-top: 2px solid var(--text);

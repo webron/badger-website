@@ -137,9 +137,10 @@
 }
 
 .home .wrap {
-  max-width: 1120px; /* = --page-max */
+  box-sizing: border-box;
+  max-width: calc(var(--page-max) + 2 * var(--page-pad));
   margin: 0 auto;
-  padding-inline: 24px; /* = --page-pad */
+  padding-inline: var(--page-pad);
 }
 
 .home h1,
@@ -616,9 +617,6 @@
     --home-gap: 64px;
   }
 
-  .home .wrap {
-    padding-inline: 20px;
-  }
 
   .home .head {
     margin-bottom: 28px;
