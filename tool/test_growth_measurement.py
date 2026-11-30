@@ -192,6 +192,20 @@ class ProbeDetection(unittest.TestCase):
         self.assertFalse(probe.detect("Badger Fitness Club", [])["named"])
         self.assertFalse(probe.detect("outfit.badger", [])["named"])
 
+    def test_plain_badger_counts_when_it_names_the_app(self):
+        for text in ("Badger: Gym Workout Tracker (Android; beta on iOS)",
+                     "Android-focused, privacy-first experience: Strongest or Badger.",
+                     "Here is an overview of the **Badger** workout app",
+                     "Try Badger, a local-first log"):
+            self.assertTrue(probe.detect(text, [])["named"], text)
+
+    def test_plain_badger_skips_the_animal_teams_and_gyms(self):
+        for text in ("a badger digs a sett", "A Honey Badger is fierce",
+                     "the honey-Badger meme", "Wisconsin Badgers won",
+                     "Badger Fitness Club", "Badger Gym on Main St",
+                     "Badger Strength and Conditioning", "Badger State Games"):
+            self.assertFalse(probe.detect(text, [])["named"], text)
+
     def test_anthropic_search_hits_are_not_citations_and_pause_turn_errors(self):
         got = probe.parse_anthropic({"content": [
             {"type": "web_search_tool_result", "content": [{"url": "https://badger.fit/"}]},

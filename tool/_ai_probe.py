@@ -63,6 +63,15 @@ PROMPTS = [
 
 # Name the brand and the domain; a bare "badger" is also an animal.
 _NAMED = re.compile(r"badger[\s._-]?fit(?![a-z])|\bfit\.badger(?![a-z])", re.IGNORECASE)
+# Answers usually name the app as plain "Badger" ("Badger: Gym Workout Tracker",
+# "**Badger**"), which the brand pattern above misses. Count the capitalized word
+# on its own, case-sensitive so the lowercase animal stays out, and skip the
+# honey badger, plurals (Wisconsin Badgers) and the unrelated gyms and teams
+# that share the name ("Badger Fitness Club", a query Search Console shows).
+# Rows before 2026-11-30 were scored without this, so the "named" trend steps
+# up at that date.
+_NAMED_PLAIN = re.compile(
+    r"(?<![Hh]oney )(?<![Hh]oney-)\bBadger\b(?!\s+(?:Fitness|Gym|Strength|State|Sports)\b)")
 _CITED = re.compile(r"(^|[/.])badger\.fit(/|$|\?|#)", re.IGNORECASE)
 
 PROVIDERS = ("perplexity", "openai", "gemini", "anthropic", "xai")
@@ -102,7 +111,7 @@ def load_keys() -> tuple[dict, dict]:
 
 def detect(text: str, urls: list[str]) -> dict:
     """Whether the answer names Badger, and whether any source is badger.fit."""
-    named = bool(_NAMED.search(text or ""))
+    named = bool(_NAMED.search(text or "") or _NAMED_PLAIN.search(text or ""))
     cited = any(_CITED.search(u or "") for u in urls)
     return {"named": named, "cited": cited}
 
