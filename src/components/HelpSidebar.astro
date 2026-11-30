@@ -305,6 +305,8 @@ const sectionLinks = { help: { href: '/help/', label: 'Help' }, guides: { href: 
 const sections = ['help', 'guides', 'reference']
   .sort((a, b) => Number(b === section) - Number(a === section))
   .map((s) => ({ ...sectionLinks[s], groups: nav.filter((g) => g.section === s) }));
+// A section whose only group carries its own name (Reference) takes no heading,
+// so the name is not printed twice.
 // The anchor rows under the current page, on help pages only (a guide has its
 // own "On this page" rail).
 const anchorsOf = (g, item) => (isCurrent(item) && section === 'help' ? g.items.filter((i) => !isPageRow(i) && i.href.startsWith(item.href)) : []);
@@ -335,7 +337,9 @@ const crumbCurrent = isSectionIndex ? crumbSection.label : currentRow?.label ?? 
     <nav class="hs-section" aria-label="Help and guides">
       {sections.map((s) => (
         <>
-          <p class="hs-label">{s.href ? <a href={s.href}>{s.label}</a> : s.label}</p>
+          {!(s.groups.length === 1 && s.groups[0].label === s.label) && (
+            <p class="hs-label">{s.href ? <a href={s.href}>{s.label}</a> : s.label}</p>
+          )}
           <ul class="hs-groups">
             {s.groups.map((g) => {
               const pages = pagesOf(g);
@@ -657,14 +661,26 @@ const crumbCurrent = isSectionIndex ? crumbSection.label : currentRow?.label ?? 
     font-size: 15px;
   }
 
-  /* Section headings after the first get room above them. */
-  .hs-groups + .hs-label {
+  /* Each section after the first gets room above it, heading or not. */
+  .hs-groups + .hs-label,
+  .hs-groups + .hs-groups {
     margin-top: 24px;
   }
 
   .hs-label a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: inherit;
     text-decoration: none;
+  }
+
+  /* Page rows inside an open group reach the 44 px touch target on phones. */
+  .hs-list a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    box-sizing: border-box;
   }
 
   .hs-label a:hover {
@@ -768,6 +784,14 @@ const crumbCurrent = isSectionIndex ? crumbSection.label : currentRow?.label ?? 
     .hs-solo {
       min-height: 30px;
       font-size: 15px;
+    }
+
+    .hs-label a {
+      min-height: 24px;
+    }
+
+    .hs-list a {
+      min-height: 0;
     }
   }
 </style>
