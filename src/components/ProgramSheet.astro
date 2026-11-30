@@ -1,0 +1,270 @@
+---
+/**
+ * The two-week example sheet at the top of a program guide. The numbers are computed in
+ * src/lib/program-sheets.mjs from the program's rules and example starting weights; this
+ * component only draws them. On a phone the table scrolls inside its own box and the page
+ * never moves sideways.
+ */
+interface Item {
+  name: string;
+  sets?: string;
+  kg?: string;
+  up?: number;
+  ramp?: string[];
+}
+interface Row {
+  n: number;
+  day: string;
+  items: Item[];
+}
+interface Week {
+  label: string;
+  rows: Row[];
+}
+interface Props {
+  sheet: { weeks: Week[]; lead: string; rule: string };
+}
+
+const { sheet } = Astro.props;
+const fmt = (n: number) => (Number.isInteger(n) ? String(n) : String(Number(n.toFixed(2))));
+---
+
+<figure class="psheet">
+  <figcaption class="psheet-cap">
+    <span class="caps">Example: starting weights</span>
+    <span class="psheet-lead">{sheet.lead} The app fills in your own weights and works in lb too.</span>
+  </figcaption>
+  <div class="psheet-scroll" role="region" aria-label="Example weights, scrolls sideways" tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col" class="c-n">Session</th>
+          <th scope="col" class="c-d">Day</th>
+          <th scope="col">Lifts</th>
+        </tr>
+      </thead>
+      {
+        sheet.weeks.map((week) => (
+          <tbody>
+            <tr class="wk">
+              <th scope="colgroup" colspan="3">{week.label}</th>
+            </tr>
+            {week.rows.map((row) => (
+              <tr>
+                <td class="c-n">{row.n}</td>
+                <th scope="row" class="c-d">{row.day}</th>
+                <td>
+                  <ul>
+                    {row.items.map((it) => (
+                      <li>
+                        <b>{it.name}</b>
+                        {it.ramp ? (
+                          <span class="ps-ramp">{it.ramp.join(', ')} kg</span>
+                        ) : (
+                          <>
+                            {it.sets && <span class="ps-sets">{it.sets}</span>}
+                            <span class="ps-kg">{it.kg} kg</span>
+                          </>
+                        )}
+                        {it.up ? (
+                          <i>
+                            <span class="ps-sr">up </span>+{fmt(it.up)}
+                          </i>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        ))
+      }
+    </table>
+  </div>
+  <p class="psheet-rule">{sheet.rule}</p>
+</figure>
+
+<style>
+  .psheet {
+    margin: 24px 0 28px;
+    max-width: 680px; /* = --read-max */
+  }
+
+  .psheet-cap {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+
+  .psheet-cap .caps {
+    font-size: 13px;
+  }
+
+  .psheet-lead {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  .psheet-scroll {
+    /* The containing block of the screen-reader-only text inside, so it cannot widen the page. */
+    position: relative;
+    overflow-x: auto;
+    max-width: 100%;
+    border: 1px solid var(--outline);
+    border-radius: 12px;
+    background: var(--surface);
+    overscroll-behavior-x: contain;
+  }
+
+  .psheet-scroll:focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
+
+  .psheet table {
+    width: 100%;
+    min-width: 480px;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.4;
+    text-align: left;
+  }
+
+  .psheet th,
+  .psheet td {
+    padding: 8px 12px;
+    vertical-align: top;
+    border-bottom: 1px solid var(--hair);
+  }
+
+  .psheet tbody:last-of-type tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  .psheet thead th {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    background: var(--panel);
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .psheet tr.wk th {
+    padding-block: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    background: var(--panel);
+    border-top: 2px solid var(--ink);
+  }
+
+  .psheet .c-n {
+    width: 4.5rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .psheet thead .c-n {
+    color: var(--text-secondary);
+  }
+
+  /* Body-row headers: .prose th is a small tracked caps label, which is wrong for a day name. */
+  .psheet tbody th.c-d {
+    width: 8rem;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text);
+    white-space: nowrap;
+    border-bottom: 1px solid var(--hair);
+  }
+
+  .psheet thead .c-d {
+    color: var(--text-secondary);
+  }
+
+  .psheet ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+  }
+
+  .psheet li {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 10px;
+  }
+
+  .psheet li b {
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .psheet .ps-sets {
+    color: var(--text-secondary);
+  }
+
+  .psheet .ps-kg {
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .psheet .ps-ramp {
+    color: var(--text-secondary);
+  }
+
+  .psheet li i {
+    font-style: normal;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-ink);
+  }
+
+  .ps-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Phones: tighter columns so more of the lifts show before the box scrolls. */
+  @media (max-width: 639px) {
+    .psheet table {
+      min-width: 430px;
+    }
+
+    .psheet th,
+    .psheet td {
+      padding: 8px 8px;
+    }
+
+    .psheet .c-n {
+      width: 3.5rem;
+    }
+
+    .psheet tbody th.c-d {
+      width: 6.5rem;
+    }
+  }
+
+  .psheet-rule {
+    margin: 12px 0 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+</style>
