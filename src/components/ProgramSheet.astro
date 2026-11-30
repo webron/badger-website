@@ -241,23 +241,50 @@ const fmt = (n: number) => (Number.isInteger(n) ? String(n) : String(Number(n.to
     white-space: nowrap;
   }
 
-  /* Phones: tighter columns so more of the lifts show before the box scrolls. */
+  /* Phones: each session becomes a card row. Number and day on one line, the lifts
+     full width under them, so every weight shows without scrolling sideways. */
   @media (max-width: 639px) {
     .psheet table {
-      min-width: 430px;
+      min-width: 0;
     }
 
-    .psheet th,
-    .psheet td {
-      padding: 8px 8px;
+    .psheet thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .psheet tbody tr:not(.wk) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .psheet tr.wk th {
+      display: block;
+    }
+
+    .psheet tbody tr:not(.wk) > * {
+      border-bottom: 0;
+      padding: 8px 12px;
     }
 
     .psheet .c-n {
-      width: 3.5rem;
+      width: auto;
+      padding-right: 0;
     }
 
     .psheet tbody th.c-d {
-      width: 6.5rem;
+      width: auto;
+      flex: 1;
+    }
+
+    .psheet tbody tr:not(.wk) > td:last-child {
+      flex-basis: 100%;
+      padding-top: 0;
     }
   }
 

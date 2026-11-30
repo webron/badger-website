@@ -356,6 +356,13 @@ a:hover {
   }
 }
 
+/* Small phones: the header needs the room for its four controls, and the page follows it. */
+@media (max-width: 380px) {
+  :root {
+    --page-pad: 16px;
+  }
+}
+
 /* Section label. Caps, tracked, sans: never serif. */
 .kicker,
 .caps {

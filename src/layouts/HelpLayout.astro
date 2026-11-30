@@ -326,10 +326,15 @@ const nextLinks = (next ?? defaultNext(currentPath)).slice(0, 3);
 
   /* Wide: the section nav is a sticky left rail, the contents and the install card a sticky right one. */
   @media (min-width: 1100px) {
+    /* On the shared page grid, so the rails line up with the header's edges. */
     .hl-shell {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 680px minmax(0, 1fr);
-      padding-inline: 0;
+      box-sizing: border-box;
+      max-width: calc(var(--page-max) + 2 * var(--page-pad));
+      margin-inline: auto;
+      padding-inline: var(--page-pad);
+      grid-template-columns: minmax(180px, 1fr) minmax(0, var(--read-max)) minmax(180px, 1fr);
+      column-gap: 24px;
     }
 
     .hl-main {
@@ -345,7 +350,7 @@ const nextLinks = (next ?? defaultNext(currentPath)).slice(0, 3);
       align-self: start;
       position: sticky;
       top: 24px;
-      width: min(220px, calc(100% - 48px));
+      width: min(220px, 100%);
       /* Level with the title, under the breadcrumb. */
       margin-top: 38px;
       max-height: calc(100vh - 48px);
@@ -355,17 +360,15 @@ const nextLinks = (next ?? defaultNext(currentPath)).slice(0, 3);
 
     .hl-left {
       grid-column: 1;
-      justify-self: end;
-      margin-right: 24px;
+      justify-self: start;
       max-width: none;
-      margin-left: 0;
+      margin-inline: 0;
     }
 
     .hl-right {
       display: block;
       grid-column: 3;
-      justify-self: start;
-      margin-left: 24px;
+      justify-self: end;
     }
 
     .toc-inline {

@@ -317,11 +317,11 @@ const description =
             </p>
             <p class="program-get">
               Spreadsheet:{' '}
-              <a class="download" href={`/programs/sheets/${p.slug}-spreadsheet.xlsx`} download>
+              <a class="download download-sheet" href={`/programs/sheets/${p.slug}-spreadsheet.xlsx`} download>
                 Excel
               </a>
               {' '}
-              <a class="download" href={`/programs/sheets/${p.slug}-spreadsheet.csv`} download>
+              <a class="download download-sheet" href={`/programs/sheets/${p.slug}-spreadsheet.csv`} download>
                 CSV for Google Sheets
               </a>
             </p>
@@ -512,6 +512,14 @@ const description =
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
     text-decoration-color: color-mix(in srgb, var(--accent-ink) 45%, transparent);
+  }
+
+  /* Secondary downloads stay text links, with a 44px tall tap area. */
+  .download-sheet {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 4px;
   }
 
   .download:hover {

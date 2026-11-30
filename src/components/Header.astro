@@ -366,7 +366,7 @@ const navLinks = mainNav.map((l) => ({ ...l, active: l.match(path) }));
     /* The narrowest phones need the extra 8px for the four controls. */
     @media (max-width: 380px) {
       .site-nav {
-        padding: 0 16px;
+        padding: 0 var(--page-pad);
       }
     }
 

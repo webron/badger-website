@@ -676,13 +676,10 @@ const releases = [
       releases.map((r, i) => (
         <details class="release" id={`v${r.version.replace(/\./g, '-')}`} open={i < openCount}>
           <summary class="release-summary">
-            <div class="release-head">
-              <h2>Version {r.version}</h2>
-              {i === 0 && <span class="release-latest">Latest</span>}
-              <span class="release-date">{r.date}</span>
-            </div>
-
-            {r.headline && <p class="release-headline">{r.headline}</p>}
+            <h2>Version {r.version}</h2>
+            {i === 0 && <span class="release-latest">Latest</span>}
+            <span class="release-date">{r.date}</span>
+            {r.headline && <span class="release-headline">{r.headline}</span>}
           </summary>
 
           {r.highlights && (
@@ -721,6 +718,11 @@ const releases = [
     }
     openTarget();
     addEventListener('hashchange', openTarget);
+    // A link to the hash already in the URL fires no hashchange, so catch the click too.
+    addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (a && a.getAttribute('href') === location.hash) setTimeout(openTarget);
+    });
   </script>
 
   <Footer />
@@ -810,8 +812,12 @@ const releases = [
 
   /* The summary is the whole release header, so the fold control is the full
      row. The marker is drawn at the right edge instead of the browser's. */
+  /* Summary holds phrasing content and one heading only, so its parts are direct children. */
   .release-summary {
-    display: block;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
     position: relative;
     padding-right: 28px;
     cursor: pointer;
@@ -844,16 +850,9 @@ const releases = [
     outline-offset: 4px;
   }
 
-  .release-head {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
   /* The version is the entry's heading, so it takes the serif. The numerals in
      it are part of a title, not data being compared down a column. */
-  .release-head h2 {
+  .release-summary h2 {
     margin: 0;
     font-family: var(--font-serif);
     font-weight: 600;
@@ -877,7 +876,9 @@ const releases = [
   }
 
   .release-headline {
-    margin: 8px 0 0;
+    display: block;
+    flex-basis: 100%;
+    margin: -2px 0 0;
     font-size: 14.5px;
     font-weight: 600;
     line-height: 1.5;
