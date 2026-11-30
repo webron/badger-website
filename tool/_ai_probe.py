@@ -70,8 +70,12 @@ _NAMED = re.compile(r"badger[\s._-]?fit(?![a-z])|\bfit\.badger(?![a-z])", re.IGN
 # that share the name ("Badger Fitness Club", a query Search Console shows).
 # Rows before 2026-11-30 were scored without this, so the "named" trend steps
 # up at that date.
+# A gym word followed by an app word is still the app ("Badger Gym Workout
+# Tracker", the store name without its colon; "Badger Fitness app").
 _NAMED_PLAIN = re.compile(
-    r"(?<![Hh]oney )(?<![Hh]oney-)\bBadger\b(?!\s+(?:Fitness|Gym|Strength|State|Sports)\b)")
+    r"(?<![Hh]oney[\s-])\bBadger\b"
+    r"(?!\s+(?:Fitness|Gym|Strength|State|Sports)\b"
+    r"(?!\s+(?i:workout|tracker|app|log)\b))")
 _CITED = re.compile(r"(^|[/.])badger\.fit(/|$|\?|#)", re.IGNORECASE)
 
 PROVIDERS = ("perplexity", "openai", "gemini", "anthropic", "xai")

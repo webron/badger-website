@@ -196,12 +196,14 @@ class ProbeDetection(unittest.TestCase):
         for text in ("Badger: Gym Workout Tracker (Android; beta on iOS)",
                      "Android-focused, privacy-first experience: Strongest or Badger.",
                      "Here is an overview of the **Badger** workout app",
-                     "Try Badger, a local-first log"):
+                     "Try Badger, a local-first log",
+                     "Badger Gym Workout Tracker on Google Play",
+                     "the Badger Fitness app"):
             self.assertTrue(probe.detect(text, [])["named"], text)
 
     def test_plain_badger_skips_the_animal_teams_and_gyms(self):
         for text in ("a badger digs a sett", "A Honey Badger is fierce",
-                     "the honey-Badger meme", "Wisconsin Badgers won",
+                     "the honey-Badger meme", "Honey\nBadger", "Wisconsin Badgers won",
                      "Badger Fitness Club", "Badger Gym on Main St",
                      "Badger Strength and Conditioning", "Badger State Games"):
             self.assertFalse(probe.detect(text, [])["named"], text)
