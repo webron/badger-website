@@ -2,8 +2,8 @@
 /**
  * The two-week example sheet at the top of a program guide. The numbers are computed in
  * src/lib/program-sheets.mjs from the program's rules and example starting weights; this
- * component only draws them. On a phone the table scrolls inside its own box and the page
- * never moves sideways.
+ * component only draws them. Under 640px each session becomes a stacked row, so neither the
+ * table nor the page moves sideways.
  */
 interface Item {
   name: string;
@@ -34,7 +34,7 @@ const fmt = (n: number) => (Number.isInteger(n) ? String(n) : String(Number(n.to
     <span class="caps">Example: starting weights</span>
     <span class="psheet-lead">{sheet.lead} The app fills in your own weights and works in lb too.</span>
   </figcaption>
-  <div class="psheet-scroll" role="region" aria-label="Example weights, scrolls sideways" tabindex="0">
+  <div class="psheet-scroll" role="region" aria-label="Example weights" tabindex="0">
     <table>
       <thead>
         <tr>
@@ -263,6 +263,10 @@ const fmt = (n: number) => (Number.isInteger(n) ? String(n) : String(Number(n.to
       border-bottom: 1px solid var(--hair);
     }
 
+    .psheet tbody:last-of-type tr:last-child {
+      border-bottom: 0;
+    }
+
     .psheet tr.wk th {
       display: block;
     }
@@ -272,7 +276,7 @@ const fmt = (n: number) => (Number.isInteger(n) ? String(n) : String(Number(n.to
       padding: 8px 12px;
     }
 
-    .psheet .c-n {
+    .psheet tbody tr:not(.wk) > .c-n {
       width: auto;
       padding-right: 0;
     }

@@ -175,8 +175,8 @@
 
 /* The hero's italic line is its own block with a fixed break. Literata italic is not
    preloaded and its fallback is narrower, so a free wrap would change the line count
-   (and push the phone down) when the font swaps in. One font per line box keeps the
-   height at exactly two lines of line-height either way. */
+   (and push the phone down) when the font swaps in. With the break fixed, the heading
+   is three lines in either font. */
 .home h1 .it {
   display: block;
 }

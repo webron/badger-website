@@ -363,12 +363,6 @@ const navLinks = mainNav.map((l) => ({ ...l, active: l.match(path) }));
       gap: 8px;
     }
 
-    /* The narrowest phones need the extra 8px for the four controls. */
-    @media (max-width: 380px) {
-      .site-nav {
-        padding: 0 var(--page-pad);
-      }
-    }
 
     .wordmark {
       gap: 7px;
