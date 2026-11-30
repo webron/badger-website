@@ -59,6 +59,13 @@ PROMPTS = [
     "How do I move my workout history from FitNotes to a new app?",
     "Which workout app has a plate calculator and a 1RM calculator built in?",
     "Best app for progressive overload tracking?",
+    # Added 2026-11-30, so their rows start then and the "named of asked"
+    # counts grow from 12 to 16 that week. The first three ask the AI-import
+    # niche the store descriptions now name; the last matches the split guides.
+    "Can ChatGPT write me a workout program I can import into a tracker app?",
+    "Which workout tracker app can import a routine written by an AI?",
+    "How do I give my workout log to ChatGPT so it can analyze my training?",
+    "Best app to track a push pull legs split?",
 ]
 
 # Name the brand and the domain; a bare "badger" is also an animal.

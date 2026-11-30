@@ -669,7 +669,7 @@ def build_ai_answers() -> str:
                  'limits; check the account\'s plan.</p>')
     return panel(
         "AI answers", summary["date"],
-        f'<p class="sub">{len(PROMPTS)} fixed program prompts, each asked once. '
+        f'<p class="sub">{len(PROMPTS)} fixed prompts, each asked once. '
         f'"Named" counts answers that mention Badger; "cited" counts answers '
         f'that list badger.fit as a source.</p>'
         + rows_table(["Provider", "Named", "Cited", "Failed"], rows, "No answers.")
