@@ -1,0 +1,45 @@
+PHUL spreadsheet
+"Built from the PHUL program as Badger 1.1.20 exports it. The sets, reps and rules are the app's, and weights are worked out the way the app works them out."
+Run this program in Badger: https://badger.fit/programs/
+Get the app: https://badger.fit/#download
+How the rules work: https://badger.fit/help/progression/
+
+"4 days a week. The power days use heavy sets of 3 to 5 reps on the main lifts; the hypertrophy days use 8 to 12 reps for muscle size. When every set reaches the top of its reps, add a little weight next time."
+Write the weight you used for each exercise in the week columns. Use the same unit all the way down.
+
+Upper Power (Monday)
+Exercise,Sets × reps,Week 1,Week 2,Week 3,Week 4,Week 5,Week 6,Week 7,Week 8,Week 9,Week 10,Week 11,Week 12
+Flat Barbell Bench Press,3 × 3-5
+Incline Dumbbell Bench Press,3 × 6-10
+Barbell Row,3 × 3-5
+Lat Pulldown,3 × 6-10
+Overhead Barbell Press,3 × 5-8
+Barbell Curl,3 × 6-10
+Skull Crusher,3 × 6-10
+
+Lower Power (Tuesday)
+Exercise,Sets × reps,Week 1,Week 2,Week 3,Week 4,Week 5,Week 6,Week 7,Week 8,Week 9,Week 10,Week 11,Week 12
+Barbell Back Squat,3 × 3-5
+Deadlift,3 × 3-5
+Leg Press,3 × 10-15
+Leg Curl (Lying),3 × 6-10
+Calf Raise (Standing),4 × 6-10
+
+Upper Hypertrophy (Thursday)
+Exercise,Sets × reps,Week 1,Week 2,Week 3,Week 4,Week 5,Week 6,Week 7,Week 8,Week 9,Week 10,Week 11,Week 12
+Incline Barbell Bench Press,3 × 8-12
+Dumbbell Flye,3 × 8-12
+Seated Cable Row,3 × 8-12
+Single-Arm Dumbbell Row,3 × 8-12
+Dumbbell Lateral Raise,3 × 8-12
+Incline Dumbbell Curl,3 × 8-12
+Tricep Pushdown (Cable),3 × 8-12
+
+Lower Hypertrophy (Friday)
+Exercise,Sets × reps,Week 1,Week 2,Week 3,Week 4,Week 5,Week 6,Week 7,Week 8,Week 9,Week 10,Week 11,Week 12
+Barbell Front Squat,3 × 8-12
+Barbell Lunge,3 × 8-12
+Leg Extension,3 × 10-15
+Leg Curl (Seated),3 × 10-15
+Calf Raise (Seated),3 × 8-12
+Leg Press Calf Raise,3 × 8-12

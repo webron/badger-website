@@ -50,7 +50,7 @@ const lbVariant = (grid) => {
 // ── 1. Built from the app's files ───────────────────────────────────────────
 
 test('every program in the gallery gets an xlsx and a csv', () => {
-  assert.equal(slugs.length, 11);
+  assert.equal(slugs.length, 14);
   for (const slug of slugs) {
     assert.ok(built[slug].xlsx.length > 1000, slug);
     assert.ok(built[slug].csv.startsWith(`${payloadOf(slug).routine.name} spreadsheet`), slug);

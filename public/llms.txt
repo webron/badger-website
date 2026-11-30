@@ -11,17 +11,20 @@ A .badger file is a single JSON text file you can read in any text editor. It ho
 
 ## Programs
 
-- [Programs](https://badger.fit/programs/): Eleven ready-made programs, what each one is and who it suits, with a .badger download for each.
+- [Programs](https://badger.fit/programs/): Fourteen ready-made programs, what each one is and who it suits, with a .badger download for each.
 - [Program spreadsheets](https://badger.fit/programs/): An Excel file and a CSV for Google Sheets for each program, with the weights worked out from your starting numbers.
 - [Full Body Starter](https://badger.fit/programs/full-body-starter.badger): Beginner.
 - [StrongLifts 5x5](https://badger.fit/programs/stronglifts-5x5.badger): Beginner.
 - [Starting Strength](https://badger.fit/programs/starting-strength.badger): Beginner.
+- [Dumbbell Full Body, 3 days](https://badger.fit/programs/dumbbell-full-body-3-day.badger): Beginner.
+- [5/3/1 for Beginners](https://badger.fit/programs/531-beginners.badger): Beginner.
 - [Full Body, 3 days](https://badger.fit/programs/full-body-3-day.badger): Beginner.
 - [GZCLP](https://badger.fit/programs/gzclp.badger): Late beginner.
 - [5/3/1 Boring But Big](https://badger.fit/programs/531-bbb.badger): Intermediate.
 - [nSuns 531LP](https://badger.fit/programs/nsuns-531lp.badger): Intermediate.
 - [Madcow 5x5](https://badger.fit/programs/madcow-5x5.badger): Intermediate.
 - [Upper / Lower, 4 days](https://badger.fit/programs/upper-lower-4-day.badger): Intermediate.
+- [PHUL, 4 days](https://badger.fit/programs/phul.badger): Intermediate.
 - [Push / Pull / Legs + Upper / Lower, 5 days](https://badger.fit/programs/ppl-ul-5-day.badger): Intermediate.
 - [Push / Pull / Legs, 6 days](https://badger.fit/programs/ppl-6-day.badger): Intermediate.
 

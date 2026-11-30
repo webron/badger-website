@@ -71,6 +71,14 @@ const programCopy: ProgramCopy[] = [
       'One session, run three times a week, covering everything each time. A sensible pick when three days is all you have and you would rather not think about splits.',
   },
   {
+    slug: '531-beginners',
+    title: '5/3/1 for Beginners',
+    level: 'Beginner',
+    cadence: '3 days a week',
+    blurb:
+      'Three full-body barbell days, two main lifts each, on a three-week wave of percentages of a training max: 5s, then 3s, then 5/3/1. The last main set is as many reps as you can. Behind it come five sets of five at the first set\'s weight. Each lift keeps one training max across its days, and Badger raises it after every three-week cycle: 2.5 kg on upper-body lifts, 5 kg on lower. There is no deload week.',
+  },
+  {
     slug: 'gzclp',
     title: 'GZCLP',
     level: 'Late beginner',
@@ -109,6 +117,22 @@ const programCopy: ProgramCopy[] = [
     cadence: '4 days a week',
     blurb:
       'Two heavy days and two lighter, higher-rep days across a four-day week. A reasonable next step when full-body sessions start taking an hour and a half.',
+  },
+  {
+    slug: 'phul',
+    title: 'PHUL',
+    level: 'Intermediate',
+    cadence: '4 days a week',
+    blurb:
+      'Power Hypertrophy Upper Lower. Heavy upper and lower days early in the week, sets of 3 to 5 on the main lifts, then an upper and a lower day of 8 to 12 reps later in the week. There is no rule to set up: when every set reaches the top of its reps, add a little weight next time.',
+  },
+  {
+    slug: 'dumbbell-full-body-3-day',
+    title: 'Dumbbell Full Body (3-Day)',
+    level: 'Beginner',
+    cadence: '3 days a week',
+    blurb:
+      'Two full-body days, A and B, that you alternate three times a week, with only dumbbells and a bench. Most sets are 8 to 12 reps. There is no rule to set up: when every set reaches the top of its reps, add a little weight next time.',
   },
   {
     slug: 'ppl-ul-5-day',
@@ -171,6 +195,9 @@ const guideFor: Record<string, { href: string; label: string; extra?: { href: st
   'upper-lower-4-day': { href: '/guides/upper-lower-app/', label: 'Upper/lower in Badger' },
   'ppl-ul-5-day': { href: '/guides/push-pull-legs-app/', label: 'Push/pull/legs in Badger' },
   'ppl-6-day': { href: '/guides/push-pull-legs-app/', label: 'Push/pull/legs in Badger' },
+  '531-beginners': { href: '/help/routines/#531-beginners', label: '5/3/1 for Beginners in Badger' },
+  phul: { href: '/help/routines/#phul', label: 'PHUL in Badger' },
+  'dumbbell-full-body-3-day': { href: '/help/routines/#dumbbell-full-body', label: 'Dumbbell Full Body in Badger' },
   'full-body-3-day': { href: '/guides/upper-lower-app/#three-days', label: 'Full body in Badger' },
 };
 
@@ -235,7 +262,7 @@ const progressCards = [
 ];
 
 const description =
-  'Eleven starter programs as .badger files you can import into Badger, from StrongLifts 5x5 and GZCLP to 5/3/1, nSuns and push/pull/legs, with spreadsheets.';
+  'Fourteen starter programs as .badger files you can import into Badger, from StrongLifts 5x5 and GZCLP to 5/3/1, nSuns and push/pull/legs, with spreadsheets.';
 ---
 
 <BaseLayout title="Programs" fullTitle="Programs: GZCLP, 5/3/1, nSuns, Madcow and more - Badger" description={description}>
@@ -250,11 +277,12 @@ const description =
     </p>
     <ul class="intro-points">
       <li>
-        All eleven are also built into the app, under You &rarr; Routines, on a new install.
+        All fourteen are also built into the app, under You &rarr; Routines, on a new install.
       </li>
       <li>
-        Already using Badger? Full Body Starter is added to your routine list when you update. For
-        any other program, import the file.
+        Already using Badger? Full Body Starter is added to your routine list when you update, and
+        5/3/1 for Beginners, PHUL and Dumbbell Full Body (3-Day) are added when you update to 1.1.21.
+        For any other program, import the file.
       </li>
       <li>
         {
@@ -280,7 +308,7 @@ const description =
     </ul>
 
     <div class="rule-ink section-rule"></div>
-    <p class="caps section-label">Eleven programs, ready to import</p>
+    <p class="caps section-label">Fourteen programs, ready to import</p>
 
     <ul class="programs">
       {
@@ -362,9 +390,9 @@ const description =
     <div class="rule-ink section-rule"></div>
     <p class="caps section-label">How the programs progress</p>
     <p class="notyet-lede">
-      Where a program has a rule for what happens next session, Badger runs it for you. Six of these
+      Where a program has a rule for what happens next session, Badger runs it for you. Seven of these
       programs come with their rules already set up in the app: <strong>StrongLifts 5x5</strong>,{' '}
-      <strong>Starting Strength</strong>, <strong>GZCLP</strong>, <strong>5/3/1 BBB</strong>,{' '}
+      <strong>Starting Strength</strong>, <strong>GZCLP</strong>, <strong>5/3/1 BBB</strong>, <strong>5/3/1 for Beginners</strong>,{' '}
       <strong>nSuns 531LP</strong> and <strong>Madcow 5x5</strong>. The{' '}
       <a href="/badger-format/#progression">file format</a> lists the keys a rule is written with.
     </p>
