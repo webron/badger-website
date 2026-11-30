@@ -84,10 +84,16 @@ const entries = [
 </BaseLayout>
 
 <style>
+  /* The shared page grid (--page-max, --page-pad, --read-max in global.css):
+     one left edge on every page, with the text in a reading column. */
   .doc {
-    max-width: 760px;
+    max-width: calc(var(--page-max) + 2 * var(--page-pad));
     margin: 0 auto;
-    padding: 60px 24px 0;
+    padding: 60px var(--page-pad) 0;
+  }
+
+  .doc > * {
+    max-width: var(--read-max);
   }
 
   .kicker {
@@ -189,7 +195,7 @@ const entries = [
 
   @media (max-width: 640px) {
     .doc {
-      padding: 44px 20px 0;
+      padding: 44px var(--page-pad) 0;
     }
 
     .doc h1 {

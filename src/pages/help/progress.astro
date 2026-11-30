@@ -27,12 +27,31 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   </ul>
   <p>Warmup sets never count, and neither do <a href="/help/gyms/#accessories-and-records">sets logged with an accessory</a> such as a band or chains.</p>
   <p><strong>Left and right work has its own records.</strong> Sets logged <a href="/help/logging/#left-right">left and right</a> are compared only with other left and right sets. They have <strong>Overall</strong> (your better arm), <strong>Left</strong> and <strong>Right</strong> records, and a set that beats one arm's best is flagged <strong>PR &middot; RIGHT</strong> or <strong>PR &middot; LEFT</strong>. Earlier sets count as both-arms sets.</p>
-  <p><strong>Records are kept per machine and per bar.</strong> With a machine or a <a href="/help/gyms/#bar-prs">bar</a> set on the exercise, a set is compared only with sets on that same machine and bar. With neither set, it's compared with all your history.</p>
+  <p><strong>Records are kept per machine and per bar.</strong> With a machine or a <a href="/help/gyms/#bar-prs">bar</a> set on the exercise, a set is compared only with sets on that same machine and bar. With neither set, it's compared with all your history. Grip and attachment don't split records, so a rope pushdown and a V-bar pushdown share them.</p>
   <p><strong>Linked exercises share records.</strong> If you've <a href="/help/exercises/#linking">linked two exercises</a>, a new best on either counts as a PR on both, and their graphs combine.</p>
 
   <h3 id="leave-out">Leave a workout out of your records</h3>
   <p>Trained at a hotel gym or on an odd bar? Open the workout's summary and tap <strong>⋮ → Leave out of records</strong>. None of its sets can set a record or stop a later set from being one.</p>
   <p>The sets still count toward your graphs, volume and totals. To undo it, tap <strong>⋮ → Count in records</strong> and your records come back.</p>
+
+  <h3 id="leave-out-set">Leave one set out of your records</h3>
+  <p>A set with a spotter's help, or one done on a different bar, can stay out of your records on its own. Tap the comment icon on the set row, turn on <strong>Leave out of records</strong> and tap <strong>Save</strong>. For a set in an earlier workout, tap its row in History and turn on the same switch.</p>
+  <p>The set can't set a record or stop a later set from being one. It stays in the log, your totals and your graphs. Its value shows dimmed with <strong>Left out of records</strong> under it, followed by the comment if it has one. Turn the switch off to count it again.</p>
+
+  <h3 id="start-again">Start records again</h3>
+  <p>Back from an injury or a long break, your old bests can be out of reach for months. Starting records again gives you new ones to chase, while the old ones stay.</p>
+  <ol>
+    <li>Open the exercise's progress screen and scroll to <strong>Restarts</strong>.</li>
+    <li>Tap <strong>Start again…</strong>.</li>
+    <li>Under <strong>For</strong>, pick the exercise or <strong>Every lift</strong>.</li>
+    <li>Check the <strong>From</strong> date. Badger fills in the first workout after your last break of 6 weeks or more, or today. Tap it to pick another day.</li>
+    <li>Add a few words on why, if you like, and tap <strong>Start again</strong>.</li>
+  </ol>
+  <p>To start every lift again from one workout, open its summary and tap <strong>⋮ → Start records again from here…</strong>.</p>
+  <p>From that day on, a new best shows <strong>Best since</strong> and the date, for example <em>BEST SINCE SEP 14</em>. The first workout on or after the date reads <strong>Starting number</strong>. Workouts you already logged since then get their flags right away. <strong>PR</strong> still means your best ever, so passing an old best is still a PR.</p>
+  <p>Your earlier bests are kept with their dates. Your records list shows the new best with the earlier one under it, and the graph keeps the earlier line in gray, with the PR flag still on your best ever. The Add weight hint and plateau detection only look at workouts since the date.</p>
+  <p>A restart does not change your routines, the weight Badger fills in, or a training max. For a 5/3/1 or nSuns lift, the sheet shows your training max and offers <strong>Change training max…</strong>, worked out from your workouts since the date.</p>
+  <p>To change or remove a restart, tap it under <strong>Restarts</strong>. A restart for every lift shows under each lift, and removing it from any one of them removes it for all. After you remove one, tap <strong>Undo</strong> to bring it back. Your notes stay on your phone and in your backup, and are never shared.</p>
 
   <h3 id="first-time">The first time you log an exercise</h3>
   <p>Your first workout with an exercise sets no records, because there is nothing to beat yet. The best set reads <strong>First time</strong> where a PR badge would have been, and the workout summary lists these exercises under <strong>First time</strong> as your starting numbers.</p>
@@ -79,6 +98,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong>Rep maxes</strong> - best weight for each rep count over time.</li>
     <li><strong>Max distance / Total distance / Max time / Total time</strong> - for distance and timed exercises.</li>
     <li><strong><a href="#pace">Best pace</a></strong> (or <strong>Best speed</strong>) - for walking, running, treadmill, hiking, bikes and rowers.</li>
+    <li><strong><a href="#left-right-graph">Left and right</a></strong> - each arm on its own line, once you've logged left and right sets.</li>
   </ul>
 
   <h3 id="pace">Pace and speed</h3>
@@ -89,6 +109,15 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong>Rowing machine and Ski Erg</strong> - time per 500 m, for example <em>2:05 /500 m</em>. The line goes down as you get faster.</li>
   </ul>
   <p>The number at the top of the page is your best pace and the day you set it. Badger does not track incline, level or floors, so put those in the set note. Your own exercises count too when the name says what they are, such as "Trail run" or "Spin bike". Carries, sled work and swimming do not get a pace.</p>
+
+  <h3 id="left-right-graph">Left and right</h3>
+  <p>If you log an exercise <a href="/help/logging/#left-right">left and right</a>, a <strong>Left and right</strong> chip shows up among the graph chips, on this screen and on the training screen's Graph tab. It draws one line per arm for each session:</p>
+  <ul>
+    <li><strong>Left</strong> is the solid line with filled dots.</li>
+    <li><strong>Right</strong> is the dashed line with hollow dots.</li>
+  </ul>
+  <p>On a weight + reps exercise each line is that arm's best estimated 1RM, from the set's weight and that arm's reps. An exercise without weight plots each arm's best reps, and a timed one each arm's longest time.</p>
+  <p>The line under the chart gives the numbers for the last session, or the one you tap, for example <em>Last session at 25 kg: Left 10 &middot; Right 9</em>. Only left and right sets count. Warmups and both-arms sets don't, and the chart filters and time range apply. The chart has no PR markers or best line; your one-arm records are in the <a href="#prs">records</a> list.</p>
 
   <h3 id="chart-range">Time range</h3>
   <p>The chips above the chart pick how far back it reaches: <strong>3M</strong> (the last three months), <strong>1Y</strong> (the last year) or <strong>All</strong>. It opens on 1Y. If you have fewer than two sessions in the last year, it opens on All instead. Your pick stays as you move between exercises, and the training screen's Graph tab uses the same range.</p>
@@ -104,6 +133,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong>Machine</strong> - if you've done the exercise on more than one machine. Pick one, or <strong>All</strong> to combine them. The machine you used last is selected to start with.</li>
     <li><strong>Bar</strong> - if you've used two or more named bars. It starts on <strong>All bars</strong>.</li>
     <li><strong>Accessories</strong> - if your history mixes plain sets with sets using bands, chains or straps: <strong>All work</strong>, <strong>No accessories</strong> or <strong>Accessories only</strong>. In All work, sessions with accessories appear as hollow rings. They never count as <a href="/help/gyms/#accessories-and-records">records</a>, so the BEST line can sit below a ring, and Accessories only shows no record marks at all.</li>
+    <li><strong>Attachment</strong> and <strong>Grip</strong> - if you've used two or more cable attachments, or two or more grips. They start on <strong>All attachments</strong> and <strong>All grips</strong>. They narrow the chart and the last session row, never your <a href="#prs">records</a>.</li>
   </ul>
 
   <h3 id="compare">Compare two exercises</h3>
@@ -114,7 +144,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li>Pick the second exercise. It appears as a dashed line on the same axes, in the same unit.</li>
   </ol>
   <p>The list starts with exercises from the same category, then the rest, most recently trained first. It only offers exercises you've trained at least twice that have the graph type you're viewing. Each row shows how many sessions it has. Tap the exercise's chip to remove the comparison. Leaving the screen clears it too.</p>
-  <p>The machine, bar and accessory filters apply to the main exercise only. When one is on, a note under the chart says so. If the second exercise has no data for the selected graph type, a note says that instead of drawing an empty line.</p>
+  <p>The equipment filters apply to the main exercise only. When one is on, a note under the chart says so. If the second exercise has no data for the selected graph type, a note says that instead of drawing an empty line.</p>
 
   <p>To chase a number on one lift, <a href="/help/goals/">set a goal</a>. The chart draws it as a dashed line.</p>
 
@@ -144,6 +174,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li>Your estimated 1RM trend is flat or falling (rising less than 0.5% per session).</li>
     <li>The sessions it looks at span at least 3 weeks.</li>
   </ul>
+  <p>A lift you last trained 56 days ago or more gets no banner: after a break that long, a flat line says nothing about your strength.</p>
   <h3 id="plateau-effort">When you log effort</h3>
   <p>If at least half of those sessions have an <a href="/help/logging/#rpe-rir">RIR or RPE</a> on their best set, and they average 3 or more reps in reserve, there's no plateau banner. You still had reps left, so a flat line doesn't show that you've stopped getting stronger, and a deload wouldn't help.</p>
   <ul>
@@ -159,30 +190,28 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li>A variation that works the same muscles from a different angle.</li>
   </ul>
   <p>The Today screen also shows a card with up to two plateauing exercises. Tap a name to open its progress screen.</p>
-  <p><strong>Sensitivity</strong>, on the same settings screen, sets how many sessions it looks at:</p>
+  <p><strong>Sensitivity</strong>, on the same settings screen, sets how many recent sessions it looks at:</p>
   <ul>
-    <li><strong>Conservative</strong> - about 10 sessions of flat progress.</li>
-    <li><strong>Balanced</strong> (default) - about 8.</li>
-    <li><strong>Sensitive</strong> - about 6.</li>
+    <li><strong>Conservative</strong> - your last 10 sessions.</li>
+    <li><strong>Balanced</strong> (default) - your last 8.</li>
+    <li><strong>Sensitive</strong> - your last 6.</li>
   </ul>
+  <p>It always looks back at least 3 weeks. If you train a lift 3 or more times a week, it reads your last 3 weeks of that lift on any setting. It needs at least 5 sessions.</p>
   <p>It works only on weighted exercises (barbell, dumbbell and so on), because it reads estimated 1RM.</p>
 
   <h2>Overview tab</h2>
   <p>The Overview tab covers all your training at once.</p>
 
   <h3 id="weekly-volume">Weekly volume</h3>
-  <p>The <strong>Volume</strong> card shows how many sets you've done per muscle group in the current window: 7 days, or your active routine's cycle length if it has one. Each group is a bar in its category color, with the set count colored by zone. Groups with no sets are hidden.</p>
-
-  <h4>Volume zones</h4>
-  <p>Each bar's background shows three zones, explained in a small legend on the card:</p>
+  <p>The <strong>Volume</strong> card shows the working sets you logged this week for each muscle area: chest, back, shoulders, biceps, triceps, core, quads, hamstrings, glutes and calves. A <strong>Legs</strong> row appears for leg exercises with no muscles tagged.</p>
+  <p>A set counts 1 for its main muscle and ½ for a helper muscle. Warm-ups and cardio don't count. Your routine's <a href="/help/routines/#sets-a-week">Sets a week</a> view counts the same way.</p>
   <ul>
-    <li><strong>Amber, Under target</strong> - below <a href="/glossary/#mev">MEV</a> (minimum effective volume): too little to drive progress.</li>
-    <li><strong>Green, In range</strong> - between MEV and <a href="/glossary/#mrv">MRV</a>: the productive range.</li>
-    <li><strong>Red, Above range</strong> - above MRV (maximum recoverable volume): more than you can recover from before the next session.</li>
+    <li><strong>Bar</strong>: sets logged this week. It fills up as the week goes on and starts again on the first day of the week, set under <a href="/help/settings/#app">Calendar week start</a>.</li>
+    <li><strong>Band</strong>: the weekly range of the guide you picked on the Sets a week view, such as 10 to 20 for Eric Helms.</li>
+    <li><strong>Tick</strong>: what your active routine plans this week. The number reads <strong>9/12</strong>, 9 sets done and 12 planned. With no active routine there is no tick.</li>
   </ul>
-
-  <h4>Weekly targets</h4>
-  <p>Tap <strong>⚙</strong> in the card header to set a target for any muscle group. It shows as a tick on the bar and a <code>/target</code> after the set count. Leave a group blank to use the zones alone.</p>
+  <p>An area shows <strong>low</strong> when your routine plans fewer sets this week than the range, so you see it from the first day. It shows <strong>high</strong> when the sets you logged, or the plan, go over the range. Otherwise it shows nothing. With no guide picked the card shows bars only; tap <strong>Pick a guide</strong> to choose one.</p>
+  <p>Weekly targets set on this card in an earlier version carry over once: each becomes the low end of your own range for that muscle, unless you had already picked a guide. A Legs target does not carry over.</p>
 
   <h3>Activity card</h3>
   <ul>

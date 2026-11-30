@@ -28,7 +28,7 @@ import { APP_STORE_URL, PLAY_URL, TESTFLIGHT_URL } from '../../store-links';
   </ol>
   <p>After that you're on the Today screen. With no active routine, Today shows <strong>Pick a program or build a routine</strong>. If you have used named workouts in the last 8 weeks, such as Strong's, it offers <strong>Turn your workouts into routines</strong> instead.</p>
   <p>On <strong>Turn your workouts into routines</strong>, pick the names you want. On the last step, <strong>Make this my active routine</strong> is on by default. Past workouts with the same name are linked to the new days, so the routine shows when you last trained each one.</p>
-  <p>From <strong>Pick a program or build a routine</strong>, open the program you want and tap <strong>Set as active program</strong>. Back on Today, its days are ready to start.</p>
+  <p>From <strong>Pick a program or build a routine</strong>, open the routine you want and tap <strong>Set as active routine</strong>. Back on Today, its days are ready to start.</p>
 
   <h2 id="first-workout">Log your first workout</h2>
   <p>A <strong>workout</strong> is one day's session, and it holds the <strong>exercises</strong> you do in it.</p>
@@ -53,7 +53,7 @@ import { APP_STORE_URL, PLAY_URL, TESTFLIGHT_URL } from '../../store-links';
   <ol>
     <li>Go to <strong>You</strong> → <strong>Routines</strong>.</li>
     <li>Tap <strong>+</strong> to build your own, or pick one of the built-in programs (StrongLifts, 5/3/1, PPL and others).</li>
-    <li>Open the routine and tap <strong>Set as active program</strong> at the top. Its days appear on the Today screen.</li>
+    <li>Open the routine and tap <strong>Set as active routine</strong> at the top. Its days appear on the Today screen.</li>
     <li>Tap a day to preview the workout, adjust any weights, then tap <strong>Start workout</strong>.</li>
   </ol>
   <p>More on <a href="/help/routines/">Routines</a>.</p>
@@ -72,16 +72,20 @@ import { APP_STORE_URL, PLAY_URL, TESTFLIGHT_URL } from '../../store-links';
     <li>Each exercise's bar weight. Weight increment, rest time and favorite fill in only where the Badger exercise has no value of its own, and favorite can only be turned on.</li>
     <li>Your FitNotes rest timer setting, when Badger's default rest timer is still at its default. The import result lists it.</li>
   </ul>
-  <p>The bar list and plate inventory stay out, since the plate calculator keeps its own. FitNotes doesn't mark warmups, so every set arrives as a working set.</p>
+  <p>The bar list and plate inventory stay out, since the plate calculator keeps its own. FitNotes doesn't mark warmups, so every set arrives as a working set. A row whose date is missing or not a real day is skipped, and the import warning says how many.</p>
   <p>Moving to an iPhone? FitNotes has no iPhone version, so make the backup before you give up the Android phone. See <a href="/guides/fitnotes-on-iphone/">FitNotes on iPhone</a>.</p>
 
   <h3 id="importing-strong">Strong</h3>
-  <p>In Strong, go to <strong>Profile → Settings → Export Data</strong> (<strong>Export Strong Data</strong> on an iPhone) to produce a <code>strong.csv</code> file. Your RPE, per-set notes and session times come with it, in kg or lbs, from any region's export. The <strong>Workout Notes</strong> column becomes the workout's note, after the workout name. When the export marks a set <code>W</code> (warmup), <code>F</code> (failure) or <code>D</code> (drop set) in <strong>Set Order</strong>, warmups and failure sets arrive as such and drop sets join the set above them as <a href="/help/set-types/#importing">drops</a>. Older exports that only number the sets import as working sets.</p>
+  <p>In Strong, go to <strong>Profile → Settings → Export Data</strong> (<strong>Export Strong Data</strong> on an iPhone) to produce a <code>strong.csv</code> file. Your RPE, per-set notes and session times come with it, in kg or lbs, from any region's export. The <strong>Workout Notes</strong> column becomes the workout's note, after the workout name. When the export marks a set <code>W</code> (warmup), <code>F</code> (failure) or <code>D</code> (drop set) in <strong>Set Order</strong>, warmups and failure sets arrive as such and drop sets join the set above them as <a href="/help/set-types/#importing">drops</a>. Older exports that only number the sets import as working sets. If you ticked rest time in Strong's export, the rest timers in the file are left out.</p>
   <p>A note that sits on every set of an exercise arrives once, on its first set. Different notes stay on their own sets.</p>
+  <p>A row whose date is missing or not a real day (such as 31 February) is skipped, and the import warning says how many.</p>
 
   <h3 id="importing-hevy">Hevy</h3>
   <p>In Hevy, go to <strong>Profile → Settings → Export &amp; Import Data → Export Data → Export Workouts</strong>. Warmups come across as warmups, sets Hevy marked as failure come across as <a href="/help/logging/#to-failure">To failure</a>, and your RPE and session times come along too. Badger stores RPE as a whole number, so a half point such as 7.5 or 8.5 is rounded; when that happens the import's last screen says <strong>RPE values with halves were rounded to whole numbers</strong>. The workout description becomes the workout's note, after the title, and supersets come across as Badger supersets.</p>
   <p>Hevy also has <strong>Export Measurements</strong>, in the same menu. Import it the same way: body weight, body fat and body measurements go into Body, in the units in the file. Import one file at a time, and Badger tells which one you picked. If a workouts file doesn't say whether its weights are kg or lbs, Badger asks before it imports.</p>
+
+  <p>Exports from the Hevy app and from hevy.com both work, in any language Hevy has. The app's file translates exercise names into your language, so more of them arrive as new exercises. For English names, export from hevy.com or set Hevy to English first.</p>
+  <p>When a date in the file is unreadable, the preview says how many sets it leaves out, and <strong>Import</strong> asks before it goes on.</p>
 
   <h3 id="importing-stronglifts">StrongLifts</h3>
   <p>In StrongLifts, go to <strong>Settings → Export Data</strong> to produce a CSV. Badger reads the weight unit and each session's start time and length from the file. The body weight column comes in as body weight readings, one per day, and a day that already has one is skipped. StrongLifts doesn't mark warmups, so every set arrives as a working set. When the import finishes, <a href="#importing-stronglifts-continue">Continue StrongLifts 5×5</a> picks up where you left off. <a href="/guides/moving-from-stronglifts/">Moving from StrongLifts</a> walks through the whole move.</p>
@@ -91,7 +95,7 @@ import { APP_STORE_URL, PLAY_URL, TESTFLIGHT_URL } from '../../store-links';
   <ul>
     <li>Sets each main lift to the weight the program would give next. That is the last weight you lifted, one step higher if you made every rep, the same after a miss, and 10% lower after three misses in a row.</li>
     <li>Sets your next workout to the other one of A and B.</li>
-    <li>Makes the StrongLifts 5×5 program your active program.</li>
+    <li>Makes the StrongLifts 5×5 program your active routine.</li>
   </ul>
   <p>If your StrongLifts 5×5 program already has progress, Badger asks whether to use the imported weights or keep the current ones.</p>
 
@@ -110,7 +114,8 @@ import { APP_STORE_URL, PLAY_URL, TESTFLIGHT_URL } from '../../store-links';
     <li><strong>Needed</strong> - Date, Exercise, Weight and Reps. <strong>Continue</strong> stays off until each has a column.</li>
     <li><strong>Optional</strong> - Warm-up, Notes, RPE, Distance, Duration, Set type, Workout name and Workout length. Pick <strong>Not in this file</strong> for any your file doesn't have.</li>
   </ul>
-  <p>Tap a row to pick a different column. Badger reads the weight unit from the column name when it says (like <code>Weight (kg)</code>); otherwise pick kg or lbs. Rows with the same date and start time become one workout. If the dates have no time, each date becomes one workout.</p>
+  <p>Tap a row to pick a different column. Badger reads the weight unit from the column name when it says (like <code>Weight (kg)</code>); otherwise pick kg or lbs.</p>
+  <p>A file with a <code>weight_unit</code> column, such as Badger's own export, keeps each set in the unit its row names, so a log that switched between kg and lbs imports without converting anything. Rows with the same date and start time become one workout. If the dates have no time, each date becomes one workout.</p>
   <p>A Workout length column gives each workout its start and end time. A note that sits on every set of an exercise arrives once, on its first set.</p>
   <p>Comma-, semicolon- and tab-separated files all work, and so do decimal commas (82,5). A set type of <code>warmup</code>, <code>failure</code> or <code>drop</code> comes across as a warmup, a <a href="/help/logging/#to-failure">To failure</a> set or a <a href="/help/set-types/#importing">drop</a>. On the next screen, <strong>Columns → Change</strong> takes you back.</p>
 
@@ -118,7 +123,7 @@ import { APP_STORE_URL, PLAY_URL, TESTFLIGHT_URL } from '../../store-links';
   <ol>
     <li>Go to <strong>Settings → Backup, import and export</strong>, tap <strong>Import from another app</strong> and pick your old app: FitNotes, Strong, Hevy, StrongLifts, Fitbod, Lyfta, or Another app for any CSV file. A Fitbod or Lyfta file picked under Another app is recognized. The screen opens with that app's export steps. When your file is ready, tap <strong>Choose file</strong> and pick it.</li>
         <li>Check the preview: exercises, workout days, sets and the weight unit. Strong and FitNotes show <strong>Weight unit in this file</strong>, which you can change. Strong starts on the unit in the file's header, else your app's unit. FitNotes starts on your app's unit; a backup from before about 2018 carries its unit per set.</li>
-    <li>Check the date range under <strong>Workout days</strong>, then <strong>Exercise mapping</strong>. It shows how many of your exercises matched ones already in your library, which keeps their history, PRs and graphs together. Tap <strong>Review exercise mapping</strong> to change what any name is logged against, or to add it as a new exercise. Close guesses are listed first, under <strong>Close guesses</strong>. Turn on <strong>Keep my exercise names</strong> to add every name from your file as its own exercise instead of matching.</li>
+    <li>Check the date range under <strong>Workout days</strong>, then <strong>Exercise mapping</strong>. It shows how many of your exercises matched ones already in your library, which keeps their history, PRs and graphs together. Tap <strong>Review exercise mapping</strong> to change what any name is logged against, or to add it as a new exercise. Tap a name to search your library for it; if nothing matches, Badger offers the <a href="/help/exercises/#closest-matches">closest matches</a>. Close guesses are listed first, under <strong>Close guesses</strong>. Turn on <strong>Keep my exercise names</strong> to add every name from your file as its own exercise instead of matching.</li>
     <li>Tap <strong>Import</strong>. Badger first saves a safety copy of your log, listed on the <a href="/help/settings/#cloud-backup">Backup screen</a> as <strong>Before destructive action</strong>. If it can't, Badger asks whether to <strong>Import anyway</strong>. A big file takes a minute, and the screen stays awake while it writes.</li>
   </ol>
   <p>A close match is skipped when the library exercise has no field for something your file logged. A Farmer Walk with a distance would lose it on a weight and reps exercise, for example. It's added as a new exercise instead, and the review sheet says why.</p>
@@ -149,7 +154,7 @@ import { APP_STORE_URL, PLAY_URL, TESTFLIGHT_URL } from '../../store-links';
   <p>During the lighter week, a banner on Today says when it ends. Tap <strong>End early</strong> to go back to full weights. Workouts that week are deload workouts: their summary shows no comparison with last time, and they don't move your program's progression. Your first normal workout after it compares with the last one before the break.</p>
   <h3 id="after-a-long-gap">Last time, and weight suggestions</h3>
   <ul>
-    <li>The line above the weight field says how long ago you last did the exercise, for example "Last 8 @ 80 kg, 14 weeks ago".</li>
+    <li>The line above the weight field says how long ago you last did the exercise, for example "Last: 8 @ 80 kg, 14 weeks ago".</li>
     <li>After eight weeks away from an exercise, Badger stops suggesting more weight for it until you've trained it again for a few sessions in a row.</li>
   </ul>
   <p>Add a little weight each session as it feels right. If an injury or a physio sets limits, write them in the exercise's <a href="/help/exercises/">notes</a> so they're on screen while you train.</p>
@@ -175,6 +180,14 @@ import { APP_STORE_URL, PLAY_URL, TESTFLIGHT_URL } from '../../store-links';
   <p>While your active routine is a program that runs in weeks, such as 5/3/1, the widget adds a line under the rest: <strong>5/3/1 BBB · Week 2 of 4 · cycle 4</strong>. Android shows it on the 4×2 size, and iPhone shows it on the medium size when there is room. A program already running counts from cycle 1.</p>
   <p>The widget refreshes when you open Badger, when you leave it and after you finish a workout. It follows your light or dark theme and your accent color.</p>
   <p>It turns to the new day at midnight and starts a fresh week on the first day of the week you chose in Settings → Display and behavior, even if you have not opened Badger for days.</p>
+
+  <h2 id="find-in-app">Find something in the app</h2>
+  <p>Go to <strong>You → Help</strong> and type what you want to do in <strong>How do I…</strong>, in your own words: "remove a workout", "switch to pounds", "rest timer". Badger searches its own answers and every section of these help pages, on the phone, with no connection needed.</p>
+  <ul>
+    <li>Each answer says where to tap. <strong>Show me</strong> opens that screen and rings the control; the ring goes when you touch it. <strong>Read more</strong> opens the matching section here.</li>
+    <li>Prefer to tap? Under <strong>Or pick one</strong>, choose Log a workout, Change a setting, Fix a mistake or Move my data, then the question that fits.</li>
+    <li>If nothing matches, Badger lists the closest topics. <strong>Tell the team</strong> opens Send feedback with your search already in the message.</li>
+  </ul>
 
   <h2>Key terms</h2>
   <ul>

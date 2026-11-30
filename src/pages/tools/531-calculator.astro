@@ -101,7 +101,26 @@ const faq = [
     in your browser and nothing is sent anywhere.
   </p>
 
+  <p>How to use it:</p>
+
+  <ol>
+    <li>Choose your unit and the step your plates allow.</li>
+    <li>
+      For each lift, enter a training max. If you do not have one, switch to "A recent best set" and
+      enter the weight and reps.
+    </li>
+    <li>
+      Read the weights for each week of the wave, the Boring But Big sets and next cycle's training
+      max under the lift.
+    </li>
+  </ol>
+
   <noscript>
+    <style>
+      #calc {
+        display: none;
+      }
+    </style>
     <div class="callout warning">
       <p>
         <strong>The weights need JavaScript.</strong> The wave percentages are in the table
@@ -110,7 +129,11 @@ const faq = [
     </div>
   </noscript>
 
-  <div id="calc" hidden>
+  <!-- Rendered visible, not hidden until the script runs: revealing a hidden block
+       pushed everything below it down (layout shift 0.327). The rounding options
+       are filled in here too, so the select does not change width when the
+       script replaces them. -->
+  <div id="calc">
     <div class="calc-settings">
       <div class="calc-field">
         <label for="calc-unit">Unit</label>
@@ -121,7 +144,11 @@ const faq = [
       </div>
       <div class="calc-field">
         <label for="calc-round">Round weights to</label>
-        <select id="calc-round"></select>
+        <select id="calc-round">
+          <option value="1.25">1.25 kg</option>
+          <option value="2.5" selected>2.5 kg</option>
+          <option value="5">5 kg</option>
+        </select>
       </div>
       <div class="calc-field">
         <label for="calc-pct">Percent of estimated max</label>
@@ -433,7 +460,7 @@ const faq = [
   }
   .calc-p {
     display: block;
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--text-muted);
   }
   .prose .calc-note {

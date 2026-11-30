@@ -5,7 +5,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
 <HelpLayout title="Routines" description="How to create routines, plan their sets, start a workout from a routine, and share routines in Badger.">
   <h1>Routines</h1>
 
-  <p>A routine is a saved training program: a set of days, each with its exercises and planned sets. Start a workout from a routine and Badger fills in the exercises and starting weights for you.</p>
+  <p>A routine is a saved set of training days, each with its exercises and planned sets. Start a workout from a routine and Badger fills in the exercises and starting weights for you.</p>
   <p>Want a ready-made program instead? Badger includes ten; see <a href="#programs">Built-in programs</a>.</p>
 
   <hr />
@@ -18,12 +18,19 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li>Tap an exercise row to <a href="#predefined-sets">plan its sets</a>: fill them in, or add and remove sets. Removing a planned set offers <strong>Undo</strong>.</li>
   </ol>
   <p>Have a plan written down? Your AI can turn it into a Badger routine. See <a href="/guides/ai/#prompts">Use your own AI</a>.</p>
-  <p>To change an exercise later, open its <strong>⋮ menu</strong> and tap <strong>Replace exercise</strong>. If the exercise has a <a href="/help/progression/#rules">progression rule</a>, Badger asks <strong>Replace (exercise)?</strong> first, because the new exercise starts without the rule and without its training max. Tap <strong>Replace</strong> to go ahead or <strong>Cancel</strong> to keep it.</p>
   <p>To turn workouts you've already logged into a routine, see <a href="#create-from-history">Create a routine from your history</a>.</p>
+  <h3 id="replace-exercise">Replace an exercise</h3>
+  <p>To change an exercise later, open its <strong>⋮ menu</strong> and tap <strong>Replace exercise</strong>. If the exercise has a <a href="/help/progression/#rules">progression rule</a>, Badger asks what happens to the rule after you pick the new exercise:</p>
+  <ul>
+    <li><strong>Keep the rule</strong> moves the rule to the new exercise. Its increment, rep targets and misses before a deload stay the same. Its progress starts fresh, so the first weights come from your history with the new exercise.</li>
+    <li><strong>Replace without it</strong> swaps the exercise and deletes the rule.</li>
+    <li><strong>Cancel</strong> changes nothing, so you can pick again.</li>
+  </ul>
+  <p>An exercise in one of the <a href="#programs">built-in programs</a> can't keep its rule, because the rule is tied to its place in the program. Badger asks <strong>Replace (exercise)?</strong> before you pick and says why the rule can't move: tap <strong>Replace</strong> to go ahead without the rule and its training max, or <strong>Cancel</strong> to keep it.</p>
 
   <h2 id="starting">Start a workout from a routine</h2>
   <ol>
-    <li>Make the routine active: open it and tap <strong>Set as active program</strong> at the top. Its days appear on the Today screen. Only one routine is active at a time, so this replaces the one Today showed before.</li>
+    <li>Make the routine active: open it and tap <strong>Set as active routine</strong> at the top. Its days appear on the Today screen. Only one routine is active at a time, so this replaces the one Today showed before.</li>
     <li>On the Today screen, tap a day. The <strong>routine log preview</strong> opens with the day's exercises and their sets.</li>
     <li>Uncheck any exercise you want to leave out, or tap <strong>Swap</strong> to replace one for this workout only.</li>
     <li>Tap <strong>Start</strong>.</li>
@@ -59,7 +66,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p><strong>History from</strong>, in the same <strong>Weights and reps</strong> section:</p>
   <ul>
     <li><strong>Any workout</strong> (default) - Looks at all your previous workouts.</li>
-    <li><strong>This routine</strong> - Only workouts started from this routine. Use this when you run two programs at once.</li>
+    <li><strong>This routine</strong> - Only workouts started from this routine. Use this when you run two routines at once.</li>
   </ul>
 
   <h3 id="rep-target">Where reps come from (rep target)</h3>
@@ -104,7 +111,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <h3 id="intensity-targets">Intensity targets (RPE, RIR and to failure)</h3>
   <p>A set can say how hard it should feel as well as how heavy: <strong>RPE 8</strong>, <strong>RIR 2</strong> or <strong>To failure</strong>. Tap <strong>+ Effort target</strong> beside the rep-target controls on a working set.</p>
   <p>Then use the same switch and numbers you <a href="/help/logging/#rpe-rir">log with</a>: pick <strong>RIR</strong> (0 to 5+) or <strong>RPE</strong> (6 to 10), then a number. It opens on your <a href="/help/settings/#effort-scale">Effort scale</a> setting. Switching scales converts the target (RIR 2 becomes RPE 8). Tap the picked number again to clear the target.</p>
-  <p>The target shows beside the set on the log preview, and above the entry area on the training screen: <em>Plan 8-10 @ RPE 8</em>. That set's RPE or RIR also starts at the target, so logging it as planned takes no tap.</p>
+  <p>The target shows beside the set on the log preview, and above the entry area on the training screen: <em>Plan: 8-10 @ RPE 8</em>. That set's RPE or RIR also starts at the target, so logging it as planned takes no tap.</p>
   <ul>
     <li>Pick one: setting RPE, RIR or To failure clears the other two.</li>
     <li>Targets are whole numbers, matching how you log RPE. A half-step target in an imported file rounds up.</li>
@@ -149,15 +156,44 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>Each exercise in a routine also has settings of its own, separate from the planned sets:</p>
   <ul>
     <li>Weight increment override</li>
-    <li>Notes override</li>
+    <li id="exercise-notes"><strong>Notes</strong> - a note for this exercise in this routine, such as "last set to failure". It shows on the training screen under <a href="/help/logging/#exercise-notes">ROUTINE</a>, above your own exercise notes, in workouts you start from the routine. If you replace the exercise in the routine, the note stays, so edit or clear it there.</li>
     <li>Tempo: tap the <strong>Tempo</strong> row to open the <a href="/help/logging/#tempo">tempo picker</a>. The routine page and the log preview show it on the exercise's line.</li>
     <li id="exercise-type">Exercise Type - when the exercise has more than one <a href="/help/exercises/#multiple-types">type</a>, choose <strong>Last used</strong> or one of its types. Last used means whichever type you logged last time, else the exercise's default. The slot's planned sets follow the type.</li>
     <li>Default machine and attachment</li>
     <li>Default bar</li>
-    <li>Default grip type (when the machine has grip types)</li>
+    <li>Default grip: a hand and a width (when the exercise offers a grip; see <a href="/help/gyms/#grip-types">Grip</a>)</li>
     <li id="default-accessories">Default accessories - the band, chain or straps you always use on that exercise, attached for you each time you log the day. Sets with an accessory attached don't count toward <a href="/help/progress/#prs">personal records</a>.</li>
   </ul>
   <p><strong>Rest between sets</strong> on the exercise in a routine sets the rest for every set that has none of its own, in minutes and seconds. It beats the exercise's own default rest, which still applies in a free workout and in routines that leave this empty. See <a href="/help/logging/#rest-ladder">How long the rest is</a>.</p>
+
+  <h2 id="sets-a-week">Sets a week per muscle</h2>
+  <p>The <strong>Muscle coverage</strong> card on a routine has two views. <strong>Map</strong> shades the muscles each day trains. <strong>Sets a week</strong> counts the working sets you planned for each muscle in one week, so you can see a thin spot while you build the routine.</p>
+  <p>Each muscle gets a bar and a number. With a guide picked, its range shows as a band behind the bar, and the row says <strong>low</strong> or <strong>high</strong> only when the count is under the bottom of the range or over the top. Anywhere inside it, the row says nothing.</p>
+  <p>Under each day card, a muted line shows what that one day adds, such as <strong>This day: Back 7 · Chest 4</strong>. One day is not a week, so it never says low or high.</p>
+
+  <h3 id="sets-a-week-counting">How sets are counted</h3>
+  <ul>
+    <li>A planned working set counts 1 for each main muscle of its exercise and ½ for each helper muscle. A row of 3 sets of rows adds 3 to Back and 1½ to Biceps.</li>
+    <li>Warm-ups don't count. A drop, myo-reps or rest-pause set counts once.</li>
+    <li>A set counts once per muscle, even when the exercise lists two parts of it.</li>
+    <li>Not counted: cardio, an exercise with no planned sets, and one planned by total reps. The card names those under the list.</li>
+    <li>Hip flexors, inner thighs, shins and forearms don't count toward any muscle. Outer hips count as Glutes. The Map view and the Progress muscle map shade them the same way.</li>
+    <li>An exercise with no muscles listed counts under its category. A leg exercise with none listed goes in its own <strong>Legs</strong> row, which never gets a low or high.</li>
+  </ul>
+  <p>How often a day runs comes from its scheduled weekdays: a day on Monday and Thursday counts twice. A routine with no weekdays shows a <strong>Workouts a week</strong> stepper. Set it, and the count spreads those workouts over the days; until then each day counts once. The note under the list says which of these it used.</p>
+  <p>A routine with week variants, such as 5/3/1, shows a chip per week. It opens on the week the routine is on; tap another week to count that one.</p>
+
+  <h3 id="sets-a-week-guides">Pick a guide</h3>
+  <p>Tap <strong>Pick a guide</strong> under the list (or <strong>Change</strong> once you have one) to open <strong>Weekly set ranges</strong>. No guide is picked at first, so the card shows the numbers only. The guides disagree, so each one names its source:</p>
+  <ul>
+    <li><strong>RP Strength</strong> (Renaissance Periodization): a range per muscle, from the low end of the minimum to the high end of the maximum. It has no number for back, shoulders or glutes, so those rows say nothing.</li>
+    <li><strong>Stronger by Science, short on time</strong> (Greg Nuckols): about 10 a week for every muscle, as a floor. It never says high.</li>
+    <li><strong>Stronger by Science, most growth</strong>: 15 to 25.</li>
+    <li><strong>Jeff Nippard</strong>: beginner 4 to 12, intermediate 8 to 15, advanced 12 to 20.</li>
+    <li><strong>Eric Helms</strong> (The Muscle and Strength Pyramid): 10 to 20.</li>
+    <li><strong>Your own ranges</strong>: set a From and To for each muscle. They start from the guide you had picked.</li>
+  </ul>
+  <p>Turn a muscle <strong>Off</strong> to keep counting it without a low or high, say for calves you don't train on purpose. The guide applies to all your routines. The Volume view on the Progress tab is separate: it counts the sets you logged, against its own targets.</p>
 
   <h2>Organize days and routines</h2>
   <h3 id="schedule-a-day">Schedule a day</h3>
@@ -165,18 +201,27 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>Not scheduled yet? Once you train an active routine of three or more days on three dates, Today shows a one-time tip. <strong>Pick weekdays</strong> opens the next day's Day options; after Save you stay on the routine for the others. Two-day A/B routines skip it: they alternate on purpose.</p>
   <p>Two days of one routine can share a weekday, for a planned double such as a morning run and an evening lift. The day editor then shows a plan line, for example "Mon and Fri: two sessions. Easy run first, then Upper A", with no conflict warning.</p>
   <p>The routine's day order decides which comes first, so reorder the days to swap them. On that weekday, Today marks the session still to do as <strong>Up next</strong>. See <a href="/help/logging/#more-than-one-workout">More than one workout a day</a>.</p>
-  <p>Scheduled days count only on your <a href="#starting">active program</a>. Its days set your <a href="/help/settings/#workout-reminders">workout reminders</a> and put the faint dots on the History calendar. Another routine's scheduled days do neither until you make it active.</p>
+  <p>Scheduled days count only on your <a href="#starting">active routine</a>. Its days set your <a href="/help/settings/#workout-reminders">workout reminders</a> and put the faint dots on the History calendar. Another routine's scheduled days do neither until you make it active.</p>
 
   <h3>Day options</h3>
   <p>Open a day's <strong>Day options</strong>:</p>
   <ul>
-    <li><strong>Default gym</strong> - The gym this day is done at.</li>
+    <li><strong>Gym</strong> - The gym this day is done at. See <a href="#gym-per-weekday">A different gym on some days</a>.</li>
     <li><strong>Notes</strong> - Shown as a banner at the top of the training screen when you start the day, such as "Focus on pause reps today". Dismissing it hides it for that workout only.</li>
     <li><strong>Wave</strong> - Run the day as a cycle of weeks. See <a href="/help/progression/#waves">Waved days</a>.</li>
   </ul>
 
+  <h3 id="gym-per-weekday">A different gym on some days</h3>
+  <p>Train Monday at the office gym and Friday at home? The day can name a gym for each weekday.</p>
+  <ol>
+    <li>Set the day's <a href="#schedule-a-day">Scheduled days</a>.</li>
+    <li>In <strong>Day options</strong>, tap the <strong>Gym</strong> row (<strong>Every day</strong>).</li>
+    <li>Untick the days that train somewhere else, and pick the gym for the rest.</li>
+  </ol>
+  <p>The section then shows a row per gym, such as <strong>Mon, Wed</strong> and <strong>Any other day</strong>. Tap a row to change its gym. A workout started on Monday starts at Monday's gym, with any <a href="/help/gyms/#gym-swaps">swaps saved for that gym</a>.</p>
+
   <h3 id="routine-notes">Routine notes</h3>
-  <p>The <strong>Notes</strong> section on the routine detail screen holds notes for the whole program: why you chose it, the current cycle, a target date. Tap it (or <strong>Add notes</strong>) to open the editor. Routine notes go with the routine when you share it as a <code>.badger</code> file.</p>
+  <p>The <strong>Notes</strong> section on the routine detail screen holds notes for the whole routine: why you chose it, the current cycle, a target date. Tap it (or <strong>Add notes</strong>) to open the editor. Routine notes go with the routine when you share it as a <code>.badger</code> file.</p>
 
   <h3>Folders</h3>
   <p>Tap the folder icon in the top bar of the routine list to create a folder. To move a routine into one, tap the routine's <strong>⋮</strong> and pick the folder. Routines outside any folder appear under "Other". Deleting a folder offers <strong>Undo</strong>.</p>
@@ -204,25 +249,40 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>Open the <strong>⋮ menu</strong> on an exercise in the routine detail screen, choose <strong>Superset…</strong>, check the exercises to group and confirm. Tap the group's colored header to rename, recolor, reorder, add or remove exercises, or dissolve it. Workouts started from the routine keep the groups. In a superset, rest runs when a round ends. See <a href="/help/logging/#supersets">Supersets</a>.</p>
 
   <h2 id="alternatives">Alternative exercises</h2>
-  <p>Give an exercise up to two alternatives so you can swap mid-workout when a machine is taken or something hurts.</p>
+  <p>Give an exercise up to three alternatives so you can swap mid-workout when a machine is taken or something hurts.</p>
   <ol>
     <li>On the routine detail screen, open the exercise's <strong>⋮ menu</strong> and choose <strong>Manage alternatives…</strong>.</li>
-    <li>Search for and add up to two alternatives. Changes save immediately.</li>
+    <li>Search for and add up to three alternatives. Changes save immediately.</li>
   </ol>
   <p>Each alternative row's own <strong>⋮ menu</strong> can remove it (<strong>Remove alternative</strong>, with <strong>Undo</strong>) or make it the default.</p>
   <p>To swap during the workout, open the training screen's <strong>⋮ menu</strong> and tap <strong>Switch to alternative…</strong>. The original is listed too, labeled <strong>(original)</strong>, so you can switch back. You can also pick an alternative before you start, from the swap icon on the routine log preview.</p>
-  <p>A swap lasts for that workout only. The new exercise comes in with its own recent weights, your routine stays the same, and your history records what you actually did.</p>
+  <p>A swap lasts for that workout only. The new exercise comes in with its own recent weights, your routine stays the same, and your history records what you actually did. When the workout ends you can <a href="#keep-changes">keep the swap in the routine</a>.</p>
+
+  <h3 id="alternative-plan">Give an alternative its own plan</h3>
+  <p>An alternative uses the main exercise's sets and reps unless you give it its own, with weights from your last session of the alternative. A hack squat in place of a leg press rarely takes the same numbers, so you can plan it separately.</p>
+  <ol>
+    <li>On the Manage alternatives screen, tap the alternative.</li>
+    <li>Choose <strong>Own plan</strong>.</li>
+    <li>Set its weight, reps, rest and <a href="/help/set-types/#rep-style">rep style</a>, and add or remove sets. Changes save immediately.</li>
+  </ol>
+  <p>The routine detail screen lists each alternative under its exercise with its plan, for example <em>or Hack Squat</em> with <em>3 × 8 · 80 kg</em>, or <em>same as Leg Press</em>. Choose <strong>Same as</strong> to go back to the main exercise's sets.</p>
+  <p>When you swap to the alternative mid-workout, the sets you haven't done yet take its plan. Sets you already completed stay as you logged them.</p>
+  <p>An exercise with a progression rule, percentage sets, sets that change by week, a set that drives the rule, or progress shared with other exercises keeps <strong>Same as</strong> for its alternatives. The plan screen says why.</p>
 
   <h3 id="swap-exercise">Swap exercise: when there's no alternative set up</h3>
   <p>Open the training screen's <strong>⋮ menu</strong> and tap <strong>Swap exercise</strong> (it reads <strong>Switch to alternative…</strong> when alternatives exist, and opens the same sheet). This works in free workouts too.</p>
-  <p>If you skip an exercise before logging a set on it, a card asks <strong>Equipment taken?</strong> and offers the same sheet with a <strong>Swap exercise</strong> button. A swap is for today only.</p>
+  <p>If you skip an exercise before logging a set on it, a card asks <strong>Equipment taken?</strong> and offers the same sheet with a <strong>Swap exercise</strong> button. A swap is for today only, unless you <a href="#keep-changes">keep it</a> when you finish.</p>
   <p>The <strong>Suggestions</strong> section lists up to eight substitutes:</p>
   <ul>
     <li>They share a <strong>primary muscle</strong> with the exercise you're replacing.</li>
-    <li>They're <strong>available where you are</strong>. A machine exercise appears only when a machine linked to it is at your workout's gym. Barbell, dumbbell, cable, band, kettlebell and bodyweight exercises always appear, and so does every machine exercise when the workout has no gym.</li>
+    <li>They're <strong>available where you are</strong>. A machine exercise linked only to machines at other gyms is left out. A machine exercise with no machines linked still shows.</li>
+    <li>They fit the gym's <a href="/help/gyms/#equipment-here">Equipment here</a> ticks. The header reads <strong>Fits &lt;gym&gt;</strong>; tap <strong>Show all</strong> to see every kind until you close the sheet. An exercise with no equipment type set always shows, tagged <strong>Equipment not set</strong>.</li>
     <li>Exercises you've marked <strong>avoided</strong> are left out, as are the other exercises in the same superset.</li>
-    <li>Exercises <strong>you've done</strong> come first, most recent first, with a "last done" date. Matches on equipment type sort ahead of the rest.</li>
+    <li>Exercises <strong>you've done</strong> come first, most recent first. Matches on equipment type sort ahead of the rest.</li>
   </ul>
+  <h4 id="swap-rows">What each suggestion shows</h4>
+  <p>Each row names its equipment and the muscles it shares with the exercise you're replacing, for example "Dumbbell · Quads, glutes". The second line is your last top set and its date, such as "24 kg × 10 · Oct 12", or "not done yet".</p>
+  <p>A saved alternative the gym can't serve stays in the list with a "not at &lt;gym&gt;" line, so you can still pick it.</p>
   <p>Nothing fits? Tap <strong>Browse library</strong> at the bottom to open the full exercise picker. Every swap works the same way: this workout only, with the substitute's own recent weights.</p>
 
   <h4>If you've already completed sets</h4>
@@ -231,6 +291,37 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <h4>Make an alternative the permanent default</h4>
   <p>For a longer stretch (an injury, travel, a machine that's gone), open the alternative's <strong>⋮ menu</strong> on the Manage alternatives screen and tap <strong>Make default</strong>. It becomes the routine's exercise, and the old one moves into the alternatives list so you can switch back later.</p>
   <p>The confirmation offers to set the new exercise's target weights from its own history. Its machine, attachment and grip defaults reset; the set and rep scheme stays.</p>
+
+  <h2 id="keep-changes">Keep today's changes in the routine</h2>
+  <p>When you finish a workout you started from a routine, the day can keep what you did differently. Nothing changes unless you pick it.</p>
+  <ol>
+    <li>On the completion sheet, tap the line that counts the changes, for example <em>3 changes from Push A</em>.</li>
+    <li>Pick what to keep.</li>
+    <li>Tap <strong>Done</strong>. The button counts what it will save: <em>Done, save 2 to Push A</em>.</li>
+  </ol>
+  <p>A message says the day was updated. Tap <strong>Undo</strong> in it to put everything back. If you edited the day in the meantime, it stays as it is.</p>
+  <p>If you end the workout from Today, the same list is on the workout summary. Pick there, then tap <strong>Update routine</strong>.</p>
+  <table>
+    <thead>
+      <tr><th>What you did</th><th>What the day can keep</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Swapped an exercise</td><td><strong>Alternative</strong> adds the new exercise to the slot's alternatives. <strong>Replace</strong> plans the new exercise with the weights you used, and the old one becomes its alternative if there's room. <strong>Just today</strong> keeps the day as it is.</td></tr>
+      <tr><td>Did more sets than planned</td><td>The new number of sets. Fewer sets are never offered.</td></tr>
+      <tr><td>Added an exercise</td><td>The exercise with its sets, after the one you did it after.</td></tr>
+      <tr><td>Removed an exercise</td><td>Takes it out of the day. An exercise you didn't get to isn't offered.</td></tr>
+    </tbody>
+  </table>
+  <p><em>also on</em> and a date mark a change you made the last time you did this day too.</p>
+
+  <h3>What isn't offered</h3>
+  <ul>
+    <li>An exercise with a progression rule, a training max, percentage sets or sets that change by week keeps its sets and its place. A swap there can only become an alternative, and a line says why.</li>
+    <li>An exercise you did lighter that day, from the <a href="#energy-check-in">energy check-in</a>, keeps its plan too.</li>
+    <li>A deload workout, a free workout, a copied workout, and a workout started before this feature offer nothing.</li>
+    <li>An exercise you edited in the routine after you started the workout is left out.</li>
+  </ul>
+  <p>Heavier weights are in the same list when <a href="/help/progression/#auto-progress">Auto-progress routine weights</a> is on. To stop the offer for everything else, turn off <a href="/help/settings/#keep-changes">Offer to keep changes</a>.</p>
 
   <h2>Duplicate a routine</h2>
   <p>In the routine list, tap the routine's <strong>⋮</strong>, tap <strong>Duplicate</strong> and name the copy. It includes all days, exercises, planned sets and groups.</p>

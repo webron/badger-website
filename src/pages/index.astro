@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import StoreBadges from '../components/StoreBadges.astro';
 import HomeScreen from '../components/home/HomeScreen.astro';
 import RestBar from '../components/home/RestBar.astro';
+import Crop from '../components/home/Crop.astro';
 import '../styles/home.css';
 import { APP_STORE_URL, INSTAGRAM_URL, PLAY_URL } from '../store-links';
 
@@ -22,6 +23,16 @@ const importers = [
   { href: '/guides/strong-alternative/', app: 'Strong' },
   { href: '/guides/hevy-alternative/', app: 'Hevy' },
   { href: '/guides/moving-from-stronglifts/', app: 'StrongLifts' },
+];
+
+// The "Find your path" group of src/components/HelpSidebar.astro, minus its first item
+// (the guides index, linked below the list as "All guides"). Same labels, hrefs and order.
+const paths = [
+  { href: '/guides/just-lifting/', label: 'Just want to lift?' },
+  { href: '/guides/program-runner/', label: 'Running a program' },
+  { href: '/guides/machines-and-cardio/', label: 'Machines and cardio' },
+  { href: '/guides/minimal-equipment/', label: 'No or minimal equipment' },
+  { href: '/guides/optimizer/', label: 'Show me the data' },
 ];
 
 const ORG_ID = 'https://badger.fit/#organization';
@@ -88,16 +99,16 @@ const structuredData = {
 
   <Header currentPath={Astro.url.pathname} />
 
-  <main class="home">
+  <main class="home" id="main">
     <section class="hero">
       <div class="wrap">
         <div class="hero-copy">
-          <div class="eyebrow">Workout &amp; strength tracker &middot; Android &amp; iOS</div>
-          <div>
-            <!-- The space before the break is collapsed on screen but keeps the two
+          <p class="eyebrow">Workout &amp; strength tracker &middot; Android&nbsp;&amp;&nbsp;iOS</p>
+          <div class="h1-wrap">
+            <!-- The space after "set." is collapsed on screen but keeps the two
                  sentences apart in the text content, so the heading does not read as
                  "set.Badger" to a screen reader or a crawler. -->
-            <h1>Log the set. <br /><span class="it">Badger handles the&nbsp;rest.</span></h1>
+            <h1>Log the set. <span class="it">Badger handles<br /> the&nbsp;rest.</span></h1>
             <div class="stripe"></div>
           </div>
           <p class="lede">
@@ -105,8 +116,13 @@ const structuredData = {
             sit above the next set, and programs like 5/3/1 and StrongLifts work out what goes on
             the bar.
           </p>
-          <div class="hero-badges">
+          <div class="get">
             <StoreBadges id="download" />
+            <!-- Desktop only (CSS, from 900px): a phone visitor is already on the right device. -->
+            <div class="qr">
+              <img src="/assets/home/qr.svg" alt="QR code that opens badger.fit on your phone" width="80" height="80" />
+              <p><strong>On a computer?</strong>Scan to get Badger</p>
+            </div>
           </div>
           <ul class="facts">
             <li>No account needed</li>
@@ -114,134 +130,130 @@ const structuredData = {
           </ul>
         </div>
 
-        <div class="stage">
+        <div class="hero-phone">
           <HomeScreen
             hero
             name="training"
             alt="Training screen for Flat Barbell Bench Press with the sets already logged below the weight and reps boxes"
           />
-          <div class="pop lockchip" aria-hidden="true">
+          <RestBar />
+          <div class="lockchip" aria-hidden="true">
             <b>LOCK SCREEN</b>&minus;15 s &middot; +15 s &middot; Skip, without opening the app
           </div>
-          <RestBar />
         </div>
       </div>
     </section>
 
-    <section class="rule">
+    <section class="sec">
       <div class="wrap">
         <div class="head center">
-          <div class="eyebrow">At the bar</div>
+          <p class="eyebrow">At the bar</p>
           <h2>Between sets, <span class="it">it does the math.</span></h2>
           <div class="stripe"></div>
         </div>
-        <div class="scenes">
-          <div class="scene">
-            <div class="stage">
-              <HomeScreen
+        <div class="cards">
+          <article class="card">
+            <div class="shot">
+              <Crop
                 name="tools"
                 alt="Plate calculator showing 225 lbs on a 45 lb bar, with the plates for each side"
+                width={580}
+                height={600}
               />
-              <div class="pop tag" style="bottom: 10%" aria-hidden="true">
-                45 bar + 90 each side<small>1 &times; 55 &middot; 1 &times; 35 per side</small>
-              </div>
             </div>
             <h3>Plates, counted.</h3>
             <p>
               Type 225 and see what goes on each side, from the plates your gym has. Barbell,
               machine or single-lever.
             </p>
-          </div>
-          <div class="scene">
-            <div class="stage">
-              <HomeScreen
-                name="set_timer"
+          </article>
+          <article class="card">
+            <div class="shot">
+              <Crop
+                name="timer"
                 alt="Set timer counting down 47 seconds for a plank"
+                width={580}
+                height={580}
               />
-              <div class="pop tag" style="top: 30%" aria-hidden="true">
-                Spoken countdown<small>plays over your music</small>
-              </div>
             </div>
             <h3>Timed sets, out loud.</h3>
             <p>
               Planks and holds get a countdown you can hear, so the phone stays on the floor. It
               keeps going with the screen locked.
             </p>
-          </div>
-          <div class="scene">
-            <div class="stage">
-              <HomeScreen
-                name="program_day"
-                alt="Bench day of a 5/3/1 style program with every set's weight filled in"
+          </article>
+          <article class="card">
+            <div class="shot">
+              <Crop
+                name="last"
+                alt="Set 2 on the training screen. The line above the weight and reps reads Plan: 14, Last: 13 at 32.5 lbs, RIR 2, 6 days ago. The fields show 32.5 lbs and 13 reps."
+                width={580}
+                height={600}
               />
-              <div class="pop tag" style="top: 24%" aria-hidden="true">
-                190 lbs &times; 1+<small>from your training max</small>
-              </div>
             </div>
-            <h3>Today's weights, ready.</h3>
-            <p>Start a program day and every set already has its weight. Tick them off as you go.</p>
-          </div>
+            <h3>Last time, above the set.</h3>
+            <p>On a routine day, the line above the weight shows the plan, what you lifted last time and how long ago.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="rule">
+    <section class="sec sec-tight" aria-labelledby="paths-h">
+      <div class="wrap paths">
+        <p class="eyebrow">Find your path</p>
+        <h2 id="paths-h">However you <span class="it">train.</span></h2>
+        <div class="stripe"></div>
+        <ul class="path-list">
+          {paths.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
+        </ul>
+        <a class="all-guides" href="/guides/">All guides</a>
+      </div>
+    </section>
+
+    <section class="sec">
       <div class="wrap">
-        <div class="split">
-          <div class="stage">
-            <HomeScreen
-              name="progress_pr"
-              alt="Bench press progress overview: an estimated one-rep max of 306, last session's top set, and a chart of the past year with the personal record marked"
-            />
-            <div
-              class="pop tag"
-              style="top: 21%; left: auto; right: -34px; width: 150px"
-              aria-hidden="true"
-            >
-              PR<small>best est. 1RM 326.8</small>
+        <div class="band">
+          <article class="half">
+            <div class="shot">
+              <Crop
+                name="pr"
+                alt="Bench press progress overview: an estimated one-rep max of 306 and a chart of the past year with the personal record marked"
+                width={580}
+                height={520}
+              />
             </div>
-          </div>
-          <div class="copy">
-            <div class="eyebrow">After the workout</div>
+            <p class="eyebrow">After the workout</p>
             <h2>Watch your <span class="it">strength climb.</span></h2>
             <div class="stripe"></div>
             <p>
               Every exercise gets a chart and its records. The summary puts today next to last
               time, lift by lift.
             </p>
-            <ul class="ticks">
-              <li>Estimated 1RM, heaviest set, rep records</li>
-              <li>Records kept per gym and per machine</li>
-              <li>Weekly muscle balance</li>
-            </ul>
-          </div>
-        </div>
-        <div class="split flip">
-          <div class="stage">
-            <HomeScreen
-              name="stall"
-              alt="Workout B with the back squat's stage changed after three misses in a row"
-            />
-            <div class="pop tag" style="top: 45%" aria-hidden="true">
-              Stage 2 of 3<small>3 misses in a row, plan changed</small>
+          </article>
+          <article class="half">
+            <div class="shot">
+              <Crop
+                name="stall"
+                alt="Workout B with the back squat's stage changed after three misses in a row"
+                width={580}
+                height={520}
+              />
             </div>
-          </div>
-          <div class="copy">
-            <div class="eyebrow">When a lift stalls</div>
+            <p class="eyebrow">When a lift stalls</p>
             <h2>Miss a lift, <span class="it">the plan adjusts.</span></h2>
             <div class="stripe"></div>
             <p>
               Programs follow their own rules for a stall: change the rep scheme, deload, or reset
               the training max. You see what changed and why before you start.
             </p>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="rule">
-      <div class="wrap center" style="display: grid; gap: 14px; justify-items: center">
-        <div class="eyebrow">Switching?</div>
+    <section class="sec">
+      <div class="wrap history">
+        <p class="eyebrow">Switching?</p>
         <h2>Bring your history <span class="it">with you.</span></h2>
         <div class="stripe"></div>
         <p class="lede">Import your log from these four apps and pick up where you left off.</p>

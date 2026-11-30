@@ -19,8 +19,13 @@ import { resultHtml } from '../../lib/plates-view.js';
  * v1.1.19) and the v1.1.19 sheet (plate_calculator_sheet.dart): opens from the training screen's
  * menu with the working weight filled in; plates kept per gym, with a count of each and sizes
  * turned on or off; the bar starts at 20 kg (45 lb); a remainder per side when the plates
- * can't make the target. Left out on purpose: "From last set" (badger-fit PR 271), which is on
- * release/1.1.20 and not in the stores yet.
+ * can't make the target.
+ *
+ * Release 1.1.20 (re-checked against badger-fit main 2026-11-29): "From last set" (PR 271,
+ * plate_stack.dart) is the default inside a workout once a set is done; it plans the change from
+ * the plates on the bar ("Add 35 + 25 each side"), takes plates off the outside only, and ends at
+ * the same load as From empty. This page computes From empty. calculatePlates and the default
+ * plate sets are unchanged between v1.1.19 and main.
  *
  * The picture in "In what order" is the last frame of the parked scroll trial (branch
  * claude/trial-scroll-geo-1a07f2, 2026-11-28, renderer tool/scroll-frames/render.mjs there).
@@ -94,8 +99,8 @@ const faq = [
     each side, working down. For 100 kg on a 20 kg bar that is 40 kg a side: a 25 and a 15.
   </p>
   <p>
-    Type your own weight below. It uses the same rule as Badger's plate calculator, with Badger's
-    default plates or the ones your gym has.
+    Type your own weight below. It uses the rule Badger's plate calculator uses from an empty bar,
+    with Badger's default plates or the ones your gym has.
   </p>
 
 
@@ -168,6 +173,7 @@ const faq = [
       <li><strong>Bar:</strong> 20 kg or 45 lb unless you change it.</li>
       <li><strong>Can't make it exactly:</strong> you get the nearest load under the target and how much is missing on each side.</li>
       <li><strong>Plates:</strong> Badger's default kg and lb sets, which you can change.</li>
+      <li><strong>In Badger, between sets:</strong> it starts from what is already on the bar.</li>
     </ul>
   </div>
 
@@ -233,6 +239,15 @@ const faq = [
     your working weight filled in. It uses the plates you set for that gym: how many of each you
     have, and which sizes are on or off. See
     <a href="/help/tools/#plate-calculator">Plate calculator</a> in the help.
+  </p>
+  <p>
+    Between sets it starts from the plates already on the bar and tells you only what to change.
+    With 35 lb a side on and 95 lb a side to reach, it says <strong>Add 35 + 25 each side</strong>.
+  </p>
+  <p>
+    Plates come off from the outside, so it never asks you to pull one out from under another. To
+    load from an empty bar, the way this page does, switch to <strong>From empty</strong>. See
+    <a href="/help/tools/#from-last-set">From last set</a>.
   </p>
 
   <h2 id="questions">Questions</h2>

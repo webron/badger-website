@@ -3,6 +3,8 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
 import ArticleSchema from '../../components/ArticleSchema.astro';
 import FaqSchema from '../../components/FaqSchema.astro';
 import SheetDownload from '../../components/SheetDownload.astro';
+import ProgramSheet from '../../components/ProgramSheet.astro';
+import { programSheets } from '../../lib/program-sheets.mjs';
 
 /**
  * Program landing page, published 2026-11-05, same shape as gzclp-app.astro.
@@ -65,6 +67,8 @@ const faq = [
     heaviest set it works toward. All the days of a lift share that one number, so when it moves once
     a week, the whole week moves with it.
   </p>
+
+  <ProgramSheet sheet={programSheets['madcow-app']()} />
 
   <div class="callout">
     <span class="caps">At a glance</span>

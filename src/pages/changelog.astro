@@ -23,7 +23,105 @@ import Footer from '../components/Footer.astro';
 // heading over each run of bullets. Use groups when a release has too many
 // lines to scan flat. 1.1.15's grouped list is the full account; the in-app
 // card is an eight-line cut of it.
+// The newest few releases start open; older ones fold. Each release is a
+// <details> carrying its #v1-1-x id, so every jump link still lands on it.
+const openCount = 3;
+
 const releases = [
+  {
+    version: '1.1.20',
+    date: 'November 2026',
+    headline: 'See your setup at a glance, and keep today\'s changes in your routine',
+    groups: [
+      {
+        title: 'Workouts',
+        items: [
+          'The training screen has a setup line above the Last line: machine, bar, attachment, grip and tempo. Tap it to open the Setup sheet and change them, including grip width.',
+          'Eleven cable attachments are built in, with new drawings. The Setup sheet lists the ones you have used with that exercise first.',
+          'A set\'s menu has Rep style: Paused, 1¼, 1⅓ or 1½ reps, or a style of your own. Each style keeps its own records.',
+          'The Last line shows how hard last time felt, for example Last: 8 @ 80 kg, RIR 2.',
+          'The plate calculator can start from the plates already on the bar: From last set or From empty.',
+          'The rest timer chime reaches earbuds when the phone is on silent, plays softer there, and lowers your music instead of pausing it.',
+          'Reopening an exercise starts the next set from the last set you logged.',
+        ],
+      },
+      {
+        title: 'Routines and gyms',
+        items: [
+          'After a routine workout, Badger offers to keep today\'s swaps, extra sets and added or removed exercises in that routine day. Turn it off with Offer to keep changes in Settings, Finishing a workout.',
+          'Pick a gym for each weekday on a routine day. Change gym during a workout and Badger plans the day again for that gym. Swaps are remembered per gym.',
+          'Each saved alternative can have its own sets, and a slot can hold up to three alternatives.',
+          'Plan B rows name the muscles they share with the planned exercise and your last set, and can show only the equipment at your gym.',
+          'Replacing an exercise that has a progression rule asks whether to keep the rule.',
+          'A routine slot\'s own note shows on the training screen above your exercise notes.',
+          'Muscle coverage has a Sets a week view: planned sets per muscle against a guide you pick.',
+          'Screens about any routine now say routine, for example Active Routine.',
+        ],
+      },
+      {
+        title: 'Progression and deloads',
+        items: [
+          'Suggested weights are ones you can load on your rack, plates or pin stack. When the next step is too big, the hint offers more reps instead.',
+          'Deload weights snap to your gym\'s equipment in swaps, Copy as deload and the training prefill.',
+          'Plateau detection works for lifts you train three times a week.',
+          'Deload detection now catches lifts you train once a week, no longer reads double progression as a stall, and counts correctly after a break.',
+          'A skipped working set counts as a missed set.',
+          'The plateau banner no longer shows for a lift you have not trained for eight weeks or more.',
+        ],
+      },
+      {
+        title: 'History and stats',
+        items: [
+          'Start records again for one lift or all lifts, from a date you pick. Records then read Best since, and a Restarts section lists each restart.',
+          'Leave out of records on a set keeps it in your log and totals but out of PRs and bests.',
+          'The Progress Volume card counts the sets you logged per muscle this week against your guide. It replaces Weekly volume targets: a target you set before becomes the low end of your own range for that muscle.',
+          'A Left and right graph shows one line per arm, on the progress page and the Graph tab.',
+          'The workout History tab opens with a rep records table: your best weight at each rep count.',
+          'The exercise History tab shows each set\'s note under the set.',
+        ],
+      },
+      {
+        title: 'Exercises',
+        items: [
+          'An exercise can hold several links with titles. They show as a chip in the training notes card.',
+          'Rest timer in Exercise settings turns rest off for one exercise.',
+          'Four new built-in exercises: Neck Curl, Curtsy Lunge, Shoulder External Rotation and Shoulder Internal Rotation.',
+          'A search that finds nothing offers the closest exercises, and more nicknames and abbreviations find exercises.',
+          'Muscle tags on built-in exercises are corrected, so weekly set counts are right.',
+        ],
+      },
+      {
+        title: 'Import and export',
+        items: [
+          'Export to CSV opens a sheet where you pick what to export: workouts, goals, body measurements, routines and gyms.',
+          'Imported exercises get an equipment type from their name.',
+          'In import review, the exercise chooser offers the closest matches when its search finds nothing.',
+          'Hevy import reads dates in every Hevy language and from hevy.com, and warns before importing a partial file.',
+          'Strong import no longer turns rest timer rows into sets, and skips rows with a bad date and says how many.',
+          'FitNotes rows with a missing or impossible date are skipped and counted in the import warning.',
+          'CSV import reads each row\'s own weight unit. Restore stops if Badger cannot first save a copy of your current log.',
+          'Imported reps-only and timed sets no longer show 0 lbs.',
+        ],
+      },
+      {
+        title: 'Help and fixes',
+        items: [
+          'Help has a How do I search, an Or pick one menu and Show me shortcuts. It works offline.',
+          'Today rolls over at midnight and when you reopen the app, so New workout no longer lands on yesterday.',
+          'Reminders fire at the right time after you change time zones.',
+          'Tapping the widget no longer closes the finish sheet and loses your comment.',
+          'Progress photos lock again after you have been away from Badger in the share sheet or photo picker for more than 30 seconds.',
+          'A day you only started no longer closes a 5/3/1 week, and deleting the workout that closed a week takes the week back.',
+          'Plateau detection leaves out deload workouts.',
+          'CSV export guards cells that start with =, +, - or @ against spreadsheet formulas.',
+          'Emptying Working rest or Warmup rest in Exercise settings clears it.',
+          'The store review prompt waits at least 60 days between asks.',
+          'Smoother animations and button presses across the app.',
+          'The badger\'s nose is back in the app icon.',
+        ],
+      },
+    ],
+  },
   {
     version: '1.1.19',
     date: 'November 2026',
@@ -670,14 +768,13 @@ const releases = [
 
     {
       releases.map((r, i) => (
-        <article class="release" id={`v${r.version.replace(/\./g, '-')}`}>
-          <div class="release-head">
+        <details class="release" id={`v${r.version.replace(/\./g, '-')}`} open={i < openCount}>
+          <summary class="release-summary">
             <h2>Version {r.version}</h2>
             {i === 0 && <span class="release-latest">Latest</span>}
             <span class="release-date">{r.date}</span>
-          </div>
-
-          {r.headline && <p class="release-headline">{r.headline}</p>}
+            {r.headline && <span class="release-headline">{r.headline}</span>}
+          </summary>
 
           {r.highlights && (
             <ul class="release-notes">
@@ -698,19 +795,44 @@ const releases = [
                 </ul>
               </section>
             ))}
-        </article>
+        </details>
       ))
     }
   </main>
+
+  <script is:inline>
+    // A link to a folded release opens it. Runs on load and when the hash changes.
+    function openTarget() {
+      var el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      var d = el && el.closest('details');
+      if (d && !d.open) {
+        d.open = true;
+        el.scrollIntoView();
+      }
+    }
+    openTarget();
+    addEventListener('hashchange', openTarget);
+    // A link to the hash already in the URL fires no hashchange, so catch the click too.
+    addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (a && a.getAttribute('href') === location.hash) setTimeout(openTarget);
+    });
+  </script>
 
   <Footer />
 </BaseLayout>
 
 <style>
+  /* The shared page grid (--page-max, --page-pad, --read-max in global.css):
+     one left edge on every page, with the text in a reading column. */
   .doc {
-    max-width: 760px;
+    max-width: calc(var(--page-max) + 2 * var(--page-pad));
     margin: 0 auto;
-    padding: 60px 24px 0;
+    padding: 60px var(--page-pad) 0;
+  }
+
+  .doc > * {
+    max-width: var(--read-max);
   }
 
   .kicker {
@@ -742,7 +864,7 @@ const releases = [
 
   .jump a {
     display: inline-block;
-    padding: 2px 8px;
+    padding: 4px 8px;
     font-size: 13px;
     font-variant-numeric: tabular-nums;
     color: var(--text-secondary);
@@ -782,16 +904,49 @@ const releases = [
     border-top: 2px solid var(--ink);
   }
 
-  .release-head {
+  /* The summary is the whole release header, so the fold control is the full
+     row. The marker is drawn at the right edge instead of the browser's. */
+  /* Summary holds phrasing content and one heading only, so its parts are direct children. */
+  .release-summary {
     display: flex;
     align-items: baseline;
     gap: 10px;
     flex-wrap: wrap;
+    position: relative;
+    padding-right: 28px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .release-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .release-summary::after {
+    content: '';
+    position: absolute;
+    right: 6px;
+    top: 9px;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--text-muted);
+    border-bottom: 2px solid var(--text-muted);
+    transform: rotate(45deg);
+  }
+
+  .release[open] > .release-summary::after {
+    transform: rotate(-135deg);
+    top: 13px;
+  }
+
+  .release-summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
   }
 
   /* The version is the entry's heading, so it takes the serif. The numerals in
      it are part of a title, not data being compared down a column. */
-  .release-head h2 {
+  .release-summary h2 {
     margin: 0;
     font-family: var(--font-serif);
     font-weight: 600;
@@ -801,7 +956,7 @@ const releases = [
   }
 
   .release-latest {
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.13em;
     text-transform: uppercase;
@@ -815,7 +970,9 @@ const releases = [
   }
 
   .release-headline {
-    margin: 8px 0 0;
+    display: block;
+    flex-basis: 100%;
+    margin: -2px 0 0;
     font-size: 14.5px;
     font-weight: 600;
     line-height: 1.5;
@@ -830,7 +987,7 @@ const releases = [
 
   .release-group h3 {
     margin: 0;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.13em;
     text-transform: uppercase;
@@ -853,7 +1010,7 @@ const releases = [
 
   @media (max-width: 640px) {
     .doc {
-      padding: 44px 20px 0;
+      padding: 44px var(--page-pad) 0;
     }
 
     .doc h1 {

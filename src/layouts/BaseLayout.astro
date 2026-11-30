@@ -1,5 +1,9 @@
 ---
 import '../styles/global.css';
+import { APP_STORE_URL } from '../store-links';
+
+// The numeric id in the App Store URL is the id Apple's Smart App Banner wants.
+const appStoreId = APP_STORE_URL.match(/id(\d+)/)?.[1];
 
 interface Props {
   title: string;
@@ -67,6 +71,7 @@ const ogImageUrl = new URL('/assets/og_image.png', Astro.site).toString();
     <!-- Browser chrome (address bar tint, scrollbars, native controls) follows the
          OS preference by default. When a theme is chosen or saved, the script
          below rewrites these so they follow the site's theme instead. -->
+    {appStoreId && <meta name="apple-itunes-app" content={`app-id=${appStoreId}`} />}
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F1EDE3" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1C1A16" />

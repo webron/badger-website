@@ -14,7 +14,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong><a href="/help/logging/#logging-mode">Log as you go, or plan then tick</a></strong> - one tap per set, or plan your sets and tick each one when it's done. Badger asks the first time.</li>
     <li><strong><a href="/help/logging/#duration-entry">Typing a duration</a></strong> - type 2, 0, 0, 0 and it reads 20:00, like a microwave.</li>
     <li><strong><a href="/help/logging/#set-types">Warm-up and working sets</a></strong> - mark any set as a warm-up so it stays out of your records.</li>
-    <li><strong><a href="/help/logging/#rest-card">Rest timer</a></strong> - starts on its own after a set (not after cardio) and counts down on a card at the bottom of the training screen, with -15, +15, Skip and Undo, custom durations, sound, and vibration.</li>
+    <li><strong><a href="/help/logging/#rest-card">Rest timer</a></strong> - starts on its own after a set (not after cardio) and counts down on a card at the bottom of the training screen, with -15, +15, Skip and Undo, custom durations, sound (in your earbuds even on silent), and vibration.</li>
     <li><strong><a href="/help/routines/#rest-per-set">Rest per set</a></strong> - give a routine set its own rest (5:00 after the top set, 2:00 after back-offs), and change it mid-workout where it came from.</li>
     <li><strong><a href="/help/logging/#finishing">End a workout</a></strong> - End beside the timer, a check for sets you forgot to tick, and a forgotten workout closed at its last set.</li>
     <li><strong><a href="/help/logging/#plan-done">Finish or Not yet</a></strong> - the last planned set asks before it ends the workout, Finish stays in the bottom bar, and Resume takes back an end you didn't mean.</li>
@@ -22,12 +22,14 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong><a href="/help/logging/#lock-screen">Workout on the lock screen</a></strong> - your current set, rest countdown and elapsed time on the lock screen: a Live Activity on iPhone, a notification on Android. Rest buttons, and Set done when a set is waiting to be ticked (iPhone needs iOS 17 or later for the buttons).</li>
     <li><strong><a href="/help/logging/#supersets">Supersets</a></strong> - group exercises you alternate between, with automatic advancing.</li>
     <li><strong><a href="/help/logging/#left-right">Left and right sets</a></strong> - log each arm or leg separately on one-arm exercises, with a record for each.</li>
-    <li><strong><a href="/help/set-types/">Drop sets, myo-reps and rest-pause</a></strong> - mark a set with a Type chip, add each drop, mini-set or bout, and get a 15 second pause timer. The set counts once, its first bout sets your records and every bout counts toward volume.</li>
-    <li><strong><a href="/help/logging/#rpe-rir">RPE and RIR</a></strong> - record how hard each set felt in one tap, on RIR or RPE. Your answer carries to the next set. Tap the (i) in the app for a plain-language explainer.</li>
-    <li><strong><a href="/help/logging/#set-details">Compact set recorder</a></strong> - collapse the set details down to weight, reps, and done.</li>
+    <li><strong><a href="/help/set-types/">Drop sets, myo-reps and rest-pause</a></strong> - pick the type from the set menu, add each drop, mini-set or bout, and get a 15 second pause timer. The set counts once, its first bout sets your records and every bout counts toward volume.</li>
+    <li><strong><a href="/help/set-types/#rep-style">Rep styles</a></strong> - log 1½ reps, 1¼ reps, 1⅓ reps, paused reps or a style you name, like pin squats. Each style keeps its own records, and a routine can plan a slot in one.</li>
+    <li><strong><a href="/help/logging/#rpe-rir">RPE and RIR</a></strong> - record how hard each set felt, on RIR or RPE. Your answer carries to the next set.</li>
+    <li><strong><a href="/help/logging/#set-details">Set header and effort box</a></strong> - the set's type, warm-up and left and right in one menu, and how hard it felt in one box beside weight and reps (hold it to slide to a number).</li>
+    <li><strong><a href="/help/gyms/#workout-context">Setup line</a></strong> - the machine, bar, attachment, grip, accessories and tempo you're using, on one line above Last, and one tap to change them.</li>
     <li><strong><a href="/help/logging/">Per-set comments</a></strong> - jot a form cue or note an odd rep on a single set.</li>
     <li><strong><a href="/help/logging/#plan-reference">Plan vs last</a></strong> - your target and last session's numbers, right above the recorder, and on each set you have not done yet.</li>
-    <li><strong><a href="/help/logging/#amrap">AMRAP and to failure</a></strong> - what "8+" means in a plan, and what the To failure chip records afterward (a failed rep, kept apart from RIR 0).</li>
+    <li><strong><a href="/help/logging/#amrap">AMRAP and to failure</a></strong> - what "8+" means in a plan, and what To failure records afterward (a failed rep, kept apart from RIR 0).</li>
     <li><strong><a href="/help/logging/#rep-target">Total rep target</a></strong> - aim for 30 pull-ups in as many sets as it takes, with a running count, and plan it in a routine that raises the target when you reach it.</li>
     <li><strong><a href="/help/logging/#missed-vs-skipped">Missed vs skipped</a></strong> - a short set still counts; a skipped one doesn't.</li>
     <li><strong><a href="/help/logging/">Repeat last set</a></strong> - copy your previous set in one tap.</li>
@@ -38,6 +40,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong><a href="/help/logging/">Resume a workout</a></strong> - reopen today's finished session and add more.</li>
     <li><strong><a href="/help/logging/#more-than-one-workout">More than one workout a day</a></strong> - train twice and get two journal entries, each with its own number, start time and "last time". Routines can plan a double on one weekday.</li>
     <li><strong><a href="/help/settings/#logging">Hands-free flow</a></strong> - keep the screen on, auto-select the next set, and auto-advance between exercises.</li>
+    <li><strong><a href="/help/settings/#set-tick">Set tick on either side</a></strong> - tick sets done on the right or the left of the list.</li>
   </ul>
 
   <h2>Exercises</h2>
@@ -46,6 +49,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong><a href="/help/exercises/#kettlebell">Kettlebell lifts</a></strong> - 27 of them: swings, cleans and snatches, presses, squats, deadlifts, rows, the Turkish get-up, windmill and farmer's carry.</li>
     <li><strong><a href="/help/exercises/#library">A-Z exercise index</a></strong> - the whole library in one alphabetical list, with a letter strip to jump down it.</li>
     <li><strong><a href="/help/exercises/#search-filter">Search and filter</a></strong> - by name, category chip, muscle group, or equipment type, in any combination.</li>
+    <li><strong><a href="/help/exercises/#closest-matches">Closest matches</a></strong> - a misspelled search, or one with a word too many, offers the exercises nearest to it.</li>
     <li><strong><a href="/help/exercises/#other-languages">Search in German, French or Spanish</a></strong> - the most common lifts also answer to their names in those languages.</li>
     <li><strong><a href="/help/exercises/#picker">The exercise picker</a></strong> - category chips under the search box, with the exercises you have logged first in each category. Each row names the equipment and main muscle, and its <strong>i</strong> button shows how to do the exercise.</li>
     <li><strong><a href="/help/exercises/#detail">The exercise page</a></strong> - your history for a movement, its record key straight through to the graph, muscles worked, and your notes.</li>
@@ -59,36 +63,41 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong><a href="/help/exercises/#merge">Merge two exercises</a></strong> - fold a duplicate into the one that stays, with a safety copy first and an Undo that lasts.</li>
     <li><strong><a href="/help/exercises/#categories">Manage categories</a></strong> - create, rename, recolor, and reorder the categories that group the library.</li>
     <li><strong><a href="/help/logging/#tempo">Tempo</a></strong> - set lower, hold, lift and hold with steppers or a preset, on the training screen, in a routine or as the exercise default.</li>
+    <li><strong><a href="/help/exercises/#add-links">Your own links on an exercise</a></strong> - save videos and articles with short titles, and open them from the exercise's page or during a workout.</li>
+    <li><strong><a href="/help/logging/#rest-off">Rest off for one exercise</a></strong> - keep the rest timer for the lifts that need it.</li>
     <li><strong><a href="/help/exercises/#exercise-settings">Per-exercise settings</a></strong> - default increment, rest, bar weight, tempo, and notes, all in Exercise settings.</li>
   </ul>
 
   <h2>Routines</h2>
   <ul>
-    <li><strong><a href="/help/routines/#creating">Build routines</a></strong> - multi-day programs with set and rep targets per exercise. Pick several exercises at once when you build a day.</li>
+    <li><strong><a href="/help/routines/#creating">Build routines</a></strong> - multi-day plans with set and rep targets per exercise. Pick several exercises at once when you build a day.</li>
     <li><strong><a href="/help/routines/#programs">Built-in programs</a></strong> - Full Body Starter, StrongLifts 5x5, Starting Strength, GZCLP, 5/3/1 BBB, nSuns 531LP, Madcow 5x5, PPL, PPL + Upper/Lower, Upper/Lower, and Full Body. Six of them run their own progression.</li>
     <li><strong><a href="/help/routines/#full-body-starter">Full Body Starter</a></strong> - a beginner program of two machine and dumbbell full-body days, with no training max to set up.</li>
     <li><strong><a href="/help/routines/#duplicate-a-day">Duplicate a day</a></strong> - copy a day inside a routine, with its exercises and planned sets, to build a similar day without typing it again.</li>
+    <li><strong><a href="/help/routines/#sets-a-week">Sets a week per muscle</a></strong> - count the working sets a routine plans for each muscle, against a guide you pick (RP Strength, Stronger by Science, Jeff Nippard, Eric Helms) or your own ranges.</li>
     <li><strong><a href="/help/routines/#predefined-sets">Predefined sets</a></strong> - your targets are filled in the moment you start a session.</li>
     <li><strong><a href="/help/routines/#starting">Schedule or rotation</a></strong> - pin days to weekdays, or rotate through them in order for any number of days.</li>
     <li><strong><a href="/help/routines/#starting">Starting weights</a></strong> - pull from your last session or from the routine plan.</li>
     <li><strong><a href="/help/routines/#default-accessories">Default accessories</a></strong> - program the band or chain you always use into a routine so it comes with the exercise.</li>
-    <li><strong><a href="/help/routines/">Exercise alternatives</a></strong> - pre-set swaps for when a machine is taken.</li>
+    <li><strong><a href="/help/routines/#alternatives">Exercise alternatives</a></strong> - up to three pre-set swaps for when a machine is taken, each with its own plan if you want one.</li>
     <li><strong><a href="/help/routines/#swap-exercise">Swap exercise</a></strong> - suggests substitutes on the spot when nothing is pre-set, matched by muscle and what your gym has.</li>
     <li><strong><a href="/help/routines/#rep-ranges">Rep ranges</a></strong> - set a target of "8-10" instead of a single number.</li>
     <li><strong><a href="/help/routines/#amrap-targets">AMRAP targets</a></strong> - an open-topped set written "8+": at least 8, then as many as you can. "1+" is a set to failure.</li>
     <li><strong><a href="/help/routines/#intensity-targets">Intensity targets</a></strong> - prescribe a set at RPE 8, 2 RIR or to failure, shown while you log it as a guide. With Hold after an all-out set on, a set logged harder than the target holds your weight.</li>
     <li><strong><a href="/help/routines/">Routine folders</a></strong> - group related routines together.</li>
+    <li><strong><a href="/help/routines/#keep-changes">Keep today's changes</a></strong> - after a routine workout, save a swap, extra sets, or an added or removed exercise into that day, with Undo.</li>
     <li><strong><a href="/help/routines/#archive-a-routine">Archive routines</a></strong> - move routines you no longer use out of the list, and restore them with their progress intact.</li>
     <li><strong><a href="/help/routines/">Routine from past workouts</a></strong> - turn sessions you already logged into a reusable routine.</li>
-    <li><strong><a href="/help/routines/#routine-notes">Routine notes</a></strong> - program-level context on the routine itself; travels with a shared routine.</li>
-    <li><strong><a href="/help/routines/#sharing">Share a routine as an image</a></strong> - a card of the whole program, or of one day with its sets, reps and progression rules. Your weights stay off unless you turn them on.</li>
+    <li><strong><a href="/help/routines/#exercise-notes">Notes per exercise in a routine</a></strong> - a cue for one lift in one program, shown above your own notes while you train.</li>
+    <li><strong><a href="/help/routines/#routine-notes">Routine notes</a></strong> - context for the whole routine; travels with a shared routine.</li>
+    <li><strong><a href="/help/routines/#sharing">Share a routine as an image</a></strong> - a card of the whole routine, or of one day with its sets, reps and progression rules. Your weights stay off unless you turn them on.</li>
     <li><strong><a href="/help/routines/#sharing">Send a routine file</a></strong> - a <code>.badger</code> file the other person can open and use as their own routine.</li>
   </ul>
 
   <h2>Progression</h2>
   <ul>
     <li><strong><a href="/help/progression/#rules">Progression rules</a></strong> - one sentence per exercise in a routine saying what happens to its weight next session, with every number in it a chip you can tap.</li>
-    <li><strong><a href="/help/progression/#progressive-overload">Progressive overload</a></strong> - on an exercise with no rule, a hint to add weight after a run of solid sessions.</li>
+    <li><strong><a href="/help/progression/#progressive-overload">Progressive overload</a></strong> - on an exercise with no rule, a hint to add weight or reps after a run of solid sessions, always a weight your gym can load.</li>
     <li><strong><a href="/help/progression/#bodyweight-progress">When to move on, for bodyweight moves</a></strong> - once every set reaches 8 reps or 30 seconds a few sessions running, a link to swap to the next harder version.</li>
     <li><strong><a href="/help/progression/#auto-progress">Auto-progress weights</a></strong> - on an exercise with no rule, an offer after the workout to write the heavier loads you hit back into the plan.</li>
     <li><strong><a href="/help/progression/#double-progression">Double progression</a></strong> - work up through a rep range, then add weight.</li>
@@ -114,22 +123,25 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <h2>Tracking and progress</h2>
   <ul>
     <li><strong><a href="/help/progress/#prs">Personal records</a></strong> - PRs are detected and tracked for every exercise type: heaviest, most reps, farthest, or best time. Your first session of an exercise sets starting numbers, not records.</li>
+    <li><strong><a href="/help/progress/#start-again">Start records again</a></strong> - after a break or an injury, count records again from a date. New bests say "Best since"; your earlier bests stay.</li>
     <li><strong><a href="/help/progress/#records-list">All your records</a></strong> - every record you have set, newest first with the best it beat, and your top record for each lift, by year.</li>
     <li><strong><a href="/help/progress/#graphs">Progress graphs</a></strong> - estimated 1RM, max weight, and volume over time.</li>
     <li><strong><a href="/help/progress/#chart-range">Graph range and session readout</a></strong> - the last 3 months, the last year or all time, and tap a point to see the set behind it.</li>
     <li><strong><a href="/help/progress/#pace">Pace and speed graphs</a></strong> - best pace for walking, running and rowing, and best speed for bikes, worked out from the distance and time you log.</li>
+    <li><strong><a href="/help/progress/#left-right-graph">Left and right graph</a></strong> - each arm's line on one chart, for exercises you log left and right.</li>
     <li><strong><a href="/help/progress/#compare">Compare two exercises</a></strong> - draw a second exercise's history on the same graph, as a dashed line.</li>
     <li><strong><a href="/help/goals/">Goals per lift</a></strong> - set a target such as 100 kg × 1 or a 2:00 plank, see what is left on the chart, and get a GOAL flag on the set that reaches it.</li>
     <li><strong><a href="/help/progress/#year-in-review">Your year in review</a></strong> - a review of any year with 10 or more workouts: weeks trained, records, main lifts month by month and first-time lifts, with a card on Today in December and January and one image to share.</li>
     <li><strong><a href="/help/progress/#strength-standards">Strength standards</a></strong> - optional untrained-to-elite reference lines on the big barbell lifts, scaled to your bodyweight.</li>
     <li><strong><a href="/glossary/">Estimated 1RM</a></strong> - calculated from your logged weight and reps.</li>
-    <li><strong><a href="/help/progress/">Volume landmarks</a></strong> - sets per muscle group against research-based MEV and MRV zones.</li>
+    <li><strong><a href="/help/progress/#weekly-volume">Weekly volume</a></strong> - sets per muscle this week against the range of a guide you pick, with a tick for what your routine plans.</li>
     <li><strong><a href="/help/progress/">Training heatmap</a></strong> - a GitHub-style view of how often you train.</li>
     <li><strong><a href="/help/progress/#muscle-balance">Muscle balance warnings</a></strong> - flags a muscle group that is getting too little work.</li>
     <li><strong><a href="/help/progress/#looking-back">Looking back</a></strong> - your finished program cycles and past years in one list on Progress, newest first.</li>
     <li><strong><a href="/help/progress/#plateau-detection">Plateau detection</a></strong> - spots an exercise that has stopped progressing.</li>
-    <li><strong><a href="/help/history/#per-exercise">Per-exercise history</a></strong> - every session for a single movement in one place.</li>
+    <li><strong><a href="/help/history/#per-exercise">Per-exercise history</a></strong> - every session for a single movement in one place, with each set's comment.</li>
     <li><strong><a href="/help/history/#per-exercise">Editable history</a></strong> - fix any past set or piece of equipment after the fact.</li>
+    <li><strong><a href="/help/history/#rep-records">Rep records</a></strong> - the most weight for each rep count, at the top of an exercise's history mid-workout, with what makes a record on your next set.</li>
     <li><strong><a href="/help/history/#by-day">History by routine day</a></strong> - see one exercise's sessions from a single day of your routine.</li>
     <li><strong><a href="/help/settings/#training-notes">Training notes</a></strong> - a private page for your goals, injuries, and training context.</li>
     <li><strong><a href="/help/body/">Body tracking</a></strong> - body weight and tape measurements, with a 7-day average trend. Quiet by default: only body weight is on, and the rest are opt-in.</li>
@@ -143,7 +155,12 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <ul>
     <li><strong><a href="/help/gyms/">Multiple gyms</a></strong> - track where each workout happened.</li>
     <li><strong><a href="/help/gyms/#machines">Machines and attachments</a></strong> - log the exact equipment you used.</li>
-    <li><strong><a href="/help/gyms/#machines">Grip types</a></strong> - overhand, underhand, neutral, wide, close, hammer.</li>
+    <li><strong><a href="/help/routines/#gym-per-weekday">Gym per weekday</a></strong> - a routine day can train at a different gym on different weekdays.</li>
+    <li><strong><a href="/help/gyms/#change-gym-replan">Re-plan on a gym change</a></strong> - change gym mid-workout and Badger lists the lifts the new gym can't do, each with a swap. Saved swaps start that routine at that gym next time.</li>
+    <li><strong><a href="/help/gyms/#equipment-here">Equipment here</a></strong> - tick what a gym has, and swap suggestions and a "Fits" filter keep to lifts that fit.</li>
+    <li><strong><a href="/help/gyms/#grip-types">Grip on any lift</a></strong> - a hand (overhand, underhand, neutral, angled, mixed) and a width (close, standard, wide), on cables, barbells and dumbbells alike.</li>
+    <li><strong><a href="/help/gyms/#attachments">Built-in cable attachments</a></strong> - rope, V-bar, lat bar and eight more at every gym. Picking one fills in your grip. Mark the ones a gym doesn't have.</li>
+    <li><strong><a href="/help/gyms/#setup-history">Last time on the same setup</a></strong> - your last numbers with the same attachment, grip and bar, or a note when you haven't used that setup yet.</li>
     <li><strong><a href="/help/gyms/#machines">Per-machine notes</a></strong> - seat heights and setup cues that stick to the machine.</li>
     <li><strong><a href="/help/gyms/#photos">Equipment photos</a></strong> - snap a machine or attachment so you recognize it on the floor.</li>
     <li><strong><a href="/help/gyms/#machines">Machine-scoped PRs</a></strong> - keep records separate per machine.</li>
@@ -159,6 +176,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong><a href="/help/gyms/#bar-prs">Records per bar</a></strong> - a trap-bar deadlift keeps its own history, because it is a different lift.</li>
     <li><strong><a href="/help/gyms/#accessories">Bands, chains, and straps</a></strong> - name them, color them, and attach several at once to a set.</li>
     <li><strong><a href="/help/progress/#leave-out">Leave a workout out of records</a></strong> - a hotel gym or an odd bar never sets or blocks a PR, and the sets still count toward your graphs.</li>
+    <li><strong><a href="/help/progress/#leave-out-set">Leave one set out of records</a></strong> - a spotted rep or an odd bar on a single set stays in your log and totals but never sets or blocks a PR.</li>
     <li><strong><a href="/help/gyms/#accessories-and-records">Accessories stay out of records</a></strong> - a banded set never claims a PR and never blocks one.</li>
     <li><strong><a href="/help/progress/#chart-filters">Progress chart filters</a></strong> - scope any exercise graph by machine, by named bar, or by bare vs accessorized work.</li>
     <li><strong><a href="/help/gyms/#sharing">Share a whole gym</a></strong> - hand a friend the place as it stands, racks and plates included. Your photos and private notes stay yours.</li>
@@ -168,6 +186,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <ul>
     <li><strong><a href="/help/tools/#calculators">Calculators without a workout</a></strong> - 1RM, plates and percent of max from the You tab, using your gym's bar and plates.</li>
     <li><strong><a href="/help/tools/">Plate calculator</a></strong> - which plates to load for a target weight, per gym.</li>
+    <li><strong><a href="/help/tools/#from-last-set">Plates from last set</a></strong> - which plates to add or take off from what your last set left on.</li>
     <li><strong><a href="/help/tools/#percent-of-max">Percent of max</a></strong> - working weights from 50% to 100% of a max, rounded to what you can load.</li>
     <li><strong><a href="/help/tools/#warmup-calc">Warm-up calculator</a></strong> - warm-up sets worked out from your working weight and snapped to your equipment.</li>
     <li><strong><a href="/help/tools/">Use this load</a></strong> - write an achievable plate total straight back into the weight field.</li>
@@ -194,15 +213,16 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <ul>
     <li><strong><a href="/help/settings/#importing">Import</a></strong> - bring history from FitNotes, Strong, Hevy (workouts and measurements), StrongLifts, Fitbod or Lyfta, all from one Import from another app row. <a href="/help/getting-started/#importing-csv">Another app</a> takes any CSV file: you check which column is which. A FitNotes backup brings your routines too, and a StrongLifts import can <a href="/help/getting-started/#importing-stronglifts-continue">continue your 5×5</a>.</li>
     <li><strong><a href="/help/getting-started/#undo-import">Undo an import</a></strong> - take back the last import within 30 days, keeping anything you changed since. Importing again skips what Badger already has; a newer FitNotes backup adds only the new sets.</li>
-    <li><strong><a href="/help/settings/#export">Export to CSV</a></strong> - your full per-set history as a spreadsheet.</li>
+    <li><strong><a href="/help/settings/#export">Export to CSV</a></strong> - your workouts, goals, body measurements, routines and gyms as spreadsheet files, one per item.</li>
     <li><strong><a href="/help/settings/#export-strong">Export for Hevy</a></strong> - your history as a Strong CSV, the file Hevy and similar apps import.</li>
+    <li><strong><a href="/help/getting-started/#find-in-app">Search in Help</a></strong> - type what you want to do in your own words, offline; Show me opens the screen and rings the control, and a search with no answer goes to the team in one tap.</li>
     <li><strong><a href="/help/settings/#debug-logs">Debug logs</a></strong> - share a text file of recent app activity from You → Send feedback when you report a bug.</li>
-    <li><strong><a href="/help/settings/#ai-context">Copy context for AI</a></strong> - your program, recent training, records, equipment and constraints as text to paste into any AI.</li>
+    <li><strong><a href="/help/settings/#ai-context">Copy context for AI</a></strong> - your active routine, recent training, records, equipment and constraints as text to paste into any AI.</li>
     <li><strong><a href="/help/settings/#backup">Backup and restore</a></strong> - iCloud on iPhone, on-phone copies on Android, and an optional Google Drive extra.</li>
     <li><strong><a href="/help/settings/">Share setups</a></strong> - send routines, gyms, and machines to someone as a .badger file.</li>
     <li><strong><a href="/help/routines/#sharing-rules">Share a whole program</a></strong> - progression rules, percentages, supersets and tempo travel with a routine. Your training max does not.</li>
     <li><strong><a href="/help/phone-migration/">Move to a new phone</a></strong> - carry your history across devices.</li>
-    <li><strong><a href="/help/settings/#workout-reminders">Workout reminders</a></strong> - a notification on your training days, from your active program's schedule or weekdays you pick, naming your last workout.</li>
+    <li><strong><a href="/help/settings/#workout-reminders">Workout reminders</a></strong> - a notification on your training days, from your active routine's schedule or weekdays you pick, naming your last workout.</li>
     <li><strong><a href="/help/settings/#hints">Hints</a></strong> - one-time tips at the moment a feature would help, with a switch to turn them off.</li>
     <li><strong><a href="/help/settings/#app">Themes and accent</a></strong> - dark, light, or system, with a custom accent color.</li>
     <li><strong><a href="/help/getting-started/#home-screen-widget">Home-screen and lock-screen widgets</a></strong> - your week strip, last entry, next routine day and, on a 5/3/1-style program, its week and cycle on the home screen, and on the iPhone Lock Screen. On Android, a button starts your next routine day or resumes your workout.</li>

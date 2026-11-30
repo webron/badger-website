@@ -40,6 +40,8 @@ import FaqSchema from '../../components/FaqSchema.astro';
  * hand on 2026-11-29: Profile > Settings > Export & Import Data > Export Data > Export Workouts.
  * Every import claim above is in the live 1.1.18 and 1.1.19 tags.
  * No claim about Hevy's pricing or feature set, per the Strong page's rule.
+ * Re-checked 2026-11-23 for 1.1.20 (fix/hevy-import-dates): dates are read in every Hevy
+ * language, from the app and from hevy.com (hevy_dates.dart). That line is 1.1.20 only.
  */
 
 const description =
@@ -165,7 +167,10 @@ const faq = [
   </ol>
 
   <p>
-    The full steps, including how exercise names are matched, are in
+    A file from hevy.com works too, in any language Hevy has. The app's file translates exercise
+    names into your language, so more of them arrive as new exercises; for English names, export
+    from hevy.com or set Hevy to English first. The full steps, including how exercise names are
+    matched, are in
     <a href="/help/getting-started/#importing">importing from another app</a>.
   </p>
 

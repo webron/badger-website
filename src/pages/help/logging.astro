@@ -20,7 +20,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <ul>
     <li><strong>This Week</strong> - How many days you've trained this week, plus a warning for any muscle group you haven't trained for a while.</li>
     <li><strong>Weekly volume chips</strong> - Sets logged per muscle category this week, one chip for each muscle you trained. A colored dot marks a group that needs attention. Tap a chip for the muscle balance detail.</li>
-    <li><strong>Program week</strong> - If your active program runs in weeks, like 5/3/1, which week you're on and which days are done. See <a href="/help/progression/#which-week">Which week the routine is on</a>.</li>
+    <li><strong>Program week</strong> - If your active routine runs in weeks, like 5/3/1, which week you're on and which days are done. See <a href="/help/progression/#which-week">Which week the routine is on</a>.</li>
     <li><strong>Welcome back</strong> - After six weeks or more without a workout, an offer to start lighter. See <a href="/help/getting-started/#coming-back">Coming back after a break</a>.</li>
     <li><strong>Monthly report</strong> - Last month's workout count, total volume (with the change from the month before), the records you set and the exercises you tried for the first time. It stays until you tap &times; to dismiss it. Tap the records count to see <a href="/help/progress/#records-list">those records</a>. When your year card shows on Today in December and January, it takes this card's place.</li>
     <li><strong>Deload banner</strong> and <strong>plateau card</strong> - When those features are on. See <a href="/help/tools/#deload">Deload</a> and <a href="/help/progress/#plateau-detection">Plateau detection</a>.</li>
@@ -50,28 +50,31 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong>Rep target…</strong> - Set a total number of reps for this exercise today. See <a href="#rep-target">Total rep target</a>.</li>
     <li><strong>Superset</strong> - Group exercises. See <a href="#supersets">Supersets</a>. Not shown on cardio.</li>
     <li><strong>Change gym</strong> - Switch which gym this workout is at.</li>
-    <li><strong>Set machine</strong> - Pick the machine and attachment. <strong>New machine…</strong> and <strong>New attachment…</strong> at the bottom of each picker add one on the spot.</li>
+    <li><strong>Set machine</strong> - Pick the machine. <strong>New machine…</strong> at the bottom adds one on the spot. Attachments and grip are in the <a href="/help/gyms/#setup-sheet">Setup sheet</a>.</li>
     <li><strong>Machine settings…</strong> - Open the machine you picked, to change its type, plate calculator, starting weight or step size. Shown once a machine is set.</li>
     <li><strong>Set bar</strong> - Pick the <a href="/help/gyms/#bars">bar</a> on a barbell exercise, at a gym that has bars. <strong>New bar…</strong> adds one.</li>
     <li><strong>1RM calculator</strong> and <strong>Plate calculator</strong> - Neither shows on cardio. The plate calculator opens with your current weight, and shows only on plate-loaded equipment: a barbell exercise, a plate-loaded machine, a plate calculator mode you set yourself, or an exercise with no equipment type. A cable, a dumbbell or a pin-stack machine never offers it. See <a href="/help/tools/">Tools</a>.</li>
     <li><strong>Exercise settings</strong> - The first item. Opens the exercise's rest, weight increment, tempo, bar, notes, muscles and display. See <a href="/help/exercises/#exercise-settings">Exercise settings</a>.</li>
-    <li><strong>Set tempo</strong> - Shows when the exercise has no tempo yet. Opens the <a href="#tempo">tempo picker</a>.</li>
+    <li><strong>Set tempo</strong> - Shows only when the exercise has no setup line. Opens the <a href="#tempo">tempo picker</a>.</li>
     <li><strong>Remove from workout</strong> - Take this exercise and its sets out of the workout. See <a href="#remove-exercise">Remove an exercise</a>.</li>
   </ul>
 
-  <h3>Exercise notes</h3>
-  <p>A notes card sits above the set input for an exercise that has notes or instructions. The info icon in the top bar shows or hides it. The card opens by itself when the exercise has notes of your own, and the first time you log an exercise that has instructions.</p>
-  <p>Long text is cut short: tap it to read the rest, and tap again to shorten it. To edit, tap the pencil on the card, which opens <a href="/help/exercises/#exercise-settings">Exercise settings</a> at the notes. For an exercise with neither notes nor instructions, the info icon opens Exercise settings directly.</p>
+  <h3 id="exercise-notes">Exercise notes</h3>
+  <p>A notes card sits above the set input for an exercise that has notes, instructions, links or a note in its routine. The info icon in the top bar shows or hides it. The card opens by itself when the exercise has notes of your own or a routine note, and the first time you log an exercise that has instructions.</p>
+  <p>If the exercise has <a href="/help/exercises/#add-links">links</a>, the card has a links chip beside the pencil. Links alone don't open the card: tap the info icon.</p>
+  <p>Long text is cut short: tap it to read the rest, and tap again to shorten it. To edit, tap the pencil on the card, which opens <a href="/help/exercises/#exercise-settings">Exercise settings</a> at the notes. For an exercise with nothing to show, the info icon opens Exercise settings directly.</p>
   <ul>
+    <li><strong>ROUTINE</strong> - The note this exercise has in the routine you started from. Edit it in the routine, under <a href="/help/routines/#exercise-notes">Per-exercise settings</a>. A free workout shows none, and neither does an exercise you swapped in, unless that day of the routine includes it too. Swap back and the note returns.</li>
     <li><strong>NOTES</strong> - Your own reminders: form cues, seat settings.</li>
     <li><strong>INSTRUCTIONS</strong> - Built-in technique cues.</li>
-    <li><strong>GRIP</strong> - The grip you've selected, when the machine uses grips.</li>
+    <li><strong>GRIP</strong> - The grip you've picked.</li>
   </ul>
   <p>With a machine set, the notes you write are for that machine, so two leg presses can carry different seat heights.</p>
   <p>The notes heading reads <strong>Notes &middot; MachineName</strong>. Notes you wrote for the exercise in general appear in their own block, and the attachment's notes ("use the thick end") appear in the same card. Increment, rest, instructions and muscles apply to the exercise on every machine.</p>
 
   <h2 id="logging-a-set">Log a set</h2>
-  <p>The Track tab shows the input fields at the top and your logged sets below. The fields follow the exercise type: weight and reps for a barbell lift, time for a plank. They start from the first working set of your last session of that exercise, and from zero if you've never done it.</p>
+  <p>The Track tab shows, from the top: the <a href="#context-chips">setup line</a>, the <a href="#plan-reference">Last line</a>, the <a href="#set-details">set header</a>, then the input fields with the effort box beside them and <strong>Save set</strong> underneath. Your logged sets are below.</p>
+  <p>The fields follow the exercise type: weight and reps for a barbell lift, time for a plank. They start from the first working set of your last session of that exercise, and from zero if you've never done it.</p>
   <ol>
     <li>Enter the weight and reps (or time, distance) with the <strong>+/−</strong> buttons, or tap a field and type. Hold a button to keep counting; it speeds up the longer you hold.</li>
     <li>Tap <strong>Save set</strong>.</li>
@@ -81,6 +84,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong>Log as you go:</strong> Save set logs the set as done. It's ticked, your <a href="#rest-timer">rest timer</a> starts and Badger checks for a record. One tap per set.</li>
     <li><strong>Plan, then tick:</strong> Save set adds the set to your list, waiting. Tap the circle on its row when you've done it. That logs it, starts your rest timer and checks for a record.</li>
   </ul>
+  <p id="set-tick">The tick sits on the right of each set row, or on the left if you used Badger before version 1.1.20. Switch sides in <a href="/help/settings/#set-tick">Settings → Logging sets → Set tick</a>.</p>
   <p>Sets your routine planned, and sets copied from a past workout, are ticked the same way in both. If you came from FitNotes, Badger starts with the way you logged there. Change it any time in <a href="/help/settings/#save-set">Settings → Logging sets → Save set</a>.</p>
   <p>In Log as you go, Save set keeps you on the exercise, so you can do as many sets as you like and move on when you're ready. Ticking the last of the sets you planned still moves you to the next exercise.</p>
   <ul>
@@ -91,18 +95,20 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   </ul>
 
   <h3 id="plan-reference">See your target while you log</h3>
-  <p>On a workout started from a routine, a line above the input fields shows the plan and your last performance, for example <strong>Plan 8-10 &middot; Last 8 @ 80 kg, 3 days ago</strong>. It follows you from set to set, and says how long ago that last session was.</p>
+  <p>On a workout started from a routine, a line above the input fields shows the plan and your last performance, for example <strong>Plan: 8-10 &middot; Last: 8 @ 80 kg, 3 days ago</strong>. It follows you from set to set, and says how long ago that last session was.</p>
+  <p>If you logged effort on that set last time, Last shows it after the weight, for example <strong>Last: 8 @ 80 kg, RIR 2, 3 days ago</strong>, or <strong>to failure</strong>. Use it to judge today's weight: RIR 3 last time leaves room to add load, a failed set does not. It uses the scale you logged on.</p>
   <ul>
     <li>A set you haven't done yet shows its target in the list, such as <strong>80 kg × 8+</strong>, until you complete it.</li>
     <li>A dim <strong>+</strong> or <strong>-10</strong> in the reps box shows an open or ranged target. It disappears once you change the number.</li>
   </ul>
+  <p>Last, and the numbers your first set starts from, follow your setup: they come from your latest session with the same attachment, grip and bar. See <a href="/help/gyms/#setup-history">Last time on the same setup</a>.</p>
 
   <h3 id="rack-stepper">How the +/− buttons step</h3>
   <p>The weight buttons move by the exercise's increment. With a machine set, they use the machine's step instead, and a line under the field says so: <em>Step: 10 lbs &middot; from Cybex Leg Press</em>.</p>
   <p>On dumbbells and kettlebells at a gym whose <a href="/help/gyms/#racks">rack</a> you've set up, the buttons walk the rack's weights (5, 10, 15 up to 50, then whatever comes next), and the line reads <strong>Step: rack &middot; My Gym</strong>.</p>
   <p>You can still type any weight. Past either end of the rack, the buttons go back to your usual increment. With no rack set up, a link under the field offers to add one.</p>
 
-  <p id="progressive-overload">A <strong>Suggested: 82.5 kg</strong> line above the fields means you're ready to add weight. See <a href="/help/progression/#progressive-overload">Progressive overload suggestion</a>.</p>
+  <p id="progressive-overload">A <strong>Next: 85 kg, or 11 reps at 82.5 kg</strong> line above the fields means you're ready to progress. See <a href="/help/progression/#progressive-overload">Progressive overload suggestion</a>.</p>
   <p>On a Reps Only or Time Only exercise, a line such as <strong>8 reps on every set, 3 sessions running</strong> means you're ready for a harder version, with a link to swap to it for today. See <a href="/help/progression/#bodyweight-progress">Bodyweight exercises: when to move on</a>.</p>
 
   <h3 id="duration-entry">Typing a duration</h3>
@@ -137,33 +143,42 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>Set it on a plate-loaded machine under <a href="/help/gyms/#machines">How weight is logged</a>, or on the exercise under <strong>Weight is logged as</strong> for when you use no machine. The machine's setting wins when both have one. Dumbbells and kettlebells don't have this setting, since their weight is always per hand.</p>
   <p>A routine's weight column shows the same label, naming the machine: <strong>WEIGHT (LBS / SIDE &middot; CYBEX LEG PRESS)</strong>.</p>
 
-  <h3 id="context-chips">Machine, bar, grip and accessories</h3>
-  <p>A row of chips under the input fields shows the <strong>machine</strong>, its <strong>attachment</strong>, the <strong>grip</strong>, the <strong>bar</strong>, any <strong>accessories</strong>, and the <strong>rest</strong> that starts when you finish the set (<a href="#rest-chip">where it came from</a>). Tap a chip to change it. Long-press the machine chip to open that machine's screen.</p>
-  <p>Only the chips that apply to the exercise appear:</p>
+  <h3 id="context-chips">Machine, attachment, grip and bar</h3>
+  <p>The setup line above <strong>Last</strong> lists the machine, bar, attachment, grip, accessories and tempo you've set, such as <strong>Cable stack 2 &middot; Rope &middot; Neutral &middot; Tempo 3-1-X-0</strong>. With nothing set it reads <strong>Add setup</strong>. Tap it to open the <a href="/help/gyms/#setup-sheet">Setup sheet</a> and change any of them.</p>
   <ul>
-    <li><strong>Grip</strong> appears when the machine has grip types (set them in <strong>You → Machines</strong>). Pick <strong>No grip</strong> to clear it.</li>
+    <li><strong><a href="/help/gyms/#grip-types">Grip</a></strong> and <strong><a href="/help/gyms/#attachments">attachment</a></strong> appear on cable exercises, and on any exercise where you turn on <strong>Show grip and attachment while training</strong>.</li>
     <li><strong><a href="/help/gyms/#picking-a-bar">Bar</a></strong> appears on a barbell exercise at a gym with bars. The bar feeds the plate calculator and your warmups, and records are kept per bar.</li>
-    <li><strong><a href="/help/gyms/#picking-accessories">Accessories</a></strong> appear on barbell and bodyweight exercises at a gym with accessories, and on a machine marked as supporting bands. Pick several at once; the chip shows the count and colors, such as "2 bands". Sets with an accessory attached don't count toward records (see <a href="#records">Personal records</a>).</li>
+    <li><strong><a href="/help/gyms/#picking-accessories">Accessories</a></strong> appear on barbell and bodyweight exercises at a gym with accessories, and on a machine marked as supporting bands. Sets with an accessory attached don't count toward records (see <a href="#records">Personal records</a>).</li>
   </ul>
 
   <h3>Add a comment to a set</h3>
   <p>Tap the comment icon on a set row, type your comment ("felt strong", "elbow twinge") and tap <strong>Save</strong>. A dot on the icon means the set has a comment. Comments show, read-only, on the workout summary and in History.</p>
+  <p>The same sheet has a <strong>Leave out of records</strong> switch for a set that shouldn't count, such as one with a spotter's help. See <a href="/help/progress/#leave-out-set">Leave one set out of your records</a>.</p>
 
   <h3 id="records">Personal records</h3>
   <p>The first time you log an exercise, nothing is a record yet: the set reads <strong>First time</strong> instead. Records start with your next workout of that exercise. See <a href="/help/progress/#first-time">The first time you log an exercise</a>.</p>
   <p>When a working set beats your best for that exercise, a trophy badge appears on the set row, a message pops up at the bottom of the screen, and the phone buzzes if haptics are on.</p>
   <p>Records are kept separately per <a href="/help/gyms/#bar-prs">bar</a>. <a href="#left-right-counts">Left and right work</a> has its own records. While an <a href="/help/gyms/#accessories-and-records">accessory</a> is attached to an exercise, every set of it stays out of records; clear the accessories and those sets count again. An accessory never changes a weight, the plate math or the stepper. What counts as a best is explained under <a href="/help/progress/#prs">Personal records</a>.</p>
 
-  <h2 id="set-details">Warmups, RPE and to failure</h2>
-  <p>The <strong>Set details</strong> section under the main fields holds the warmup toggle, the <a href="/help/set-types/">Type</a> chip, the <a href="#left-right">Left and right</a> chip, the RIR or RPE numbers and the <strong>To failure</strong> chip. It starts closed. Tap its header to open or close it; it stays that way for every exercise until you change it. When it's closed, the header lists anything that's on, for example "Warm-up" or "RPE 8".</p>
+  <h2 id="set-details">Set type, warmups and effort</h2>
+  <p>The header above the input fields names the set and its type, such as <strong>SET 3 &nbsp;Working ▾</strong>, with the <a href="#rest-chip">rest chip</a> on the right. Tap the type to open the set menu:</p>
+  <ul>
+    <li><strong>Warm-up</strong> or <strong>Working</strong>, the plain set.</li>
+    <li><strong>Drop set</strong>, <strong>Myo-reps</strong> or <strong>Rest-pause</strong>. See <a href="/help/set-types/">Set types and rep styles</a>.</li>
+    <li><strong><a href="#left-right">Left and right</a></strong>, on exercises where it's optional.</li>
+    <li><strong><a href="/help/tools/#warmup-calc">Warm-up calculator</a></strong>.</li>
+  </ul>
+  <p>How hard the set felt goes in the effort box beside weight and reps. See <a href="#rpe-rir">RPE and RIR</a>.</p>
 
   <h3 id="set-types">Warmup sets</h3>
-  <p>Turn on the <strong>warmup</strong> toggle before you log a set to mark it as a warmup. Warmups show a "W" badge in place of a set number, and are left out of volume, records and progress graphs.</p>
-  <p>To have Badger build the warmups for you, tap the <strong>Warm-up calc</strong> chip beside the toggle; see <a href="/help/tools/#warmup-calc">Warm-up calculator</a>. Set your usual style and number of warmup sets in <strong>Settings → Logging sets</strong>, and change them for one exercise on its edit screen. If a routine already plans warmup sets, those are used as they are.</p>
+  <p>Pick <strong>Warm-up</strong> from the set menu before you log a set to mark it as a warmup. The header then reads <strong>SET W</strong>. Warmups show a "W" badge in place of a set number, and are left out of volume, records and progress graphs.</p>
+  <p>To have Badger build the warmups for you, pick <strong>Warm-up calculator</strong> from the set menu; see <a href="/help/tools/#warmup-calc">Warm-up calculator</a>. Set your usual style and number of warmup sets in <strong>Settings → Logging sets</strong>, and change them for one exercise on its edit screen. If a routine already plans warmup sets, those are used as they are.</p>
 
   <h3 id="rpe-rir">RPE and RIR</h3>
-  <p>RPE and RIR record how hard a set felt. They're optional: leave them blank and everything else works the same. Tap the <strong>(i)</strong> beside them in the app for a short version of this section.</p>
-  <p>You see one scale at a time. Tap <strong>RIR</strong> or <strong>RPE</strong> on the switch in <strong>Set details</strong>, then tap a number on the row under it: RIR <strong>0 1 2 3 4 5+</strong> or RPE <strong>6 7 8 9 10</strong>. Tap the number again to clear it. <strong>5+</strong> means 5 or more reps left.</p>
+  <p>RPE and RIR record how hard a set felt. They're optional: leave them blank and everything else works the same.</p>
+  <p>Tap the effort box beside weight and reps. The effort sheet shows one scale at a time: tap <strong>RIR</strong> or <strong>RPE</strong> on its switch, then tap a number, RIR <strong>0 1 2 3 4 5+</strong> or RPE <strong>6 7 8 9 10</strong>. <strong>5+</strong> means 5 or more reps left. <strong>Clear effort</strong> removes it.</p>
+  <p>For a faster pick, press and hold the box and slide up or down the column that opens, then let go on a number.</p>
+  <p>The box reads <strong>EFFORT</strong> and is dashed until you use a scale, then <strong>RIR</strong> or <strong>RPE</strong> with your number.</p>
   <p>Switching scales converts your number: RIR 2 becomes RPE 8. RIR 5+ has no match on the RPE row, so switching clears it.</p>
   <p>What you pick stays for the next set of the same exercise, scale included, so a session at RIR 2 is one tap, not one per set. Change it when a set feels different.</p>
   <p>A set your routine plans at an RPE or RIR starts at the plan's number, on the plan's scale. A new exercise opens on the scale you pick in <a href="/help/settings/#effort-scale">Settings → Logging sets → Effort scale</a>.</p>
@@ -188,15 +203,15 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>If you tried another rep and it failed, tap <a href="#to-failure">To failure</a> instead of picking a number. That set had no reps left to count.</p>
   <h4>Which one to use</h4>
   <p>If you're newer to lifting, RIR is usually easier, since it's a question about reps you've just counted. RPE can tell a hard set from an all-out one, where RIR reads 0 for both. Go with your honest read; most people's scale settles after a month or two.</p>
-  <p>The fields are hidden while the warmup toggle is on. Logged values show as small badges on each set row, and you can add or change them later by tapping a past set in your history. Logged RIR and RPE also feed the Effort trigger of <a href="/help/tools/#deload">deload detection</a>, when that trigger is on.</p>
+  <p>The effort box is hidden on a warm-up set. Logged values show as small badges on each set row, and you can add or change them later by tapping a past set in your history. Logged RIR and RPE also feed the Effort trigger of <a href="/help/tools/#deload">deload detection</a>, when that trigger is on.</p>
   <p>A set marked to failure counts as RIR 0 for deload detection.</p>
 
-  <p>For drop sets, myo-reps and rest-pause, use the <strong>Type</strong> chip beside the warmup toggle. See <a href="/help/set-types/">Drop sets, myo-reps and rest-pause</a>.</p>
+  <p>For drop sets, myo-reps and rest-pause, pick the type from the set menu; for 1½ reps or paused reps, pick a rep style there. See <a href="/help/set-types/">Set types and rep styles</a>.</p>
 
   <h3 id="to-failure">Mark a set to failure</h3>
-  <p>Tap the <strong>To failure</strong> chip after the RIR or RPE numbers when you tried a rep and it failed. Tap it again to clear it.</p>
+  <p>Tap the effort box and tap <strong>To failure</strong> after the numbers when you tried a rep and it failed. The box then reads <strong>Fail</strong>. To clear it, tap <strong>Clear effort</strong> or pick a number.</p>
   <p>To failure and RIR 0 are different answers. RIR 0 means you stopped with nothing left, and one more rep would have failed. To failure means a rep did fail. History shows them apart: the set's badge reads <strong>To failure</strong> or <strong>RIR 0</strong>.</p>
-  <p>While To failure is on, the numbers are greyed out on both scales, and turning it on clears the number you picked. Turn it off and the numbers come back, empty. Your next set doesn't start at failure.</p>
+  <p>Turning To failure on clears the number you picked, on both scales. Your next set doesn't start at failure.</p>
   <p>A set to failure is about effort: if you were aiming for 8 and got 6, log the 6 (see <a href="#missed-vs-skipped">Skip a set, or log a short one</a>). To fix a past set, tap it in your history; the edit sheet has the same chip.</p>
   <p>Sets you marked with this chip before version 1.1.15 were saved as RIR 0, and they still read RIR 0.</p>
 
@@ -219,21 +234,22 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
 
   <h3 id="left-right-log">Log a set</h3>
   <p>On an <strong>Always</strong> exercise, the reps field is replaced by a <strong>Left</strong> and a <strong>Right</strong> field, with one weight. A timed exercise gets a left and a right time instead.</p>
-  <p>On an <strong>Optional</strong> exercise, open <strong>Set details</strong> and tap the <strong>Left and right</strong> chip beside <strong>Warm-up</strong>. The two chips are independent, so a warmup can be left and right too.</p>
+  <p>On an <strong>Optional</strong> exercise, tap the set type in the header (<strong>Working ▾</strong>) and pick <strong>Left and right</strong>. Pick it again to turn it off. A warmup can be left and right too. While it's on, the menu hides drop sets, myo-reps and rest-pause.</p>
   <p>A left and right set is one set: one row, one rest timer after you log it, and RPE and RIR stay a single value for the set. It reads <strong>15 lbs &times; 12 L &middot; 11 R</strong> in your history and on the summary, and the hint above the fields shows your last one the same way.</p>
 
   <h3 id="left-right-counts">How it counts</h3>
   <ul>
     <li><strong>Volume</strong> counts both arms: weight &times; (left + right).</li>
-    <li><strong>Graphs and estimated 1RM</strong> use your better arm.</li>
+    <li><strong>Graphs and estimated 1RM</strong> use your better arm. The <a href="/help/progress/#left-right-graph">Left and right</a> graph shows each arm on its own line.</li>
     <li><strong>Records</strong> are kept for one-arm work apart from both-arms work, so a left and right set never competes with a barbell set of the same exercise. For one-arm work Badger tracks <strong>Overall</strong> (your better arm), <strong>Left</strong> and <strong>Right</strong>. A best on one arm flags the set with the arm, such as <strong>PR &middot; RIGHT</strong>. Sets logged before you turned this on count as both-arms sets.</li>
   </ul>
   <p>To plan these sets ahead, see <a href="/help/routines/#left-right-plan">Left and right in a routine</a>.</p>
 
   <h2 id="rest-timer">Rest timer</h2>
   <p>While a rest runs, a card floats at the bottom of the training screen, above the Exercises pill.</p>
-  <p>The rest starts when you save a set. It doesn't start on its own after a cardio exercise (one in the Cardio category, or one logged as Distance + Time or Distance only). To start one by hand, tap the rest chip under the input fields (such as <strong>Rest: 2:00 &middot; routine</strong>) and tap <strong>Start rest now</strong>. It runs the time shown and saves nothing.</p>
+  <p>The rest starts when you save a set. It doesn't start on its own after a cardio exercise (one in the Cardio category, or one logged as Distance + Time or Distance only). To start one by hand, tap the rest chip in the set header (such as <strong>Rest: 2:00 &middot; routine</strong>) and tap <strong>Start rest now</strong>. It runs the time shown and saves nothing.</p>
   <p>When the rest ends, Badger plays a sound, vibrates, or both. Choose which in <a href="/help/settings/#rest-timer">Settings → Timers and sounds</a>. New installs have vibration on, so the phone buzzes when a rest ends with Badger on screen. If you installed Badger earlier, your setting stays as it was.</p>
+  <p id="rest-earbuds">With earbuds or headphones in, the sound plays in your ears even with the phone on silent or vibrate, and a little softer than through the speaker. Music dips while it plays and keeps going. On an iPhone, a call or another app that takes the audio means you get the notification instead, which on silent only buzzes.</p>
   <p>The first time a rest or set timer runs, Badger asks to send notifications. Tap <strong>Allow</strong> to get an alert when a timer ends with the phone locked, or <strong>Not now</strong> to skip it.</p>
 
   <h3 id="rest-card">The rest card</h3>
@@ -260,13 +276,19 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>A warm-up set follows a shorter list: just this workout, this set, the exercise's warm-up rest, the warm-up default in Settings → Timers and sounds, then 1:00. A rest you set for working sets never lands after a warm-up.</p>
   <p>The routine's rest sits above the exercise's own default. The exercise default still applies in a free workout and in every routine that has no rest of its own for that exercise.</p>
 
+  <h3 id="rest-off">Turn rest off for one exercise</h3>
+  <p>In <strong>Exercise settings</strong>, or on the exercise's edit screen, turn <strong>Rest timer</strong> off. In a free workout you can also tap the rest chip and choose <strong>Turn off rest for (exercise)</strong>. No rest starts after that exercise's sets, warm-ups included, and the chip reads <strong>Rest: off &middot; exercise</strong>.</p>
+  <p>A rest you planned still runs: just this workout, a set's own rest, or the routine's <strong>Rest between sets</strong>. In a superset, no rest starts when the exercise that closes the round has rest off.</p>
+  <p>To turn it back on, use the same switch, or save a rest to the exercise from the chip. Your old rest lengths are kept.</p>
+
   <h3 id="rest-chip">Where the number came from</h3>
-  <p>The rest chip under the input fields shows the rest that starts when you save the set, and where it came from: <strong>Rest: 2:00 · routine</strong>. The running timer names the same source, such as <strong>After set 2 · Routine</strong>. Times read in minutes and seconds.</p>
+  <p>The rest chip in the set header shows the rest that starts when you save the set, and where it came from: <strong>Rest: 2:00 · routine</strong>. The running timer names the same source, such as <strong>After set 2 · Routine</strong>. Times read in minutes and seconds.</p>
   <ul>
     <li><strong>Rest: 3:00 · this workout</strong> - set for this exercise in this workout only.</li>
     <li><strong>Rest: 5:00 · this set</strong> - planned on the set.</li>
     <li><strong>Rest: 2:00 · routine</strong> - the exercise's rest in this routine.</li>
     <li><strong>Rest: 1:30 · exercise</strong> - the exercise's default.</li>
+    <li><strong>Rest: off · exercise</strong> - <a href="#rest-off">rest is off</a> for this exercise.</li>
     <li><strong>Rest: 1:30 · Settings</strong> - the Settings default.</li>
     <li><strong>Rest: 1:30 · last</strong> - the last duration you used.</li>
     <li><strong>Rest: 1:00 · warm-up</strong> - after a warm-up set.</li>
@@ -292,7 +314,8 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p><strong>+30s</strong> and <strong>Skip</strong> on the running timer, and the presets in the timer sheet, change only the rest that is running. They save nothing.</p>
 
   <h2 id="tempo">Tempo</h2>
-  <p>Tap the <strong>Tempo</strong> chip beside the Rest chip to set how fast you move: lower, hold at the bottom, lift, hold at the top, each 0 to 30 seconds. <strong>3-1-X-0</strong> is a 3-second lower, a 1-second hold, a fast lift and no hold at the top. With no tempo there is no chip: open the ⋮ menu and tap <strong>Set tempo</strong>.</p>
+  <p>Tap the setup line, then <strong>Tempo</strong> in the Setup sheet, to set how fast you move: lower, hold at the bottom, lift, hold at the top, each 0 to 30 seconds. <strong>3-1-X-0</strong> is a 3-second lower, a 1-second hold, a fast lift and no hold at the top. </p>
+  <p>The setup line then shows <strong>Tempo 3-1-X-0</strong>. On an exercise with no setup line, open the ⋮ menu and tap <strong>Set tempo</strong>.</p>
   <p>Paused reps are a tempo too. To pause for 2 seconds at the bottom of every rep, set the bottom hold to 2: <strong>3-2-1-0</strong> is the <strong>Paused</strong> preset. A pause at the top goes in the last number.</p>
   <ul>
     <li>Set each phase with its stepper. Turn on <strong>Fast (X)</strong> on the lift to move as fast as you can.</li>
@@ -376,7 +399,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong>Skip one set:</strong> tap its row, then tap <strong>Skip</strong>. Tap <strong>Unskip</strong> to undo.</li>
     <li><strong>Skip the rest of an exercise:</strong> open the <strong>⋮ menu</strong>, or long-press the exercise in the <strong>Exercises</strong> list, and tap <strong>Skip remaining sets</strong>. Sets you already did stay done. Once nothing is left to skip, the same item reads <strong>Unskip exercise</strong> if some sets are skipped, and does not appear if every set is done.</li>
   </ul>
-  <p>A skipped set stays on the training screen, struck through, and is left out of your history, all calculations, and plateau and deload detection.</p>
+  <p>A skipped set stays on the training screen, struck through, and is left out of your history, totals and plateau detection. A routine's <a href="/help/progression/#rules">progression rule</a> and the <a href="/help/progression/#progressive-overload">progressive overload suggestion</a> count a skipped working set as a missed one: the weight doesn't go up, and the set counts toward the rule's misses. A skipped warm-up never counts.</p>
   <p>A short set is a real set. Aiming for 8 and getting 6? Log the 6. It counts toward volume, shows in your history and feeds plateau and deload detection. On a routine workout, the summary marks it as under plan.</p>
   <p>Skipping the last set left on an exercise, or using <strong>Skip remaining sets</strong>, moves you to the next exercise that still has work, the same as completing it. If nothing is left, the workout finishes. Turn off <strong>Auto-advance to next exercise</strong> in <strong>Settings → Logging sets</strong> to stay put.</p>
   <p>The first time you skip an exercise before doing any of its sets, Badger stays on it and offers to swap it for another; close that card to move on.</p>
@@ -398,7 +421,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
 
   <h2 id="finishing">Finish a workout</h2>
   <p>Tap <strong>End</strong> next to the timer at the top of Today and the workout summary opens. You can also tap <strong>End workout</strong> at the bottom of Today, or open the exercise list on the training screen and tap <strong>End workout</strong> in its last row. Once a workout has ended, those buttons read <strong>Summary</strong>.</p>
-  <p>On a routine workout, the summary can offer to update the routine with heavier weights you lifted; see <a href="/help/progression/#auto-progress">Auto-progress routine weights</a>.</p>
+  <p>On a routine workout, you can <a href="/help/routines/#keep-changes">keep today's changes in the routine</a>: swaps, extra sets, added and removed exercises. It can also offer the heavier weights you lifted; see <a href="/help/progression/#auto-progress">Auto-progress routine weights</a>.</p>
   <p>The clock at the top of Today only counts. <strong>End</strong> or <strong>Finish</strong> is what stops it.</p>
 
   <h3 id="plan-done">When the plan is done</h3>

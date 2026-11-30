@@ -90,36 +90,35 @@ const year = new Date().getUTCFullYear();
     gap: 14px;
   }
 
+  /* Two columns: every label shares one left edge, every link list starts at
+     another. Each row's own wrapper dissolves into the grid. */
   .footer-links {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    align-items: center;
+    display: grid;
+    grid-template-columns: max-content auto;
+    column-gap: 22px;
+    row-gap: 8px;
+    justify-content: center;
+    align-items: baseline;
   }
 
   .footer-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: center;
-    gap: 4px 22px;
+    display: contents;
   }
 
   /* The row name is a quiet caps label, not a link. */
   .footer-row-label {
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.13em;
     text-transform: uppercase;
     color: var(--text-muted);
-    min-width: 4.5em;
-    text-align: right;
+    text-align: left;
   }
 
   .footer-row-links {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 4px 22px;
   }
 
@@ -138,8 +137,19 @@ const year = new Date().getUTCFullYear();
      (16px at 32px) on every side: the 8px padding plus the row gaps around it give
      that, and the padding makes a 48px tap target. No hover recolor: the glyph must
      stay as drawn, so the pointer and the focus ring are the only feedback. */
-  .footer-row-follow {
-    align-items: center;
+  .footer-row-follow .footer-row-label {
+    align-self: center;
+  }
+
+  /* Monochrome glyph: it takes the muted text colour, so it sits in the
+     earth-toned page instead of outshining it. Hover lifts it to full ink. */
+  .footer-social {
+    color: var(--text-muted);
+  }
+
+  .footer-links a.footer-social:hover {
+    color: var(--text);
+    text-decoration: none;
   }
 
   .footer-links a.footer-social {
@@ -159,7 +169,7 @@ const year = new Date().getUTCFullYear();
     margin: 0;
     max-width: 64ch;
     text-align: center;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.6;
     color: var(--text-muted);
   }
@@ -170,6 +180,21 @@ const year = new Date().getUTCFullYear();
     min-height: 32px;
   }
 
+  /* The listing badge is a third-party image, so it cannot take theme colours.
+     Greyed and faded it blends toward whichever page colour is behind it, in
+     light and dark alike; full colour returns on hover and focus. */
+  .footer-badge img {
+    filter: grayscale(1);
+    opacity: 0.6;
+    transition: opacity 0.15s;
+  }
+
+  .footer-badge:hover img,
+  .footer-badge:focus-visible img {
+    filter: none;
+    opacity: 1;
+  }
+
   .footer-badge img {
     display: block;
     width: 116px;
@@ -178,17 +203,22 @@ const year = new Date().getUTCFullYear();
 
   @media (max-width: 640px) {
     .site-footer {
-      padding: 30px 20px 36px;
+      padding: 30px var(--page-pad) 36px;
     }
 
-    .footer-row,
+    .footer-links {
+      grid-template-columns: auto;
+      justify-items: center;
+      row-gap: 4px;
+    }
+
     .footer-row-links {
       gap: 4px 16px;
+      justify-content: center;
     }
 
-    .footer-row {
-      flex-direction: column;
-      align-items: center;
+    .footer-row-label {
+      margin-top: 8px;
     }
 
     /* Stacked, the label sits above the glyph: 8px here plus the link's 8px padding

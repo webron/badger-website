@@ -207,21 +207,25 @@ const progressCards = [
   {
     title: 'A rule you can read',
     href: '/help/progression/#rules',
+    linkText: 'Read about progression rules',
     body: 'Each exercise in a program can carry one progression rule, written as a sentence. StrongLifts reads: "After 3 misses, drop 10%. When all working sets hit the plan, add 2.5 kg." Tap any number to change it. When Badger proposes a weight, it names the part of the rule that fired.',
   },
   {
     title: 'A training max, and percentages of it',
     href: '/help/progression/#training-max',
+    linkText: 'Read about the training max',
     body: "Badger keeps a training max for each lift: a number set a little below your one-rep max that never goes on the bar. Percentage sets are worked out from it and rounded to your own plates, bar and machine, so you can load what you read. Badger asks for each training max when you make the program active. A shared file carries the percentages, and whoever imports it sets their own training max.",
   },
   {
     title: 'AMRAP sets that drive the rule',
     href: '/help/progression/#driver-set',
+    linkText: 'Read about driver sets',
     body: 'You can mark one set as the one that drives progression, usually an open-topped set like 5+. The reps you get on it decide what comes next. nSuns scales the increase by how many reps you get on your 5+ set; 5/3/1 adds a fixed amount at the end of each cycle instead, and holds it back if a week fell short.',
   },
   {
     title: 'Waved days',
     href: '/help/progression/#waves',
+    linkText: 'Read about waved days',
     body: "A day can run as a cycle of weeks, like 5/3/1's four. Each week's sets are written once, and the preview shows the right week when you train. Accessory work you do every week is written once and shows up in all of them.",
   },
 ];
@@ -240,22 +244,26 @@ const description =
       Each of these is a <code>.badger</code> file: a routine you download, open on your phone, and
       import into Badger in one step.
     </p>
-    <p class="sub">
-      All eleven are also built into the app, under You &rarr; Routines, on a new install. Already
-      using Badger? Full Body Starter is added to your routine list when you update. For any other
-      program, import the file.
-    </p>
-    <p class="sub">
-      {
-        filesCarryRules
-          ? 'Where a program has a rule for what happens next session (drop 10% after three misses, add 2.5 kg when every set lands), the rule comes with the file.'
-          : 'The files below carry sets, reps and structure. The progression rules that go with these programs are in the copies built into the app; the downloads here do not carry them yet.'
-      }
-    </p>
-    <p class="sub">
-      Every program also has a spreadsheet, as Excel and as CSV for Google Sheets. Enter your starting
-      numbers and it works out the weights for each set.
-    </p>
+    <ul class="intro-points">
+      <li>
+        All eleven are also built into the app, under You &rarr; Routines, on a new install.
+      </li>
+      <li>
+        Already using Badger? Full Body Starter is added to your routine list when you update. For
+        any other program, import the file.
+      </li>
+      <li>
+        {
+          filesCarryRules
+            ? 'Where a program has a rule for what happens next session (drop 10% after three misses, add 2.5 kg when every set lands), the rule comes with the file.'
+            : 'The files below carry sets, reps and structure. The progression rules that go with these programs are in the copies built into the app; the downloads here do not carry them yet.'
+        }
+      </li>
+      <li>
+        Every program also has a spreadsheet, as Excel and as CSV for Google Sheets. Enter your
+        starting numbers and it works out the weights for each set.
+      </li>
+    </ul>
     <p class="sub">You can also use a file to:</p>
     <ul class="uses">
       <li>read a program before you commit to it</li>
@@ -303,17 +311,17 @@ const description =
               </p>
             )}
             <p class="program-get">
-              <a class="download" href={`/programs/${p.slug}.badger`} download>
+              <a class="download-btn" href={`/programs/${p.slug}.badger`} download>
                 Download {p.slug}.badger
               </a>
             </p>
             <p class="program-get">
               Spreadsheet:{' '}
-              <a class="download" href={`/programs/sheets/${p.slug}-spreadsheet.xlsx`} download>
+              <a class="download download-sheet" href={`/programs/sheets/${p.slug}-spreadsheet.xlsx`} download>
                 Excel
               </a>
               {' '}
-              <a class="download" href={`/programs/sheets/${p.slug}-spreadsheet.csv`} download>
+              <a class="download download-sheet" href={`/programs/sheets/${p.slug}-spreadsheet.csv`} download>
                 CSV for Google Sheets
               </a>
             </p>
@@ -366,7 +374,7 @@ const description =
             </div>
             <p class="program-blurb">
               {n.body}{' '}
-              <a href={n.href} aria-label={`${n.title}: more on the Progression help page`}>More</a>
+              <a href={n.href}>{n.linkText}</a>
             </p>
           </li>
         ))
@@ -388,10 +396,16 @@ const description =
 </BaseLayout>
 
 <style>
+  /* The shared page grid (--page-max, --page-pad, --read-max in global.css):
+     one left edge on every page, with the text in a reading column. */
   .doc {
-    max-width: 760px;
+    max-width: calc(var(--page-max) + 2 * var(--page-pad));
     margin: 0 auto;
-    padding: 60px 24px 0;
+    padding: 60px var(--page-pad) 0;
+  }
+
+  .doc > * {
+    max-width: var(--read-max);
   }
 
   .kicker {
@@ -464,7 +478,7 @@ const description =
 
   .program-tag {
     flex: 0 0 auto;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.13em;
     text-transform: uppercase;
@@ -500,8 +514,58 @@ const description =
     text-decoration-color: color-mix(in srgb, var(--accent-ink) 45%, transparent);
   }
 
+  /* Secondary downloads stay text links, with a 44px tall tap area. */
+  .download-sheet {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 4px;
+  }
+
   .download:hover {
     text-decoration-color: var(--accent-ink);
+  }
+
+  /* The file download is the page's main action per program, so it is a button:
+     at least 44px tall, accent fill, no underline. */
+  .download-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 10px;
+    text-decoration: none;
+  }
+
+  .doc p a.download-btn,
+  .doc p a.download-btn:hover {
+    text-decoration: none;
+  }
+
+  .download-btn:hover {
+    opacity: 0.92;
+  }
+
+  .intro-points {
+    margin: 12px 0 0 20px;
+    padding: 0;
+    list-style: disc;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 62ch;
+  }
+
+  .intro-points li {
+    margin-bottom: 6px;
+  }
+
+  .intro-points li::marker {
+    color: var(--text-muted);
   }
 
   .steps {
@@ -530,6 +594,7 @@ const description =
   }
 
   .uses {
+    list-style: disc;
     margin: 6px 0 0 20px;
     padding: 0;
     font-size: 14.5px;
@@ -589,7 +654,7 @@ const description =
 
   @media (max-width: 640px) {
     .doc {
-      padding: 44px 20px 0;
+      padding: 44px var(--page-pad) 0;
     }
 
     .doc h1 {

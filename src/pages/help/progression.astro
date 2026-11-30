@@ -18,8 +18,8 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <tbody>
       <tr><td><a href="#rules">Progression rule</a></td><td>The routine log preview, as a proposal you can change</td><td>On an exercise in a routine, or built into a program</td></tr>
       <tr><td><a href="/help/routines/#weight-source">Last-performance prefill</a></td><td>Starting weights copied from your last session</td><td>The routine's weight source</td></tr>
-      <tr><td><a href="#progressive-overload">Progressive overload suggestion</a></td><td>A <strong>Suggested</strong> line above the weight field while you log</td><td><a href="/help/settings/#coaching">Settings → Coaching</a></td></tr>
-      <tr><td><a href="#auto-progress">Auto-progress</a></td><td>The workout summary, as an offer to update the routine</td><td><a href="/help/settings/#coaching">Settings → Coaching</a> (off by default)</td></tr>
+      <tr><td><a href="#progressive-overload">Progressive overload suggestion</a></td><td>A <strong>Next:</strong> line above the weight field while you log</td><td><a href="/help/settings/#coaching">Settings → Coaching</a></td></tr>
+      <tr><td><a href="#auto-progress">Auto-progress</a></td><td>The completion sheet or the workout summary, as an offer to update the routine day</td><td><a href="/help/settings/#coaching">Settings → Coaching</a> (off by default)</td></tr>
       <tr><td><a href="/help/tools/#deload">Deload week</a></td><td>A banner on the Today screen, and lighter weights in the preview</td><td><a href="/help/settings/#coaching">Settings → Coaching → Deload</a></td></tr>
     </tbody>
   </table>
@@ -40,7 +40,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li>The bold parts are chips. Tap one to change its number.</li>
     <li>Badger checks the clauses from top to bottom and uses the first one that matches. If none matches, the weight stays where it is.</li>
     <li>The increment shows in your unit: 2.5 kg if you log in kilos, 5 lbs in pounds, the figures the program itself uses.</li>
-    <li>Each exercise in a routine day can have one rule. The rule belongs to that slot: if you tap <strong>Replace exercise</strong> in its <strong>⋮</strong> menu, Badger asks first, because the new exercise starts without the rule (and without its training max).</li>
+    <li>Each exercise in a routine day can have one rule. If you tap <strong>Replace exercise</strong> in its <strong>⋮</strong> menu, you can keep the rule for the new exercise, with its progress started fresh, or replace without it. A built-in program's rule stays with its slot in the program, so its exercise is replaced without the rule. See <a href="/help/routines/#replace-exercise">Replace an exercise</a>.</li>
   </ul>
   <p>Six of the <a href="/help/routines/#programs">built-in programs</a> come with their rules already written.</p>
 
@@ -82,6 +82,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong>Miss the minimum once and a 5/3/1 training max holds for that whole cycle.</strong> 5/3/1 only raises it at a cycle boundary, so a week 1 shortfall still counts three weeks later. The preview says <em>Holding: the plan's minimum was missed this cycle</em>. Setting the week by hand clears it.</li>
     <li><strong>A <a href="/help/tools/#deload">deload week</a> pauses a rule's count without resetting it.</strong> It doesn't advance a cycle, and misses you'd already built up are still there afterward.</li>
     <li>A deload week written into the program, such as 5/3/1's fourth week, is an ordinary week and counts.</li>
+    <li><strong>A skipped working set is a miss.</strong> Skip remaining sets after three of five and the session counts as missed, the way StrongLifts 5×5 treats it.</li>
     <li><strong>A <a href="/help/routines/#energy-check-in">lighter day</a> holds the weight for one session and never counts as a miss.</strong> The preview reads <em>Holding: last session was a lighter day</em>, and the next session is judged against your full weight.</li>
   </ul>
 
@@ -213,9 +214,13 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   </ul>
 
   <h2 id="progressive-overload">Progressive overload suggestion</h2>
-  <p>On an exercise without a rule, a <strong>Suggested: 82.5 kg</strong> line appears above the weight field once you've completed all your working sets in each of your last few sessions. <strong>Progressive overload trigger</strong> in <a href="/help/settings/#coaching">Settings → Coaching</a> sets how many (default 3).</p>
+  <p>On an exercise without a rule, a <strong>Next:</strong> line appears above the weight field once you've completed all your working sets in each of your last few sessions. <strong>Progressive overload trigger</strong> in <a href="/help/settings/#coaching">Settings → Coaching</a> sets how many (default 3).</p>
+  <p>It offers the two usual ways to progress: <strong>Next: 25 kg, or 13 reps at 20 kg</strong>. Pick either one. A line under it says what you did last time: <strong>20 kg × 12 for 3 sessions. Fewer reps at 25 kg is normal.</strong></p>
   <ul>
-    <li>The suggestion is your last session's heaviest weight plus the exercise's increment, rounded to a weight your equipment can make. With a machine set, the machine's step is used.</li>
+    <li>The heavier weight is the next one your gym can load: the next dumbbell or kettlebell on your <a href="/help/gyms/#racks">rack</a>, the next plate step on the bar, or the machine's next step. With none of those set up, it's your exercise's increment, in your unit: 135 lb goes to 140 lb.</li>
+    <li>The more-reps option goes up to 12 reps, or 15 on cable, band and machine exercises. Past that, only the weight is offered. On an exercise with a planned rep range or target, the plan sets the reps and only the weight is offered.</li>
+    <li>At the top of your rack, with nothing heavier set up, it offers the reps only and says <strong>Nothing heavier is set up here.</strong></li>
+    <li>Tap <strong>Don't have 25 kg?</strong> to fix your equipment where it lives: the rack, your plates, the machine, or the exercise's increment. The suggestion updates once you save.</li>
     <li>It reads history for the machine you have set. Switch machines and the suggestion comes from that machine's history.</li>
     <li>Tap × to dismiss it for this session.</li>
     <li>With <a href="#hold-after-all-out-set">Hold after an all-out set</a> on, the suggestion keeps your weight when your last top set went all out.</li>
@@ -257,10 +262,10 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>Auto-progress offers to write heavier weights you lifted back into the routine, so the next session starts from them. It's off by default: turn on <strong>Auto-progress routine weights</strong> in <a href="/help/settings/#coaching">Settings → Coaching</a>.</p>
   <ol>
     <li>Finish a workout you started from a routine.</li>
-    <li>On the workout summary, the <strong>Update [Routine] &middot; [Day]?</strong> section lists each exercise you lifted heavier than planned, for example <em>80 → 82.5 kg</em>.</li>
-    <li>Uncheck anything you don't want to keep, then tap <strong>Update routine</strong>.</li>
+    <li>On the completion sheet, the <strong>Update [Day]?</strong> card lists each exercise you lifted heavier than planned, for example <em>80 → 82.5 kg</em>.</li>
+    <li>Uncheck anything you don't want to keep, then tap <strong>Done</strong>. A message confirms it, with <strong>Undo</strong>.</li>
   </ol>
-  <p>If <strong>Workout timer auto-stop</strong> is on, the same section also appears on the pop-up when you finish your last set.</p>
-  <p>An exercise is offered only when you completed every planned working set, it's the exercise the routine planned (not an alternative you swapped in), and it has no progression rule.</p>
+  <p>If you end the workout from Today, the same card is on the workout summary, with an <strong>Update routine</strong> button. The card can also list <a href="/help/routines/#keep-changes">other changes you made</a>, such as a swap or an added exercise.</p>
+  <p>An exercise is offered only when you completed every planned working set and it has no progression rule. An alternative you swapped in is offered only when it has <a href="/help/routines/#alternative-plan">its own plan</a>, labeled for example <em>Hack Squat (alternative)</em>, and the heavier weights go into that plan.</p>
   <p>Weights only go up. Sets are compared one by one, so a pyramid or back-off scheme keeps its shape and only the sets you beat change. Warmups don't count.</p>
 </HelpLayout>

@@ -32,6 +32,10 @@ import FaqSchema from '../../components/FaqSchema.astro';
  *     fail and then asks Import anyway (import_safety_backup_gate.dart:31-35)
  * Each app's export steps are cited to that app's own help article; the links were checked
  * by hand on 2026-11-29 for the four app pages this one links to.
+ *
+ * Re-checked against badger-fit main for release 1.1.20 (2026-11-29): new imported exercises
+ * get an equipment class from the name when it names one, the source app's "(Barbell)" tag
+ * first (import/domain/equipment_inference.dart, badger-fit PR 257).
  */
 
 const description =
@@ -179,6 +183,10 @@ const faq = [
   </ul>
 
   <p>
+    From Strong, Hevy and FitNotes, a row whose date is missing or can't be read is left out, and the
+    import tells you how many.
+  </p>
+  <p>
     Each app documents its own export:
     <a href="https://www.fitnotesapp.com/settings/" rel="noopener">FitNotes' settings guide</a>,
     <a href="https://help.strongapp.io/article/235-export-workout-data" rel="noopener">Strong's export article</a>,
@@ -186,6 +194,10 @@ const faq = [
     and <a href="https://support.stronglifts.com/article/131-export" rel="noopener">StrongLifts' export article</a>.
     New exercises land in an "Imported" category for you to sort; a FitNotes backup brings your own
     categories instead.
+  </p>
+  <p>
+    Badger reads the equipment from a new exercise's name where the name says it, so "Bench Press
+    (Barbell)" arrives as a barbell lift and gets the plate calculator.
   </p>
 
   <h2 id="left-behind">What stays behind?</h2>

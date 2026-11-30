@@ -37,6 +37,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <ul>
     <li id="save-set"><strong>Save set</strong> - What Save set does in a workout. <strong>Log as you go</strong> logs the set as done in one tap. <strong>Plan, then tick</strong> adds it to your list to tick when you've done it. Badger asks the first time you save a set; until then this reads Not chosen.</li>
     <li id="effort-scale"><strong>Effort scale</strong> - <strong>RIR</strong> or <strong>RPE</strong>, the scale a new exercise opens on. RIR is the default. See <a href={`/help/logging/#rpe-rir`}>RPE and RIR</a>.</li>
+    <li id="set-tick"><strong>Set tick</strong> - <strong>Left</strong> or <strong>Right</strong>, the side of the set list where you tick a set done. New installs start on Right; if you used Badger before version 1.1.20, it stays on Left until you change it.</li>
     <li><strong>Track personal records</strong> - Turns PR badges and notices on or off.</li>
     <li><strong>Auto-select next set</strong> - Highlights the next unfinished set when you open an exercise.</li>
     <li><strong>Auto-advance to next exercise</strong> - Moves you to the next exercise after you complete or skip the last set.</li>
@@ -72,7 +73,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
 
   <h3 id="sounds">Sounds and vibration</h3>
   <ul>
-    <li id="rest-timer-sound"><strong>Rest timer sound</strong> - One picker for the sound that plays when rest ends: <strong>Off</strong>, <strong>Chime</strong>, <strong>Bell</strong> or <strong>Beep</strong>.</li>
+    <li id="rest-timer-sound"><strong>Rest timer sound</strong> - One picker for the sound that plays when rest ends: <strong>Off</strong>, <strong>Chime</strong>, <strong>Bell</strong> or <strong>Beep</strong>. With earbuds in it plays softer, and on silent too (<a href="/help/logging/#rest-earbuds">more</a>).</li>
     <li><strong>Rest timer vibration</strong> - Vibrates when rest ends with Badger on screen. On by default for new installs; if you installed earlier, your setting stays as it was.</li>
     <li><strong>Set timer sound</strong> - Plays a sound with the "Set complete" notification. You get that notification when a timed set ends without being announced aloud, for example with the phone locked on Android. It doesn't affect the voice.</li>
     <li><strong>Set timer voice</strong> - <strong>Female</strong>, <strong>Male</strong> or <strong>Off</strong>. Tap one to hear it. Off silences the spoken cues; you still get the "Set complete" notification when the phone is locked.</li>
@@ -106,6 +107,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong>Keep going</strong> - Nothing is asked. Tap <strong>Finish</strong> in the bar at the bottom when you're done.</li>
   </ul>
   <p>If you had turned off <strong>Workout timer auto-stop</strong> in an earlier version, this starts on <strong>Keep going</strong>.</p>
+  <p id="keep-changes"><strong>Offer to keep changes</strong> (on by default) - After a routine workout, offers to keep swaps, added exercises and extra sets in that day of the routine. Heavier weights have their own switch, <strong>Auto-progress routine weights</strong>. See <a href="/help/routines/#keep-changes">Keep today's changes in the routine</a>.</p>
   <p>Choose what the completion sheet shows when you finish a session. Each is a switch under <strong>Summary shows</strong>:</p>
   <ul>
     <li><strong>Total volume</strong></li>
@@ -145,12 +147,12 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
 
   <h3 id="workout-reminders">Workout reminders</h3>
   <p>Turn on <strong>Workout reminders</strong> to get a notification on your training days. Badger asks for notification permission when you turn the switch on. If notifications are off for Badger, the row says so and shows <strong>Open settings</strong>.</p>
-  <p>Which days it uses depends on your active program:</p>
+  <p>Which days it uses depends on your active routine:</p>
   <ul>
-    <li><strong>The active program has days set.</strong> Reminders follow those days, and Settings shows them read-only, for example "Mon, Wed, Fri from Upper/Lower. Change them in the routine." To change them, <a href={`/help/routines/#schedule-a-day`}>change the scheduled days</a> in the routine.</li>
+    <li><strong>The active routine has days set.</strong> Reminders follow those days, and Settings shows them read-only, for example "Mon, Wed, Fri from Upper/Lower. Change them in the routine." To change them, <a href={`/help/routines/#schedule-a-day`}>change the scheduled days</a> in the routine.</li>
     <li><strong>Otherwise.</strong> Tap the weekday chips to pick your days. They start from the weekdays you trained in the last 3 weeks.</li>
   </ul>
-  <p><strong>Remind me at</strong> sets the time. Only the active program counts: another routine's scheduled days send no reminders and don't show on the calendar.</p>
+  <p><strong>Remind me at</strong> sets the time. Only the active routine counts: another routine's scheduled days send no reminders and don't show on the calendar.</p>
   <p>The reminder reads "Workout day" and names your last workout, such as "Last time: Lat Pulldown, Chest Press, Leg Press." When the day comes from a routine, the day's name comes first.</p>
   <p>After two weeks with no workout, reminders pause. Log a workout and they start again.</p>
 
@@ -175,6 +177,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p id="older-copies"><strong>Older copies.</strong> Besides the five most recent copies, every destination keeps one copy about a month old and one about 3 months old. They're listed under <strong>Restore a copy</strong> as <strong>Monthly copy</strong> and <strong>Quarterly copy</strong>, with their dates. Use them when a mistake went unnoticed for a few weeks.</p>
   <p id="stale-backup"><strong>When a backup is out of date.</strong> If your last backup is more than a week old and you've logged since, Today shows <strong>Your backup is out of date</strong>, with <strong>Back up now</strong>. The Backup screen shows the same card. If you haven't trained since the last backup, there's nothing to warn about, and no banner shows.</p>
   <p><strong>Restore from backup</strong> replaces your current database with the copy you picked. <strong>All current data will be overwritten</strong> - back up first if you need to keep it. Badger checks a copy is intact before replacing anything, so a corrupted or incomplete one is rejected and your current data is left untouched.</p>
+  <p>Before it replaces anything, Badger saves a copy of your current log. If it can't, the restore stops and nothing changes.</p>
   <p><strong>Undo last restore</strong> (also <strong>Restore previous data</strong>, a row that appears on this page after a restore) puts your log back as it was before the restore, and your settings with it: units, plate sets and the rest the restore replaced.</p>
 
   <h4 id="android-backup-setting">Android's automatic restore needs Android backup turned on</h4>
@@ -184,26 +187,35 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>The cost is larger files. Photos already on your equipment are included starting with the next backup. The on-phone copies Android keeps never include photos, to keep them small.</p>
 
   <h3 id="export">Exporting data</h3>
-  <p><strong>Export workout data</strong> makes a CSV file with one row per set (date, exercise, weight, reps, duration, warmup flag, RPE, RIR and more) and opens the share sheet. Five columns after those cover <a href="/help/logging/#left-right">left and right sets</a>: <code>is_unilateral</code>, <code>reps_left</code>, <code>reps_right</code>, <code>duration_left_seconds</code> and <code>duration_right_seconds</code>. On those rows, <code>reps</code> and <code>duration_seconds</code> hold the better arm.</p>
+  <p><strong>Export to CSV</strong> opens a sheet with five checkboxes: Workouts, Goals, Body measurements, Routines and Gyms. All five start checked, and Badger remembers your last choice. Tap <strong>Export</strong> and each item you checked becomes its own CSV file, all shared together in one share sheet. An item with nothing in it is left out. Numbers are exported as you stored them, with the unit in its own column, and are never converted.</p>
+  <p>A text cell that starts with <code>=</code>, <code>+</code>, <code>-</code> or <code>@</code> gets a <code>'</code> in front, so a spreadsheet shows it as text and doesn't run it as a formula. Badger's own CSV import removes that <code>'</code> again.</p>
+  <p>The <strong>Workouts</strong> file has one row per set (date, exercise, weight, reps, duration, warmup flag, RPE, RIR and more). Five columns after those cover <a href="/help/logging/#left-right">left and right sets</a>: <code>is_unilateral</code>, <code>reps_left</code>, <code>reps_right</code>, <code>duration_left_seconds</code> and <code>duration_right_seconds</code>. On those rows, <code>reps</code> and <code>duration_seconds</code> hold the better arm.</p>
   <p>The next two columns are <code>is_failure</code> and <code>distance_unit</code>. <code>is_failure</code> reads <code>true</code> on a set you marked <a href="/help/logging/#to-failure">To failure</a>, and its <code>rir</code> is blank. <code>distance_unit</code> reads <code>km</code>, <code>mi</code>, <code>m</code> or <code>ft</code> and is blank when the set has no distance. The <code>distance</code> column holds the number as you typed it, so read the two together.</p>
   <p>The next column, <code>session_effort</code>, is the workout's <a href="/help/history/#session-effort">session effort</a>. It repeats on every set row of that workout and is blank when you didn't rate it.</p>
   <p>Drop sets, myo-reps and rest-pause add the three columns after it, <code>set_style</code>, <code>steps</code> and <code>steps_volume</code>; see <a href="/help/set-types/#export">CSV export</a>.</p>
   <p>The next two come from the <a href="/help/routines/#energy-check-in">energy check-in</a>. <code>readiness</code> reads <code>low</code>, <code>usual</code> or <code>high</code> on every set row of a workout where you answered, and is blank otherwise. <code>eased_percent</code> reads <code>90</code> on the sets of a lift you started on a lighter day.</p>
   <p>The next column, <code>tempo</code>, holds the exercise's <a href="/help/logging/#tempo">tempo</a> for that workout, such as <code>3-1-X-0</code>. It is blank when there was none.</p>
-  <p>The last column, <code>logging_type</code>, is the way that entry was logged, such as <code>weight_distance</code> or <code>weight_time</code>. <code>distance_unit</code> reads <code>km</code>, <code>mi</code>, <code>m</code> or <code>ft</code>, and <code>distance</code> is as typed.</p>
-  <p>It also shares a second CSV with your <a href="/help/goals/">goals</a>.</p>
+  <p>The next column, <code>logging_type</code>, is the way that entry was logged, such as <code>weight_distance</code> or <code>weight_time</code>. <code>distance_unit</code> reads <code>km</code>, <code>mi</code>, <code>m</code> or <code>ft</code>, and <code>distance</code> is as typed.</p>
+  <p>The next two columns, <code>attachment</code> and <code>grip</code>, name the <a href="/help/gyms/#attachments">attachment</a> and <a href="/help/gyms/#grip-types">grip</a> you used, such as <code>Rope</code> and <code>Neutral, close</code>. They are blank when none was set. The last column, <code>rep_style</code>, names a set's <a href="/help/set-types/#rep-style">rep style</a> and is empty for full reps.</p>
+  <p>The other four files are shorter.</p>
+  <ul>
+    <li><strong>Goals</strong> lists your <a href="/help/goals/">goals</a>: the target, its unit, the start, target and reached dates, and your note.</li>
+    <li><strong>Body measurements</strong> has one row per entry: <code>date</code>, <code>measurement</code>, <code>value</code>, <code>unit</code>, <code>note</code> and <code>source</code>. Custom measurements are included. The unit is the one you entered the value in. The oldest entries have none stored, so they show their measurement's own unit.</li>
+    <li><strong>Routines</strong> has one row per planned set, including archived routines. Each row names the routine, its folder, the day and the exercise, then the set's weight, reps, rep range, duration, distance, percent of max, week, rest and target effort. The weight and distance units are the ones you planned them in; a plan from before units were saved reads as kg and km. A lift planned by total reps gets one row with <code>total_reps_target</code>. <code>week</code> is blank when a set applies to every week.</li>
+    <li><strong>Gyms</strong> has one row per piece of equipment at each gym: its kind (machine, attachment, bar or accessory), its name and its settings, such as bar weight and weight steps. A gym with no equipment still gets one row. A machine's weight unit is blank unless you gave that machine its own; its steps then follow the exercise or your app setting. Plates and racks are not in the file.</li>
+  </ul>
   <p>The file includes sets you never completed, such as the rest of a routine workout you started and left. To count only real training, filter on <code>is_complete</code>; <code>is_skipped</code> marks skipped sets. If you're giving the file to an AI, <a href={`/guides/ai/`}>Use your own AI</a> has a prompt that already explains this.</p>
 
   <h3 id="export-strong">Exporting for Hevy or another app</h3>
   <p><strong>Export as Strong CSV</strong> makes a file in Strong's export format, which Hevy and other apps that read Strong files can import. In Hevy, go to Profile, Settings, Export &amp; Import Data, Import Data, then <strong>Import Strong CSV</strong>. Strong itself can't import a CSV.</p>
-  <p>Before it exports, a notice lists what the format can't hold. Tap <strong>Export workout data</strong> there to get the full Badger file instead. Weights are in kg and distances in km whatever unit you log in; Hevy shows them in your own unit.</p>
+  <p>Before it exports, a notice lists what the format can't hold. Tap <strong>Export to CSV</strong> there to get the full Badger files instead. Weights are in kg and distances in km whatever unit you log in; Hevy shows them in your own unit.</p>
   <ul>
     <li>Kept: completed sets only, with warm-up, to failure and drop set markings, set and workout notes, and RPE. Workouts are named for the routine day, or "Workout".</li>
     <li>Left out: RIR, tempo and heart rate; left and right sides (the better one is kept); myo-rep and rest-pause bouts after the first; session effort, energy check-ins and lighter days; categories, gyms and equipment; sets you didn't complete.</li>
   </ul>
 
   <h3 id="ai-context">Copying your context for an AI</h3>
-  <p><strong>Copy context for AI</strong> puts together a short plain-text briefing on your training: your <a href={`#training-notes`}>training notes</a>, your active program and its current targets, your last ten sessions (with each exercise's tempo), your records, the equipment at your current gym, and anything you've marked as avoided.</p>
+  <p><strong>Copy context for AI</strong> puts together a short plain-text briefing on your training: your <a href={`#training-notes`}>training notes</a>, your active routine and its current targets, your last ten sessions (with each exercise's tempo), your records, the equipment at your current gym, and anything you've marked as avoided.</p>
   <p>It ends with instructions telling the AI how to read it, including how to write a routine back as a <a href={`/badger-format/`}><code>.badger</code> file</a>.</p>
   <p>Read it, then tap <strong>Copy</strong> or <strong>Share</strong>. Body measurements, health data, workout and set comments, and exercise notes aren't included.</p>
   <p>The briefing is trimmed to fit a chat window. If you train a lot, older sessions go first, then equipment, then records, and your notes last. Anything you've marked as avoided and the closing instructions always stay. Empty sections are left out.</p>
@@ -227,6 +239,6 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
 
   <h2 id="training-notes">Training notes</h2>
   <p><strong>You → Training notes</strong> is one free-text page for your own context: goals, injuries, training history, anything worth remembering. It saves as you type.</p>
-  <p>Training notes are in your <a href={`#backup`}>backup</a>, so they come back when you restore on a new phone. They aren't included when you export data or share a routine. Notes about one program belong on the routine instead; see <a href={`/help/routines/#routine-notes`}>Routine notes</a>.</p>
-  <p><strong>Copy for AI</strong>, at the bottom of the page, bundles these notes with your program, recent training, records and equipment. See <a href={`#ai-context`}>Copying your context for an AI</a>.</p>
+  <p>Training notes are in your <a href={`#backup`}>backup</a>, so they come back when you restore on a new phone. They aren't included when you export data or share a routine. Notes about one routine belong on the routine itself; see <a href={`/help/routines/#routine-notes`}>Routine notes</a>.</p>
+  <p><strong>Copy for AI</strong>, at the bottom of the page, bundles these notes with your active routine, recent training, records and equipment. See <a href={`#ai-context`}>Copying your context for an AI</a>.</p>
 </HelpLayout>

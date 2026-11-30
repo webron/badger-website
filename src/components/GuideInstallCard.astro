@@ -1,0 +1,258 @@
+---
+/**
+ * The install card HelpLayout puts in every guide: a real screen from the app, a one-line
+ * title, the store badges and, on a computer, a QR code. Two shapes:
+ *
+ *   inline  in the article, right after its first section, at every width.
+ *   rail    the compact card in the right rail from 1100px (badges and QR, no screen).
+ *
+ * The screens are crops of the real captures in public/assets/screenshots/home/, cut once and
+ * kept in public/assets/screenshots/guide/ in both app themes. The slate capture shows on the
+ * paper page and the paper capture on the slate page, the same opposite-theme rule as the home
+ * page phones. Both variants of a crop share one pixel size, so the swap never shifts the page.
+ */
+import StoreBadges from './StoreBadges.astro';
+
+interface Props {
+  variant?: 'inline' | 'rail';
+  /** Which crop to show. Default: the logging screen. */
+  screenshot?: 'log' | 'stall';
+  /** A .badger file in /programs/ to offer as a download. Default: the one for this guide, if any. */
+  badger?: string;
+}
+
+const shots = {
+  log: {
+    w: 580,
+    h: 530,
+    alt: "Badger's logging screen for a bench press: weight and reps, the Save set button and the sets already logged",
+  },
+  stall: {
+    w: 580,
+    h: 520,
+    alt: "Workout B of the StrongLifts 5x5 routine in Badger: the back squat has moved to 3 sets of 5 after three misses in a row",
+  },
+};
+
+const badgerBySlug: Record<string, string> = {
+  'stronglifts-5x5-tracker': 'stronglifts-5x5.badger',
+  'starting-strength-app': 'starting-strength.badger',
+  'gzclp-app': 'gzclp.badger',
+  '531-app': '531-bbb.badger',
+  'nsuns-app': 'nsuns-531lp.badger',
+  'madcow-app': 'madcow-5x5.badger',
+};
+
+const slug = Astro.url.pathname.replace(/\/$/, '').split('/').pop() ?? '';
+const { variant = 'inline', screenshot, badger } = Astro.props;
+const shot = screenshot ?? (slug === 'stronglifts-5x5-tracker' ? 'stall' : 'log');
+const file = badger ?? badgerBySlug[slug];
+const img = shots[shot];
+---
+
+{
+  variant === 'rail' ? (
+    <aside class="gic gic-rail" aria-label="Get Badger">
+      <p class="gic-title">Get Badger</p>
+      <p class="gic-text">Scan to open badger.fit on your phone.</p>
+      <img class="gic-qr" src="/assets/qr-badger.svg" alt="QR code that opens badger.fit" width="88" height="88" loading="lazy" />
+      <StoreBadges lazy />
+    </aside>
+  ) : (
+    <aside class="gic gic-inline" aria-label="Get Badger">
+      <figure class="gic-shot">
+        <img
+          class="gic-on-paper"
+          src={`/assets/screenshots/guide/${shot}-slate.webp`}
+          alt={img.alt}
+          width={img.w}
+          height={img.h}
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          class="gic-on-slate"
+          src={`/assets/screenshots/guide/${shot}-paper.webp`}
+          alt={img.alt}
+          width={img.w}
+          height={img.h}
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+      <div class="gic-body">
+        <p class="gic-title">Log your next workout in Badger</p>
+        <p class="gic-text">It starts the rest timer for you and shows your last session above the next set.</p>
+        <StoreBadges lazy />
+        {file && (
+          <a class="gic-download" href={`/programs/${file}`} download>
+            Download {file}
+          </a>
+        )}
+      </div>
+      <img class="gic-qr gic-qr-inline" src="/assets/qr-badger.svg" alt="QR code that opens badger.fit" width="88" height="88" loading="lazy" />
+    </aside>
+  )
+}
+
+<style>
+  .gic {
+    border: 1px solid var(--outline);
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .gic p {
+    margin: 0;
+  }
+
+  .gic-title {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    line-height: 1.25;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .gic-text {
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--text-secondary);
+  }
+
+  .gic :global(.store-badges) {
+    justify-content: flex-start;
+    margin-left: -10px;
+  }
+
+  .gic-qr {
+    display: block;
+    width: 88px;
+    height: 88px;
+    border: 1px solid var(--outline);
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  /* In the article. Phones stack: the screen, then the words. */
+  .gic-inline {
+    display: grid;
+    gap: 16px;
+    margin: 32px 0;
+    padding: 16px;
+    align-items: center;
+  }
+
+  .gic-shot {
+    margin: 0;
+    max-width: 320px;
+  }
+
+  .gic-shot img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  .gic-body {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+  }
+
+  .gic-download {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    border: 1px solid var(--ink);
+    border-radius: 10px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .gic-download:hover {
+    border-color: var(--accent-ink);
+    color: var(--accent-ink);
+  }
+
+  .gic-qr-inline {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .gic-inline {
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 24px;
+      padding: 20px;
+    }
+  }
+
+  /* On a computer, below the width where the rail takes over. */
+  @media (min-width: 900px) and (max-width: 1099px) {
+    .gic-inline {
+      grid-template-columns: 240px minmax(0, 1fr) auto;
+    }
+
+    .gic-qr-inline {
+      display: block;
+    }
+  }
+
+  /* The rail card. HelpLayout only shows it from 1100px. */
+  .gic-rail {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+    padding: 16px;
+  }
+
+  .gic-rail .gic-title {
+    font-size: 1.0625rem;
+  }
+
+  .gic-rail :global(.store-badges) {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 0;
+  }
+
+  /* Opposite-theme screen: the slate capture on a paper page, the paper capture on a slate page. */
+  .gic-on-paper {
+    display: none;
+  }
+
+  .gic-on-slate {
+    display: block;
+  }
+
+  @media (prefers-color-scheme: light) {
+    .gic-on-paper {
+      display: block;
+    }
+
+    .gic-on-slate {
+      display: none;
+    }
+  }
+
+  :global([data-theme='dark']) .gic-on-paper {
+    display: none;
+  }
+
+  :global([data-theme='dark']) .gic-on-slate {
+    display: block;
+  }
+
+  :global([data-theme='light']) .gic-on-paper {
+    display: block;
+  }
+
+  :global([data-theme='light']) .gic-on-slate {
+    display: none;
+  }
+</style>

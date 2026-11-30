@@ -93,7 +93,7 @@ const description =
 
   <ul>
     <li>
-      <strong>A routine file</strong> holds a program: its days, exercises, planned sets and rep
+      <strong>A routine file</strong> holds a routine: its days, exercises, planned sets and rep
       targets, supersets and tempo, and, where the program has them, progression rules, percentage
       sets and weekly waves.
     </li>
@@ -294,7 +294,7 @@ const description =
       </thead>
       <tbody>
         <tr><td><code>name</code></td><td>string, required</td><td>The routine name.</td></tr>
-        <tr><td><code>notes</code></td><td>string</td><td>Program-level notes.</td></tr>
+        <tr><td><code>notes</code></td><td>string</td><td>Notes for the whole routine.</td></tr>
         <tr>
           <td><code>weight_source</code></td>
           <td>string</td>
@@ -326,7 +326,7 @@ const description =
 
   <h3 id="day">Day</h3>
 
-  <p>The objects in <code>days</code>, one per session in the program.</p>
+  <p>The objects in <code>days</code>, one per session in the routine.</p>
 
   <div class="table-wrap">
   <table>
@@ -349,6 +349,21 @@ const description =
           <td><code>default_gym_name</code></td>
           <td>string</td>
           <td>Gym this day defaults to. The gym is created on import if the name is new.</td>
+        </tr>
+        <tr>
+          <td><code>weekday_gyms</code></td>
+          <td>array of objects</td>
+          <td>
+            A different gym for some of the day's scheduled weekdays, sorted by weekday. Each is
+            <code>&#123; "weekday": 3, "gym_name": "Office Gym" &#125;</code>, where
+            <code>weekday</code> counts like <code>scheduled_days</code> (1 is Monday, 7 is Sunday)
+            and the gym is named, never numbered. A weekday with no entry trains at
+            <code>default_gym_name</code>. Each gym name is resolved the way
+            <code>default_gym_name</code> is, and a gym that is new on the receiving phone is
+            created. An entry with a weekday outside 1 to 7, with no gym name, or listed twice for
+            the same weekday (the first wins) is dropped. Leave the key out when every day trains
+            at the default. Needs Badger 1.1.20 or later.
+          </td>
         </tr>
         <tr>
           <td><code>cycle_length</code></td>
@@ -431,6 +446,15 @@ const description =
             most libraries already sort them.
           </td>
         </tr>
+        <tr>
+          <td><code>show_grip_attachment</code></td>
+          <td>boolean</td>
+          <td>
+            The exercise's "Show grip and attachment while training" switch. Left out, the exercise
+            uses the default: on for a cable exercise, off for the rest. Applied only to an exercise
+            the import creates. Needs Badger 1.1.20 or later.
+          </td>
+        </tr>
       </tbody>
     </table>
   </div>
@@ -502,9 +526,21 @@ const description =
           <td><code>default_grip_type</code></td>
           <td>string</td>
           <td>
-            The slot's default grip: one of <code>overhand</code>, <code>underhand</code>,
-            <code>neutral</code>, <code>wide</code>, <code>close</code>, <code>hammer</code>. Absent
-            means no default grip. Any other value is ignored.
+            The hand of the slot's default grip: one of <code>overhand</code>,
+            <code>underhand</code>, <code>neutral</code>, <code>angled</code>, <code>mixed</code>.
+            Files from before 1.1.20 may hold <code>wide</code>, <code>close</code> or
+            <code>hammer</code>, still read as a wide grip, a close grip and a neutral hand. Absent
+            means no default hand. Any other value is ignored. <code>angled</code> and
+            <code>mixed</code> need Badger 1.1.20 or later.
+          </td>
+        </tr>
+        <tr>
+          <td><code>default_grip_width</code></td>
+          <td>string</td>
+          <td>
+            The width of the slot's default grip: <code>close</code>, <code>standard</code> or
+            <code>wide</code>. Absent means no default width. Any other value is ignored. Needs
+            Badger 1.1.20 or later.
           </td>
         </tr>
         <tr>
@@ -550,6 +586,32 @@ const description =
             <code>exercise_name</code> required, and is matched by the same rules as the slot itself,
             so each needs a definition in the payload's <code>exercises</code> list. An unmatched
             alternative is skipped and counted in the import preview's warning.
+            <br /><br />
+            An alternative can also carry <code>predefined_sets</code>, an array of
+            <a href="#predefined-set"><code>PredefinedSet</code></a> objects: its own plan, which a
+            mid-workout swap to it loads. Leave the key out and the alternative uses the slot's
+            sets. Import keeps an alternative's own plan only when the slot has no
+            <code>progression</code> rule, no <code>progression_group_key</code>, no percentage,
+            week or driver sets, and lends no reference weight to another slot; otherwise the
+            alternative arrives without it. An alternative's sets ignore
+            <code>percent_of_reference</code>, <code>week_index</code> and
+            <code>is_progression_driver</code>. Needs Badger 1.1.20 or later; an older app ignores
+            the key.
+          </td>
+        </tr>
+        <tr>
+          <td><code>gym_swaps</code></td>
+          <td>array of objects</td>
+          <td>
+            Swaps kept for this slot at a specific gym, in order: at that gym the slot starts as the
+            swap's exercise instead. Each is
+            <code>&#123; "gym_name": "Hotel Gym", "exercise": &#123; "exercise_name": "...", "exercise_type": "..." &#125; &#125;</code>.
+            The <code>exercise</code> is matched by the same rules as an entry of
+            <code>alternatives</code>, so it needs a definition in the payload's
+            <code>exercises</code> list, and an unmatched one is skipped and counted in the import
+            preview's warning. The gym is matched by name against the gyms the receiving phone has
+            (including any the file's days created); a swap for a gym it cannot find is skipped.
+            Leave the key out for a slot with no kept swaps. Needs Badger 1.1.20 or later.
           </td>
         </tr>
         <tr>
@@ -797,6 +859,20 @@ const description =
             <code>reps</code> and <code>weight</code> are its first bout. Never valid on a warmup or
             on a left-and-right set. <code>"drop"</code> is not valid on a reps-only or timed
             exercise: import stores such a set straight. Needs Badger 1.1.17 or later.
+          </td>
+        </tr>
+        <tr>
+          <td><code>rep_style</code></td>
+          <td>string</td>
+          <td>
+            How each rep is done: <code>"paused"</code>, <code>"oneAndQuarter"</code> (1&frac14;
+            reps), <code>"oneAndThird"</code> (1&frac13; reps), <code>"oneAndHalf"</code> (1&frac12;
+            reps), or <code>"u:"</code> plus a name the lifter gave it (at most 40 characters, such as
+            <code>"u:Pin squat"</code>). Leave the key out for full reps, never <code>null</code> or an
+            empty string. Combines with <code>set_style</code>. Never valid on a warmup or on an
+            exercise with no reps: import drops it there. A value Badger does not know is kept as
+            written and gets its own records, so a harder rep never counts as a full one. Needs
+            Badger 1.1.20 or later.
           </td>
         </tr>
         <tr>
@@ -1159,9 +1235,9 @@ const description =
         <tr><th>Field</th><th>Type</th><th>Meaning</th></tr>
       </thead>
       <tbody>
-        <tr><td><code>gym</code></td><td><code>Gym</code>, required</td><td>A <code>Gym</code> is just <code>&#123; "name": "..." &#125;</code>.</td></tr>
+        <tr><td><code>gym</code></td><td><code>Gym</code>, required</td><td>A <code>Gym</code> is <code>&#123; "name": "..." &#125;</code>, plus an optional <code>equipment_kinds</code>: an array of strings naming the kinds of equipment the gym has (<code>barbell</code>, <code>dumbbell</code>, <code>cable</code>, <code>machine</code>, <code>kettlebell</code>, <code>band</code>). Omitted when the gym has every kind. Import applies it only to a gym it creates, and ignores values it doesn't know.</td></tr>
         <tr><td><code>machines</code></td><td>array of <a href="#machine"><code>Machine</code></a></td><td>The same <code>Machine</code> objects a routine payload carries.</td></tr>
-        <tr><td><code>attachments</code></td><td>array of <code>Attachment</code></td><td>An <code>Attachment</code> is a <code>name</code> and optional <code>notes</code>.</td></tr>
+        <tr><td><code>attachments</code></td><td>array of <code>Attachment</code></td><td>An <code>Attachment</code> is a <code>name</code>, optional <code>notes</code>, and for a built-in attachment a <code>seed_slug</code>: <code>rope</code>, <code>straight_bar</code>, <code>v_bar</code>, <code>d_handle</code>, <code>lat_bar</code>, <code>ez_bar</code>, <code>ankle_strap</code> or <code>wide_neutral_bar</code>. <code>seed_slug</code> is left out for your own attachments and needs Badger 1.1.20 or later.</td></tr>
         <tr><td><code>bars</code></td><td>array of <a href="#bar"><code>Bar</code></a></td><td>Named bars. Omitted when the gym has none.</td></tr>
         <tr><td><code>accessories</code></td><td>array of <a href="#accessory"><code>Accessory</code></a></td><td>Bands, chains, and straps. Omitted when the gym has none.</td></tr>
         <tr><td><code>gym_machines</code></td><td>array of strings</td><td>Names of the machines that belong to this gym.</td></tr>
@@ -1437,6 +1513,12 @@ const description =
       again ignoring case and spaces.
     </li>
     <li>
+      <strong>Built-in attachments are never added twice.</strong> An attachment with a
+      <code>seed_slug</code> matches the recipient's attachment carrying that slug first, then the
+      name. A new gym whose file lists <code>gym_attachments</code> gets exactly those; with no list,
+      it also keeps the built-ins every gym starts with.
+    </li>
+    <li>
       <strong>A routine name collision does not merge.</strong> Importing a routine whose name you
       already use gives you "Name (imported)", then "Name (imported) 2", and so on. You keep both.
     </li>
@@ -1470,7 +1552,7 @@ const description =
   <ul>
     <li><strong>No history.</strong> No workouts, no logged sets, no PRs. To move your own history to a new phone, use a backup instead: see <a href="/help/phone-migration/">moving to a new phone</a>.</li>
     <li><strong>No per-day notes, and no exercise-level notes.</strong> Routine notes and a slot's own <code>notes_override</code> travel; per-day notes and an exercise's own notes do not. In a gym file, notes on a machine, attachment, bar or accessory do travel. The setup cues you save against one exercise on one machine never do.</li>
-    <li><strong>No default attachment or default bar</strong> on a slot (a slot's <code>default_grip_type</code> does travel), and no superset group <strong>color</strong>; the recipient's palette assigns it. (An <a href="#accessory">accessory's</a> color does travel.)</li>
+    <li><strong>No default attachment or default bar</strong> on a slot (a slot's <code>default_grip_type</code> and <code>default_grip_width</code> do travel), and no superset group <strong>color</strong>; the recipient's palette assigns it. (An <a href="#accessory">accessory's</a> color does travel.)</li>
     <li>
       <strong>No training max, and no progress against a rule.</strong> A slot's
       <a href="#progression">progression rule</a> travels. The training max it multiplies does not,
@@ -1551,6 +1633,10 @@ const description =
       <code>distance_unit</code>, a slot's <code>logging_type</code> and a set's
       <code>distance_unit</code> are omitted when not set. An older version ignores them. The one
       exception is a <code>share/v2</code> file, which an older version refuses.
+    </li>
+    <li>
+      <strong>1.1.20 keys.</strong> A set's <code>rep_style</code> is omitted for full reps. An
+      older version ignores it and reads the set as full reps.
     </li>
     <li>
       <strong>Older values still read.</strong> <code>machine_type: "plateLoaded"</code>; the

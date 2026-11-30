@@ -29,6 +29,11 @@ import FaqSchema from '../../components/FaqSchema.astro';
  * The rep range and frequency are compared with the ACSM position stand (Med Sci Sports Exerc
  * 2009;41(3):687-708, PubMed 19204579), read on PubMed 2026-11-29: novices 8-12 RM, 2-3 days a
  * week.
+ *
+ * Re-checked against badger-fit main for release 1.1.20 (2026-11-29): "Set as active routine"
+ * (make_active_routine_card.dart:56); the setup line above Last opens the Setup sheet with a
+ * Machine row (track_tab.dart:1184, setup_sheet.dart:197), and the overflow "Set machine..." is
+ * still there (training_screen.dart:7693).
  */
 
 const description =
@@ -89,7 +94,7 @@ const faq = [
 
   <ol>
     <li>Open <strong>You &rarr; Routines</strong> and pick <strong>Full Body Starter</strong> in the Beginner Programs folder.</li>
-    <li>Tap <strong>Set as active program</strong>. Its days now show on <strong>Today</strong>.</li>
+    <li>Tap <strong>Set as active routine</strong>. Its days now show on <strong>Today</strong>.</li>
     <li>On Today, tap <strong>Start</strong> beside Day A, then <strong>Start workout</strong> on the preview.</li>
     <li>Do each set and tap the box on its left to mark it done. If your weight or reps differ from the plan, tap the set and change them first.</li>
     <li>To add the treadmill at the end, tap <strong>+ Add</strong> at the bottom of the screen, search "treadmill" and log your distance and time.</li>
@@ -135,9 +140,10 @@ const faq = [
     <a href="/help/exercises/#picker">Pick an exercise for a workout</a>.
   </p>
   <p>
-    To keep two of the same machine apart, add each one under <strong>You &rarr; Machines</strong>, then
-    pick the one you are on with <strong>&#8942; &rarr; Set machine&hellip;</strong> during the workout.
-    See <a href="/help/gyms/#workout-context">Picking equipment during a workout</a>.
+    To keep two of the same machine apart, add each one under <strong>You &rarr; Machines</strong>. During
+    the workout, tap the setup line above <strong>Last</strong> and pick the one you are on under
+    <strong>Machine</strong>, or use <strong>&#8942; &rarr; Set machine&hellip;</strong>. See
+    <a href="/help/gyms/#workout-context">Picking equipment during a workout</a>.
   </p>
 
   <h2 id="treadmill">How do I log a treadmill session?</h2>
