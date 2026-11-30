@@ -294,18 +294,20 @@ const searchScript = String.raw`
 const isPageRow = (item) => !item.href.includes('#');
 const isCurrent = (item) => isPageRow(item) && strip(item.href) === here;
 
-// The section nav lists the group that holds the current page, and nothing else.
-// A page that is in no group gets only the two links below the list. The help
-// index is in no group, so it lists the help pages, which is its own section.
-const group = nav.find((g) => g.items.some(isCurrent));
+// The section nav lists every group by name, so a reader who lands on one page
+// can see everything else the site has. Groups are folded; the group holding the
+// current page is open. A group with one page is a plain link, since a fold
+// around a single link only adds a tap. The reader's own section comes first,
+// the rest keep the order above (a stable sort).
 const section = sectionOf(here);
-const isHelpIndex = here === '/help';
-const listLabel = group ? group.label : isHelpIndex ? 'Help topics' : '';
-const listItems = group
-  ? group.items
-  : isHelpIndex
-    ? nav.filter((g) => g.section === 'help').flatMap((g) => g.items.filter(isPageRow))
-    : [];
+const pagesOf = (g) => g.items.filter(isPageRow);
+const sectionLinks = { help: { href: '/help/', label: 'Help' }, guides: { href: '/guides/', label: 'Guides' }, reference: { href: null, label: 'Reference' } };
+const sections = ['help', 'guides', 'reference']
+  .sort((a, b) => Number(b === section) - Number(a === section))
+  .map((s) => ({ ...sectionLinks[s], groups: nav.filter((g) => g.section === s) }));
+// The anchor rows under the current page, on help pages only (a guide has its
+// own "On this page" rail).
+const anchorsOf = (g, item) => (isCurrent(item) && section === 'help' ? g.items.filter((i) => !isPageRow(i) && i.href.startsWith(item.href)) : []);
 
 // Breadcrumb: the section, then this page. The two index pages are the section.
 const currentRow = nav.flatMap((g) => g.items).find(isCurrent);
@@ -330,42 +332,65 @@ const crumbCurrent = isSectionIndex ? crumbSection.label : currentRow?.label ?? 
 
 {
   part === 'nav' && (
-    <nav class="hs-section" aria-label="In this section">
-      {listItems.length > 0 && (
+    <nav class="hs-section" aria-label="Help and guides">
+      {sections.map((s) => (
         <>
-          <p class="hs-label">{listLabel}</p>
-          <ul class="hs-list">
-            {listItems.filter(isPageRow).map((item) => {
-              const active = isCurrent(item);
-              const anchors = active && section === 'help' ? listItems.filter((i) => !isPageRow(i) && i.href.startsWith(item.href)) : [];
+          <p class="hs-label">{s.href ? <a href={s.href}>{s.label}</a> : s.label}</p>
+          <ul class="hs-groups">
+            {s.groups.map((g) => {
+              const pages = pagesOf(g);
+              if (pages.length === 1) {
+                const item = pages[0];
+                const anchors = anchorsOf(g, item);
+                return (
+                  <li>
+                    <a class="hs-solo" href={item.href} aria-current={isCurrent(item) ? 'page' : undefined}>
+                      {g.label}
+                    </a>
+                    {anchors.length > 0 && (
+                      <ul class="hs-list hs-sub">
+                        {anchors.map((a) => (
+                          <li>
+                            <a href={a.href}>{a.label}</a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                );
+              }
               return (
                 <li>
-                  <a href={item.href} aria-current={active ? 'page' : undefined}>
-                    {item.label}
-                  </a>
-                  {anchors.length > 0 && (
-                    <ul class="hs-sub">
-                      {anchors.map((a) => (
-                        <li>
-                          <a href={a.href}>{a.label}</a>
-                        </li>
-                      ))}
+                  <details class="hs-group" open={pages.some(isCurrent)}>
+                    <summary>{g.label}</summary>
+                    <ul class="hs-list">
+                      {pages.map((item) => {
+                        const anchors = anchorsOf(g, item);
+                        return (
+                          <li>
+                            <a href={item.href} aria-current={isCurrent(item) ? 'page' : undefined}>
+                              {item.label}
+                            </a>
+                            {anchors.length > 0 && (
+                              <ul class="hs-sub">
+                                {anchors.map((a) => (
+                                  <li>
+                                    <a href={a.href}>{a.label}</a>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </li>
+                        );
+                      })}
                     </ul>
-                  )}
+                  </details>
                 </li>
               );
             })}
           </ul>
         </>
-      )}
-      <ul class="hs-more">
-        <li>
-          <a href="/guides/">All guides</a>
-        </li>
-        <li>
-          <a href="/help/">Help</a>
-        </li>
-      </ul>
+      ))}
     </nav>
   )
 }
@@ -581,7 +606,7 @@ const crumbCurrent = isSectionIndex ? crumbSection.label : currentRow?.label ?? 
     font-weight: 600;
   }
 
-  /* ---- Section nav: this page's group, after the article on narrow screens ---- */
+  /* ---- Section nav: every group, folded, after the article on narrow screens ---- */
   .hs-section {
     max-width: var(--read-max);
     margin: 48px 0 0;
@@ -600,7 +625,7 @@ const crumbCurrent = isSectionIndex ? crumbSection.label : currentRow?.label ?? 
 
   .hs-list,
   .hs-sub,
-  .hs-more {
+  .hs-groups {
     list-style: none;
     margin: 0;
     padding: 0;
@@ -632,28 +657,93 @@ const crumbCurrent = isSectionIndex ? crumbSection.label : currentRow?.label ?? 
     font-size: 15px;
   }
 
-  .hs-more {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 20px;
-    margin-top: 16px;
+  /* Section headings after the first get room above them. */
+  .hs-groups + .hs-label {
+    margin-top: 24px;
   }
 
-  .hs-more a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-size: 16px;
-    font-weight: 600;
+  .hs-label a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .hs-label a:hover {
     color: var(--accent-ink);
     text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+  }
+
+  /* One row per group: a fold for a group of pages, a plain link for one page.
+     Both share the same height, size and left edge, so the list reads as one column. */
+  .hs-group summary,
+  .hs-solo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 16px;
+    line-height: 1.3;
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  .hs-group summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .hs-group summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* The fold chevron, drawn with two borders so it follows the text color. */
+  .hs-group summary::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin: 0 4px 0 2px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.15s;
+  }
+
+  .hs-group[open] > summary::before {
+    transform: rotate(45deg);
+  }
+
+  .hs-group[open] > summary,
+  .hs-solo[aria-current='page'] {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* A plain link starts where a fold's label starts, past the chevron. */
+  .hs-solo {
+    padding-left: 20px;
+  }
+
+  .hs-group summary:hover,
+  .hs-solo:hover {
+    color: var(--accent-ink);
+  }
+
+  .hs-group > .hs-list,
+  .hs-solo + .hs-sub {
+    margin: 2px 0 8px 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hs-group summary::before {
+      transition: none;
+    }
   }
 
   .hs-crumbs a:focus-visible,
   .hs-list a:focus-visible,
-  .hs-more a:focus-visible {
+  .hs-label a:focus-visible,
+  .hs-solo:focus-visible,
+  .hs-group summary:focus-visible {
     outline: 2px solid var(--accent-ink);
     outline-offset: 2px;
   }
@@ -674,9 +764,10 @@ const crumbCurrent = isSectionIndex ? crumbSection.label : currentRow?.label ?? 
       font-size: 14px;
     }
 
-    .hs-more {
-      flex-direction: column;
-      gap: 0;
+    .hs-group summary,
+    .hs-solo {
+      min-height: 30px;
+      font-size: 15px;
     }
   }
 </style>
