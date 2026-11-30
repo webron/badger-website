@@ -213,8 +213,19 @@ const groups = [
     text-decoration: none;
   }
 
+  .guide-row {
+    transition: background-color 0.12s;
+  }
+
   .guide-row:hover {
     text-decoration: none;
+    background: color-mix(in srgb, var(--accent) 7%, transparent);
+  }
+
+  .guide-row:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+    background: color-mix(in srgb, var(--accent) 7%, transparent);
   }
 
   .guide-row__head {
@@ -225,18 +236,20 @@ const groups = [
   }
 
   .guide-row__title {
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 600;
-    color: var(--text);
+    color: var(--accent-ink);
   }
 
-  .guide-row:hover .guide-row__title {
-    color: var(--accent-ink);
+  .guide-row:hover .guide-row__title,
+  .guide-row:focus-visible .guide-row__title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .guide-row__go {
     flex: 0 0 auto;
-    font-size: 12.5px;
+    font-size: 13px;
     font-weight: 600;
     color: var(--accent-ink);
     white-space: nowrap;
@@ -255,7 +268,7 @@ const groups = [
   .guide-row__blurb {
     display: block;
     margin-top: 2px;
-    font-size: 13.5px;
+    font-size: 15px;
     line-height: 1.55;
     color: var(--text-secondary);
   }

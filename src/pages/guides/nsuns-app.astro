@@ -3,6 +3,8 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
 import ArticleSchema from '../../components/ArticleSchema.astro';
 import FaqSchema from '../../components/FaqSchema.astro';
 import SheetDownload from '../../components/SheetDownload.astro';
+import ProgramSheet from '../../components/ProgramSheet.astro';
+import { programSheets } from '../../lib/program-sheets.mjs';
 
 /**
  * Program landing page, published 2026-11-05, same shape as gzclp-app.astro.
@@ -66,6 +68,8 @@ const faq = [
     number set a little below your one-rep max), each load rounded to your plates. Log your reps on
     the 1+ set, taken for as many reps as you can, and Badger raises the training max from them.
   </p>
+
+  <ProgramSheet sheet={programSheets['nsuns-app']()} />
 
   <div class="callout">
     <span class="caps">At a glance</span>

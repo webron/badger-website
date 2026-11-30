@@ -3,6 +3,8 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
 import ArticleSchema from '../../components/ArticleSchema.astro';
 import FaqSchema from '../../components/FaqSchema.astro';
 import SheetDownload from '../../components/SheetDownload.astro';
+import ProgramSheet from '../../components/ProgramSheet.astro';
+import { programSheets } from '../../lib/program-sheets.mjs';
 
 /**
  * Marketing research 2026-11-04, published 2026-11-05.
@@ -77,6 +79,8 @@ const faq = [
     your gym has. You set the four
     training maxes once, and Badger raises them after each four-week cycle.
   </p>
+
+  <ProgramSheet sheet={programSheets['531-app']()} />
 
   <div class="callout">
     <span class="caps">At a glance</span>
