@@ -110,12 +110,14 @@ export const guideOrder = [
   ['/guides/nsuns-app/', 'nSuns 531LP in Badger'],
   ['/guides/madcow-app/', 'Madcow 5x5 in Badger'],
   ['/guides/starting-strength-app/', 'Starting Strength in Badger'],
+  ['/guides/push-pull-legs-app/', 'Push/pull/legs in Badger'],
+  ['/guides/upper-lower-app/', 'Upper/lower in Badger'],
   ['/guides/workout-tracker-no-subscription/', 'A workout tracker with no subscription'],
   ['/guides/ai/', 'Use your own AI'],
   ['/guides/overview/', 'Everything Badger does'],
 ];
 
-const programGuides = new Set(guideOrder.slice(11, 17).map(([h]) => strip(h)));
+const programGuides = new Set(guideOrder.slice(11, 19).map(([h]) => strip(h)));
 
 export const getTheApp = { href: '/#download', label: 'Get the app', note: 'App Store and Google Play.' };
 

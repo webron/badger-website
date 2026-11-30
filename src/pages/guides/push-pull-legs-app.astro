@@ -1,0 +1,296 @@
+---
+import HelpLayout from '../../layouts/HelpLayout.astro';
+import ArticleSchema from '../../components/ArticleSchema.astro';
+import FaqSchema from '../../components/FaqSchema.astro';
+
+/**
+ * Written 2026-11-30 (Ron approved the plan: one page for both push/pull/legs routines).
+ *
+ * Answer-first page, rules in .claude/skills/answer-first-guides/SKILL.md: a statement H1
+ * in the lifter's words, a two-sentence answer, an "At a glance" box, one question per H2,
+ * terms defined at first use, 4 FAQs from one array that also feeds FaqSchema. No quoted app
+ * hint text and no dashes in the prose, by Ron's instruction.
+ *
+ * Facts are true at BOTH badger-fit v1.1.19 (a76384f2) and v1.1.20 (3b9b6aea), because 1.1.20
+ * may not be live in the stores yet. Checked 2026-11-30 with `git diff v1.1.19 v1.1.20 -- <file>`
+ * and `git show <tag>:<file>`; paths are under lib/:
+ *   - Routines, folder, days, weekdays, sets and reps: core/database/seeds/seed_programs.dart.
+ *     Splits folder 277; PPL (6-Day) 280-319 (Push '1,4' 285, Pull '2,5' 297, Legs '3,6' 309);
+ *     PPL + Upper/Lower (5-Day) 433-602 (rep ranges 527-582, days unscheduled 479-489, note
+ *     469-474); 5-Day seeded only on a fresh install 416-430. The file has NO diff between tags.
+ *   - 5-Day on a fresh install only: core/database/app_database.dart onCreate calls
+ *     _seedPplUpperLowerV5Day (v1.1.19:225, v1.1.20:288) and no upgrade step does.
+ *   - Equipment tags (barbell, squat rack, machines, dumbbells) and descriptions:
+ *     features/routines/domain/seeded_program_catalog.dart 91-95, 110-114; no diff between tags.
+ *   - Weekday numbers 1 to 7 are Mon to Sun: features/workout/presentation/widgets/today/
+ *     routine_day_row.dart 27-35; no diff.
+ *   - Navigation: You tab (presentation/shell/main_shell.dart 48), Routines
+ *     (presentation/screens/you/you_screen.dart 77), folder names printed by
+ *     features/routines/presentation/screens/routines_screen.dart 316; Start on a Today row
+ *     (routine_day_row.dart 214); the preview button Start workout (features/routines/
+ *     presentation/screens/routine_log_preview_screen.dart v1.1.19:2211, v1.1.20:2369).
+ *     NOT quoted: the make-active button, whose label changed between the tags
+ *     (make_active_routine_card.dart), so the page says "make it active".
+ *   - No progression rule on these routines: rules are written only for StrongLifts, Starting
+ *     Strength, GZCLP, 5/3/1, nSuns and Madcow (seed_programs.dart v69 section, no diff).
+ *   - The suggested next weight, in words that hold at both tags: features/workout/presentation/
+ *     providers/progressive_overload_provider.dart (a ruled exercise gets none, v1.1.19:63,
+ *     v1.1.20:73; the count of sessions defaults to 3, v1.1.19:110, v1.1.20:124 and
+ *     features/settings/domain/app_settings.dart v1.1.19:579, v1.1.20:588; every working set
+ *     complete, v1.1.19:162, v1.1.20:200; same top weight, v1.1.19:177, v1.1.20:217; reps held
+ *     across sets, v1.1.19:226, v1.1.20:266; rep range gate, v1.1.19:194, v1.1.20:234 with
+ *     features/workout/domain/progressive_overload_logic.dart repRangeTargetBelowTop and
+ *     features/routines/domain/rep_range.dart isTopOfRange 130; 8 week break, logic 15 at
+ *     v1.1.19 and 17 at v1.1.20). The setting label "Progressive overload trigger" is
+ *     presentation/screens/settings/pages/coaching_settings_page.dart v1.1.19:45, v1.1.20:46.
+ *     Between the tags the hint gained a "more reps" option, rounding to loadable weights and
+ *     a restart or rep-style exclusion; none of that is claimed here.
+ *   - Spreadsheets: public/programs/sheets/ppl-6-day-spreadsheet.csv and ppl-ul-5-day-spreadsheet.csv
+ *     are 12 week log grids (exported by app 1.1.15, split seeds unchanged since), with no
+ *     computed weights, so the shared SheetDownload block (which promises computed weights) is
+ *     not used.
+ *   - Importers: help/getting-started#importing-steps (live), badger-fit v1.1.18 lib/features/import/.
+ *
+ * No author or original post exists for push/pull/legs, so no source is cited (rubric item 5).
+ */
+
+const description =
+  'Badger has push/pull/legs built in as a 6-day and a 5-day routine. What each day holds, how Badger suggests the next weight, and how to start one.';
+
+const faq = [
+  {
+    q: 'Can I run push/pull/legs on five days a week?',
+    a: 'Yes. PPL + Upper/Lower (5-Day) runs push, pull, legs, upper and lower with no weekdays attached, so you place the two rest days where they suit you.',
+  },
+  {
+    q: 'Do the weights go up on their own?',
+    a: 'Not on their own. These routines carry no progression rule. Once you have made every set at the same weight for three sessions in a row, Badger suggests a next weight, and you decide whether to take it.',
+  },
+  {
+    q: 'Which days does the 6-day routine fall on?',
+    a: 'Push on Monday and Thursday, pull on Tuesday and Friday, legs on Wednesday and Saturday, with Sunday off. Move any day to fit your week.',
+  },
+  {
+    q: 'What if I can only train three days a week?',
+    a: 'Full Body (3-Day) is built for that: one full-body workout, run on Monday, Wednesday and Friday. It is covered on the upper/lower page.',
+  },
+];
+---
+
+<HelpLayout title="Push pull legs app with 6-day and 5-day routines" description={description}>
+  <ArticleSchema
+    slot="head"
+    headline="Badger has push/pull/legs routines built in and tells you when to add weight"
+    description={description}
+    dateModified="2026-11-30"
+    about={['Push pull legs', 'Workout split']}
+    breadcrumb={[{ name: 'Guides', url: '/guides/' }]}
+  />
+  <FaqSchema slot="head" faq={faq} />
+
+  <h1>Badger has push/pull/legs routines built in and tells you when to add weight</h1>
+
+  <p>
+    PPL (6-Day) runs push, pull and legs twice a week, Monday to Saturday, with a fixed number of reps on
+    every set. PPL + Upper/Lower (5-Day) runs push, pull, legs, upper and lower on five days you choose, with
+    a rep range (a low and a high number, such as 6 to 10) on every set.
+  </p>
+
+  <p>
+    Neither routine carries a progression rule. Once you have completed every set at the same weight for
+    three sessions in a row, Badger suggests a next weight while you log. You choose whether to take it.
+  </p>
+
+  <div class="callout">
+    <span class="caps">At a glance</span>
+    <ul>
+      <li><strong>Routines:</strong> PPL (6-Day) and PPL + Upper/Lower (5-Day).</li>
+      <li><strong>6-Day:</strong> push, pull and legs twice each, Monday to Saturday, fixed reps.</li>
+      <li><strong>5-Day:</strong> push, pull, legs, upper and lower, no fixed weekdays, a rep range on every set.</li>
+      <li><strong>Progression:</strong> no rule. A suggested next weight after three sessions with every set made.</li>
+      <li><strong>Equipment:</strong> barbell, squat rack, machines and dumbbells.</li>
+      <li><strong>Where:</strong> You &rarr; Routines &rarr; Splits, or <code>ppl-6-day.badger</code> and <code>ppl-ul-5-day.badger</code>.</li>
+    </ul>
+  </div>
+
+  <h2 id="whats-in-the-box">What is in the 6-day push/pull/legs routine?</h2>
+
+  <p>
+    Three days, each run twice a week. A push day trains chest, shoulders and triceps, a pull day trains back
+    and biceps, and a legs day trains the lower body. Every set below is a
+    <a href="/glossary/#working-set">working set</a> with a fixed number of reps.
+  </p>
+
+  <ul>
+    <li>
+      <strong>Push (Monday and Thursday):</strong> bench press 4x8, incline dumbbell press 3x10, overhead press
+      3x10, lateral raise 3x15, close-grip bench press 3x10, cable pushdown 3x12.
+    </li>
+    <li>
+      <strong>Pull (Tuesday and Friday):</strong> deadlift 3x5, barbell row 4x8, lat pulldown 3x10, face pull
+      3x15, barbell curl 3x10, hammer curl 3x12.
+    </li>
+    <li>
+      <strong>Legs (Wednesday and Saturday):</strong> back squat 4x8, Romanian deadlift 3x10, leg press 3x12,
+      lying leg curl 3x12, standing calf raise 4x15.
+    </li>
+  </ul>
+
+  <p>
+    Sunday is the rest day. The days run back to back, so move them if your week does not fit six sessions in a
+    row. For three days a week, see <a href="/guides/upper-lower-app/#three-days">Full Body (3-Day)</a>.
+  </p>
+
+  <h2 id="five-day">What is the 5-day version?</h2>
+
+  <p>
+    PPL + Upper/Lower (5-Day) is push, pull and legs on the first three days, then an upper day and a lower
+    day. It has no weekdays attached, so Today leads with whichever day comes next after the last one you
+    did. Each set is a rep range, written as sets x low-high.
+  </p>
+
+  <ul>
+    <li>
+      <strong>Push:</strong> bench press 4x5-8, overhead press 3x6-10, incline dumbbell press 3x8-12, lateral
+      raise 3x12-20, cable pushdown 3x10-15, overhead triceps extension 3x10-15.
+    </li>
+    <li>
+      <strong>Pull:</strong> deadlift 3x4-6, barbell row 4x6-10, lat pulldown 3x8-12, seated cable row 3x10-15,
+      face pull 3x12-20, barbell curl 3x8-12.
+    </li>
+    <li>
+      <strong>Legs:</strong> back squat 4x5-8, Romanian deadlift 3x8-12, leg press 3x10-15, lying leg curl
+      3x10-15, standing calf raise 4x10-15, hanging leg raise 3x10-15.
+    </li>
+    <li>
+      <strong>Upper:</strong> incline barbell bench press 4x6-10, pull-up 4x6-10, flat dumbbell press 3x8-12,
+      single-arm dumbbell row 3x10-15, lateral raise 3x12-20, hammer curl 3x10-15.
+    </li>
+    <li>
+      <strong>Lower:</strong> front squat 3x6-10, hip thrust 3x8-12, Bulgarian split squat 3x8-12, leg
+      extension 3x12-15, seated calf raise 4x12-20.
+    </li>
+  </ul>
+
+  <h2 id="progression">How does the weight go up?</h2>
+
+  <p>
+    Badger suggests the next weight once you have completed every set at the same weight, with your reps
+    holding across the sets, for three sessions in a row. The three is a setting: change it under
+    <strong>Settings &rarr; Coaching &rarr; Progressive overload trigger</strong>.
+  </p>
+
+  <p>
+    After a break of eight weeks or more the count starts again. See
+    <a href="/help/progression/#progressive-overload">the progressive overload suggestion</a> for how it reads.
+  </p>
+
+  <p>
+    On the 5-day routine the rep ranges add a step, known as
+    <a href="/help/progression/#double-progression">double progression</a>: you work up through the range
+    first, and Badger suggests more weight only after every set has reached the top of its range. On the
+    6-day routine the reps are fixed, so the suggestion is about weight alone.
+  </p>
+
+  <p>
+    Because there is no rule, nothing changes the plan for you. If you want a rule on an exercise, write one in
+    the routine editor; <a href="/help/progression/#writing-a-rule">progression rules</a> explains how.
+  </p>
+
+  <h2 id="what-you-decide">What do I still decide?</h2>
+
+  <ul>
+    <li>
+      <strong>Starting weights:</strong> The routines carry sets and reps only. You enter your own weights
+      in the first session; see <a href="/help/routines/#weight-source">where starting weights come from</a>.
+    </li>
+    <li>
+      <strong>Every weight after that:</strong> A suggestion changes nothing until you type a weight. Enter what you lifted.
+    </li>
+    <li>
+      <strong>The exercises and the days:</strong> Swap any exercise in the routine editor, and
+      <a href="/help/routines/#schedule-a-day">schedule a day</a> on any weekday.
+    </li>
+  </ul>
+
+  <h2 id="get-it">How do I get the routines?</h2>
+
+  <ol>
+    <li>In the app, go to <strong>You &rarr; Routines</strong> and open the Splits folder.</li>
+    <li>Open PPL (6-Day) or PPL + Upper/Lower (5-Day) and make it the active routine.</li>
+    <li>On the Today screen, tap <strong>Start</strong> on a day, then <strong>Start workout</strong> on the preview.</li>
+  </ol>
+
+  <p>
+    A new install has both in Splits. If you installed earlier, or deleted one, download
+    <code>ppl-6-day.badger</code> or <code>ppl-ul-5-day.badger</code> from the
+    <a href="/programs/">programs page</a> and open it on your phone. The file is plain text you can read
+    first; the <a href="/badger-format/">format is documented</a>. See
+    <a href="/help/routines/#starting">start a workout from a routine</a> for the full steps.
+  </p>
+
+  <h2 id="spreadsheet">Is there a push/pull/legs spreadsheet?</h2>
+
+  <p>
+    Yes. Each routine has a log sheet: every day listed with its sets and reps, and a column for each of 12
+    weeks to write the weight you used. It does not work out weights for you.
+  </p>
+
+  <p class="sheet-links">
+    <a href="/programs/sheets/ppl-6-day-spreadsheet.xlsx" download>6-day, Excel (.xlsx)</a>
+    <a href="/programs/sheets/ppl-6-day-spreadsheet.csv" download>6-day, CSV for Google Sheets</a>
+    <a href="/programs/sheets/ppl-ul-5-day-spreadsheet.xlsx" download>5-day, Excel (.xlsx)</a>
+    <a href="/programs/sheets/ppl-ul-5-day-spreadsheet.csv" download>5-day, CSV for Google Sheets</a>
+  </p>
+
+  <h2 id="import">Can I bring my history from another app?</h2>
+
+  <p>
+    Yes: export your log from FitNotes, Strong, Hevy, StrongLifts, Fitbod, Lyfta or any app that writes
+    a CSV file (a plain table of rows and commas), then use <strong>Settings &rarr; Backup, import and export
+    &rarr; Import from another app</strong>. <a href="/help/getting-started/#importing">Importing from another
+    app</a> has the steps for each. Import the history first and make the routine active after.
+  </p>
+
+  <h2 id="questions">Questions</h2>
+
+  {faq.map((f) => (
+    <>
+      <h3>{f.q}</h3>
+      <p>{f.a}</p>
+    </>
+  ))}
+
+  <h2 id="trademark">About these routines</h2>
+
+  <p class="fineprint">
+    Push/pull/legs and upper/lower are common ways to split training, with no single author to credit.
+    These two routines were written for Badger.
+  </p>
+</HelpLayout>
+
+<style>
+  .fineprint {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .sheet-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+  }
+
+  .sheet-links a {
+    font-weight: 600;
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--accent-ink) 45%, transparent);
+  }
+
+  .sheet-links a:hover {
+    text-decoration-color: var(--accent-ink);
+  }
+</style>

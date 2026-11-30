@@ -96,13 +96,14 @@ test('a program guide links to Programs; other guides link back to the guide lis
 });
 
 test('program-guide membership matches the guides whose label names a program', () => {
-  // guideOrder.slice(11, 17) is a positional range; reordering the list must not silently change it.
+  // guideOrder.slice(11, 19) is a positional range; reordering the list must not silently change it.
   const withPrograms = guideOrder
     .filter(([h]) => defaultNext(h).some((l) => l.href === '/programs/'))
     .map(([h]) => h);
   assert.deepEqual(withPrograms, [
     '/guides/stronglifts-5x5-tracker/', '/guides/gzclp-app/', '/guides/531-app/',
     '/guides/nsuns-app/', '/guides/madcow-app/', '/guides/starting-strength-app/',
+    '/guides/push-pull-legs-app/', '/guides/upper-lower-app/',
   ]);
 });
 

@@ -168,6 +168,9 @@ const guideFor: Record<string, { href: string; label: string; extra?: { href: st
   },
   'nsuns-531lp': { href: '/guides/nsuns-app/', label: 'nSuns 531LP in Badger' },
   'madcow-5x5': { href: '/guides/madcow-app/', label: 'Madcow 5x5 in Badger' },
+  'upper-lower-4-day': { href: '/guides/upper-lower-app/', label: 'Upper/lower in Badger' },
+  'ppl-ul-5-day': { href: '/guides/push-pull-legs-app/', label: 'Push/pull/legs in Badger' },
+  'ppl-6-day': { href: '/guides/push-pull-legs-app/', label: 'Push/pull/legs in Badger' },
 };
 
 const programs = programCopy.map((p) => ({ ...p, file: readProgram(p.slug), guide: guideFor[p.slug] }));
