@@ -31,12 +31,12 @@ const releases = [
   {
     version: '1.1.20',
     date: 'November 2026',
-    headline: 'See your setup on every exercise, and keep today\'s changes in your routine',
+    headline: 'See your setup at a glance, and keep today\'s changes in your routine',
     groups: [
       {
         title: 'Workouts',
         items: [
-          'The training screen has a setup line under the exercise name: machine, bar, attachment, grip and tempo. Tap it to open the Setup sheet and change them, including grip width.',
+          'The training screen has a setup line above the Last line: machine, bar, attachment, grip and tempo. Tap it to open the Setup sheet and change them, including grip width.',
           'Eleven cable attachments are built in, with new drawings. The Setup sheet lists the ones you have used with that exercise first.',
           'A set\'s menu has Rep style: Paused, 1¼, 1⅓ or 1½ reps, or a style of your own. Each style keeps its own records.',
           'The Last line shows how hard last time felt, for example Last: 8 @ 80 kg, RIR 2.',
@@ -74,7 +74,7 @@ const releases = [
         items: [
           'Start records again for one lift or all lifts, from a date you pick. Records then read Best since, and a Restarts section lists each restart.',
           'Leave out of records on a set keeps it in your log and totals but out of PRs and bests.',
-          'The Progress Volume card counts the sets you logged per muscle this week against your guide.',
+          'The Progress Volume card counts the sets you logged per muscle this week against your guide. It replaces Weekly volume targets: a target you set before becomes the low end of your own range for that muscle.',
           'A Left and right graph shows one line per arm, on the progress page and the Graph tab.',
           'The workout History tab opens with a rep records table: your best weight at each rep count.',
           'The exercise History tab shows each set\'s note under the set.',
@@ -110,6 +110,10 @@ const releases = [
           'Today rolls over at midnight and when you reopen the app, so New workout no longer lands on yesterday.',
           'Reminders fire at the right time after you change time zones.',
           'Tapping the widget no longer closes the finish sheet and loses your comment.',
+          'Progress photos lock again after you have been away from Badger in the share sheet or photo picker for more than 30 seconds.',
+          'A day you only started no longer closes a 5/3/1 week, and deleting the workout that closed a week takes the week back.',
+          'Plateau detection leaves out deload workouts.',
+          'CSV export guards cells that start with =, +, - or @ against spreadsheet formulas.',
           'Emptying Working rest or Warmup rest in Exercise settings clears it.',
           'The store review prompt waits at least 60 days between asks.',
           'Smoother animations and button presses across the app.',
