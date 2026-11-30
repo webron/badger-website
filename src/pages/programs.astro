@@ -171,6 +171,7 @@ const guideFor: Record<string, { href: string; label: string; extra?: { href: st
   'upper-lower-4-day': { href: '/guides/upper-lower-app/', label: 'Upper/lower in Badger' },
   'ppl-ul-5-day': { href: '/guides/push-pull-legs-app/', label: 'Push/pull/legs in Badger' },
   'ppl-6-day': { href: '/guides/push-pull-legs-app/', label: 'Push/pull/legs in Badger' },
+  'full-body-3-day': { href: '/guides/upper-lower-app/#three-days', label: 'Full body in Badger' },
 };
 
 const programs = programCopy.map((p) => ({ ...p, file: readProgram(p.slug), guide: guideFor[p.slug] }));
