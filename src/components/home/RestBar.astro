@@ -58,7 +58,8 @@
 <script>
   // Counts down from 1:54 in real time for a few seconds, then faster, then in
   // real time again through the amber last ten seconds so a visitor sees them,
-  // holds Rest over for five seconds and loops. Only runs while on screen.
+  // then stops on Rest over. It runs once per page view (no loop), so the hero
+  // does not keep moving beside the text. Only runs while on screen.
   const root = document.querySelector<HTMLElement>('[data-restbar]');
   if (root && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const card = root.querySelector<HTMLElement>('.rb-card')!;
@@ -72,7 +73,6 @@
     const WARN = 10;
     let left = START;
     let ticks = 0;
-    let holdTicks = 0;
     let visible = true;
 
     const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -95,22 +95,14 @@
       drain.style.width = `${(left / TOTAL) * 100}%`;
     };
 
-    setInterval(() => {
+    const timer = setInterval(() => {
       if (!visible) return;
-      if (left <= 0) {
-        if (++holdTicks >= 5) {
-          left = START;
-          ticks = 0;
-          holdTicks = 0;
-          paint();
-        }
-        return;
-      }
       ticks++;
       // Real time at the start and through the last stretch, 4x in between.
       const step = ticks <= 5 || left <= WARN + 4 ? 1 : Math.min(4, left - (WARN + 4));
       left -= step;
       paint();
+      if (left <= 0) clearInterval(timer);
     }, 1000);
 
     if ('IntersectionObserver' in window) {
