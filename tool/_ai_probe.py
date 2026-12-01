@@ -100,6 +100,12 @@ DEFAULT_MODELS = {
     "anthropic": "claude-haiku-5-5",
     "xai": "grok-4.7",
 }
+# Providers left out of the run even when a key is set, with the reason. Parked,
+# not removed: the parser and key handling stay, so taking a provider off this
+# list brings it back. Rows already in the history are kept.
+PARKED = {
+    "xai": "parked 2026-12-01: out of credit (HTTP 402), dropped for now",
+}
 
 
 def load_keys() -> tuple[dict, dict]:
@@ -294,12 +300,14 @@ def ask(provider: str, prompt: str, key: str, model: str) -> dict:
 def run(prompts: list[str] = PROMPTS, ask_fn=ask, keys_models=None) -> dict:
     """Ask every prompt through every keyed provider.
 
-    Returns {"rows": [...], "sources": [...], "skipped": [providers with no key]}.
+    Returns {"rows": [...], "sources": [...], "skipped": [providers with no key],
+    "parked": [providers in PARKED]}. A parked provider is never asked, key or not.
     "sources" has one entry per cited URL per answer (see SOURCE_FIELDS). A failed
     request becomes a row with an error, so a flaky provider cannot read as
     "Badger was not named".
     """
     keys, models = keys_models or load_keys()
+    keys = {p: k for p, k in keys.items() if p not in PARKED}
     rows, sources = [], []
     for provider, key in keys.items():
         for prompt in prompts:
@@ -323,7 +331,9 @@ def run(prompts: list[str] = PROMPTS, ask_fn=ask, keys_models=None) -> dict:
                 except Exception:  # noqa: BLE001
                     pass
             rows.append(row)
-    return {"rows": rows, "sources": sources, "skipped": [p for p in PROVIDERS if p not in keys]}
+    return {"rows": rows, "sources": sources,
+            "skipped": [p for p in PROVIDERS if p not in keys and p not in PARKED],
+            "parked": [p for p in PROVIDERS if p in PARKED]}
 
 
 FIELDS = ["date", "provider", "model", "prompt", "named", "cited", "error"]
@@ -414,6 +424,8 @@ def main() -> None:
     if result["skipped"]:
         print("No key for: " + ", ".join(
             f"{p} ({ENV_KEYS[p]})" for p in result["skipped"]))
+    for p in result.get("parked", []):
+        print(f"Not asked: {p} ({PARKED[p]})")
     if not result["rows"]:
         sys.exit("No provider has a key, so nothing was asked. Set at least one "
                  f"of {', '.join(ENV_KEYS.values())} or add it to {CONFIG_PATH}.")
