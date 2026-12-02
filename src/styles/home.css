@@ -16,7 +16,7 @@
 
 :root {
   --home-body: var(--badger-slate-text-body);
-  --home-edge: #4a453b; /* the phone's rim on a slate page */
+  --home-edge: #444a50; /* the phone's rim on a slate page (cool, from the slate outline) */
   --home-dim: 0.93; /* paper screens are a touch bright on a slate page */
 
   /* Rest bar card = paper, because the screen under it is paper. */
@@ -46,14 +46,14 @@
     --rb-text: var(--badger-slate-text-primary);
     --rb-muted: var(--badger-slate-text-muted);
     --rb-secondary: var(--badger-slate-text-secondary);
-    --rb-accent-ink: #3592a7; /* ditto on slate */
+    --rb-accent-ink: #3899af; /* the app's computed accentInk on slate (badger-fit PR 337) */
     --rb-warning: var(--badger-slate-warning);
   }
 }
 
 [data-theme="dark"] {
   --home-body: var(--badger-slate-text-body);
-  --home-edge: #4a453b;
+  --home-edge: #444a50;
   --home-dim: 0.93;
 
   --rb-surface: var(--badger-paper-surface);
@@ -81,7 +81,7 @@
   --rb-text: var(--badger-slate-text-primary);
   --rb-muted: var(--badger-slate-text-muted);
   --rb-secondary: var(--badger-slate-text-secondary);
-  --rb-accent-ink: #3592a7;
+  --rb-accent-ink: #3899af;
   --rb-warning: var(--badger-slate-warning);
 }
 
