@@ -1,0 +1,100 @@
+5/3/1 for Beginners spreadsheet
+"Built from the 5/3/1 for Beginners program as Badger 1.1.20 exports it. The sets, reps and rules are the app's, and weights are worked out the way the app works them out."
+Run this program in Badger: https://badger.fit/programs/
+Get the app: https://badger.fit/#download
+How the rules work: https://badger.fit/help/progression/
+
+Setup
+Unit (kg or lb),kg
+Round loads to the nearest,"=IF($B$8=""lb"",5,2.5)","Your smallest plate jump, both sides together. Type your own number over it."
+Bar weight,"=IF($B$8=""lb"",45,20)",A percentage set never comes out lighter than the bar.
+"Yellow cells are yours to fill in. The numbers in them are examples, so type your own over them."
+
+"Three days a week, two main lifts a day. Each lift has one training max (TM), shared by every day it appears on. It runs a three-week wave, then five sets of five at the first set's weight (First Set Last)."
+Fill in the four training maxes. Later cycles assume you reached the minimum reps on every plus set.
+
+Barbell Back Squat: Squat / Bench and Bench / Squat
+,,,Cycle 1,Cycle 2,Cycle 3
+Training max,,,"=IF($B$8=""lb"",225,100)",=D18+$D$19,=E18+$D$19
+Training max goes up by (each cycle),,,"=IF($B$8=""lb"",10,5)"
+Week,Reps,% of training max
+Week 1,5,65,"=MAX(ROUNDUP((D$18*$C21/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$18*$C21/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$18*$C21/100)/$B$9-0.5,0)*$B$9,$B$10)"
+,5,75,"=MAX(ROUNDUP((D$18*$C22/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$18*$C22/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$18*$C22/100)/$B$9-0.5,0)*$B$9,$B$10)"
+,5+,85,"=MAX(ROUNDUP((D$18*$C23/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$18*$C23/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$18*$C23/100)/$B$9-0.5,0)*$B$9,$B$10)"
+First Set Last,5 × 5,65,"=MAX(ROUNDUP((D$18*$C24/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$18*$C24/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$18*$C24/100)/$B$9-0.5,0)*$B$9,$B$10)"
+Week 2,3,70,"=MAX(ROUNDUP((D$18*$C25/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$18*$C25/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$18*$C25/100)/$B$9-0.5,0)*$B$9,$B$10)"
+,3,80,"=MAX(ROUNDUP((D$18*$C26/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$18*$C26/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$18*$C26/100)/$B$9-0.5,0)*$B$9,$B$10)"
+,3+,90,"=MAX(ROUNDUP((D$18*$C27/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$18*$C27/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$18*$C27/100)/$B$9-0.5,0)*$B$9,$B$10)"
+First Set Last,5 × 5,70,"=MAX(ROUNDUP((D$18*$C28/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$18*$C28/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$18*$C28/100)/$B$9-0.5,0)*$B$9,$B$10)"
+Week 3,5,75,"=MAX(ROUNDUP((D$18*$C29/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$18*$C29/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$18*$C29/100)/$B$9-0.5,0)*$B$9,$B$10)"
+,3,85,"=MAX(ROUNDUP((D$18*$C30/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$18*$C30/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$18*$C30/100)/$B$9-0.5,0)*$B$9,$B$10)"
+,1+,95,"=MAX(ROUNDUP((D$18*$C31/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$18*$C31/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$18*$C31/100)/$B$9-0.5,0)*$B$9,$B$10)"
+First Set Last,5 × 5,75,"=MAX(ROUNDUP((D$18*$C32/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$18*$C32/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$18*$C32/100)/$B$9-0.5,0)*$B$9,$B$10)"
+
+Flat Barbell Bench Press: Squat / Bench and Bench / Squat
+,,,Cycle 1,Cycle 2,Cycle 3
+Training max,,,"=IF($B$8=""lb"",155,70)",=D36+$D$37,=E36+$D$37
+Training max goes up by (each cycle),,,"=IF($B$8=""lb"",5,2.5)"
+Week,Reps,% of training max
+Week 1,5,65,"=MAX(ROUNDUP((D$36*$C39/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$36*$C39/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$36*$C39/100)/$B$9-0.5,0)*$B$9,$B$10)"
+,5,75,"=MAX(ROUNDUP((D$36*$C40/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$36*$C40/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$36*$C40/100)/$B$9-0.5,0)*$B$9,$B$10)"
+,5+,85,"=MAX(ROUNDUP((D$36*$C41/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$36*$C41/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$36*$C41/100)/$B$9-0.5,0)*$B$9,$B$10)"
+First Set Last,5 × 5,65,"=MAX(ROUNDUP((D$36*$C42/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$36*$C42/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$36*$C42/100)/$B$9-0.5,0)*$B$9,$B$10)"
+Week 2,3,70,"=MAX(ROUNDUP((D$36*$C43/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$36*$C43/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$36*$C43/100)/$B$9-0.5,0)*$B$9,$B$10)"
+,3,80,"=MAX(ROUNDUP((D$36*$C44/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$36*$C44/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$36*$C44/100)/$B$9-0.5,0)*$B$9,$B$10)"
+,3+,90,"=MAX(ROUNDUP((D$36*$C45/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$36*$C45/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$36*$C45/100)/$B$9-0.5,0)*$B$9,$B$10)"
+First Set Last,5 × 5,70,"=MAX(ROUNDUP((D$36*$C46/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$36*$C46/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$36*$C46/100)/$B$9-0.5,0)*$B$9,$B$10)"
+Week 3,5,75,"=MAX(ROUNDUP((D$36*$C47/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$36*$C47/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$36*$C47/100)/$B$9-0.5,0)*$B$9,$B$10)"
+,3,85,"=MAX(ROUNDUP((D$36*$C48/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$36*$C48/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$36*$C48/100)/$B$9-0.5,0)*$B$9,$B$10)"
+,1+,95,"=MAX(ROUNDUP((D$36*$C49/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$36*$C49/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$36*$C49/100)/$B$9-0.5,0)*$B$9,$B$10)"
+First Set Last,5 × 5,75,"=MAX(ROUNDUP((D$36*$C50/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$36*$C50/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$36*$C50/100)/$B$9-0.5,0)*$B$9,$B$10)"
+
+Deadlift: Deadlift / Press
+,,,Cycle 1,Cycle 2,Cycle 3
+Training max,,,"=IF($B$8=""lb"",275,120)",=D54+$D$55,=E54+$D$55
+Training max goes up by (each cycle),,,"=IF($B$8=""lb"",10,5)"
+Week,Reps,% of training max
+Week 1,5,65,"=MAX(ROUNDUP((D$54*$C57/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$54*$C57/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$54*$C57/100)/$B$9-0.5,0)*$B$9,$B$10)"
+,5,75,"=MAX(ROUNDUP((D$54*$C58/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$54*$C58/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$54*$C58/100)/$B$9-0.5,0)*$B$9,$B$10)"
+,5+,85,"=MAX(ROUNDUP((D$54*$C59/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$54*$C59/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$54*$C59/100)/$B$9-0.5,0)*$B$9,$B$10)"
+First Set Last,5 × 5,65,"=MAX(ROUNDUP((D$54*$C60/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$54*$C60/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$54*$C60/100)/$B$9-0.5,0)*$B$9,$B$10)"
+Week 2,3,70,"=MAX(ROUNDUP((D$54*$C61/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$54*$C61/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$54*$C61/100)/$B$9-0.5,0)*$B$9,$B$10)"
+,3,80,"=MAX(ROUNDUP((D$54*$C62/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$54*$C62/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$54*$C62/100)/$B$9-0.5,0)*$B$9,$B$10)"
+,3+,90,"=MAX(ROUNDUP((D$54*$C63/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$54*$C63/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$54*$C63/100)/$B$9-0.5,0)*$B$9,$B$10)"
+First Set Last,5 × 5,70,"=MAX(ROUNDUP((D$54*$C64/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$54*$C64/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$54*$C64/100)/$B$9-0.5,0)*$B$9,$B$10)"
+Week 3,5,75,"=MAX(ROUNDUP((D$54*$C65/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$54*$C65/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$54*$C65/100)/$B$9-0.5,0)*$B$9,$B$10)"
+,3,85,"=MAX(ROUNDUP((D$54*$C66/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$54*$C66/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$54*$C66/100)/$B$9-0.5,0)*$B$9,$B$10)"
+,1+,95,"=MAX(ROUNDUP((D$54*$C67/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$54*$C67/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$54*$C67/100)/$B$9-0.5,0)*$B$9,$B$10)"
+First Set Last,5 × 5,75,"=MAX(ROUNDUP((D$54*$C68/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$54*$C68/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$54*$C68/100)/$B$9-0.5,0)*$B$9,$B$10)"
+
+Overhead Barbell Press: Deadlift / Press
+,,,Cycle 1,Cycle 2,Cycle 3
+Training max,,,"=IF($B$8=""lb"",105,45)",=D72+$D$73,=E72+$D$73
+Training max goes up by (each cycle),,,"=IF($B$8=""lb"",5,2.5)"
+Week,Reps,% of training max
+Week 1,5,65,"=MAX(ROUNDUP((D$72*$C75/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$72*$C75/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$72*$C75/100)/$B$9-0.5,0)*$B$9,$B$10)"
+,5,75,"=MAX(ROUNDUP((D$72*$C76/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$72*$C76/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$72*$C76/100)/$B$9-0.5,0)*$B$9,$B$10)"
+,5+,85,"=MAX(ROUNDUP((D$72*$C77/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$72*$C77/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$72*$C77/100)/$B$9-0.5,0)*$B$9,$B$10)"
+First Set Last,5 × 5,65,"=MAX(ROUNDUP((D$72*$C78/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$72*$C78/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$72*$C78/100)/$B$9-0.5,0)*$B$9,$B$10)"
+Week 2,3,70,"=MAX(ROUNDUP((D$72*$C79/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$72*$C79/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$72*$C79/100)/$B$9-0.5,0)*$B$9,$B$10)"
+,3,80,"=MAX(ROUNDUP((D$72*$C80/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$72*$C80/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$72*$C80/100)/$B$9-0.5,0)*$B$9,$B$10)"
+,3+,90,"=MAX(ROUNDUP((D$72*$C81/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$72*$C81/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$72*$C81/100)/$B$9-0.5,0)*$B$9,$B$10)"
+First Set Last,5 × 5,70,"=MAX(ROUNDUP((D$72*$C82/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$72*$C82/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$72*$C82/100)/$B$9-0.5,0)*$B$9,$B$10)"
+Week 3,5,75,"=MAX(ROUNDUP((D$72*$C83/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$72*$C83/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$72*$C83/100)/$B$9-0.5,0)*$B$9,$B$10)"
+,3,85,"=MAX(ROUNDUP((D$72*$C84/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$72*$C84/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$72*$C84/100)/$B$9-0.5,0)*$B$9,$B$10)"
+,1+,95,"=MAX(ROUNDUP((D$72*$C85/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$72*$C85/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$72*$C85/100)/$B$9-0.5,0)*$B$9,$B$10)"
+First Set Last,5 × 5,75,"=MAX(ROUNDUP((D$72*$C86/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((E$72*$C86/100)/$B$9-0.5,0)*$B$9,$B$10)","=MAX(ROUNDUP((F$72*$C86/100)/$B$9-0.5,0)*$B$9,$B$10)"
+
+"Squat / Bench: Barbell Back Squat, Flat Barbell Bench Press. Accessories: Push-Up 5 × 10; Single-Arm Dumbbell Row 5 × 10; Hanging Leg Raise 5 × 10."
+"Deadlift / Press: Deadlift, Overhead Barbell Press. Accessories: Dips 5 × 10; Chin-Up 5 × 10; Dumbbell Lunge 5 × 10."
+"Bench / Squat: Flat Barbell Bench Press, Barbell Back Squat. Accessories: Push-Up 5 × 10; Single-Arm Dumbbell Row 5 × 10; Hanging Leg Raise 5 × 10."
+
+The rules
+"Barbell Back Squat, Deadlift"
+"When a plus set fell short of its minimum this cycle, change nothing."
+"At the end of a cycle, add 5 kg / 10 lb to the training max."
+"Otherwise, change nothing."
+"Flat Barbell Bench Press, Overhead Barbell Press"
+"When a plus set fell short of its minimum this cycle, change nothing."
+"At the end of a cycle, add 2.5 kg / 5 lb to the training max."
+"Otherwise, change nothing."

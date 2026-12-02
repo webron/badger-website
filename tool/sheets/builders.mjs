@@ -4,7 +4,7 @@
 // to a seeded program shows up in the sheet the next time the generator runs.
 //
 // Families, picked by the progression scheme the file carries:
-//   wave_531       5/3/1 Boring But Big: percentages of a training max, 4-week wave
+//   wave_531       5/3/1 Boring But Big (4-week wave) and 5/3/1 for Beginners (3-week wave, FSL)
 //   nsuns_t1/t2    nSuns 531LP: percentages of a training max that moves weekly
 //   madcow_weekly  Madcow 5x5: percentages of a working weight that moves weekly
 //   gzclp_t1/t2/t3 GZCLP: stage ladders, adds weight when every set is met
@@ -551,11 +551,91 @@ function buildGeneric(ctx) {
   return g;
 }
 
+// ── 5/3/1 for Beginners ──────────────────────────────────────────────────────
+// Two main lifts a day on a three-week wave, then five sets of five at the first
+// set's weight (First Set Last). A lift's main and FSL sets share one training max
+// across the days it appears on, so the sheet has one block per lift.
+
+function build531Beginners(ctx) {
+  const { payload } = ctx;
+  const widths = [26, 18, 16, 14, 14, 14];
+  const { g, row: top } = startSheet({ ...ctx, widths });
+  let r = top;
+  r = textLines(g, r, [
+    'Three days a week, two main lifts a day. Each lift has one training max (TM), shared by every day it appears on. It runs a three-week wave, then five sets of five at the first set\'s weight (First Set Last).',
+    'Fill in the four training maxes. Later cycles assume you reached the minimum reps on every plus set.',
+  ], 'note') + 1;
+
+  const all = payload.days.flatMap((d) => d.exercises);
+  const mains = all.filter((e) => e.progression?.scheme === 'wave_531');
+  for (const main of mains) {
+    const key = main.progression_group_key;
+    const days = payload.days.filter((d) => d.exercises.some((e) => e.progression_group_key === key)).map((d) => d.name);
+    const fsl = all.find((e) => !e.progression && e.progression_group_key === key && e.predefined_sets.length !== main.predefined_sets.length);
+    const bump = successIncrementKg(main.progression);
+
+    sectionBar(g, r, `${main.exercise_name}: ${days.join(' and ')}`, widths.length);
+    r += 1;
+    headerRow(g, r, ['', '', '', 'Cycle 1', 'Cycle 2', 'Cycle 3']);
+    r += 1;
+    const tmRow = r;
+    const bumpRow = r + 1;
+    g.set(tmRow, 0, 'Training max', { s: 'bold' });
+    exampleInput(g, tmRow, 3, lookup(EXAMPLE, main.exercise_name));
+    g.set(bumpRow, 0, 'Training max goes up by (each cycle)', { s: 'bold' });
+    g.set(bumpRow, 3, bump, { f: incF(bump), s: 'input' });
+    const [tmKg] = lookup(EXAMPLE, main.exercise_name);
+    for (let k = 1; k < CYCLES; k++) {
+      g.set(tmRow, 3 + k, tmKg + bump * k, {
+        f: `${ref(tmRow, 2 + k)}+${ref(bumpRow, 3, 'rc')}`,
+        s: 'calc',
+      });
+    }
+    r += 2;
+    headerRow(g, r, ['Week', 'Reps', '% of training max', '', '', '']);
+    r += 1;
+
+    const put = (label, reps, pct) => {
+      g.set(r, 0, label, { s: 'bold' });
+      g.set(r, 1, reps, { s: 'muted' });
+      g.set(r, 2, pct, { s: 'pct' });
+      for (let k = 0; k < CYCLES; k++) {
+        const tm = tmKg + bump * k;
+        g.set(r, 3 + k, percentLoad((tm * pct) / 100), {
+          f: percentF(`${ref(tmRow, 3 + k, 'r')}*${ref(r, 2, 'c')}/100`),
+          s: 'calc',
+        });
+      }
+      r += 1;
+    };
+
+    const fslWeeks = fsl ? weeksFor(fsl.predefined_sets) : [];
+    weeksFor(main.predefined_sets).forEach((sets, wi) => {
+      sets.forEach((s, si) => put(si === 0 ? `Week ${wi + 1}` : '', repLabel(s), s.percent_of_reference));
+      const f = fslWeeks[wi];
+      if (f) put('First Set Last', describeSets(f), f[0].percent_of_reference);
+    });
+    r += 1;
+  }
+
+  r = textLines(g, r, payload.days.map((d) => {
+    const lifts = d.exercises.filter((e) => e.progression_group_key && e.predefined_sets.length === 9).map((e) => e.exercise_name);
+    const acc = accessoriesLine(d, new Set(d.exercises.map((e) => e.progression_group_key).filter(Boolean)));
+    return `${d.name}: ${lifts.join(', ')}. ${acc ?? ''}`.trim();
+  }), 'note') + 1;
+
+  writeRules(g, r, payload, widths.length);
+  return g;
+}
+
 export function builderFor(payload) {
   const schemes = new Set(
     payload.days.flatMap((d) => d.exercises.map((e) => e.progression?.scheme).filter(Boolean)),
   );
-  if (schemes.has('wave_531')) return build531;
+  if (schemes.has('wave_531')) {
+    const beginners = payload.days.some((d) => d.exercises.filter((e) => e.progression?.scheme === 'wave_531').length > 1);
+    return beginners ? build531Beginners : build531;
+  }
   if (schemes.has('nsuns_t1')) return buildNsuns;
   if (schemes.has('madcow_weekly')) return buildMadcow;
   if (schemes.has('gzclp_t1')) return buildGzclp;
