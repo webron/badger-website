@@ -466,10 +466,25 @@ class ProbeRun(unittest.TestCase):
 
         out = probe.run(["GZCLP?", "5/3/1?"], fake,
                         ({"openai": "k"}, dict(probe.DEFAULT_MODELS)))
-        self.assertEqual(out["skipped"], ["perplexity", "gemini", "anthropic", "xai"])
+        self.assertEqual(out["skipped"], ["perplexity", "gemini", "anthropic"])
+        self.assertEqual(out["parked"], ["xai"])
         failed, ok = out["rows"]
         self.assertEqual((failed["error"], failed["named"]), ("RuntimeError", ""))
         self.assertEqual((ok["error"], ok["named"]), ("", "1"))
+
+    def test_a_parked_provider_is_never_asked_even_with_a_key(self):
+        asked = []
+
+        def fake(provider, prompt, key, model):
+            asked.append(provider)
+            return {"text": "", "urls": []}
+
+        out = probe.run(["GZCLP?"], fake,
+                        ({"openai": "k", "xai": "kk"}, dict(probe.DEFAULT_MODELS)))
+        self.assertEqual(asked, ["openai"])
+        self.assertEqual([r["provider"] for r in out["rows"]], ["openai"])
+        self.assertIn("xai", out["parked"])
+        self.assertNotIn("xai", out["skipped"])
 
     def test_history_round_trip_ignores_errors_in_the_rate(self):
         with tempfile.TemporaryDirectory() as d:
@@ -517,6 +532,8 @@ class ReportWiring(unittest.TestCase):
             html = mod.build_ai_answers()
         self.assertIn("3 of 12", html)
         self.assertIn("perplexity", html)  # listed as having no key
+        self.assertNotIn("No key for perplexity, xai", html)
+        self.assertIn("Parked, not asked: xai (parked 2026-12-01", html)
 
 
 if __name__ == "__main__":

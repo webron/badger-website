@@ -27,7 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from _ai_probe import PROMPTS, PROVIDERS, latest_summary  # noqa: E402
+from _ai_probe import PARKED, PROMPTS, PROVIDERS, latest_summary  # noqa: E402
 from _apple_analytics import installs_and_deletions  # noqa: E402
 from _stats_sources import (  # noqa: E402
     search_console_detail,
@@ -659,11 +659,16 @@ def build_ai_answers() -> str:
         quota = quota or v.get("rate_limited", 0) > 0
         rows.append([esc(name), f'{v["named"]} of {v["asked"]}',
                      f'{v["cited"]} of {v["asked"]}', esc(failed)])
-    missing = [p for p in PROVIDERS if p not in summary["providers"]]
+    missing = [p for p in PROVIDERS
+               if p not in summary["providers"] and p not in PARKED]
     note = ""
     if missing:
         note = (f'<p class="sub">No key for {esc(", ".join(missing))}, so they '
                 f'were not asked.</p>')
+    parked = [p for p in PROVIDERS if p in PARKED and p not in summary["providers"]]
+    if parked:
+        note += (f'<p class="sub">Parked, not asked: '
+                 f'{esc("; ".join(f"{p} ({PARKED[p]})" for p in parked))}.</p>')
     if quota:
         note += ('<p class="sub">429 means the provider refused for quota or rate '
                  'limits; check the account\'s plan.</p>')
