@@ -67,8 +67,32 @@ export function playUrl(campaign: string): string {
   return `${PLAY_URL}&referrer=${encodeURIComponent(referrer)}`;
 }
 
-/** The App Store link with a campaign token, once a provider token is set. */
+/**
+ * App Store custom product pages, one per program guide, keyed by the guide's
+ * campaign name. Each page leads with that program's screenshots and text.
+ * Ids come from App Store Connect (pages created 2026-11-06, all APPROVED and
+ * visible when read from the API on 2026-12-02). A campaign not listed here
+ * gets the default product page.
+ *
+ * Play has no twin here: Badger's Play custom listings target search keywords,
+ * and Play serves a custom listing from a link only when its audience is URL.
+ */
+export const APP_STORE_PRODUCT_PAGES: Readonly<Record<string, string>> = {
+  'guides-stronglifts-5x5-tracker': 'c7b5b872-f505-452d-9229-00414990399d',
+  'guides-starting-strength-app': '1d3e6b4e-e05e-47cb-bf86-77972bccab8a',
+  'guides-gzclp-app': '04d587e5-6b8e-4ca5-987c-d6dc694e346c',
+  'guides-531-app': 'ac766327-4e9c-402f-8555-a36c981cf7f1',
+  'guides-nsuns-app': '9fed152a-d1aa-4ec0-89d5-d027c9be8c0f',
+  'guides-madcow-app': 'f7c99324-183a-4ff1-bb21-d0d171dd7899',
+};
+
+/**
+ * The App Store link with a campaign token, once a provider token is set, and
+ * the program's custom product page when the campaign has one.
+ */
 export function appStoreUrl(campaign: string): string {
-  if (!APPLE_PROVIDER_TOKEN) return APP_STORE_URL;
-  return `${APP_STORE_URL}?pt=${APPLE_PROVIDER_TOKEN}&ct=${campaign}&mt=8`;
+  const ppid = APP_STORE_PRODUCT_PAGES[campaign];
+  const page = ppid ? `&ppid=${ppid}` : '';
+  if (!APPLE_PROVIDER_TOKEN) return ppid ? `${APP_STORE_URL}?ppid=${ppid}` : APP_STORE_URL;
+  return `${APP_STORE_URL}?pt=${APPLE_PROVIDER_TOKEN}&ct=${campaign}&mt=8${page}`;
 }
