@@ -370,9 +370,17 @@
     0 24px 48px -24px rgba(20, 16, 8, 0.45);
 }
 
+/* Both variants take one shape (--shot-ratio, the slate capture's, set by
+   HomeScreen). The captures come from two phones: the paper one is Android and
+   runs taller than the iPhone slate one, so left to its own height the theme
+   toggle grew the phone by ~14px and the centered hero text jumped. The paper
+   capture is trimmed at the bottom instead, where its gesture bar sits. */
 .home .phone img {
   width: 100%;
   height: auto;
+  aspect-ratio: var(--shot-ratio, auto);
+  object-fit: cover;
+  object-position: top;
   border-radius: 28px;
 }
 

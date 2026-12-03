@@ -7,7 +7,9 @@
  * Assets are public/assets/screenshots/home/<name>-slate.webp (iPhone, shown on
  * the paper page) and <name>-paper.webp (Android, shown on the slate page).
  * Width and height are the files' own, so each variant reserves its box before
- * it arrives and the page does not shift.
+ * it arrives. The two files differ in height (Android paper vs iPhone slate), so
+ * both are drawn in the slate shape (--shot-ratio, home.css) and the theme
+ * toggle never changes the phone's height.
  *
  * The hero is the only eager image, and it takes fetchpriority="high" on both
  * variants: the page cannot know at build time which theme the visitor has, and
@@ -30,7 +32,7 @@ const loading = hero ? undefined : 'lazy';
 const fetchpriority = hero ? 'high' : undefined;
 ---
 
-<div class="phone">
+<div class="phone" style={`--shot-ratio: ${slate.width} / ${slate.height}`}>
   <img
     class="scr-on-paper"
     src={`${base}-slate.webp`}
