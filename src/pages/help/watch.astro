@@ -69,7 +69,18 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>Android's wording says this lets an app read notifications. Badger reads only the song, artist and play state of the music session, sends them to your watch, and never stores or shares them.</p>
 
   <h2 id="heart-rate">Heart rate</h2>
-  <p>Badger's watch app doesn't read heart rate. Run your watch's own exercise app alongside Badger for that. The phone reads heart rate per set from Health Connect: see <a href="/help/body/#heart-rate">Heart rate on your sets</a>.</p>
+  <p>The watch can read your heart rate during a workout, so each set gets a heart rate even when you don't start your watch's own exercise app. It is off by default, and it works on Android phones only.</p>
+  <p>To turn it on:</p>
+  <ol>
+    <li>On the phone, open Badger and turn on <strong>Track heart rate on the watch during workouts</strong>.</li>
+    <li>Read the explanation and tap <strong>Continue</strong>.</li>
+    <li>On the watch, open Badger and allow heart rate when it asks. If Badger is closed there, tap its notification first.</li>
+  </ol>
+  <p>If you don't allow it, or the watch doesn't answer within two minutes, the switch turns itself off.</p>
+  <p>Once it's on, the watch starts a strength workout of its own when your workout starts on the phone, and ends it when you finish.</p>
+  <p>If your watch's exercise app, or any other app, is already tracking a workout, Badger leaves it alone and reads nothing for that workout. If you start another app's workout after Badger's, that app takes over.</p>
+  <p>Badger keeps one heart rate per set, taken at the end of the set, and drops the rest of the readings. They show on your sets and in the Exertion charts: see <a href="/help/body/#heart-rate">Heart rate on your sets</a>. Tracking uses more battery while the workout runs.</p>
+  <p>To turn it off, switch it off on the phone. To remove the permission too, open the watch's Settings, then Apps, then Badger.</p>
 
   <h2 id="reference">What to know</h2>
   <ul>
