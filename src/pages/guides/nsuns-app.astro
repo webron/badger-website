@@ -8,9 +8,10 @@ import { programSheets } from '../../lib/program-sheets.mjs';
 
 /**
  * Program landing page, published 2026-11-05, same shape as gzclp-app.astro.
- * Every program fact below was read from public/programs/nsuns-531lp.badger (exported by
- * the app, app_version 1.1.15 on 2026-10-23), not from memory. Re-check it
- * against that file whenever the gallery is regenerated.
+ * Every program fact below was read from the app's seed (badger-fit PR 371,
+ * seeded_program_fidelity_v121.dart), not from memory. public/programs/nsuns-531lp.badger
+ * still holds the older 1.1.15 export until it is regenerated at release time; re-check the
+ * page against the regenerated file then.
  *
  * Compatibility only, never affiliation.
  *
@@ -18,9 +19,12 @@ import { programSheets } from '../../lib/program-sheets.mjs';
  * question, two-sentence answer, "At a glance" box, one question per H2, terms defined at
  * first use (training max, 1+ set, AMRAP), 3 FAQs from one array feeding FaqSchema. Dropped
  * FAQs: cost (filler), spreadsheet, how to get it, how the max goes up, second lift (own H2s).
- * Facts checked 2026-11-29 against public/programs/nsuns-531lp.badger: days and lift pairs,
- * nine T1 sets and the 95% 1+ driver, rep bands 0-1 hold / 2-3 +2.5 / 4-5 +5 / 6+ +7.5 kg,
- * eight T2 sets, +2.5 kg (+5 kg sumo deadlift and back squat), accessories 3x10.
+ * Facts checked 2026-12-04 against the app seed, PR 371: four days Mon/Tue/Thu/Fri (bench volume
+ * and press, squat and sumo deadlift, bench and close-grip bench, deadlift and front squat),
+ * nine T1 sets with the 95% 1+ driver (none on the volume bench day), rep bands 0-1 hold /
+ * 2-3 +2.5 / 4-5 +5 / 6+ +7.5 kg, eight T2 sets, sumo deadlift, close-grip bench and front squat
+ * reading the related main lift's max (no rule of their own), the press T2 adding 2.5 kg when
+ * every set is met, accessories 3x10 (two a day). Earlier checked 2026-11-29 against the old export.
  * "I know my 1-rep max" stores 90%: help/progression#training-max (live).
  * Source: no primary source found. The original Reddit post by u/nSuns could not be located
  * (Reddit blocks fetches, archive search found only later posts), so the page names the
@@ -32,7 +36,7 @@ import { programSheets } from '../../lib/program-sheets.mjs';
  */
 
 const description =
-  'Badger runs nSuns 531LP from a training max per lift: nine sets off it, a 1+ set that sets the weekly increase, and eight sets on the second lift.';
+  'Badger runs nSuns 531LP from a training max per lift: nine sets off it, a 1+ set that sets the weekly increase, and a second lift that reads the matching main lift max.';
 
 const faq = [
   {
@@ -55,7 +59,7 @@ const faq = [
     slot="head"
     headline="Badger runs nSuns 531LP and does the percentages for you"
     description={description}
-    dateModified="2026-11-29"
+    dateModified="2026-12-04"
     about={['nSuns 531LP', '5/3/1']}
     breadcrumb={[{ name: 'Guides', url: '/guides/' }]}
   />
@@ -75,7 +79,7 @@ const faq = [
     <span class="caps">At a glance</span>
     <ul>
       <li><strong>Program:</strong> nSuns 531LP, built on Jim Wendler's 5/3/1.</li>
-      <li><strong>Schedule:</strong> four days a week, two main lifts a day.</li>
+      <li><strong>Schedule:</strong> four days a week: Monday, Tuesday, Thursday and Friday, two lifts a day.</li>
       <li><strong>Weights:</strong> percentages of each lift's training max, rounded to your plates.</li>
       <li><strong>Progression:</strong> weekly, +2.5 to +7.5 kg from your reps on the 1+ set.</li>
       <li><strong>You set:</strong> a training max (or a one-rep max) per lift, once.</li>
@@ -92,15 +96,21 @@ const faq = [
   </p>
 
   <ul>
-    <li><strong>Monday:</strong> bench, then overhead press, then chin-ups and barbell curls.</li>
+    <li><strong>Monday:</strong> bench (a volume day), then overhead press, then chin-ups and dumbbell lateral raises.</li>
     <li><strong>Tuesday:</strong> squat, then sumo deadlift, then leg press and standing calf raises.</li>
-    <li><strong>Thursday:</strong> overhead press, then incline bench, then lat pulldown and dumbbell lateral raises.</li>
-    <li><strong>Friday:</strong> deadlift, then back squat, then face pulls and cable tricep pushdowns.</li>
+    <li><strong>Thursday:</strong> bench, then close-grip bench, then cable tricep pushdowns and barbell curls.</li>
+    <li><strong>Friday:</strong> deadlift, then front squat, then barbell rows and face pulls.</li>
   </ul>
 
   <p>
-    The first lift has nine sets: 75% for 5, 85% for 3, then 95% for a 1+ set. After that come 90% for
-    3, 85% for 3, 80% for 3, 75% for 5, 70% for 5 and 65% for a 5+ set.
+    The first lift has nine sets. On the squat day they are 75% for 5, 85% for 3, then 95% for a 1+ set,
+    then 90% for 3, 85% for 3, 80% for 3, 75% for 5, 70% for 5 and 65% for a 5+ set. Thursday's bench
+    and Friday's deadlift follow the same shape with a few reps changed.
+  </p>
+
+  <p>
+    Monday's bench is a volume day: 65% for 8, 75% for 6, 85% for 4 three times, then 80% for 5, 75%
+    for 6, 70% for 7 and 65% for an 8+ set. It has no 1+ set, so it never moves the training max.
   </p>
 
   <p>
@@ -111,24 +121,34 @@ const faq = [
   <h2 id="training-max-goes-up">How does the training max go up?</h2>
 
   <p>
-    From your reps on the first lift's 1+ set at 95%, checked once a week. 0 or 1 reps and the training
-    max holds; 2 or 3 adds 2.5 kg; 4 or 5 adds 5 kg; 6 or more adds 7.5 kg. The next session shows the
-    rule that fired. See <a href="/help/progression/#driver-set">driver set</a>.
+    From your reps on the 1+ set at 95% on the squat, Thursday's bench and deadlift days, checked once a
+    week. 0 or 1 reps and the training max holds; 2 or 3 adds 2.5 kg; 4 or 5 adds 5 kg; 6 or more adds
+    7.5 kg. The next session shows the rule that fired. See <a href="/help/progression/#driver-set">driver set</a>.
   </p>
 
   <h2 id="second-lift">How does the second lift progress?</h2>
 
   <p>
-    By completion: its eight sets are 50% for 6, 60% for 5, 70% for 3, then 70% for 5, 7, 4, 6 and 8.
-    When every set is met, its training max adds 2.5 kg, or 5 kg for sumo deadlift and back squat.
+    It reads the related main lift's training max: sumo deadlift the deadlift max, close-grip bench the
+    bench max and front squat the squat max. Its eight sets are a percentage of that max. The sumo deadlift
+    runs 50% for 5, 60% for 5, 70% for 3, then 70% for 5, 7, 4, 6 and 8. The other two run lighter.
+  </p>
+
+  <p>
+    These lifts have no rule of their own, so they follow when the main lift's max moves.
+  </p>
+
+  <p>
+    The overhead press has no main day in this version, so it keeps its own training max. When you meet
+    every set of its second-lift day, that max adds 2.5 kg.
   </p>
 
   <h2 id="what-you-decide">What do I still decide?</h2>
 
   <ul>
     <li>
-      <strong>The training maxes:</strong> Badger asks for one per lift when you make the routine
-      active.
+      <strong>The training maxes:</strong> Badger asks for bench, squat, deadlift and press when you make
+      the routine active.
     </li>
     <li>
       <strong>Your reps on the 1+ set.</strong> A 1+ taken to 5 and one stopped at 1 lead to different

@@ -8,9 +8,10 @@ import { programSheets } from '../../lib/program-sheets.mjs';
 
 /**
  * Program landing page, published 2026-11-05, same shape as gzclp-app.astro.
- * Every program fact below was read from public/programs/madcow-5x5.badger (exported by
- * the app, app_version 1.1.15 on 2026-10-23), not from memory. Re-check it
- * against that file whenever the gallery is regenerated.
+ * Every program fact below was read from the app's seed (badger-fit PR 371,
+ * seeded_program_fidelity_v121.dart), not from memory. public/programs/madcow-5x5.badger
+ * still holds the older 1.1.15 export until it is regenerated at release time; re-check the
+ * page against the regenerated file then.
  *
  * Compatibility only, never affiliation.
  *
@@ -18,10 +19,10 @@ import { programSheets } from '../../lib/program-sheets.mjs';
  * question, two-sentence answer, "At a glance" box, one question per H2, terms defined at
  * first use (top set, ramp, back-off set), 3 FAQs from one array feeding FaqSchema. Dropped
  * FAQs: cost (filler), spreadsheet, how to get it and which day moves the weight (own H2s now).
- * Facts checked 2026-11-29 against public/programs/madcow-5x5.badger: Mon/Wed/Fri days and
- * percentages, Friday 1x3 at 100% then 1x8 at 77.5%, Friday drives squat/bench/row and
- * Wednesday press/deadlift, +2.5 kg squat/deadlift and +1.25 kg bench/row/press, -10% after two
- * misses in a row. "A step up from StrongLifts": seeded_program_catalog.dart (v1.1.18).
+ * Facts checked 2026-12-04 against the app seed, PR 371: Mon/Wed/Fri days and
+ * percentages, Friday 1x3 at 102.5% (2.5% over Monday's top set) then 1x8 at 75%, Friday drives
+ * squat/bench/row and Wednesday press/deadlift, a weekly step of +2.5% of the top set on all five
+ * ruled slots, -10% after two misses in a row. Earlier checked 2026-11-29 against the old export. "A step up from StrongLifts": seeded_program_catalog.dart (v1.1.18).
  * Source: Madcow's own write-up, mirrored at violentzen.com/MadCow (loaded 2026-11-29), which
  * says the program is not his own and credits Bill Starr, Mark Rippetoe and Glenn Pendlay. The
  * original host (madcow.hostzi.com) is gone. Who "Madcow" was is not known, so no full name.
@@ -31,7 +32,7 @@ import { programSheets } from '../../lib/program-sheets.mjs';
  */
 
 const description =
-  'Badger runs Madcow 5x5 with every set a percentage of the top set: a medium, light and heavy day, and one weekly rule per lift that moves the whole week.';
+  'Badger runs Madcow 5x5 with every set a percentage of the top set: a medium, light and heavy day, and one weekly step per lift that moves the whole week.';
 
 const faq = [
   {
@@ -54,7 +55,7 @@ const faq = [
     slot="head"
     headline="Badger runs Madcow 5x5 and keeps the percentages straight"
     description={description}
-    dateModified="2026-11-29"
+    dateModified="2026-12-04"
     about={['Madcow 5x5', 'Weekly progression']}
     breadcrumb={[{ name: 'Guides', url: '/guides/' }]}
   />
@@ -76,7 +77,7 @@ const faq = [
       <li><strong>Program:</strong> Madcow 5x5, a weekly-progression 5x5 based on the work of Bill Starr and others.</li>
       <li><strong>Schedule:</strong> three days a week: medium Monday, light Wednesday, heavy Friday.</li>
       <li><strong>Weights:</strong> every set a percentage of the lift's top set.</li>
-      <li><strong>Progression:</strong> once a week, +2.5 kg on squat and deadlift, +1.25 kg on bench, row and press.</li>
+      <li><strong>Progression:</strong> once a week, +2.5% of the top set on every lift.</li>
       <li><strong>You set:</strong> your first top sets, in the first session.</li>
       <li><strong>Where:</strong> You &rarr; Routines &rarr; Intermediate Programs, or <code>madcow-5x5.badger</code>.</li>
     </ul>
@@ -100,17 +101,17 @@ const faq = [
     </li>
     <li>
       <strong>Friday (heavy):</strong> Squat, bench and row go 50%, 62.5%, 75% and 87.5% for five each,
-      then one set of 3 at 100%, then a back-off set of 8 at 77.5% (a lighter set after the heaviest
-      one).
+      then one set of 3 at 102.5% (2.5% over Monday's top set), then a back-off set of 8 at 75% (a
+      lighter set after the heaviest one).
     </li>
   </ul>
 
   <h2 id="weekly">How does the weight go up each week?</h2>
 
   <p>
-    Friday's triple moves squat, bench and row, and Wednesday moves press and deadlift. When every set is met, the top set adds 2.5 kg for squat and
-    deadlift, or 1.25 kg for bench, row and press. The other days take their percentages from the new
-    number. See <a href="/help/progression/#progressing-together">lifts that progress together</a>.
+    Friday's triple moves squat, bench and row, and Wednesday moves press and deadlift. When every
+    set is met, the top set goes up 2.5%. Because Friday's triple is already 2.5% over Monday's top
+    set, next Monday's top set lands on it. The other days take their percentages from the new number. See <a href="/help/progression/#progressing-together">lifts that progress together</a>.
   </p>
 
   <h2 id="what-you-decide">What do I still decide?</h2>

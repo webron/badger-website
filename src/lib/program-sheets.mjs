@@ -198,25 +198,34 @@ export function fiveThreeOneSheet() {
 }
 
 // ---- nSuns 531LP ---------------------------------------------------------------------------
-// Rules (seed_programs.dart:1040-1062 nsunsT1Wave and nsunsT2Wave): T1 is nine sets at
-// 75/85/95/90/85/80/75/70/65% for 5/3/1+/3/3/3/5/5/5+. T2 is eight sets at 50/60/70/70/70/70/70/70%
-// for 6/5/3/5/7/4/6/8. T1 and T2 each read their own training max (group keys nsuns-t1, nsuns-t2).
-// Days (scheduled 1,2,4,5): bench and press, squat and sumo deadlift, press and incline bench,
-// deadlift and squat. Week 1 only: the T1 training max moves by the reps on the 1+ set
-// (0-1 holds, 2-3 adds 2.5 kg, 4-5 adds 5 kg, 6+ adds 7.5 kg, seed_programs.dart:1064-1069), so
+// Rules (app PR 371, seeded_program_fidelity_v121.dart _kNsunsDays, checked 2026-12-04): the
+// 4-day version, days scheduled 1,2,4,5. Each day is a T1 lift (nine sets) and a T2 lift (eight
+// sets), every set a percentage of a training max.
+//   Monday: bench volume wave (65x8, 75x6, 85x4 three times, 80x5, 75x6, 70x7, 65x8+; no driver,
+//   no rule) then overhead press T2 on its own max.
+//   Tuesday: squat (75x5, 85x3, 95x1+ driver, 90x3, 85x3, 80x3, 75x5, 70x5, 65x5+) then sumo
+//   deadlift (50x5, 60x5, 70 at 3/5/7/4/6/8) reading the DEADLIFT max.
+//   Thursday: bench (75x5, 85x3, 95x1+ driver, 90x3, 85x5, 80x3, 75x5, 70x3, 65x5+) then
+//   close-grip bench (40x6, 50x5, 60 at 3/5/7/4/6/8) reading the BENCH max.
+//   Friday: deadlift (75x5, 85x3, 95x1+ driver, 90x3, 85x3, 80x3, 75x3, 70x3, 65x3+) then front
+//   squat (35x5, 45x5, 55 at 3/5/7/4/6/8) reading the SQUAT max.
+// Four training maxes: bench, squat, deadlift, press. Week 1 only: the T1 training max moves by
+// the reps on the 95% 1+ set (0-1 holds, 2-3 adds 2.5 kg, 4-5 adds 5 kg, 6+ adds 7.5 kg), so
 // week 2 depends on a number the sheet cannot honestly assume.
 export function nsunsSheet() {
-  const t1 = { bench: 70, squat: 90, press: 50, dead: 110 };
-  const t2 = { press: 45, sumo: 100, incline: 60, squat: 80 };
-  const t1Wave = [[5, 75], [3, 85], ['1+', 95], [3, 90], [3, 85], [3, 80], [5, 75], [5, 70], ['5+', 65]];
-  const t2Wave = [[6, 50], [5, 60], [3, 70], [5, 70], [7, 70], [4, 70], [6, 70], [8, 70]];
+  const max = { bench: 70, squat: 90, press: 50, dead: 110 };
+  const t1Volume = [[8, 65], [6, 75], [4, 85], [4, 85], [4, 85], [5, 80], [6, 75], [7, 70], ['8+', 65]];
+  const t1Squat = [[5, 75], [3, 85], ['1+', 95], [3, 90], [3, 85], [3, 80], [5, 75], [5, 70], ['5+', 65]];
+  const t1Bench = [[5, 75], [3, 85], ['1+', 95], [3, 90], [5, 85], [3, 80], [5, 75], [3, 70], ['5+', 65]];
+  const t1Dead = [[5, 75], [3, 85], ['1+', 95], [3, 90], [3, 85], [3, 80], [3, 75], [3, 70], ['3+', 65]];
+  const t2Wave = (first, second, top) => [[first, top - 20], [second, top - 10], [3, top], [5, top], [7, top], [4, top], [6, top], [8, top]];
   const days = [
-    { day: 'Monday', t1: ['Bench', 'bench'], t2: ['Press', 'press'] },
-    { day: 'Tuesday', t1: ['Squat', 'squat'], t2: ['Sumo deadlift', 'sumo'] },
-    { day: 'Thursday', t1: ['Press', 'press'], t2: ['Incline bench', 'incline'] },
-    { day: 'Friday', t1: ['Deadlift', 'dead'], t2: ['Squat', 'squat'] },
+    { day: 'Monday', t1: ['Bench volume', 'bench', t1Volume], t2: ['Press T2', 'press', t2Wave(6, 5, 70)] },
+    { day: 'Tuesday', t1: ['Squat T1', 'squat', t1Squat], t2: ['Sumo deadlift T2', 'dead', t2Wave(5, 5, 70)] },
+    { day: 'Thursday', t1: ['Bench T1', 'bench', t1Bench], t2: ['Close-grip bench T2', 'bench', t2Wave(6, 5, 60)] },
+    { day: 'Friday', t1: ['Deadlift T1', 'dead', t1Dead], t2: ['Front squat T2', 'squat', t2Wave(5, 5, 55)] },
   ];
-  const ramp = (wave, max) => wave.map(([reps, pct]) => `${reps} at ${fmt(snap((max * pct) / 100))}`);
+  const ramp = (wave, m) => wave.map(([reps, pct]) => `${reps} at ${fmt(snap((m * pct) / 100))}`);
   return {
     weeks: [
       {
@@ -225,35 +234,36 @@ export function nsunsSheet() {
           n: i + 1,
           day: d.day,
           items: [
-            { name: `${d.t1[0]} T1`, ramp: ramp(t1Wave, t1[d.t1[1]]) },
-            { name: `${d.t2[0]} T2`, ramp: ramp(t2Wave, t2[d.t2[1]]) },
+            { name: d.t1[0], ramp: ramp(d.t1[2], max[d.t1[1]]) },
+            { name: d.t2[0], ramp: ramp(d.t2[2], max[d.t2[1]]) },
           ],
         })),
       },
     ],
-    lead: `Week 1 of nSuns 531LP, in kg, as reps at a weight. Training maxes: T1 bench ${t1.bench}, squat ${t1.squat}, press ${t1.press}, deadlift ${t1.dead}; T2 press ${t2.press}, sumo deadlift ${t2.sumo}, incline bench ${t2.incline}, squat ${t2.squat}.`,
+    lead: `Week 1 of nSuns 531LP, in kg, as reps at a weight. Training maxes: bench ${max.bench}, squat ${max.squat}, deadlift ${max.dead}, press ${max.press}. The second lift of the day reads the related main lift's max: sumo deadlift the deadlift, close-grip bench the bench, front squat the squat.`,
     rule: 'Only week 1 is shown. Week 2 depends on the reps you log on the 1+ set, because that decides how far the training max moves. The accessory lifts are left out.',
   };
 }
 
 // ---- Madcow 5x5 ----------------------------------------------------------------------------
-// Rules (seed_programs.dart:1101-1197): every set is a percentage of the lift's top set, one top
-// set per lift shared by all its days (group 'mc'). Monday: squat, bench, row, 5x5 at 50/62.5/75/
-// 87.5/100%. Wednesday: squat 4x5 at 50/62.5/75/75%; press and deadlift 4x5 at 62.5/75/87.5/100%.
-// Friday: squat, bench, row, 5 at 50/62.5/75/87.5%, then 3 at 100% (the driver) and 8 at 77.5%
-// (seed_programs.dart:1190-1192). The top set moves once a week when every set is met
-// (madcow_weekly): +2.5 kg squat and deadlift, +1.25 kg bench, row and press. Friday moves squat,
-// bench and row, Wednesday moves press and deadlift. Week 2 therefore reads the week 1 top set
-// plus its step, then goes through the snap like every other load.
+// Rules (app PR 371, seeded_program_fidelity_v121.dart _convertMadcowV121, checked 2026-12-04):
+// every set is a percentage of the lift's top set, one top set per lift shared by all its days.
+// Monday: squat, bench, row, 5x5 at 50/62.5/75/87.5/100%. Wednesday: squat 4x5 at 50/62.5/75/75%;
+// press and deadlift 4x5 at 62.5/75/87.5/100%. Friday: squat, bench, row, 5 at 50/62.5/75/87.5%,
+// then 3 at 102.5% (the driver, 2.5% over Monday's top set) and 8 at 75%. The top set moves once a
+// week when every set is met (madcow_weekly): +2.5% of the top set on all five ruled slots. Friday
+// moves squat, bench and row, Wednesday moves press and deadlift. Two missed weeks in a row drop
+// the top set 10%. Week 2 reads the week 1 top set plus 2.5%, then goes through the snap like
+// every other load.
 export function madcowSheet() {
   const top1 = { squat: 60, bench: 50, row: 50, press: 35, dead: 70 };
-  const step = { squat: 2.5, bench: 1.25, row: 1.25, press: 1.25, dead: 2.5 };
+  const STEP_PCT = 2.5;
   const names = { squat: 'Squat', bench: 'Bench', row: 'Row', press: 'Press', dead: 'Deadlift' };
   const at = (top, pct) => snap((top * pct) / 100);
   const range = (top, from, to) => `${fmt(at(top, from))} to ${fmt(at(top, to))}`;
   const rows = [];
   for (let wk = 0; wk < 2; wk++) {
-    const top = Object.fromEntries(Object.keys(top1).map((k) => [k, top1[k] + wk * step[k]]));
+    const top = Object.fromEntries(Object.keys(top1).map((k) => [k, top1[k] * (1 + (wk * STEP_PCT) / 100)]));
     rows.push(
       {
         n: wk * 3 + 1,
@@ -275,7 +285,7 @@ export function madcowSheet() {
         items: ['squat', 'bench', 'row'].map((k) => ({
           name: names[k],
           sets: '4×5 ramp, 1×3, 1×8',
-          kg: `${range(top[k], 50, 87.5)}, 3 at ${fmt(at(top[k], 100))}, 8 at ${fmt(at(top[k], 77.5))}`,
+          kg: `${range(top[k], 50, 87.5)}, 3 at ${fmt(at(top[k], 102.5))}, 8 at ${fmt(at(top[k], 75))}`,
         })),
       },
     );
@@ -286,7 +296,7 @@ export function madcowSheet() {
       { label: 'Week 2', rows: rows.slice(3, 6) },
     ],
     lead: `The first two weeks of Madcow 5x5, in kg, as the lightest and heaviest set of each ramp. Top sets: squat ${top1.squat}, bench ${top1.bench}, row ${top1.row}, press ${top1.press}, deadlift ${top1.dead}.`,
-    rule: 'Make every set and the top set goes up each week: 2.5 kg for squat and deadlift, 1.25 kg for bench, row and press. Loads are rounded to 2.5 kg, so a 1.25 kg step shows on the bar every second week.',
+    rule: 'Make every set and the top set goes up 2.5% each week. Friday\'s triple is 2.5% over Monday\'s top set, so next Monday lands on it. Loads are rounded to 2.5 kg, so a small step may not show on the bar for a week or two.',
   };
 }
 
