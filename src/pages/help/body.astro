@@ -65,6 +65,44 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
 
   <hr />
 
+  <h2 id="food-totals">Food totals</h2>
+  <p>Food totals shows the protein, calories and carbs your food app saves to your health store, next to your training. Badger reads daily totals only. It never logs food itself and never writes food data to Apple Health or Health Connect. It is off until you turn it on.</p>
+
+  <h3 id="food-turn-on">Turn it on</h3>
+  <p>Open <strong>You &rarr; Body</strong> and find the <strong>Food</strong> section, or open the Health screen and turn on <strong>Food totals</strong> under <strong>Read from Health</strong>. Badger explains what it reads, then asks your phone for permission to read nutrition. Allow it.</p>
+  <p>Badger reads from one food app at a time. If only one app writes food to your health store, Badger picks it. If several do, tap <strong>Pick your food app</strong> and choose one. Change it later with <strong>Food app</strong> on the Food screen.</p>
+
+  <h3 id="food-sync">What Badger reads</h3>
+  <ul>
+    <li><strong>One row per day</strong> - Each day keeps its protein, calories and carbs. Today shows as <em>Today so far</em> and counts toward averages once the day ends.</li>
+    <li><strong>First sync</strong> - Badger reads back one year.</li>
+    <li><strong>Later syncs</strong> - Each time, Badger rereads the last 14 days, so a meal you logged late still lands on the right day.</li>
+    <li><strong>Sync again</strong> - On the Food screen, this rereads everything Badger can find.</li>
+  </ul>
+  <p>Badger checks when you open the Body screen, never in the background. The Health screen's <a href="#sync-now">Sync now</a> reads food too.</p>
+
+  <h3 id="food-screens">Where it shows</h3>
+  <ul>
+    <li><strong>The Body screen</strong> - A <strong>Food</strong> card shows protein for the last 7 days. Tap it to open the Food screen.</li>
+    <li><strong>The Food screen</strong> - Tabs for <strong>Protein</strong>, <strong>Calories</strong> and <strong>Carbs</strong> show the last 30 days as a chart, with your body weight as a line under it. The name of the food app is at the bottom of the chart.</li>
+    <li><strong>History</strong> - A day's food total appears as a line on that day, for example <em>That day: ...</em>, with the app it came from.</li>
+    <li><strong>The Phase card</strong> - With a <a href="#training-phase">training phase</a> set, the Phase card on Progress &rarr; Overview adds <strong>Protein, 7-day average</strong> beside your protein range.</li>
+    <li><strong>The weekly check-in</strong> - While food data exists, the <a href="#phase-check-in">weekly protein check-in</a> is hidden, because Badger has the numbers.</li>
+  </ul>
+
+  <h3 id="food-no-data">If nothing shows</h3>
+  <p>The Food screen reads <em>No food data from Health yet</em> until Badger finds a day. Check that your food app is set to write to Apple Health or Health Connect, then tap <strong>Sync again</strong>.</p>
+  <p>On iPhone, Apple Health does not tell Badger whether you denied access, so a denial looks the same as having no data. The message links to <strong>Open Health settings</strong>, where you can check that Badger may read nutrition.</p>
+
+  <h3 id="food-turn-off">Turn it off</h3>
+  <p>Switch off <strong>Show food data</strong> on the Food screen, or <strong>Food totals</strong> on the Health screen. Badger stops reading at once and asks <strong>Delete copied food days?</strong> Tap <strong>Delete</strong> to remove them, with an <strong>Undo</strong> afterward, or <strong>Keep</strong> to hold them for when you turn it back on.</p>
+
+  <h3 id="food-privacy">Where the food days are stored</h3>
+  <p>The copied days are saved in Badger's database on your phone. Badger never sends them anywhere. They are included in a Google Drive backup, a backup file you save, and Android's own backup. iCloud backups leave them out. They are never part of cloud sync. After an iCloud restore, Badger reads them again from Apple Health. See the <a href="/legal/privacy/">Privacy Policy</a>.</p>
+  <p>Badger shows what your food app recorded and gives no advice on what to eat.</p>
+
+  <hr />
+
   <h2 id="progress-photos">Progress photos</h2>
   <p>Take a front, side and back photo every few weeks and hold any two dates against each other. Photos stay on your phone, in Badger's own storage and not in your phone's photo library.</p>
   <p>To turn it on, open <strong>What do you track?</strong> and switch on <strong>Progress photos</strong>. A <strong>Photos</strong> section appears on the Body screen, with <strong>Check in</strong> and <strong>Compare</strong>.</p>
@@ -139,6 +177,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <h2 id="health">Apple Health and Health Connect</h2>
   <p>Badger can connect to <strong>Apple Health</strong> on iPhone or <strong>Health Connect</strong> on Android in three ways, each off until you turn it on: writing your workouts, importing body weight, and adding heart rate to your sets. Find the switches in <strong>Settings &rarr; Backup, import and export</strong> or the Body screen's <span aria-hidden="true">&#8942;</span> menu.</p>
   <p>Each one asks the health app for its own permission, so turning on heart rate doesn't share your weight history too.</p>
+  <p>Badger can also read your daily food totals. That has its own switch and its own section: see <a href="#food-totals">Food totals</a>.</p>
 
   <h3 id="write-workouts">Writing workouts</h3>
   <p>Every workout you finish is saved to your health store as a strength training session, so your rings, daily summary and other connected apps know you trained.</p>
