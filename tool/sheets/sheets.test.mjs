@@ -86,6 +86,16 @@ test('program-bearing sheets show every percentage and every rule amount from th
     );
     const incCells = new Set(cells.filter((c) => c.f?.includes('"lb"') && typeof c.v === 'number').map((c) => c.v));
     for (const a of amounts) assert.ok(incCells.has(a) || cells.some((c) => c.f?.includes(`,${a},`) || c.f?.includes(`,${a})`)), `${slug}: ${a} kg increment missing`);
+
+    // Every percentage step a rule adds on success (Madcow's weekly 2.5%), as a
+    // number in a percentage input cell.
+    const steps = new Set(
+      ex.flatMap((e) => e.progression?.clauses ?? [])
+        .filter((c) => c.action === 'add_percent' && c.percent > 0 && ['all_sets_met', 'cycle_complete', 'driver_reps_between', 'driver_reps_at_least'].includes(c.trigger))
+        .map((c) => c.percent),
+    );
+    const stepCells = new Set(cells.filter((c) => c.s === 'inputPct').map((c) => c.v));
+    for (const p of steps) assert.ok(stepCells.has(p), `${slug}: ${p}% step missing`);
   }
 });
 
@@ -107,6 +117,45 @@ test('no formula or text carries a stray null or undefined', () => {
       assert.doesNotMatch(String(c.v ?? ''), /null|undefined|NaN/, `${slug} cell ${c.v}`);
     }
   }
+});
+
+test('nSuns: every percentage lift gets a block with every set, and a lift with no rule reads its lender\'s training max', () => {
+  const payload = payloadOf('nsuns-531lp');
+  const grid = built['nsuns-531lp'].grid;
+  const owner = (title) => findRow(grid, 'Training max', findRow(grid, title));
+  for (const day of payload.days) {
+    for (const e of day.exercises) {
+      const sets = e.predefined_sets.filter((s) => !s.is_warmup);
+      if (!sets.some((s) => s.percent_of_reference != null)) continue;
+      const title = cellsOf(grid).find((c) => c.c === 0 && c.s === 'section' && String(c.v).startsWith(`${day.name}: ${e.exercise_name} (`));
+      assert.ok(title, `${day.name} ${e.exercise_name} has no block`);
+      sets.forEach((s, i) => {
+        const r = findRow(grid, `Set ${i + 1}${s.is_progression_driver ? ' (the 1+ set)' : ''}`, title.r);
+        assert.equal(grid.get(r, 1).v, `${s.reps}${s.is_amrap ? '+' : ''}`, `${day.name} ${e.exercise_name} set ${i + 1} reps`);
+        assert.equal(grid.get(r, 2).v, s.percent_of_reference, `${day.name} ${e.exercise_name} set ${i + 1} percent`);
+      });
+    }
+  }
+  // Monday's volume bench has no rule: its training max is Thursday's bench max.
+  // Close-grip bench, sumo deadlift and front squat read the lift the file names.
+  const thursdayBench = owner('Bench / Close-Grip Bench: Flat Barbell Bench Press (tier 1)');
+  const follows = [
+    ['Bench / Press: Flat Barbell Bench Press (tier 1)', thursdayBench],
+    ['Bench / Close-Grip Bench: Close-Grip Bench Press (tier 2)', thursdayBench],
+    ['Squat / Sumo Deadlift: Sumo Deadlift (tier 2)', owner('Deadlift / Front Squat: Deadlift (tier 1)')],
+    ['Deadlift / Front Squat: Barbell Front Squat (tier 2)', owner('Squat / Sumo Deadlift: Barbell Back Squat (tier 1)')],
+  ];
+  for (const [title, src] of follows) {
+    const tm = owner(title);
+    for (let c = 3; c < 11; c++) assert.equal(grid.get(tm, c).f, `${String.fromCharCode(65 + c)}${src + 1}`, `${title} week ${c - 2}`);
+    // No input row of its own: the line under its training max says whose it is.
+    assert.match(grid.get(tm + 1, 0).v, /^Follows the .* TM from the .* block (above|below)\. No rule of its own\.$/, title);
+  }
+  // The how-it-works text names the lifts that own a training max and the ones that borrow one.
+  const csv = built['nsuns-531lp'].csv;
+  assert.match(csv, /one TM each for Barbell Back Squat, Flat Barbell Bench Press, Deadlift and Overhead Barbell Press/);
+  assert.match(csv, /Flat Barbell Bench Press on Bench \/ Press has no 1\+ set, so it never moves the TM/);
+  assert.doesNotMatch(csv, /nine sets/);
 });
 
 test('a rule block names the lifts it covers, so each lift prints its own increment', () => {
@@ -167,11 +216,13 @@ const soffice = sofficePath();
 const skip = soffice ? false : 'LibreOffice not installed';
 let calc = {};
 
-// nSuns with reps typed in: bench T1 got 5 reps on week 1's 1+ set, 1 rep on
-// week 2's, 6 on week 3's; incline T2 (the second T2 block is press T2) all sets done.
+// nSuns with reps typed in: Thursday's bench T1 (the bench block with the 1+ set)
+// got 5 reps on week 1's 1+ set, 1 rep on week 2's, 6 on week 3's; press T2 all
+// sets done in week 1 ("y"), not in week 2.
+const NSUNS_BENCH = 'Bench / Close-Grip Bench: Flat Barbell Bench Press (tier 1)';
 function nsunsWithInputs() {
   const g = clone(built['nsuns-531lp'].grid);
-  const t1 = findRow(g, 'Bench / Press: Flat Barbell Bench Press (tier 1)');
+  const t1 = findRow(g, NSUNS_BENCH);
   const inRow = findRow(g, 'Reps you got on the 1+ set', t1);
   g.set(inRow, 3, 5, { s: 'input' });
   g.set(inRow, 4, 1, { s: 'input' });
@@ -238,23 +289,38 @@ test('5/3/1: weights round to the nearest plate and never fall below the bar', {
   assert.deepEqual([3, 4, 5].map((c) => num(lb, tmRow, c)), [105, 110, 115]);
 });
 
-test('Madcow: +1.25 kg on a 2.5 kg grid still adds a full step, in pounds the pair is +2.5 lb', { skip }, () => {
+test('Madcow: the top set compounds 2.5% a week unrounded, and each set is rounded from it', { skip }, () => {
   const grid = built['madcow-5x5'].grid;
   const bench = findRow(grid, 'Flat Barbell Bench Press');
   const kg = calc['kg-madcow-5x5'];
-  assert.deepEqual([3, 4, 5, 6].map((c) => num(kg, bench, c)), [40, 42.5, 45, 47.5]);
+  // The app multiplies the stored top set by 1.025 and keeps it unrounded
+  // (progression_engine.dart, add_percent; a percent slot is not reconciled to a load).
+  const close = (got, want) => [3, 4, 5, 6].forEach((c, i) => assert.ok(Math.abs(num(got, bench, c) - want[i]) < 1e-9, `week ${i + 1}: ${num(got, bench, c)} vs ${want[i]}`));
+  close(kg, [40, 41, 42.025, 43.075625]);
+  // The loads come from it through the plate snap: Monday's 100% set is 40, 40
+  // (41 rounds down), 42.5, 42.5. A small step does not show every week.
+  const monBench = findRow(grid, 'Flat Barbell Bench Press', findRow(grid, 'Monday - Medium'));
+  const top = findRow(grid, 'Set 5 (top set)', monBench);
+  assert.deepEqual([3, 4, 5, 6].map((c) => num(kg, top, c)), [40, 40, 42.5, 42.5]);
+  // Friday's triple is 102.5% of the same top set: 102.5% of 40 is 41, which loads as 40.
+  const friBench = findRow(grid, 'Flat Barbell Bench Press', findRow(grid, 'Friday - Heavy'));
+  const triple = findRow(grid, 'Set 5', friBench);
+  assert.equal(grid.get(triple, 2).v, 102.5);
+  assert.equal(num(kg, triple, 3), 40);
+  // A percentage step is unit-free: in pounds the same 2.5% on 95 lb, loads on a 5 lb grid.
   const lb = calc['lb-madcow-5x5'];
-  assert.deepEqual([3, 4, 5, 6].map((c) => num(lb, bench, c)), [95, 100, 105, 110]);
-  // Squat adds 2.5 kg a week from 60.
+  close(lb, [95, 97.375, 99.809375, 102.304609375]);
+  assert.deepEqual([3, 4, 5, 6].map((c) => num(lb, top, c)), [95, 95, 100, 100]);
+  // Squat from 60: 60, 61.5, 63.0375.
   const squat = findRow(grid, 'Barbell Back Squat');
-  assert.deepEqual([3, 4, 5].map((c) => num(kg, squat, c)), [60, 62.5, 65]);
+  assert.deepEqual([3, 4, 5].map((c) => Math.round(num(kg, squat, c) * 1e6) / 1e6), [60, 61.5, 63.0375]);
 });
 
 test('nSuns: the training max moves by the app\'s bands from the reps you type', { skip }, () => {
   const grid = built['nsuns-531lp'].grid;
   const g2 = nsunsWithInputs();
   const rows = calc['nsuns-inputs'];
-  const t1 = findRow(g2, 'Bench / Press: Flat Barbell Bench Press (tier 1)');
+  const t1 = findRow(g2, NSUNS_BENCH);
   const tm = findRow(g2, 'Training max', t1);
   // 70 kg start. 5 reps -> +5 (4 to 5 band) = 75. 1 rep -> +0 = 75. 6 reps -> +7.5 = 82.5.
   assert.deepEqual([3, 4, 5, 6].map((c) => num(rows, tm, c)), [70, 75, 75, 82.5]);
@@ -262,6 +328,15 @@ test('nSuns: the training max moves by the app\'s bands from the reps you type',
   const set3 = findRow(g2, 'Set 3 (the 1+ set)', t1);
   assert.equal(num(rows, set3, 3), 67.5);
   assert.equal(num(rows, set3, 4), 70);
+  // Monday's volume bench has no 1+ set and reads the same training max, so the
+  // reps typed on Thursday move it too. Its 85% sets on 75 = 63.75, a tie: 62.5.
+  const mon = findRow(g2, 'Bench / Press: Flat Barbell Bench Press (tier 1)');
+  const monTm = findRow(g2, 'Training max', mon);
+  assert.deepEqual([3, 4, 5, 6].map((c) => num(rows, monTm, c)), [70, 75, 75, 82.5]);
+  assert.equal(num(rows, findRow(g2, 'Set 3', mon), 4), 62.5);
+  // Close-grip bench reads the bench max too: 40% of 82.5 = 33 -> 32.5.
+  const cg = findRow(g2, 'Bench / Close-Grip Bench: Close-Grip Bench Press (tier 2)');
+  assert.equal(num(rows, findRow(g2, 'Set 1', cg), 6), 32.5);
   // Tier 2 press: y (lower case) counts, N does not. 45 -> 47.5 -> 47.5.
   const t2 = findRow(g2, 'Bench / Press: Overhead Barbell Press (tier 2)');
   const tm2 = findRow(g2, 'Training max', t2);
