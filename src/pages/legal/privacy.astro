@@ -25,7 +25,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li>Workouts, sets, and exercises (including weight, reps, distance, duration, RPE, RIR, whether a set went to failure, notes, comments, and - if you switch it on - the end-of-set heart rate read from Apple Health or Health Connect).</li>
     <li>Routines, routine days, and predefined sets.</li>
     <li>Body measurements and body-weight history, including any weigh-ins imported from Apple Health or Health Connect. Imported readings are saved in Badger's local database exactly like ones you type in, so they behave the same way everywhere else in the app - including in backups, except iCloud backups (see below).</li>
-    <li>Daily food totals (protein, calories and carbs, one row per day, with the name of the food app they came from), if you turn on food totals and read them from Apple Health or Health Connect. They are saved in Badger's local database. They are included in your backups, except iCloud backups (see below), and are never part of cloud sync.</li>
+    <li>Daily macros (protein, calories and carbs, one row per day, with the name of the food app they came from), if you turn on Macros and read them from Apple Health or Health Connect. They are saved in Badger's local database. They are included in your backups, except iCloud backups (see below).</li>
     <li>Gyms, machines, attachments, and their links to exercises.</li>
     <li>Photos you add to a machine or attachment. They are saved as ordinary image files in Badger's own storage on your device, and Badger removes location and other metadata from them when it saves them. They are included in a backup only when the <strong>Back up equipment photos</strong> setting is on - off by default (see below), and only in an iCloud or Drive backup; the copies Android keeps on your phone never include them, to keep those copies small. Backed-up photos are never sent to us either way. Deleting the machine or attachment, or removing the photo, deletes the file.</li>
     <li>Progress photos you take or pick in the body tracker. They are saved as image files in Badger's own storage, not in your phone's photo library, and Badger removes location and other metadata from them when it saves them. You can lock them with Face ID, a fingerprint or your screen lock.</li>
@@ -106,14 +106,14 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
       happens only when a workout finishes and when you open its summary shortly afterwards;
       there is no background monitoring, and Badger never writes heart rate back to your
       health store.</li>
-    <li><strong>Reading food totals</strong> - when you turn this on, Badger reads the daily
+    <li><strong>Reading macros</strong> - when you turn this on, Badger reads the daily
       protein, calories and carbohydrate totals that one food app of your choice has saved to your
       health store, and keeps one row per day in its local database, with the name of that app.
       It reads no meals or foods. The first read goes back one year, and each later read goes back
       the last 14 days. Badger never writes food data to your health store. The copied days are
       included in your Google Drive backup, the backup file you save and Android's own backup,
       and are left out of iCloud backups; after an iCloud restore Badger reads them again from
-      Apple Health. They are never part of cloud sync. When you turn food totals off, Badger
+      Apple Health. When you turn Macros off, Badger
       asks whether to delete the copied days.</li>
   </ul>
   <p>
