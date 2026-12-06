@@ -41,6 +41,28 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>Measurements follow your lifting unit: kilograms and centimeters, or pounds and inches. Change it and everything switches to the new unit.</p>
   <p>Each entry keeps the unit you typed it in, and switching only changes how it's shown. A weigh-in logged as 81.4 kg stays 81.4 kg, and shows as 179.5 lbs when the app is set to pounds.</p>
 
+  <h2 id="training-phase">Training phase</h2>
+  <p>Tell Badger whether you are in a cut, maintaining or gaining, and it reads your lifts with that in mind. It is off until you set it.</p>
+  <p>Tap <strong>Training phase</strong> on the Body screen, pick <strong>Cut</strong>, <strong>Maintain</strong> or <strong>Gain</strong>, set the day it started and tap <strong>Save</strong>. Pick <strong>No phase</strong> to turn it off. The row shows only while you track body weight.</p>
+  <p>With 4 or more weeks of weigh-ins and no phase set, the sheet suggests one from your trend, for example <em>Your weight is down 0.7% a week over 4 weeks. That looks like a cut.</em> One tap fills in the phase and its start date; you still save.</p>
+  <h3 id="phase-card">The Phase card</h3>
+  <p>Once a phase is set, a <strong>Phase</strong> card sits at the top of the Body section on Progress &rarr; Overview. It shows:</p>
+  <ul>
+    <li><strong>Your weight rate</strong> - the 4-week average change in % a week, on a bar with the usual range for your phase: 0.5 to 1% a week down for a cut, 0.25 to 0.5% up for a gain, within 0.25% for maintaining. A small amber dot means a cut is losing faster than 1% a week, or a gain is adding more than 0.5%.</li>
+    <li><strong>Your main lifts</strong> - your three most-trained lifts, with the best set since the phase began compared with your best in the 12 weeks before it: <em>held</em>, or up or down by a percentage.</li>
+    <li><strong>A protein range</strong> - worked out from your latest body weight: 1.8 to 2.7 g per kg a day in a cut, 1.6 to 2.2 g per kg otherwise.</li>
+  </ul>
+  <h3 id="phase-check-in">Weekly check-in</h3>
+  <p>Under the Phase card, a weekly check-in asks <strong>Protein on most days this week?</strong> Tap <strong>Yes</strong>, <strong>Mostly</strong> or <strong>No</strong>. The card then folds to your last 6 weeks of answers until the next week starts. Tap <strong>Hide</strong> to remove it; turn it back on in the Training phase sheet.</p>
+  <h3 id="phase-cut">What changes in a cut</h3>
+  <p>In a cut, holding your strength counts as progress. Building muscle while eating less is hard, but keeping your strength is a realistic goal, so Badger stops treating a flat lift as a problem:</p>
+  <ul>
+    <li><strong>The hint on Track</strong> reads <em>Held at 100 kg &times; 5 for 3 sessions</em> and <em>In a cut, holding is the goal</em>, and still names the next weight if the lift moved well.</li>
+    <li><strong><a href="/help/progress/#plateau-detection">Plateau detection</a></strong> no longer suggests a deload for a flat lift in a cut, and the Today card lists only lifts that have dropped.</li>
+    <li><strong><a href="/help/tools/#deload">Deload detection</a></strong> no longer counts a stall as a reason for a deload week. A real drop still counts: a lift more than 3% under its recent best for as many sessions in a row as your <em>Sessions with no progress</em> setting.</li>
+  </ul>
+  <p>Maintain and Gain keep the usual hints.</p>
+
   <hr />
 
   <h2 id="progress-photos">Progress photos</h2>
