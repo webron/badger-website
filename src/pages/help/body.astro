@@ -85,20 +85,20 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <ul>
     <li><strong>The Body screen</strong> - A <strong>Macros</strong> card shows protein for the last 7 full days and today. Under the bars, it shows <strong>Protein N g avg per full day</strong> above calories and carbs. The protein average covers the same 7 days as the Phase card's, so both show the same number. Tap it to open the Macros screen.</li>
     <li><strong>The Macros screen</strong> - Tabs for <strong>Protein</strong>, <strong>Calories</strong> and <strong>Carbs</strong> show the last 30 days as a chart, with your body weight as a line under it. The name of the food app is at the bottom of the chart. With a weigh-in, the Protein tab shades a protein range behind the bars: your training phase's range while a phase is set, otherwise 1.6 to 2.2 g per kg.</li>
-    <li><strong>History</strong> - A day's food total appears as a line on that day, for example <em>That day: ...</em>, with the app it came from.</li>
+    <li><strong>History</strong> - A day's macros appear as a line on that day, for example <em>That day: ...</em>, with the app it came from.</li>
     <li><strong>The Phase card</strong> - With a <a href="#training-phase">training phase</a> set, the Phase card on Progress &rarr; Overview adds <strong>Protein, 7-day average</strong> and a bar that marks the average against your protein range.</li>
-    <li><strong>The weekly check-in</strong> - While food data exists, the <a href="#phase-check-in">weekly protein check-in</a> is hidden, because Badger has the numbers.</li>
+    <li><strong>The weekly check-in</strong> - While Badger has macros, the <a href="#phase-check-in">weekly protein check-in</a> is hidden, because Badger has the numbers.</li>
   </ul>
 
   <h3 id="macros-no-data">If nothing shows</h3>
-  <p>The Macros screen reads <em>No food data from Health yet</em> until Badger finds a day. If Badger has older days but none recently, it says <em>No food days in the last 30 days.</em> instead. Check that your food app is set to write to Apple Health or Health Connect, then tap <strong>Sync again</strong>.</p>
+  <p>The Macros screen reads <em>No macros from Health yet</em> until Badger finds a day. If Badger has older days but none recently, it says <em>No macro days in the last 30 days.</em> instead. Check that your food app is set to write to Apple Health or Health Connect, then tap <strong>Sync again</strong>.</p>
   <p>On iPhone, Apple Health does not tell Badger whether you denied access, so a denial looks the same as having no data. The message links to <strong>Open Health settings</strong>, where you can check that Badger may read nutrition.</p>
 
   <h3 id="macros-turn-off">Turn it off</h3>
-  <p>Switch off <strong>Show food data</strong> on the Macros screen, or <strong>Macros</strong> on the Health screen. Badger stops reading at once and asks <strong>Delete copied macro days?</strong> Tap <strong>Delete</strong> to remove them, with an <strong>Undo</strong> afterward, or <strong>Keep</strong> to hold them for when you turn it back on.</p>
+  <p>Switch off <strong>Show macros</strong> on the Macros screen, or <strong>Macros</strong> on the Health screen. Badger stops reading at once and asks <strong>Delete copied macro days?</strong> Tap <strong>Delete</strong> to remove them, with an <strong>Undo</strong> afterward, or <strong>Keep</strong> to hold them for when you turn it back on.</p>
 
   <h3 id="macros-privacy">Where the macro days are stored</h3>
-  <p>The copied days are saved in Badger's database on your phone. Badger never sends them anywhere. They are included in a Google Drive backup, a backup file you save, and Android's own backup. iCloud backups leave them out. After an iCloud restore, Badger reads them again from Apple Health. See the <a href="/legal/privacy/">Privacy Policy</a>.</p>
+  <p>The copied days are saved in Badger's database on your phone. Badger never shares them. They are included in a Google Drive backup, a backup file you save, and Android's own backup. iCloud backups leave them out. After an iCloud restore, Badger reads them again from Apple Health. See the <a href="/legal/privacy/">Privacy Policy</a>.</p>
   <p>Badger shows what your food app recorded and gives no advice on what to eat.</p>
 
   <hr />
