@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+// Unlisted beta page: noindex, filtered out of the sitemap (astro.config.mjs), linked from nowhere.
+---
+
+<BaseLayout title="Badger for Apple Watch beta: preview" fullTitle="Badger for Apple Watch beta: preview" noindex={true}>
+  <Header currentPath={Astro.url.pathname} />
+
+  <main class="doc" data-pagefind-ignore>
+    <h1>Badger for Apple Watch beta: preview</h1>
+    <video controls playsinline preload="metadata" poster="/assets/watch-beta/apple-intro-poster.png" src="/assets/watch-beta/apple-intro.mp4"></video>
+    <p>An animated preview of the design. No real Apple Watch has run it yet.</p>
+    <p>To try the beta, open Badger on your iPhone and look for the card on Today.</p>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .doc {
+    max-width: calc(var(--page-max) + 2 * var(--page-pad));
+    margin: 0 auto;
+    padding: 60px var(--page-pad) 0;
+  }
+  .doc > * {
+    max-width: var(--read-max);
+  }
+  .doc h1 {
+    margin: 0 0 24px;
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 38px;
+    line-height: 1.15;
+    color: var(--text);
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    background: var(--ink);
+  }
+  .doc p {
+    margin: 14px 0 0;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+</style>

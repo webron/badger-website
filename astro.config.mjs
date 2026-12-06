@@ -18,8 +18,8 @@ export default defineConfig({
     // date we do not track would be worse than claiming none.
     sitemap({
       lastmod: new Date(),
-      // Unlisted review pages (src/pages/review/) stay out of the sitemap.
-      filter: (page) => !page.includes('/review/'),
+      // Unlisted review and watch-beta pages stay out of the sitemap.
+      filter: (page) => !page.includes('/review/') && !page.includes('/watch-beta/'),
     }),
     // IndexNow (Bing, and so ChatGPT search) is deliberately NOT pinged from
     // the build. An integration here pings during `npm run build`, before the
