@@ -10,8 +10,8 @@ import { programSheets } from '../../lib/program-sheets.mjs';
  * Program landing page, published 2026-11-05, same shape as gzclp-app.astro.
  * Every program fact below was read from the app's seed (badger-fit PR 371,
  * seeded_program_fidelity_v121.dart), not from memory. public/programs/madcow-5x5.badger
- * still holds the older 1.1.15 export until it is regenerated at release time; re-check the
- * page against the regenerated file then.
+ * is the 1.1.22 export of that seed; its sets, percentages and rules were re-checked against
+ * this page on 2026-12-05. Re-check whenever the gallery is regenerated.
  *
  * Compatibility only, never affiliation.
  *
@@ -55,7 +55,7 @@ const faq = [
     slot="head"
     headline="Badger runs Madcow 5x5 and keeps the percentages straight"
     description={description}
-    dateModified="2026-12-04"
+    dateModified="2026-12-05"
     about={['Madcow 5x5', 'Weekly progression']}
     breadcrumb={[{ name: 'Guides', url: '/guides/' }]}
   />
@@ -137,7 +137,7 @@ const faq = [
     <a href="/badger-format/">format is documented</a>.
   </p>
 
-  <SheetDownload slug="madcow-5x5" name="Madcow 5x5" inputs="working weights" />
+  <SheetDownload slug="madcow-5x5" name="Madcow 5x5" inputs="top sets" />
 
   <h2 id="import">Can I bring my history from another app?</h2>
 
