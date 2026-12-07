@@ -148,6 +148,10 @@ class AiFailureReasons(unittest.TestCase):
             429, b'{"error": {"code": "has spaces and; text"}}')), "429")
         self.assertEqual(probe.error_code(TimeoutError()), "TimeoutError")
 
+    def test_a_reason_with_a_trailing_newline_falls_back_to_the_bare_code(self):
+        self.assertEqual(probe.error_code(self.http_error(
+            429, b'{"error":{"code":"abc\\n"}}')), "429")
+
     def test_run_records_the_reason_and_the_panel_shows_it(self):
         def fake(provider, prompt, key, model):
             raise self.http_error(429, b'{"error": {"code": "insufficient_quota"}}')

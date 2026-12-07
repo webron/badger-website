@@ -320,7 +320,7 @@ def error_code(exc: BaseException) -> str:
     if isinstance(err, dict):
         for key in ("code", "type", "status"):
             reason = err.get(key)
-            if isinstance(reason, str) and _REASON.match(reason):
+            if isinstance(reason, str) and _REASON.fullmatch(reason):
                 return f"{code} {reason}"
     return code
 
