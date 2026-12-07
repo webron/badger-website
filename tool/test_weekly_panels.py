@@ -121,6 +121,46 @@ class AiFailureReasons(unittest.TestCase):
         with mock.patch.object(report, "build_ai_answers", side_effect=boom):
             self.assertIn("AI answers failed (RuntimeError).", report.build_ai_answers_safe())
 
+    @staticmethod
+    def http_error(code, body):
+        import io
+        import urllib.error
+        from email.message import Message
+        return urllib.error.HTTPError("u", code, "x", Message(), io.BytesIO(body))
+
+    def test_a_429_keeps_the_providers_reason_word(self):
+        quota = self.http_error(
+            429, b'{"error": {"message": "You exceeded your current quota", '
+                 b'"type": "insufficient_quota", "code": "insufficient_quota"}}')
+        rate = self.http_error(
+            429, b'{"error": {"message": "Rate limit reached", '
+                 b'"type": "tokens", "code": "rate_limit_exceeded"}}')
+        gemini = self.http_error(
+            429, b'{"error": {"code": 429, "message": "m", "status": "RESOURCE_EXHAUSTED"}}')
+        self.assertEqual(probe.error_code(quota), "429 insufficient_quota")
+        self.assertEqual(probe.error_code(rate), "429 rate_limit_exceeded")
+        self.assertEqual(probe.error_code(gemini), "429 RESOURCE_EXHAUSTED")
+
+    def test_an_unreadable_or_odd_body_falls_back_to_the_bare_code(self):
+        self.assertEqual(probe.error_code(self.http_error(429, b"<html>busy</html>")), "429")
+        self.assertEqual(probe.error_code(self.http_error(500, b"")), "500")
+        self.assertEqual(probe.error_code(self.http_error(
+            429, b'{"error": {"code": "has spaces and; text"}}')), "429")
+        self.assertEqual(probe.error_code(TimeoutError()), "TimeoutError")
+
+    def test_run_records_the_reason_and_the_panel_shows_it(self):
+        def fake(provider, prompt, key, model):
+            raise self.http_error(429, b'{"error": {"code": "insufficient_quota"}}')
+        out = probe.run(["p1", "p2"], ask_fn=fake,
+                        keys_models=({"openai": "k"}, {"openai": "m"}))
+        self.assertEqual([r["error"] for r in out["rows"]], ["429 insufficient_quota"] * 2)
+        rows = [f"2026-11-09\topenai\to\tp{i}\t\t\t429 insufficient_quota" for i in range(2)]
+        summary = probe.latest_summary(history(rows))
+        self.assertEqual(summary["providers"]["openai"]["rate_limited"], 2)
+        html = self.panel(rows)
+        self.assertIn("2 (HTTP 429 insufficient_quota)", html)
+        self.assertIn("429 means the provider refused", html)
+
     def test_no_failures_shows_a_bare_zero(self):
         html = self.panel(["2026-11-09\topenai\to\tp1\t1\t1\t"])
         self.assertIn("<td>0</td>", html)
