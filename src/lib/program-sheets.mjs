@@ -102,7 +102,9 @@ export function startingStrengthSheet() {
 // Rules (public/programs/gzclp.badger; progression_presets gzclpT1/T2/T3): T1 5x3 with the last
 // set AMRAP; T2 3x10; all_sets_met adds 5 kg on squat and deadlift, 2.5 kg on bench and press,
 // in both tiers. T3 3x15 with the last set AMRAP adds 2.5 kg only once that set reaches 25 reps
-// (kGzclpT3DriverReps = 25), so T3 weights are held on this sheet.
+// (kGzclpT3DriverReps = 25), so T3 weights are held on this sheet. A T1 miss at 10x1 now leads to a
+// 5RM test session, then 5x3 at 85% of the tested weight (app v123, not -10%); the first two
+// weeks here never reach it.
 // Days (scheduled 1,2,4,5): Day 1 squat T1, bench T2, lat pulldown T3. Day 2 press T1, deadlift
 // T2, dumbbell row T3. Day 3 bench T1, squat T2, lat pulldown T3. Day 4 deadlift T1, press T2,
 // dumbbell row T3. Each tier of a lift is its own slot with its own weight.
