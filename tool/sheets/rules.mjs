@@ -32,6 +32,7 @@ const TRIGGERS = {
   all_sets_met: () => 'When every set is met',
   any_set_missed: () => 'When you miss a set',
   stage_is_last: () => 'After failing at the last stage',
+  on_last_stage: () => 'On the last stage (the test session)',
   driver_reps_between: (c) =>
     `When the key set gets ${c.reps_min} to ${c.reps_max} reps`,
   driver_reps_at_least: (c) => `When the key set gets ${c.reps_min} or more reps`,
@@ -63,6 +64,8 @@ function actionText(c) {
       return 'go back to stage 1';
     case 'set_from_remembered':
       return `restart from your stage 1 weight plus ${pairText(c.amount)}`;
+    case 'set_from_rep_max':
+      return `set the weight to ${num(c.percent)}% of your tested 5-rep max`;
     case 'halve_increment':
       return 'halve the increment';
     default:
