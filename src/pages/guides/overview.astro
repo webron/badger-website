@@ -141,7 +141,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong><a href="/help/progress/">Training heatmap</a></strong> - a GitHub-style view of how often you train.</li>
     <li><strong><a href="/help/progress/#muscle-balance">Muscle balance warnings</a></strong> - flags a muscle group that is getting too little work.</li>
     <li><strong><a href="/help/progress/#looking-back">Looking back</a></strong> - your finished program cycles and past years in one list on Progress, newest first.</li>
-    <li><strong><a href="/help/progress/#plateau-detection">Plateau detection</a></strong> - spots an exercise that has stopped progressing.</li>
+    <li><strong><a href="/help/progress/#plateau-detection">Plateau detection</a></strong> - spots an exercise that has stopped progressing, and can <a href="/help/progress/#plateau-replace">replace it in your active routine</a>.</li>
     <li><strong><a href="/help/history/#per-exercise">Per-exercise history</a></strong> - every session for a single movement in one place, with each set's comment.</li>
     <li><strong><a href="/help/history/#per-exercise">Editable history</a></strong> - fix any past set or piece of equipment after the fact.</li>
     <li><strong><a href="/help/history/#rep-records">Rep records</a></strong> - the most weight for each rep count, at the top of an exercise's history mid-workout, with what makes a record on your next set.</li>
@@ -149,6 +149,8 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong><a href="/help/settings/#training-notes">Training notes</a></strong> - a private page for your goals, injuries, and training context.</li>
     <li><strong><a href="/help/body/">Body tracking</a></strong> - body weight and tape measurements, with a 7-day average trend. Quiet by default: only body weight is on, and the rest are opt-in.</li>
     <li><strong><a href="/help/body/#goals">Goals for body measurements</a></strong> - set a target for body weight, waist or any measurement, see a dashed goal line and a pace guide on the chart, and get <em>to go</em> and <em>Goal reached</em> on the Body screen.</li>
+    <li><strong><a href="/help/body/#macros">Macros</a></strong> - read the daily protein, calories and carbs your food app saves to Apple Health or Health Connect. Badger shows a 7-day card on Body, a 30-day Macros screen with your weight under it, and protein on the Phase card. It never logs food or writes to Health.</li>
+    <li><strong><a href="/help/body/#training-phase">Training phase</a></strong> - say whether you are in a cut, maintaining or gaining. Badger shows your weight rate, your main lifts and a protein range, and in a cut it stops treating a flat lift as a reason to deload.</li>
     <li><strong><a href="/help/body/#health">Apple Health and Health Connect</a></strong> - opt in to save finished workouts as sessions, and to bring your weigh-ins in. Badger offers it once on a workout summary.</li>
     <li><strong><a href="/help/body/#heart-rate">Heart rate on your sets</a></strong> - opt in and your watch's end-of-set heart rate turns up on each set, with exertion trends per session and per exercise.</li>
     <li><strong><a href="/help/body/#progress-photos">Progress photos</a></strong> - front, side and back check-ins from Badger's camera with an Overlay of your last photo, side-by-side and slider comparisons you can share, an optional lock, and photos that stay on your phone unless you back them up.</li>
@@ -216,7 +218,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <ul>
     <li><strong><a href="/help/settings/#importing">Import</a></strong> - bring history from FitNotes, Strong, Hevy (workouts and measurements), StrongLifts, Fitbod or Lyfta, all from one Import from another app row. <a href="/help/getting-started/#importing-csv">Another app</a> takes any CSV file: you check which column is which. A FitNotes backup brings your routines too, and a StrongLifts import can <a href="/help/getting-started/#importing-stronglifts-continue">continue your 5×5</a>.</li>
     <li><strong><a href="/help/getting-started/#undo-import">Undo an import</a></strong> - take back the last import within 30 days, keeping anything you changed since. Importing again skips what Badger already has; a newer FitNotes backup adds only the new sets.</li>
-    <li><strong><a href="/help/settings/#export">Export to CSV</a></strong> - your workouts, goals, body measurements, routines and gyms as spreadsheet files, one per item.</li>
+    <li><strong><a href="/help/settings/#export">Export to CSV</a></strong> - your workouts, goals, body measurements, routines and gyms as spreadsheet files, one per item, for all time or the dates you pick.</li>
     <li><strong><a href="/help/settings/#export-strong">Export for Hevy</a></strong> - your history as a Strong CSV, the file Hevy and similar apps import.</li>
     <li><strong><a href="/help/getting-started/#find-in-app">Search in Help</a></strong> - type what you want to do in your own words, offline; Show me opens the screen and rings the control, and a search with no answer goes to the team in one tap.</li>
     <li><strong><a href="/help/settings/#debug-logs">Debug logs</a></strong> - share a text file of recent app activity from You → Send feedback when you report a bug.</li>

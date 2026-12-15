@@ -23,12 +23,17 @@ import { programSheets } from '../../lib/program-sheets.mjs';
  * first use (tier, stage, AMRAP), 3 FAQs from one array feeding FaqSchema. Dropped FAQs:
  * cost (filler), spreadsheet (own H2 now), how to get it (own H2), history (own H2).
  * Facts checked 2026-11-29 against public/programs/gzclp.badger: days and tiers, T1 5x3 ->
- * 6x2 -> 10x1 then reset to 5x3 at -10%, T2 3x10 -> 3x8 -> 3x6, T3 3x15 with AMRAP last set
+ * 6x2 -> 10x1, T2 3x10 -> 3x8 -> 3x6, T3 3x15 with AMRAP last set
  * and +weight at 25 reps, +5 kg squat/deadlift and +2.5 kg bench/press. Importers:
  * help/getting-started#importing-steps (live), badger-fit v1.1.18 lib/features/import/.
  * Source: Cody Lefever's blog post "The GZCL Method, Simplified" (swoleateveryheight.blogspot.com,
  * 2014-07-13, loaded 2026-11-29). That post sets out the GZCL Method; it does not use the
  * name GZCLP, so the page calls GZCLP his linear-progression version of the method.
+ *
+ * T1 reset checked 2026-12-08 against the app (PR 406, v123): a miss at 10x1 is followed by a 5RM
+ * test session, then 5x3 restarts at 85% of the tested 5-rep weight. It is no longer -10%. A copy
+ * whose T1 rules were edited keeps -10%. The gzclp.badger gallery file still has the old rules
+ * until it is regenerated, so the page states what the app does.
  *
  * H1 is a statement since 2026-11-29 (Ron): an "Is there an app" question reads oddly to someone
  * already on badger.fit. Answer-first skill, rule 1. The ArticleSchema headline matches it.
@@ -41,6 +46,10 @@ const faq = [
   {
     q: 'Does the Badger GZCLP template include the AMRAP sets?',
     a: 'Yes. The last set of every T1 stage, and of T3, is marked as a set to take as far as you can. On T3 the weight goes up once that set reaches 25 reps.',
+  },
+  {
+    q: 'What happens after I miss 10x1 on T1?',
+    a: 'The next T1 session is a 5-rep max test: warm-ups, then one set of 5 at the same weight, and you can add sets. Your best set of 1 to 10 reps is converted to a 5-rep weight, and 5x3 starts again at 85% of it. You can change the 85% in the rule.',
   },
   {
     q: 'Can I swap the T3 exercises?',
@@ -58,7 +67,7 @@ const faq = [
     slot="head"
     headline="Badger runs GZCLP and moves the stages for you"
     description={description}
-    dateModified="2026-11-29"
+    dateModified="2026-12-08"
     about={['GZCLP', 'Linear progression']}
     breadcrumb={[{ name: 'Guides', url: '/guides/' }]}
   />
@@ -79,7 +88,7 @@ const faq = [
     <ul>
       <li><strong>Program:</strong> GZCLP, by Cody Lefever.</li>
       <li><strong>Schedule:</strong> four days a week, three tiers a day.</li>
-      <li><strong>T1:</strong> 5x3, then 6x2, then 10x1, moving on after a miss.</li>
+      <li><strong>T1:</strong> 5x3, then 6x2, then 10x1, moving on after a miss. A miss at 10x1 leads to a 5-rep max test.</li>
       <li><strong>T2:</strong> 3x10, then 3x8, then 3x6.</li>
       <li><strong>T3:</strong> 3x15, weight up when the last set reaches 25 reps.</li>
       <li><strong>You set:</strong> your starting weights, in the first session.</li>
@@ -111,13 +120,40 @@ const faq = [
   <ul>
     <li>
       <strong>T1:</strong> five sets of three, then six sets of two, then ten sets of one. The last set
-      of each stage is an AMRAP set (as many reps as possible). A miss at 10x1 restarts the lift at 5x3
-      with 10% off the weight.
+      of each stage is an AMRAP set (as many reps as possible). A miss at 10x1 means a test:
+      the next T1 session is a 5-rep max test, and 5x3 starts again at 85% of what you test.
     </li>
     <li><strong>T2:</strong> three sets of ten, then three of eight, then three of six.</li>
     <li>
       <strong>T3:</strong> three sets of fifteen, with the last set as many as you can. The weight goes
       up when that set reaches 25 reps.
+    </li>
+  </ul>
+
+  <h2 id="test">What is the 5-rep max test?</h2>
+
+  <p>
+    When you miss at 10x1, the next session for that lift is a test instead of another ladder stage. It
+    follows Cody Lefever's own write-up of GZCLP.
+  </p>
+
+  <ul>
+    <li>
+      <strong>The session:</strong> warm-ups at 20%, 50%, 70% and 85% of the weight, for 5, 5, 3 and 2
+      reps, then one set of 5 at the weight where 10x1 stopped. That set is tagged Counts. You can add
+      more sets.
+    </li>
+    <li>
+      <strong>The result:</strong> Badger takes your best set of 1 to 10 reps and converts it to a
+      5-rep weight. Stage 1 (5x3) starts again at 85% of that, rounded to your plates.
+    </li>
+    <li>
+      <strong>If you skip it:</strong> the test shows again the next time that lift comes up.
+    </li>
+    <li>
+      <strong>Your call:</strong> the 85% is a number in the rule, so you can change it. If you edited a
+      lift's T1 rules before this change, that lift keeps the old reset, 10% off the weight. T2 and T3
+      work as before.
     </li>
   </ul>
 
