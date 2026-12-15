@@ -190,10 +190,13 @@ def installs_and_deletions(days: int) -> dict:
 
         start, today = src.utc_window(days)
         query = urllib.parse.urlencode({"filter[granularity]": "DAILY", "limit": 200})
-        # One set of rows per processing day. A day Apple restates, or one both
-        # the snapshot and the ongoing report carry, is counted once: the later
-        # report in the list wins.
-        by_day: dict[str, list[dict]] = {}
+        # One set of rows per *event* day. Each daily file repeats the last
+        # several days of events (a deletion on 12-02 shows up in the files
+        # processed 12-03 through 12-08), so summing every file counted each
+        # event about six times. For each event day only the newest file that
+        # carries it is kept: the ongoing report over the snapshot (reports are
+        # ordered snapshot first), and a later processing day over an earlier one.
+        by_event_day: dict[str, list[dict]] = {}
         for report in reports:
             instances = _list_all(
                 f"{src.ASC_API}/v1/analyticsReports/{report['id']}/instances?{query}", token)
@@ -203,7 +206,8 @@ def installs_and_deletions(days: int) -> dict:
                 if day and day < start.isoformat():
                     continue
                 newest[day] = instance  # list order is oldest first, so last wins
-            for day, instance in newest.items():
+            for day in sorted(newest):
+                instance = newest[day]
                 rows: list[dict] = []
                 segments = _list_all(
                     f"{src.ASC_API}/v1/analyticsReportInstances/{instance['id']}/segments",
@@ -212,9 +216,12 @@ def installs_and_deletions(days: int) -> dict:
                     url = segment["attributes"].get("url")
                     if url:
                         rows.extend(parse_segment(src._get_bytes(url, {})))
-                by_day[day] = rows
+                in_this_file: dict[str, list[dict]] = {}
+                for row in rows:
+                    in_this_file.setdefault((row.get("Date") or "")[:10], []).append(row)
+                by_event_day.update(in_this_file)
 
-        all_rows = [row for rows in by_day.values() for row in rows]
+        all_rows = [row for rows in by_event_day.values() for row in rows]
         if not all_rows:
             return {"pending": "The report exists but holds no days in this window yet."}
         folded = fold(all_rows, start.isoformat(), today.isoformat())

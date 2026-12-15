@@ -297,6 +297,34 @@ def ask(provider: str, prompt: str, key: str, model: str) -> dict:
     raise ValueError(f"unknown provider {provider}")
 
 
+_REASON = re.compile(r"^[A-Za-z_]{1,40}$")
+
+
+def error_code(exc: BaseException) -> str:
+    """What a failed request is recorded as: "429 insufficient_quota", "404", "TimeoutError".
+
+    An HTTP error keeps the reason word from the provider's JSON body when there
+    is one (OpenAI's error.code or error.type, Gemini's error.status), so a used-up
+    balance and a per-minute rate limit no longer both read as a bare 429. Only a
+    short identifier is kept, never the message text, and any trouble reading the
+    body falls back to the bare status code.
+    """
+    code = getattr(exc, "code", None)
+    if code is None:
+        return type(exc).__name__
+    code = str(code)
+    try:
+        err = json.loads(exc.read(4096) or b"{}").get("error")
+    except Exception:  # noqa: BLE001 - the reason is extra; the code is enough
+        return code
+    if isinstance(err, dict):
+        for key in ("code", "type", "status"):
+            reason = err.get(key)
+            if isinstance(reason, str) and _REASON.fullmatch(reason):
+                return f"{code} {reason}"
+    return code
+
+
 def run(prompts: list[str] = PROMPTS, ask_fn=ask, keys_models=None) -> dict:
     """Ask every prompt through every keyed provider.
 
@@ -320,7 +348,7 @@ def run(prompts: list[str] = PROMPTS, ask_fn=ask, keys_models=None) -> dict:
                 row["named"] = "1" if found["named"] else "0"
                 row["cited"] = "1" if found["cited"] else "0"
             except Exception as exc:  # noqa: BLE001 - one prompt must not sink the run
-                row["error"] = str(getattr(exc, "code", type(exc).__name__))
+                row["error"] = error_code(exc)
             else:
                 # Apart from the try above: the source list is extra, and a fault in
                 # it must never turn a good answer into an error row in the history.
@@ -406,7 +434,7 @@ def latest_summary(path: Path = HISTORY_PATH) -> dict:
         if r.get("error"):
             slot["errors"] += 1
             slot["error_codes"].append(r["error"])
-            slot["rate_limited"] += r["error"] == "429"
+            slot["rate_limited"] += r["error"].split(" ")[0] == "429"
             continue
         slot["asked"] += 1
         slot["named"] += r.get("named") == "1"
