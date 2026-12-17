@@ -1,0 +1,242 @@
+---
+/**
+ * GZCLP T1 stage ladder: one squat over ten sessions, driven by one slider. All state comes from
+ * ladderState() in src/lib/gzclp-ladder.mjs (rules and numbers read from badger-fit/lib; sources
+ * in that file). The server renders session 4 so the figure reads without JavaScript.
+ */
+import { ladderState, RUNGS, SESSIONS } from '../lib/gzclp-ladder.mjs';
+
+const START = 4;
+const s = ladderState(START);
+
+const STEP_W = 76;
+const GAP = 4;
+const STEP_H = 22;
+const BASE = 100;
+const steps = RUNGS.map((r, i) => ({
+  label: r.scheme,
+  x: i * (STEP_W + GAP),
+  y: BASE - (i + 1) * STEP_H,
+  h: (i + 1) * STEP_H,
+}));
+---
+
+<figure class="sl" data-stage-ladder>
+  <svg
+    class="sl-ladder"
+    viewBox={`0 0 ${4 * STEP_W + 3 * GAP} ${BASE + 2}`}
+    role="img"
+    aria-label="The T1 ladder, bottom to top: 5x3, 6x2, 10x1, then the 5-rep max test."
+  >
+    {steps.map((st, i) => (
+      <g class:list={['sl-step', { on: i === s.stage }]} data-rung={i}>
+        <rect x={st.x + 1} y={st.y} width={STEP_W - 2} height={st.h} rx="4" />
+        <text x={st.x + STEP_W / 2} y={st.y + 15} text-anchor="middle">{st.label}</text>
+      </g>
+    ))}
+  </svg>
+
+  <dl class="sl-read" aria-live="polite">
+    <div><dt>Session</dt><dd data-k="session">{s.session} of {SESSIONS}</dd></div>
+    <div><dt>This session</dt><dd data-k="now">{s.now}</dd></div>
+    <div>
+      <dt>Result</dt>
+      <dd>
+        <span data-k="resultText">{s.resultText}</span>
+        <span class="sl-detail" data-k="detail" hidden={!s.detail}>{s.detail}</span>
+      </dd>
+    </div>
+    <div><dt>Next</dt><dd data-k="why">{s.why}</dd></div>
+  </dl>
+
+  <div class="sl-controls" hidden>
+    <button type="button" class="sl-play" aria-pressed="false">Play</button>
+    <label class="sl-slider">
+      <span>Session</span>
+      <input
+        type="range"
+        min="1"
+        max={SESSIONS}
+        step="1"
+        value={START}
+        aria-valuetext={s.ariaText}
+      />
+    </label>
+  </div>
+
+  <figcaption>
+    One T1 squat over ten sessions, starting with 5x3 at 100&nbsp;kg. Each rule is the one the app runs.
+  </figcaption>
+</figure>
+
+<script>
+  import { ladderState, SESSIONS } from '../lib/gzclp-ladder.mjs';
+
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-stage-ladder]')) {
+    const controls = fig.querySelector<HTMLElement>('.sl-controls')!;
+    const range = fig.querySelector<HTMLInputElement>('input[type=range]')!;
+    const play = fig.querySelector<HTMLButtonElement>('.sl-play')!;
+    const field = (k: string) => fig.querySelector<HTMLElement>(`[data-k="${k}"]`)!;
+    const rungs = fig.querySelectorAll<SVGGElement>('[data-rung]');
+    controls.hidden = false;
+
+    const show = (n: number) => {
+      const s = ladderState(n);
+      range.value = String(s.session);
+      range.setAttribute('aria-valuetext', s.ariaText);
+      field('session').textContent = `${s.session} of ${SESSIONS}`;
+      field('now').textContent = s.now;
+      field('resultText').textContent = s.resultText;
+      field('detail').textContent = s.detail;
+      field('detail').hidden = !s.detail;
+      field('why').textContent = s.why;
+      rungs.forEach((g) => g.classList.toggle('on', Number(g.dataset.rung) === s.stage));
+    };
+
+    let timer: number | undefined;
+    const stop = () => {
+      if (timer !== undefined) window.clearInterval(timer);
+      timer = undefined;
+      play.textContent = 'Play';
+      play.setAttribute('aria-pressed', 'false');
+    };
+    const start = () => {
+      if (Number(range.value) >= SESSIONS) show(1);
+      play.textContent = 'Pause';
+      play.setAttribute('aria-pressed', 'true');
+      timer = window.setInterval(() => {
+        const n = Number(range.value) + 1;
+        show(n);
+        if (n >= SESSIONS) stop();
+      }, 1000);
+    };
+
+    range.addEventListener('input', () => {
+      stop();
+      show(Number(range.value));
+    });
+    play.addEventListener('click', () => (timer === undefined ? start() : stop()));
+  }
+</script>
+
+<style>
+  .sl {
+    margin: 24px 0;
+    padding: 16px;
+    border: 1px solid var(--hair);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+
+  .sl-ladder {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+  }
+
+  .sl-step rect {
+    fill: var(--panel);
+    stroke: var(--outline);
+    stroke-width: 1;
+    transition: fill 0.2s;
+  }
+
+  .sl-step text {
+    fill: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .sl-step.on rect {
+    fill: var(--accent);
+    stroke: var(--accent);
+  }
+
+  .sl-step.on text {
+    fill: var(--on-accent);
+  }
+
+  .sl-read {
+    display: grid;
+    gap: 8px;
+    margin: 16px 0 0;
+  }
+
+  .sl-read div {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 8px;
+  }
+
+  .sl-read dt {
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  .sl-read dd {
+    margin: 0;
+    color: var(--text);
+  }
+
+  .sl-detail {
+    display: block;
+    margin-top: 4px;
+    color: var(--text-secondary);
+    font-size: 14px;
+  }
+
+  .sl-detail[hidden],
+  .sl-controls[hidden] {
+    display: none;
+  }
+
+  .sl-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .sl-play {
+    min-width: 72px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--outline);
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .sl-slider {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  .sl-slider input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    accent-color: var(--accent);
+  }
+
+  .sl figcaption {
+    margin-top: 12px;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sl-step rect {
+      transition: none;
+    }
+  }
+</style>

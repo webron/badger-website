@@ -4,6 +4,7 @@ import ArticleSchema from '../../components/ArticleSchema.astro';
 import FaqSchema from '../../components/FaqSchema.astro';
 import SheetDownload from '../../components/SheetDownload.astro';
 import ProgramSheet from '../../components/ProgramSheet.astro';
+import StageLadder from '../../components/StageLadder.astro';
 import { programSheets } from '../../lib/program-sheets.mjs';
 
 /**
@@ -129,6 +130,10 @@ const faq = [
       up when that set reaches 25 reps.
     </li>
   </ul>
+
+  <p>Follow one T1 squat through the ladder and back to the start:</p>
+
+  <StageLadder />
 
   <h2 id="test">What is the 5-rep max test?</h2>
 
