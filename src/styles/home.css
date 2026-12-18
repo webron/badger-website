@@ -594,15 +594,9 @@
   text-underline-offset: 3px;
 }
 
-/* ---- Narrow screens --------------------------------------------------------------- */
-
-@media (max-width: 880px) {
-  .home .hero .wrap {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    padding-block: 24px 40px;
-  }
-
+/* Beside the phone the lock-screen chip needs 160px of free space. Under 1280px the
+   window has less than that and the page scrolled sideways, so the chip sits below. */
+@media (max-width: 1279px) {
   .home .hero-phone {
     margin-bottom: 78px;
   }
@@ -613,6 +607,16 @@
     transform: translateX(-50%);
     width: max-content;
     max-width: calc(100vw - 48px);
+  }
+}
+
+/* ---- Narrow screens --------------------------------------------------------------- */
+
+@media (max-width: 880px) {
+  .home .hero .wrap {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-block: 24px 40px;
   }
 
   .home .cards {
