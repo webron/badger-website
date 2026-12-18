@@ -1387,7 +1387,26 @@ WATCH_BETA_GROUP = "Watch beta"
 # on the public beta track; every watch build before it was internal only.
 WEAR_FIRST_CODE = 100000
 WEAR_FIRST_BETA_CODE = 100056
-WEAR_INTERNAL_TRACK = "wear:internal"
+WEAR_BETA_TRACK = "wear:beta"
+# Play only says what a track serves today, and a watch can sit on an older build
+# for weeks, so every code seen on the beta track is remembered here.
+WEAR_BETA_CODES_PATH = os.path.expanduser(
+    "~/Development/badger-artifacts/site-stats/wear-beta-codes.json")
+
+
+def _wear_beta_codes(current: set[int], path: str) -> set[int]:
+    """Every code that has been on the beta track: the recorded ones plus today's."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            recorded = {int(c) for c in json.load(fh)}
+    except FileNotFoundError:
+        recorded = set()
+    codes = recorded | current | {WEAR_FIRST_BETA_CODE}
+    if codes != recorded:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(sorted(codes), fh)
+    return codes
 
 
 def apple_watch_beta() -> dict:
@@ -1429,12 +1448,13 @@ def apple_watch_beta() -> dict:
     return {"joined": joined, "installed": installed}
 
 
-def wear_beta() -> dict:
+def wear_beta(codes_path: str = WEAR_BETA_CODES_PATH) -> dict:
     """Watches with a Wear OS build installed, on the newest day Play has filed.
 
     The report lists a build only on days it has something to say, so the day
     comes from the whole file and a build with no row that day counts as zero.
-    Builds on the internal track are kept apart: they are our own watches.
+    Only builds that have been on the beta track count. The rest are kept apart:
+    internal builds run on our own watches.
     """
     if not os.path.exists(PLAY_KEY_PATH):
         return {"error": f"No Play reporting key at {PLAY_KEY_PATH}."}
@@ -1462,11 +1482,13 @@ def wear_beta() -> dict:
     if not rows:
         return {"error": "Play has no per-build report for this month or last."}
 
-    internal = play_releases(WEAR_INTERNAL_TRACK)
-    if "error" in internal:
-        # Without it our own watch would be counted as a beta tester.
-        return {"error": f"Could not tell internal watch builds apart. {internal['error']}"}
-    internal_codes = {r["code"] for r in internal["releases"]}
+    beta = play_releases(WEAR_BETA_TRACK)
+    if "error" in beta:
+        return {"error": f"Could not tell which watch builds are the beta. {beta['error']}"}
+    try:
+        beta_codes = _wear_beta_codes({r["code"] for r in beta["releases"]}, codes_path)
+    except (OSError, ValueError, TypeError) as exc:
+        return {"error": f"{codes_path} could not be used: {exc}"}
 
     day = max(r["Date"] for r in rows)
     builds = []
@@ -1475,11 +1497,10 @@ def wear_beta() -> dict:
         active = int(row.get("Active Device Installs") or 0)
         if row["Date"] == day and code >= WEAR_FIRST_CODE and active:
             builds.append({"code": code, "active": active,
-                           "beta": code >= WEAR_FIRST_BETA_CODE
-                                   and code not in internal_codes})
+                           "beta": code in beta_codes})
     return {
         "day": day,
         "beta": sum(b["active"] for b in builds if b["beta"]),
-        "internal": sum(b["active"] for b in builds if not b["beta"]),
+        "other": sum(b["active"] for b in builds if not b["beta"]),
         "builds": sorted(builds, key=lambda b: -b["code"]),
     }

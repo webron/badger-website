@@ -853,11 +853,12 @@ def build_watch_betas() -> str:
         parts.append(f'<p class="figure">{wear["beta"]}<span> {word} with the beta, '
                      f'as of {esc(wear["day"])}</span></p>')
         parts.append(f'<p class="sub">Play files this a few days late. '
-                     f'{wear["internal"]} more on internal builds, not counted above.</p>')
+                     f'{wear["other"]} more on builds that were never on the beta track, '
+                     f'such as our own test watch, not counted above.</p>')
         if wear["builds"]:
             parts.append(rows_table(
                 ["Watches", "Build", "Track"],
-                [[esc(b["active"]), esc(b["code"]), "beta" if b["beta"] else "internal"]
+                [[esc(b["active"]), esc(b["code"]), "beta" if b["beta"] else "not beta"]
                  for b in wear["builds"]], ""))
     return panel("Watch betas", "", "".join(parts))
 
