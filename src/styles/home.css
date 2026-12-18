@@ -594,8 +594,9 @@
   text-underline-offset: 3px;
 }
 
-/* Beside the phone the lock-screen chip needs 160px of free space. Under 1280px the
-   window has less than that and the page scrolled sideways, so the chip sits below. */
+/* Beside the phone the lock-screen chip needs 160px of free space. Windows up to 1229px
+   have less and the page scrolled sideways, so the chip sits below the phone. The cutoff
+   is 1279px to leave the chip some margin, also next to a classic scrollbar. */
 @media (max-width: 1279px) {
   .home .hero-phone {
     margin-bottom: 78px;
