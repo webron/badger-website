@@ -36,7 +36,19 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li>Uncheck any exercise you want to leave out, or tap <strong>Swap</strong> to replace one for this workout only.</li>
     <li>Tap <strong>Start</strong>.</li>
   </ol>
-  <p>The preview also shows an estimated duration. During a <a href="/help/tools/#deload">deload week</a>, a deload bar at the top shows the reductions, with a toggle to use full weights for this workout. An exercise with a progression rule shows the weight its rule proposes; see <a href="/help/progression/#when-a-rule-acts">What the routine log preview shows</a>.</p>
+  <p>During a <a href="/help/tools/#deload">deload week</a>, a deload bar at the top shows the reductions, with a toggle to use full weights for this workout. An exercise with a progression rule shows the weight its rule proposes; see <a href="/help/progression/#when-a-rule-acts">What the routine log preview shows</a>.</p>
+
+  <h3 id="short-on-time">Short on time</h3>
+  <p><strong>The time above Start is how long the day should take. Tap it to trim the day to the time you have.</strong> It counts sets, rest and the move between exercises.</p>
+  <p>The first guess is rough. After a few finished workouts it uses your own pace, and the line reads <em>From your last 6 times</em>. With no shorter choice to offer, the time is plain text.</p>
+  <ol>
+    <li>Tap the time above <strong>Start</strong>.</li>
+    <li>Pick <strong>All of it</strong>, <strong>60 min</strong>, <strong>45 min</strong>, <strong>30 min</strong> or <strong>20 min</strong>. Only choices shorter than the day are listed.</li>
+    <li>Tap <strong>Start</strong>.</li>
+  </ol>
+  <p>Badger takes off sets first. From the bottom up, an exercise with more than two working sets loses its last one. If that is not enough, it skips whole exercises, starting with one your other exercises already train. The first exercise stays as planned.</p>
+  <p>A lift whose weight follows a <a href="/help/progression/">progression rule</a> or a percentage is done in full or skipped, never cut.</p>
+  <p>What Badger took off shows unchecked, and the line reads <em>Shortened to fit 30 min</em>. Tap <strong>Undo</strong> to put it back, or check any box yourself. The change is for today only. The routine stays the same.</p>
 
   <h3 id="energy-check-in">Energy check-in and lighter days</h3>
   <p>With <strong>Energy check-in</strong> on, the preview asks <strong>How is your energy today?</strong> before you start. Tap <strong>Low</strong>, <strong>Usual</strong> or <strong>High</strong>, compared with a usual training day, or tap <strong>Not today</strong> to skip. It's off until you turn it on in <a href="/help/settings/#coaching">Settings → Coaching</a>.</p>
@@ -118,11 +130,24 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li>Targets are whole numbers, matching how you log RPE. A half-step target in an imported file rounds up.</li>
     <li>Warmups can't have a target.</li>
     <li>The target is a guide while you log. The one place Badger compares it with what you logged is <a href="/help/progression/#hold-after-all-out-set">Hold after an all-out set</a>, if you turn it on.</li>
+    <li>If you log in RPE, a target saved as RIR shows as RPE: RIR 2 reads as RPE 8, and the effort box starts there. A target saved as RPE is never converted.</li>
+    <li>A number you log that only repeats the plan's target is not counted as a sign of fatigue by <a href="/help/tools/#deload">deload</a> or <a href="/help/progress/#plateau-effort">plateau</a> checks. Log a different number, or To failure, and it counts.</li>
   </ul>
   <h4 id="failure-target">To failure</h4>
   <p>Use the <strong>To failure</strong> chip when the program says to keep going until a rep fails, for example "8-10, to failure". It works with any rep target: an exact number, a range, or an AMRAP. The training screen shows <em>Plan 8-10 to failure</em>.</p>
   <p>To failure is not RIR 0. RIR 0 asks you to stop when one more rep would fail; To failure asks for the rep that fails.</p>
   <p>The chip follows the numbers on either scale. Tap it to switch the set to failure, and the numbers grey out. Tap it again to clear the target.</p>
+
+  <h3 id="how-hard">How hard, for the whole routine</h3>
+  <p><strong>Set one effort target on every set of a routine at once with the How hard row.</strong> It sits above the days on the routine screen. It shows the current choice, such as <em>RIR 2, small lifts RIR 1</em>, <em>RIR 2 on every set</em>, <em>Not set</em> or <em>Mixed</em>. It isn't shown on an archived routine or one with no working sets.</p>
+  <ol>
+    <li>Tap <strong>How hard</strong>. The sheet <strong>How hard should sets be?</strong> opens.</li>
+    <li>Pick one: <strong>The program's own</strong> (only on a built-in program), <strong>Easier</strong> (RIR 3 on every set), <strong>Steady</strong> (RIR 2), <strong>Hard</strong> (RIR 1) or <strong>No target</strong> (you judge each set).</li>
+    <li>Tap the button at the bottom. It reads <strong>Fill 24 sets</strong>, or <strong>Clear 24 sets</strong> for No target, and counts only the sets that would change. It's off when none would.</li>
+  </ol>
+  <p>Warm-ups, and targets you set by hand, stay as they are. A set marked To failure always counts as set by hand. On a routine with set weights, sets whose weight the program decides stay as they are too. It fills every week of a routine that has weeks.</p>
+  <p>After it fills, a message offers <strong>Undo</strong>. Undo puts back the sets it changed, except any you edited since. If you log in RPE, the sheet writes RPE (RIR 2 becomes RPE 8).</p>
+  <p>On a routine where the rules decide the weight for every lift, the sheet has no choices. It says the weight decides how hard each set is. A built-in program also points you to the notes on each lift.</p>
 
   <h3 id="left-right-plan">Left and right in a routine</h3>
   <p>On an exercise set to <strong>Optional</strong>, tap the <strong>Left and right</strong> chip on a planned set to plan it for each arm. On an <strong>Always</strong> exercise every planned set is already left and right. Set this on the exercise or its machine; see <a href="/help/logging/#left-right">Left and right sets</a>.</p>
@@ -418,6 +443,12 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong>Full Body 3-Day</strong> - Three full-body sessions per week.</li>
     <li id="dumbbell-full-body"><strong>Dumbbell Full Body (3-Day)</strong> - Two full-body days, Day A and Day B, that you alternate three times a week, with only dumbbells and a bench. Most sets are 8 to 12 reps. It has no progression rule: when every set reaches the top of its reps, add a little weight next time.</li>
   </ul>
+
+  <h3 id="program-effort">Effort targets in built-in programs</h3>
+  <p><strong>Seven programs come with an effort target on their sets.</strong> <strong>Full Body Starter</strong> is RIR 3. <strong>PPL 6-Day</strong>, <strong>Upper/Lower 4-Day</strong>, <strong>Full Body 3-Day</strong>, <strong>PPL + Upper/Lower 5-Day</strong>, <strong>PHUL</strong> and <strong>Dumbbell Full Body (3-Day)</strong> are RIR 2, and RIR 1 on the small lifts such as lateral raises, curls, calf raises and leg extensions. The first time one shows on the training screen, a card explains <a href="/help/logging/#rpe-rir">RIR</a>.</p>
+  <p>A program you already trained with or edited keeps its sets as they are. Use <a href="#how-hard">How hard</a> to fill it.</p>
+  <p>The seven programs whose <a href="/help/progression/#rules">rules</a> set the weight (StrongLifts 5×5, Starting Strength, GZCLP, 5/3/1 BBB, 5/3/1 for Beginners, nSuns 531LP and Madcow 5×5) have no effort numbers. Each lift has a short note instead, such as how hard to push a set marked +. These notes are guidance.</p>
+  <p>An effort number changes your weight in one case only. With <a href="/help/progression/#hold-after-all-out-set">Hold after an all-out set</a> on, a set that was harder than its target keeps your weight where it is. It is off until you turn it on.</p>
 
   <div class="callout">
     <strong>Note:</strong> Built-in programs use standard exercise names. If you've renamed or customized exercises, you may need to swap them in the routine after installing.
