@@ -36,7 +36,19 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li>Uncheck any exercise you want to leave out, or tap <strong>Swap</strong> to replace one for this workout only.</li>
     <li>Tap <strong>Start</strong>.</li>
   </ol>
-  <p>The preview also shows an estimated duration. During a <a href="/help/tools/#deload">deload week</a>, a deload bar at the top shows the reductions, with a toggle to use full weights for this workout. An exercise with a progression rule shows the weight its rule proposes; see <a href="/help/progression/#when-a-rule-acts">What the routine log preview shows</a>.</p>
+  <p>During a <a href="/help/tools/#deload">deload week</a>, a deload bar at the top shows the reductions, with a toggle to use full weights for this workout. An exercise with a progression rule shows the weight its rule proposes; see <a href="/help/progression/#when-a-rule-acts">What the routine log preview shows</a>.</p>
+
+  <h3 id="short-on-time">Short on time</h3>
+  <p><strong>The time above Start is how long the day should take. Tap it to trim the day to the time you have.</strong> It counts sets, rest and the move between exercises.</p>
+  <p>The first guess is rough. After a few finished workouts it uses your own pace, and the line reads <em>From your last 6 times</em>. With no shorter choice to offer, the time is plain text.</p>
+  <ol>
+    <li>Tap the time above <strong>Start</strong>.</li>
+    <li>Pick <strong>All of it</strong>, <strong>60 min</strong>, <strong>45 min</strong>, <strong>30 min</strong> or <strong>20 min</strong>. Only choices shorter than the day are listed.</li>
+    <li>Tap <strong>Start</strong>.</li>
+  </ol>
+  <p>Badger takes off sets first. From the bottom up, an exercise with more than two working sets loses its last one. If that is not enough, it skips whole exercises, starting with one your other exercises already train. The first exercise stays as planned.</p>
+  <p>A lift with a <a href="/help/progression/">progression rule</a> that sets its weight from sets or other lifts is done in full or skipped, never cut.</p>
+  <p>What Badger took off shows unchecked, and the line reads <em>Shortened to fit 30 min</em>. Tap <strong>Undo</strong> to put it back, or check any box yourself. The change is for today only. The routine stays the same.</p>
 
   <h3 id="energy-check-in">Energy check-in and lighter days</h3>
   <p>With <strong>Energy check-in</strong> on, the preview asks <strong>How is your energy today?</strong> before you start. Tap <strong>Low</strong>, <strong>Usual</strong> or <strong>High</strong>, compared with a usual training day, or tap <strong>Not today</strong> to skip. It's off until you turn it on in <a href="/help/settings/#coaching">Settings → Coaching</a>.</p>
