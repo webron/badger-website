@@ -633,8 +633,11 @@ def ios_deletions_section(days: int) -> str:
 
 
 def error_label(code: str) -> str:
-    """An error code as the reader should see it: HTTP 429, or TimeoutError as is."""
-    return f"HTTP {code}" if code.isdigit() else code
+    """An error code as the reader should see it.
+
+    HTTP 429, HTTP 429 insufficient_quota, or TimeoutError as is.
+    """
+    return f"HTTP {code}" if code.split(" ")[0].isdigit() else code
 
 
 def build_ai_answers() -> str:

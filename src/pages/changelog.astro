@@ -29,6 +29,49 @@ const openCount = 3;
 
 const releases = [
   {
+    version: '1.1.22',
+    date: 'December 2026',
+    headline: 'See your macros next to your training, and set a training phase',
+    groups: [
+      {
+        title: 'Body',
+        items: [
+          'Macros shows the daily protein, calories and carbs your food app saves to Apple Health or Health Connect. It is off until you turn it on, in the Macros section on Body or under Read from Health on the Health screen.',
+          'Badger reads daily totals from one food app at a time. The first sync reads back a year, and later syncs reread the last 14 days, so a meal you log late still lands on the right day.',
+          'Your macros show on a 7-day card on Body, on a 30-day Macros screen with your weight under the chart, as a line on that day in History, and on the Phase card.',
+          'Turning Macros off asks whether to delete the copied days or keep them. Drive backups, backup files and Android\'s own backup include them; iCloud backups leave them out, and Badger reads them again from Apple Health after a restore.',
+          'Set a Training phase on Body: Cut, Maintain or Gain, with the day it started. The row shows while you track body weight, and after 4 weeks of weigh-ins the sheet can suggest a phase from your trend.',
+          'With a phase set, a Phase card on Progress, Overview shows your 4-week weight rate against the usual range for that phase, your main lifts since the phase began, and a protein range from your body weight. A weekly check-in asks whether you got your protein on most days, and hides while Badger has your macros.',
+          'In a cut, holding your strength counts as progress. The hint on Track says holding is the goal, plateau detection stops suggesting a deload for a flat lift, and deload detection counts only a real drop. Maintain and Gain work as before.',
+        ],
+      },
+      {
+        title: 'Programs',
+        items: [
+          'GZCLP: a miss at 10x1 on T1 now leads to a 5-rep max test, as Cody Lefever writes it. You do warm-ups and one set of 5 at the same weight, tagged Counts, and can add sets. Your best set of 1 to 10 reps becomes a 5-rep weight, and 5x3 starts again at 85% of it, rounded to your plates.',
+          'The 85% is a number in the rule you can change. A GZCLP copy whose T1 rules you edited keeps the old reset, 10% off the weight.',
+          'nSuns 531LP now matches the published program: four days (Monday, Tuesday, Thursday, Friday), with sumo deadlift, close-grip bench and front squat working from the matching main lift\'s training max. Monday\'s bench is a volume day and does not move your bench max.',
+          'Madcow 5x5 now matches the published program: Friday\'s triple is at 102.5% and the back-off set at 75%, and each lift\'s top set goes up 2.5% a week, so next Monday\'s top set lands on Friday\'s triple.',
+          'A copy of nSuns 531LP or Madcow 5x5 you have not trained with or edited updates itself. A copy you have used or changed stays as it is.',
+          'StrongLifts 5x5\'s notes no longer say the program steps down from 5x5 to 3x5 to 1x5. Only the original guide did. Notes you edited stay as you wrote them.',
+        ],
+      },
+      {
+        title: 'Progress',
+        items: [
+          'When a lift in your active routine stalls, the plateau banner on its progress screen has a Replace in routine button. The exercise list opens on the lift\'s muscle group, and if the lift is on more than one day, you pick the day first.',
+        ],
+      },
+      {
+        title: 'Export and backup',
+        items: [
+          'Export to CSV can export only the dates you pick: All time, This week, Last week, or Pick dates for any range. The dates apply to workouts and body measurements; goals, routines and gyms always export in full.',
+          'On Android, Drive backups stop asking you to choose a Google account. If you signed in to Drive before this version, it may ask once more, and then not again.',
+        ],
+      },
+    ],
+  },
+  {
     version: '1.1.21',
     date: 'December 2026',
     headline: 'Restoring a backup works again, and three programs are new',
