@@ -1,5 +1,5 @@
 GZCLP spreadsheet
-"Built from the GZCLP program as Badger 1.1.15 exports it. The sets, reps and rules are the app's, and weights are worked out the way the app works them out."
+"Built from the GZCLP program as Badger 1.1.22 exports it. The sets, reps and rules are the app's, and weights are worked out the way the app works them out."
 Run this program in Badger: https://badger.fit/guides/gzclp-app/
 Get the app: https://badger.fit/#download
 How the rules work: https://badger.fit/help/progression/
@@ -22,7 +22,7 @@ Day 4 (Friday),Deadlift,Overhead Barbell Press,Dumbbell Row
 
 Stages
 Tier,Stage 1,Stage 2,Stage 3
-Tier 1,"4 × 3, 1 × 3+","5 × 2, 1 × 2+","9 × 1, 1 × 1+"
+Tier 1,"4 × 3, 1 × 3+","5 × 2, 1 × 2+","9 × 1, 1 × 1+",1 × 5
 Tier 2,3 × 10,3 × 8,3 × 6
 Tier 3,"2 × 15, 1 × 15+"
 
@@ -56,7 +56,7 @@ Week 12,"=MAX(ROUNDUP((B54+$C$31)/$B$9-0.5,0)*$B$9,B54+$B$9)","=MAX(ROUNDUP((C54
 
 The rules
 "Barbell Back Squat (T1), Deadlift (T1)"
-"After failing at the last stage, go back to stage 1 and take 10% off the weight."
+"On the last stage (the test session), go back to stage 1 and set the weight to 85% of your tested 5-rep max."
 "When you miss a set, move to the next stage."
 "When every set is met, add 5 kg / 10 lb to the weight."
 "Otherwise, hold the weight."
@@ -69,7 +69,7 @@ The rules
 "When the key set gets 25 or more reps, add 2.5 kg / 5 lb to the weight."
 "Otherwise, hold the weight."
 "Overhead Barbell Press (T1), Flat Barbell Bench Press (T1)"
-"After failing at the last stage, go back to stage 1 and take 10% off the weight."
+"On the last stage (the test session), go back to stage 1 and set the weight to 85% of your tested 5-rep max."
 "When you miss a set, move to the next stage."
 "When every set is met, add 2.5 kg / 5 lb to the weight."
 "Otherwise, hold the weight."

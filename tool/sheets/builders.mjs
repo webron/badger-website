@@ -6,7 +6,7 @@
 // Families, picked by the progression scheme the file carries:
 //   wave_531       5/3/1 Boring But Big (4-week wave) and 5/3/1 for Beginners (3-week wave, FSL)
 //   nsuns_t1/t2    nSuns 531LP: percentages of a training max that moves weekly
-//   madcow_weekly  Madcow 5x5: percentages of a working weight that moves weekly
+//   madcow_weekly  Madcow 5x5: percentages of a top set that moves weekly
 //   gzclp_t1/t2/t3 GZCLP: stage ladders, adds weight when every set is met
 //   linear         StrongLifts 5x5, Starting Strength: add weight each session
 //   (none)         the other five programs: a plan with a weight log
@@ -16,7 +16,7 @@ import {
   snap, percentLoad, percentF, nextWorking, nextF, incF, unitF, WEEKDAY,
   startSheet, sectionBar, headerRow, textLines,
 } from './common.mjs';
-import { describeSets, ruleBlocks, successIncrementKg } from './rules.mjs';
+import { describeSets, ruleBlocks, successIncrementKg, num, pairText } from './rules.mjs';
 
 // Example starting numbers, in kg and lb. They only fill the yellow cells so the
 // sheet shows real figures on first open; the reader types over them.
@@ -168,9 +168,18 @@ function build531(ctx) {
 }
 
 // ── nSuns 531LP ──────────────────────────────────────────────────────────────
+// Every lift that carries percentages gets a block with all its sets. A lift
+// with an nSuns rule owns a training max and moves it (tier 1 by the reps on its
+// 1+ set, tier 2 when every set is done). A percentage lift without a rule uses
+// another lift's training max, found the way the app finds it
+// (`_borrowedReference` in badger-fit progression_providers.dart): the named
+// lender (`percent_reference`), then the progression group, then the same
+// exercise elsewhere in the routine. Its block's training max row follows the
+// owner's, so typing reps in one place moves every block that reads that max.
 
 const NSUNS_WEEKS = 8;
 const FIRST_WEEK_COL = 3;
+const NSUNS_SCHEMES = new Set(['nsuns_t1', 'nsuns_t2']);
 
 function bandsOf(progression) {
   return progression.clauses
@@ -179,59 +188,115 @@ function bandsOf(progression) {
     .sort((a, b) => b.min - a.min);
 }
 
+const hasPercent = (e) => e.predefined_sets.some((s) => !s.is_warmup && s.percent_of_reference != null);
+
+/** "a, b and c" */
+const listText = (items) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`);
+
 function buildNsuns(ctx) {
   const { payload } = ctx;
   const widths = [34, 14, 14, ...Array(NSUNS_WEEKS).fill(11)];
   const { g, row: top } = startSheet({ ...ctx, widths });
   let r = top;
-  r = textLines(g, r, [
-    'The tier 1 lift has nine sets and the tier 2 lift has eight, all as percentages of that lift\'s training max (TM).',
-    'The training max moves every week. Type the reps you got on the 1+ set (tier 1) or Y or N for all sets done (tier 2), and the next week updates.',
-  ], 'note') + 1;
 
+  const slots = payload.days.flatMap((day) => day.exercises.map((e) => ({ day, e })));
+  // Tier 1 owners first (bench, squat, deadlift), then the tier 2 ones, each in day order.
+  const owners = [
+    ...slots.filter(({ e }) => e.progression?.scheme === 'nsuns_t1'),
+    ...slots.filter(({ e }) => e.progression?.scheme === 'nsuns_t2'),
+  ];
+  const ownerOf = ({ e }) => {
+    if (NSUNS_SCHEMES.has(e.progression?.scheme)) return owners.find((o) => o.e === e);
+    const lender = e.percent_reference?.exercise_name;
+    if (lender) return owners.find((o) => o.e.exercise_name === lender);
+    if (e.progression_group_key) {
+      const grouped = owners.find((o) => o.e.progression_group_key === e.progression_group_key);
+      if (grouped) return grouped;
+    }
+    return owners.find((o) => o.e.exercise_name === e.exercise_name);
+  };
+  const blocks = slots.filter(({ e }) => hasPercent(e)).map((slot) => {
+    const owner = ownerOf(slot);
+    if (!owner) throw new Error(`nSuns: no training max for ${slot.day.name} ${slot.e.exercise_name}`);
+    const pctLifts = slot.day.exercises.filter(hasPercent);
+    const tier1 = slot.e.progression
+      ? slot.e.progression.scheme === 'nsuns_t1'
+      : pctLifts.indexOf(slot.e) === 0;
+    return { ...slot, owner, tier1, own: owner.e === slot.e };
+  });
+  const tierText = (b) => (b.tier1 ? 'tier 1' : 'tier 2');
+  const blockTitle = (b) => `${b.day.name}: ${b.e.exercise_name} (${tierText(b)})`;
+  const ownerBlock = (o) => blocks.find((b) => b.e === o.e);
+
+  const t1Owners = blocks.filter((b) => b.own && b.tier1).map((b) => b.e.exercise_name);
+  const t2Owners = blocks.filter((b) => b.own && !b.tier1).map((b) => b.e.exercise_name);
+  const borrowers = blocks.filter((b) => !b.own);
+  const sameLift = borrowers.filter((b) => b.e.exercise_name === b.owner.e.exercise_name);
+  const otherLift = borrowers.filter((b) => b.e.exercise_name !== b.owner.e.exercise_name);
+  const lines = [
+    `Every set is a percentage of a training max (TM). There is one TM each for ${listText(owners.map((o) => o.e.exercise_name))}, and each moves once a week.`,
+  ];
+  if (t1Owners.length) lines.push(`${listText(t1Owners)}: type the reps you got on the 1+ set, and the next week's TM updates.`);
+  if (t2Owners.length) lines.push(`${listText(t2Owners)}: type Y or N for all sets done, and the next week's TM updates.`);
+  for (const b of sameLift) {
+    lines.push(`${b.e.exercise_name} on ${b.day.name} has no 1+ set, so it never moves the TM. It uses the TM that ${b.owner.day.name} moves.`);
+  }
+  if (otherLift.length) {
+    lines.push(`These lifts have no rule of their own and use the related main lift's TM: ${listText(otherLift.map((b) => `${b.e.exercise_name} the ${b.owner.e.exercise_name} TM`))}.`);
+  }
+  r = textLines(g, r, lines, 'note') + 1;
+
+  const tmRowOf = new Map(); // owner exercise -> its block's training max row
+  const pending = []; // borrowed training max rows, filled once every owner has a row
   for (const day of payload.days) {
-    for (const e of day.exercises) {
-      const scheme = e.progression?.scheme;
-      if (scheme !== 'nsuns_t1' && scheme !== 'nsuns_t2') continue;
-      const tier1 = scheme === 'nsuns_t1';
-      sectionBar(g, r, `${day.name}: ${e.exercise_name} (${tier1 ? 'tier 1' : 'tier 2'})`, widths.length);
+    for (const b of blocks.filter((x) => x.day === day)) {
+      const { e } = b;
+      sectionBar(g, r, blockTitle(b), widths.length);
       r += 1;
       headerRow(g, r, ['', '', '', ...Array.from({ length: NSUNS_WEEKS }, (_, i) => `Week ${i + 1}`)]);
       r += 1;
       const tmRow = r;
-      const inRow = r + 1;
-      const bumpRow = r + 2;
-      const [tmKg] = lookup(EXAMPLE, e.exercise_name);
+      const [tmKg] = lookup(EXAMPLE, b.owner.e.exercise_name);
       g.set(tmRow, 0, 'Training max', { s: 'bold' });
-      g.set(inRow, 0, tier1 ? 'Reps you got on the 1+ set' : 'All sets done? (Y or N)', { s: 'bold' });
-      g.set(bumpRow, 0, 'Training max goes up by', { s: 'bold' });
-      const bands = bandsOf(e.progression);
-      const flat = e.progression.clauses.find((c) => c.trigger === 'all_sets_met' && c.action === 'add_absolute');
-      for (let w = 0; w < NSUNS_WEEKS; w++) {
-        const col = FIRST_WEEK_COL + w;
-        g.set(inRow, col, '', { s: 'input' });
-        if (w === 0) exampleInput(g, tmRow, col, lookup(EXAMPLE, e.exercise_name));
-        else {
-          g.set(tmRow, col, tmKg, {
-            f: `${ref(tmRow, col - 1)}+${ref(bumpRow, col - 1)}`,
-            s: 'calc',
-          });
+      if (b.own) {
+        tmRowOf.set(e, tmRow);
+        const inRow = r + 1;
+        const bumpRow = r + 2;
+        g.set(inRow, 0, b.tier1 ? 'Reps you got on the 1+ set' : 'All sets done? (Y or N)', { s: 'bold' });
+        g.set(bumpRow, 0, 'Training max goes up by', { s: 'bold' });
+        const bands = bandsOf(e.progression);
+        const flat = e.progression.clauses.find((c) => c.trigger === 'all_sets_met' && c.action === 'add_absolute');
+        for (let w = 0; w < NSUNS_WEEKS; w++) {
+          const col = FIRST_WEEK_COL + w;
+          g.set(inRow, col, '', { s: 'input' });
+          if (w === 0) exampleInput(g, tmRow, col, lookup(EXAMPLE, e.exercise_name));
+          else {
+            g.set(tmRow, col, tmKg, {
+              f: `${ref(tmRow, col - 1)}+${ref(bumpRow, col - 1)}`,
+              s: 'calc',
+            });
+          }
+          const input = ref(inRow, col);
+          let f;
+          if (b.tier1) {
+            f = bands.reduceRight(
+              (inner, band) => `IF(${input}>=${band.min},${band.kg ? incF(band.kg) : 0},${inner})`,
+              '0',
+            );
+            f = `IF(${input}="",0,${f})`;
+          } else {
+            f = `IF(UPPER(${input})="Y",${incF(flat.amount)},0)`;
+          }
+          g.set(bumpRow, col, 0, { f, s: 'calc' });
         }
-        const input = ref(inRow, col);
-        let f;
-        if (tier1) {
-          f = bands.reduceRight(
-            (inner, b) => `IF(${input}>=${b.min},${b.kg ? incF(b.kg) : 0},${inner})`,
-            '0',
-          );
-          f = `IF(${input}="",0,${f})`;
-        } else {
-          f = `IF(UPPER(${input})="Y",${incF(flat.amount)},0)`;
-        }
-        g.set(bumpRow, col, 0, { f, s: 'calc' });
+        if (!b.tier1) g.validations.push({ ref: `${ref(inRow, FIRST_WEEK_COL)}:${ref(inRow, FIRST_WEEK_COL + NSUNS_WEEKS - 1)}`, list: ['Y', 'N'] });
+        r += 3;
+      } else {
+        pending.push({ row: tmRow, owner: b.owner.e, tmKg });
+        const where = blocks.indexOf(ownerBlock(b.owner)) < blocks.indexOf(b) ? 'above' : 'below';
+        g.set(r + 1, 0, `Follows the ${b.owner.e.exercise_name} TM from the ${b.owner.day.name} block ${where}. No rule of its own.`, { s: 'note' });
+        r += 2;
       }
-      if (!tier1) g.validations.push({ ref: `${ref(inRow, FIRST_WEEK_COL)}:${ref(inRow, FIRST_WEEK_COL + NSUNS_WEEKS - 1)}`, list: ['Y', 'N'] });
-      r += 3;
       headerRow(g, r, ['Set', 'Reps', '% of TM', ...Array(NSUNS_WEEKS).fill('')]);
       r += 1;
       e.predefined_sets.filter((s) => !s.is_warmup).forEach((s, i) => {
@@ -249,11 +314,17 @@ function buildNsuns(ctx) {
       });
       r += 1;
     }
-    const used = new Set(day.exercises.filter((e) => e.progression).map((e) => e.progression_group_key));
-    const acc = accessoriesLine(day, used);
-    if (acc) {
-      g.set(r - 1, 0, acc, { s: 'note' });
+    const rest = day.exercises.filter((e) => !hasPercent(e) && !e.progression);
+    if (rest.length) {
+      g.set(r - 1, 0, `Accessories: ${rest.map((e) => `${e.exercise_name} ${describeSets(e.predefined_sets)}`).join('; ')}.`, { s: 'note' });
       r += 1;
+    }
+  }
+  for (const { row, owner, tmKg } of pending) {
+    const src = tmRowOf.get(owner);
+    for (let w = 0; w < NSUNS_WEEKS; w++) {
+      const col = FIRST_WEEK_COL + w;
+      g.set(row, col, tmKg, { f: ref(src, col), s: 'calc' });
     }
   }
 
@@ -262,33 +333,61 @@ function buildNsuns(ctx) {
 }
 
 // ── Madcow 5x5 ───────────────────────────────────────────────────────────────
+// Every set is a percentage of its lift's top set (the 100% set). One top set
+// per progression group, moved once a week by the group's one ruled slot. The
+// app adds a percentage step to the stored top set and keeps it unrounded (a
+// percent slot is never reconciled to a load: routine_log_preview_screen.dart
+// reconciles only non-percent sets); each set's load is then rounded to the
+// plates.
 
 const MADCOW_WEEKS = 12;
 const MC_WEEK_COL = 3;
+
+/** The weekly percentage step a rule adds on success, or null. */
+function successPercent(progression) {
+  const c = progression.clauses.find(
+    (x) => x.action === 'add_percent' && x.percent > 0 && ['all_sets_met', 'cycle_complete', 'driver_reps_at_least'].includes(x.trigger),
+  );
+  return c ? c.percent : null;
+}
 
 function buildMadcow(ctx) {
   const { payload } = ctx;
   const widths = [34, 12, 14, ...Array(MADCOW_WEEKS).fill(9)];
   const { g, row: top } = startSheet({ ...ctx, widths });
   let r = top;
-  r = textLines(g, r, [
-    'Every set is a percentage of that lift\'s working weight (the 100% set). The working weight goes up once a week.',
-    'This sheet assumes you made every set. Press and deadlift move on Wednesday, the other lifts on Friday.',
-  ], 'note') + 1;
 
-  // One working weight per progression group, with the add-per-week taken from
-  // the one slot in the group that carries the rule.
+  // One top set per progression group, with the step taken from the one slot
+  // in the group that carries the rule.
   const groups = new Map();
   for (const day of payload.days) {
     for (const e of day.exercises) {
       const k = e.progression_group_key;
       if (!k) continue;
-      if (!groups.has(k)) groups.set(k, { name: e.exercise_name, kg: null });
-      if (e.progression) groups.get(k).kg = successIncrementKg(e.progression);
+      if (!groups.has(k)) groups.set(k, { name: e.exercise_name, pct: null, kg: null, day: null });
+      if (e.progression) {
+        const grp = groups.get(k);
+        grp.pct = successPercent(e.progression);
+        grp.kg = grp.pct == null ? successIncrementKg(e.progression) : null;
+        grp.day = day;
+        if (grp.pct == null && grp.kg == null) throw new Error(`Madcow: no weekly step for ${e.exercise_name}`);
+      }
     }
   }
+  const byDay = new Map();
+  for (const grp of groups.values()) {
+    const wd = WEEKDAY[grp.day.scheduled_days?.[0]] ?? grp.day.name;
+    if (!byDay.has(wd)) byDay.set(wd, []);
+    byDay.get(wd).push(grp.name);
+  }
+  const steps = new Set([...groups.values()].map((grp) => (grp.pct != null ? `${num(grp.pct)}%` : pairText(grp.kg))));
+  r = textLines(g, r, [
+    'Every set is a percentage of that lift\'s top set (the 100% set). The top set goes up once a week.',
+    `This sheet assumes you made every set, so each top set goes up ${listText([...steps])} a week. ${[...byDay].map(([wd, names]) => `${wd} moves ${listText(names)}`).join('; ')}.`,
+    'The top set is kept unrounded, the way the app keeps it. Each set\'s load is rounded to your plates, so a small step may not show on the bar every week.',
+  ], 'note') + 1;
 
-  sectionBar(g, r, 'Working weights', widths.length);
+  sectionBar(g, r, 'Top sets', widths.length);
   r += 1;
   headerRow(g, r, ['Lift', 'Start', 'Add each week', ...Array.from({ length: MADCOW_WEEKS }, (_, i) => `Week ${i + 1}`)]);
   r += 1;
@@ -298,12 +397,16 @@ function buildMadcow(ctx) {
     const [startKg] = lookup(START, grp.name);
     g.set(r, 0, grp.name, { s: 'bold' });
     exampleInput(g, r, 1, lookup(START, grp.name));
-    g.set(r, 2, grp.kg, { f: incF(grp.kg), s: 'input' });
+    if (grp.pct != null) g.set(r, 2, grp.pct, { s: 'inputPct' });
+    else g.set(r, 2, grp.kg, { f: incF(grp.kg), s: 'input' });
     grp.weeks = [startKg];
     for (let w = 0; w < MADCOW_WEEKS; w++) {
       const col = MC_WEEK_COL + w;
       if (w === 0) g.set(r, col, startKg, { f: ref(r, 1), s: 'calc' });
-      else {
+      else if (grp.pct != null) {
+        grp.weeks.push(grp.weeks[w - 1] * (1 + grp.pct / 100));
+        g.set(r, col, grp.weeks[w], { f: `${ref(r, col - 1)}*(1+${ref(r, 2, 'c')}/100)`, s: 'calc' });
+      } else {
         grp.weeks.push(nextWorking(grp.weeks[w - 1], grp.kg));
         g.set(r, col, grp.weeks[w], { f: nextF(ref(r, col - 1), ref(r, 2, 'c')), s: 'calc' });
       }
@@ -315,14 +418,14 @@ function buildMadcow(ctx) {
   for (const day of payload.days) {
     sectionBar(g, r, day.name, widths.length);
     r += 1;
-    headerRow(g, r, ['', 'Reps', '% of working weight', ...Array.from({ length: MADCOW_WEEKS }, (_, i) => `Week ${i + 1}`)]);
+    headerRow(g, r, ['', 'Reps', '% of top set', ...Array.from({ length: MADCOW_WEEKS }, (_, i) => `Week ${i + 1}`)]);
     r += 1;
     for (const e of day.exercises) {
       const wr = rowOf.get(e.progression_group_key);
       const grp = groups.get(e.progression_group_key);
       g.set(r++, 0, e.exercise_name, { s: 'bold' });
       e.predefined_sets.filter((s) => !s.is_warmup).forEach((s, i) => {
-        g.set(r, 0, `Set ${i + 1}${s.is_progression_driver ? ' (top set)' : ''}`, { s: 'normal' });
+        g.set(r, 0, `Set ${i + 1}${s.percent_of_reference === 100 ? ' (top set)' : ''}`, { s: 'normal' });
         g.set(r, 1, repLabel(s), { s: 'muted' });
         g.set(r, 2, s.percent_of_reference, { s: 'pct' });
         for (let w = 0; w < MADCOW_WEEKS; w++) {
