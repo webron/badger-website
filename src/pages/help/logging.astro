@@ -94,6 +94,15 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong>Repeat a set:</strong> tap the <strong>Repeat last</strong> chip below your sets. It names the set it will copy, such as a weight and reps or a duration, along with its RPE or RIR.</li>
   </ul>
 
+  <h3 id="first-weight">A lift you have never logged</h3>
+  <p>On a lift with no logged weight, the training screen shows a card titled <strong>First time on this lift</strong> in place of the hints. It needs hints turned on, and it appears on a weight-and-reps lift, not a bodyweight, band, added-weight or assisted one. It fills nothing in by itself.</p>
+  <ul>
+    <li><strong>A barbell lift Badger knows:</strong> the card suggests a starting weight and offers a button such as <strong>Use 45 lbs</strong>. The button puts that weight on every set still waiting, so you only tick each set as you do it. <strong>Undo</strong> takes it back.</li>
+    <li><strong>A lift to find a weight for:</strong> tap <strong>Start with a warm-up</strong>, then log warm-up sets and add weight each time. When one feels right, tap <strong>Use this as my working weight</strong>. That weight goes on every set still waiting.</li>
+    <li><strong>A variation of a lift you have logged,</strong> such as a front squat after back squats: the card shows the heaviest set from your last workout of the main lift, then says to warm up and add weight. It does not work out a number from it.</li>
+  </ul>
+  <p>The warm-ups you log this way are extra. They do not use up your program's sets. If the exercise has no sets waiting, both buttons fill the weight box instead. The card goes away once a working set has a weight, or when you tap <strong>X</strong> on it. The X closes it for that exercise only. <strong>Reset hints</strong> brings it back.</p>
+
   <h3 id="plan-reference">See your target while you log</h3>
   <p>On a workout started from a routine, a line above the input fields shows the plan and your last performance, for example <strong>Plan: 8-10 &middot; Last: 8 @ 80 kg, 3 days ago</strong>. It follows you from set to set, and says how long ago that last session was.</p>
   <p>If you logged effort on that set last time, Last shows it after the weight, for example <strong>Last: 8 @ 80 kg, RIR 2, 3 days ago</strong>, or <strong>to failure</strong>. Use it to judge today's weight: RIR 3 last time leaves room to add load, a failed set does not. It uses the scale you logged on.</p>
@@ -183,6 +192,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>What you pick stays for the next set of the same exercise, scale included, so a session at RIR 2 is one tap, not one per set. Change it when a set feels different.</p>
   <p>A set your routine plans at an RPE or RIR starts at the plan's number, on the plan's scale. A new exercise opens on the scale you pick in <a href="/help/settings/#effort-scale">Settings → Logging sets → Effort scale</a>.</p>
   <p>Sets you logged with both an RPE and an RIR before version 1.1.15 keep both. They open on your Effort scale setting, and the other number stays as it was.</p>
+  <p>The first time a set has a plan target of RIR 1 or more (RPE 9 or less), a card explains it: <strong>RIR means reps in reserve</strong>. For RIR 2 it says to pick a weight where you could still do 2 more reps at the end. <strong>How it works</strong> opens this section. <strong>Got it</strong> dismisses it. If you log in RPE, the card reads <strong>RPE is how hard a set felt</strong> and uses RPE 8.</p>
   <h4 id="rpe-rir-scales">Reading the numbers</h4>
   <p><strong>RPE</strong> rates the effort out of 10. The useful range is 6 to 10:</p>
   <ul>
@@ -456,6 +466,9 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
 
   <h3 id="done-today">After a workout ends</h3>
   <p>Today folds an ended workout into a <strong>Done today</strong> card with two buttons: <strong>Resume</strong> to keep going and <strong>Summary</strong> to open it. The start options come back below the card.</p>
+  <p>End a routine workout early and its unticked sets stay open: the card reads, for example, <strong>7 of 12 sets · 5 left</strong>. Resume opens the first exercise with a set left. Skipped sets don't count, and a workout without a routine day never shows sets left.</p>
+  <p>Next day, that workout's summary shows <strong>Finish 5 sets</strong> where <strong>Add exercises</strong> normally is, until you train that routine day again.</p>
+  <p>It opens the first unfinished exercise and runs no timer. The sets count on the original day, and a program won't count them as missed.</p>
   <p>The routine day you just finished moves to the bottom of the list, marked "Done 7:02 AM" with an <strong>Again</strong> button, and the next day in your routine is marked <strong>Up next</strong>.</p>
 
   <h3 id="start-another">Start another workout</h3>

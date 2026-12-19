@@ -12,6 +12,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong><a href="/help/logging/">Set logging</a></strong> - weight, reps, duration, and distance, with the right fields for each exercise type.</li>
     <li><strong><a href="/help/logging/#distance-unit">Distance unit</a></strong> - show distances in kilometers or miles, separate from your weight unit.</li>
     <li><strong><a href="/help/logging/#logging-mode">Log as you go, or plan then tick</a></strong> - one tap per set, or plan your sets and tick each one when it's done. Badger asks the first time.</li>
+    <li><strong><a href="/help/logging/#first-weight">First weight on a new lift</a></strong> - a card suggests a starting weight or helps you find one with warm-ups. It fills nothing in by itself.</li>
     <li><strong><a href="/help/logging/#duration-entry">Typing a duration</a></strong> - type 2, 0, 0, 0 and it reads 20:00, like a microwave.</li>
     <li><strong><a href="/help/logging/#set-types">Warm-up and working sets</a></strong> - mark any set as a warm-up so it stays out of your records.</li>
     <li><strong><a href="/help/logging/#rest-card">Rest timer</a></strong> - starts on its own after a set (not after cardio) and counts down on a card at the bottom of the training screen, with -15, +15, Skip and Undo, custom durations, sound (in your earbuds even on silent), and vibration.</li>
@@ -37,7 +38,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong><a href="/help/logging/">Skip a set</a></strong> - mark a planned set as skipped without deleting it.</li>
     <li><strong><a href="/help/logging/#remove-exercise">Remove an exercise</a></strong> - take an exercise out of a workout, with Undo.</li>
     <li><strong><a href="/help/logging/">Workout notes</a></strong> - a comment for the whole session.</li>
-    <li><strong><a href="/help/logging/">Resume a workout</a></strong> - reopen today's finished session and add more.</li>
+    <li><strong><a href="/help/logging/">Resume a workout</a></strong> - reopen today's finished session and add more. The next day, you can still finish the sets you left.</li>
     <li><strong><a href="/help/logging/#more-than-one-workout">More than one workout a day</a></strong> - train twice and get two journal entries, each with its own number, start time and "last time". Routines can plan a double on one weekday.</li>
     <li><strong><a href="/help/settings/#logging">Hands-free flow</a></strong> - keep the screen on, auto-select the next set, and auto-advance between exercises.</li>
     <li><strong><a href="/help/settings/#set-tick">Set tick on either side</a></strong> - tick sets done on the right or the left of the list.</li>
@@ -72,6 +73,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <ul>
     <li><strong><a href="/help/routines/#creating">Build routines</a></strong> - multi-day plans with set and rep targets per exercise. Pick several exercises at once when you build a day.</li>
     <li><strong><a href="/help/routines/#programs">Built-in programs</a></strong> - Full Body Starter, StrongLifts 5x5, Starting Strength, GZCLP, 5/3/1 BBB, 5/3/1 for Beginners, nSuns 531LP, Madcow 5x5, PPL, PPL + Upper/Lower, Upper/Lower, Full Body, PHUL and Dumbbell Full Body. Seven of them run their own progression.</li>
+    <li><strong><a href="/help/routines/#choose-a-program">Help choosing a program</a></strong> - two to four questions, then one built-in program to start with and two others, each with a reason.</li>
     <li><strong><a href="/help/routines/#full-body-starter">Full Body Starter</a></strong> - a beginner program of two machine and dumbbell full-body days, with no training max to set up.</li>
     <li><strong><a href="/help/routines/#531-beginners">5/3/1 for Beginners</a></strong> - a beginner program of three full-body barbell days, two main lifts a day, with weights that go up a little every three weeks.</li>
     <li><strong><a href="/help/routines/#phul">PHUL</a></strong> - a four-day split: heavy upper and lower days early in the week, then upper and lower days of higher reps for muscle size.</li>
@@ -80,13 +82,14 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong><a href="/help/routines/#sets-a-week">Sets a week per muscle</a></strong> - count the working sets a routine plans for each muscle, against a guide you pick (RP Strength, Stronger by Science, Jeff Nippard, Eric Helms) or your own ranges.</li>
     <li><strong><a href="/help/routines/#predefined-sets">Predefined sets</a></strong> - your targets are filled in the moment you start a session.</li>
     <li><strong><a href="/help/routines/#starting">Schedule or rotation</a></strong> - pin days to weekdays, or rotate through them in order for any number of days.</li>
+    <li><strong><a href="/help/routines/#short-on-time">Short on time</a></strong> - see how long a routine day should take, then trim it to 60, 45, 30 or 20 minutes for today, with Undo.</li>
     <li><strong><a href="/help/routines/#starting">Starting weights</a></strong> - pull from your last session or from the routine plan.</li>
     <li><strong><a href="/help/routines/#default-accessories">Default accessories</a></strong> - program the band or chain you always use into a routine so it comes with the exercise.</li>
     <li><strong><a href="/help/routines/#alternatives">Exercise alternatives</a></strong> - up to three pre-set swaps for when a machine is taken, each with its own plan if you want one.</li>
     <li><strong><a href="/help/routines/#swap-exercise">Swap exercise</a></strong> - suggests substitutes on the spot when nothing is pre-set, closest movement first, matched by muscle and what your gym has.</li>
     <li><strong><a href="/help/routines/#rep-ranges">Rep ranges</a></strong> - set a target of "8-10" instead of a single number.</li>
     <li><strong><a href="/help/routines/#amrap-targets">AMRAP targets</a></strong> - an open-topped set written "8+": at least 8, then as many as you can. "1+" is a set to failure.</li>
-    <li><strong><a href="/help/routines/#intensity-targets">Intensity targets</a></strong> - prescribe a set at RPE 8, 2 RIR or to failure, shown while you log it as a guide. With Hold after an all-out set on, a set logged harder than the target holds your weight.</li>
+    <li><strong><a href="/help/routines/#intensity-targets">Intensity targets</a></strong> - prescribe a set at RPE 8, 2 RIR or to failure, shown while you log it as a guide. With Hold after an all-out set on, a set logged harder than the target holds your weight. Seven built-in programs come with targets, and the routine's How hard row fills them for the whole routine.</li>
     <li><strong><a href="/help/routines/">Routine folders</a></strong> - group related routines together.</li>
     <li><strong><a href="/help/routines/#keep-changes">Keep today's changes</a></strong> - after a routine workout, save a swap, extra sets, or an added or removed exercise into that day, with Undo.</li>
     <li><strong><a href="/help/routines/#archive-a-routine">Archive routines</a></strong> - move routines you no longer use out of the list, and restore them with their progress intact.</li>
