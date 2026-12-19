@@ -279,8 +279,15 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li>They're <strong>available where you are</strong>. A machine exercise linked only to machines at other gyms is left out. A machine exercise with no machines linked still shows.</li>
     <li>They fit the gym's <a href="/help/gyms/#equipment-here">Equipment here</a> ticks. The header reads <strong>Fits &lt;gym&gt;</strong>; tap <strong>Show all</strong> to see every kind until you close the sheet. An exercise with no equipment type set always shows, tagged <strong>Equipment not set</strong>.</li>
     <li>Exercises you've marked <strong>avoided</strong> are left out, as are the other exercises in the same superset.</li>
-    <li>Exercises <strong>you've done</strong> come first, most recent first. Matches on equipment type sort ahead of the rest.</li>
   </ul>
+  <h4 id="swap-order">How suggestions are ordered</h4>
+  <ol>
+    <li>Up to five exercises with the <strong>same movement</strong>. A lat pulldown starts with pull-ups and other pulldowns.</li>
+    <li>Other exercises <strong>you've done</strong>, most recent first.</li>
+    <li>The <strong>nearest movements</strong>. For a lat pulldown, that's pullovers, then rows.</li>
+  </ol>
+  <p>Within each step, exercises you've done come first, then matches on equipment type, then the most common. Exercises already in today's workout go last. Cardio isn't suggested for a strength exercise.</p>
+  <p>For an exercise you created, Badger reads the movement from its name: "Cybex pulldown" gets pulldown swaps. If the name doesn't say, exercises you've done come first, then the closest match on muscles.</p>
   <h4 id="swap-rows">What each suggestion shows</h4>
   <p>Each row names its equipment and the muscles it shares with the exercise you're replacing, for example "Dumbbell · Quads, glutes". The second line is your last top set and its date, such as "24 kg × 10 · Oct 12", or "not done yet".</p>
   <p>A saved alternative the gym can't serve stays in the list with a "not at &lt;gym&gt;" line, so you can still pick it.</p>
