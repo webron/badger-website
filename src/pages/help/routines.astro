@@ -108,21 +108,39 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>Weight still follows the weight source. An exercise with a <a href="/help/progression/#rules">progression rule</a> always takes its reps from the plan.</p>
 
   <h2 id="predefined-sets">Plan the sets</h2>
-  <p>Tap an exercise row in a routine day to open its planned sets. Drag to reorder them. Each set can have:</p>
+  <p>Tap an exercise row in a routine day to open its planned sets. Each set is one line: its number, the weight and the reps. Tap the number to make the set a warm-up. A blank field uses the number from your last workout.</p>
+  <p>Everything else is behind the <strong>⋮</strong> on the set, and a short line under the set shows what you picked. Hold a set and drag to move it. Each set can have:</p>
   <ul>
-    <li><strong>Weight</strong> - A value, or "Copy from previous" to use the weight from your most recent session.</li>
-    <li><strong>Reps</strong> - A value, or "Copy from previous".</li>
+    <li><strong>Weight</strong> - A value, or blank to use the weight from your last workout.</li>
+    <li><strong>Reps</strong> - A value, or blank.</li>
     <li><strong>Rep range</strong> - A top end, so the target reads "8-10". See <a href="#rep-ranges">Rep ranges</a>.</li>
     <li><strong>Open target (AMRAP)</strong> - No top end, so the target reads "8+". See <a href="#amrap-targets">Open-topped targets</a>.</li>
     <li><strong>Warmup flag</strong> - Marks the set as a warmup.</li>
     <li><strong>Left and right</strong> - Plans the set for each arm. See <a href="#left-right-plan">Left and right in a routine</a>.</li>
-    <li><strong>Rest time</strong> - How long to rest after this set. See <a href="#rest-per-set">Rest per set</a>.</li>
+    <li><strong>Rest after this set</strong> - How long to rest after this set. See <a href="#rest-per-set">Rest per set</a>.</li>
     <li><strong>Set type</strong> - Makes the set a drop set, myo-reps or rest-pause. See <a href="/help/set-types/#in-routines">Plan them in a routine</a>.</li>
     <li><strong>RPE, RIR or To failure</strong> - How hard the set should feel. See <a href="#intensity-targets">Intensity targets</a>.</li>
     <li><strong>Percentage</strong>, <strong>driver</strong> and <strong>week</strong> - A set can be a percentage of a training max on any exercise you lift weight for, except assisted ones. Driver and week show when the exercise has a rule or the day is waved. See <a href="/help/progression/">Progression</a>.</li>
   </ul>
   <p><strong>Add set</strong> starts a new set as a copy of the last one of its kind: a working set copies the last working set, and <strong>Add warm-up</strong> copies the last warm-up. Change what differs.</p>
+  <p>When the day has <a href="/help/progression/#waves">weeks</a>, the tabs above the sets pick which week you see. A set you add goes into the open week.</p>
   <p>On a timed exercise, type the digits of the time: <strong>2</strong>, <strong>0</strong>, <strong>0</strong>, <strong>0</strong> reads <strong>20:00</strong>, a twenty-minute ride. See <a href="/help/logging/#duration-entry">Typing a duration</a>.</p>
+
+  <h3 id="several-sets">Change several sets at once</h3>
+  <p>To give three sets the same set type, effort or rest, change them together:</p>
+  <ol>
+    <li>Tap <strong>⋮</strong> on the first set you want to change.</li>
+    <li>At the top, pick which sets: <strong>Set 2</strong>, <strong>Sets 2 to 4</strong> or <strong>All 4</strong>. On a day with weeks, you can also pick <strong>All 4 weeks</strong>, which changes the same set in every week.</li>
+    <li>Change the options. They save as you go.</li>
+  </ol>
+  <ul>
+    <li>Each set keeps its own weight and reps when you change something else.</li>
+    <li><strong>Mixed</strong> means the sets you picked differ. They stay as they are until you pick a value.</li>
+    <li>The <strong>‹ ›</strong> arrows at the top move to the set before or after.</li>
+    <li><strong>Fill down</strong> copies this set, with its weight, reps and options, to every set below it. <strong>Undo</strong> brings the old ones back.</li>
+    <li>To raise or lower the weight or reps of every working set, tap the heading above the column and use <strong>Change all</strong>.</li>
+    <li>Warm-ups are their own group: <strong>Both warm-ups</strong> changes only warm-ups, and <strong>All 4</strong> never does.</li>
+  </ul>
 
   <h3 id="fill-weeks">Fill weeks</h3>
   <p>Write week 1 of a program and let Badger fill in the rest.</p>
@@ -151,12 +169,12 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   </ul>
 
   <h3 id="rep-ranges">Rep ranges</h3>
-  <p>Tap <strong>+ rep range</strong> under a working set and set the top end. The target then reads "8-10" in the editor, on the routine log preview, above the set recorder while you train, and on the workout summary.</p>
+  <p>Tap <strong>⋮</strong> on a working set, choose <strong>A range</strong> under Reps and set both ends. To use a range on every working set, tap the <strong>Reps</strong> heading above the sets and choose <strong>A range</strong> there. The target then reads "8-10" on the routine log preview, above the set recorder while you train, and on the workout summary.</p>
   <p>The lower number is the one to hit: 8 reps or more on an "8-10" set meets the plan. Below 8 is under plan, marked on the summary with a small caret. Warmups can't have a range.</p>
   <p>A range is what the <a href="/help/progression/#double-progression">double progression</a> suggestion works from.</p>
 
   <h3 id="amrap-targets">Open-topped targets (AMRAP)</h3>
-  <p>Tap <strong>+ AMRAP</strong> under a working set and the target reads <strong>8+</strong>: at least 8 reps, then as many as you can that day. <strong>AMRAP</strong> stands for <em>as many reps as possible</em>, and <strong>1+</strong> is how you program a set to failure.</p>
+  <p>Tap <strong>⋮</strong> on a working set, choose <strong>As many as possible</strong> under Reps, and the target reads <strong>8+</strong>: at least 8 reps, then as many as you can that day. <strong>AMRAP</strong> stands for <em>as many reps as possible</em>, and <strong>1+</strong> is how you program a set to failure.</p>
   <ul>
     <li>A set is either ranged or open: setting one replaces the other. Warmups can't be open either.</li>
     <li>An 8+ set meets the plan at 8.</li>
@@ -165,7 +183,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>See <a href="/help/logging/#amrap">AMRAP and to failure</a> for logging one. To ask for failure on a set with an exact target or a range, such as 8-10, use the <a href="#failure-target">To failure</a> target instead.</p>
 
   <h3 id="intensity-targets">Intensity targets (RPE, RIR and to failure)</h3>
-  <p>A set can say how hard it should feel as well as how heavy: <strong>RPE 8</strong>, <strong>RIR 2</strong> or <strong>To failure</strong>. Tap <strong>+ Effort target</strong> beside the rep-target controls on a working set.</p>
+  <p>A set can say how hard it should feel as well as how heavy: <strong>RPE 8</strong>, <strong>RIR 2</strong> or <strong>To failure</strong>. Tap <strong>⋮</strong> on a working set, then <strong>Effort target</strong>.</p>
   <p>Then use the same switch and numbers you <a href="/help/logging/#rpe-rir">log with</a>: pick <strong>RIR</strong> (0 to 5+) or <strong>RPE</strong> (6 to 10), then a number. It opens on your <a href="/help/settings/#effort-scale">Effort scale</a> setting. Switching scales converts the target (RIR 2 becomes RPE 8). Tap the picked number again to clear the target.</p>
   <p>The target shows beside the set on the log preview, and above the entry area on the training screen: <em>Plan: 8-10 @ RPE 8</em>. That set's RPE or RIR also starts at the target, so logging it as planned takes no tap.</p>
   <ul>
@@ -193,7 +211,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>On a routine where the rules decide the weight for every lift, the sheet has no choices. It says the weight decides how hard each set is. A built-in program also points you to the notes on each lift.</p>
 
   <h3 id="left-right-plan">Left and right in a routine</h3>
-  <p>On an exercise set to <strong>Optional</strong>, tap the <strong>Left and right</strong> chip on a planned set to plan it for each arm. On an <strong>Always</strong> exercise every planned set is already left and right. Set this on the exercise or its machine; see <a href="/help/logging/#left-right">Left and right sets</a>.</p>
+  <p>On an exercise set to <strong>Optional</strong>, tap <strong>⋮</strong> on a planned set and turn on <strong>Left and right</strong> to plan it for each arm. On an <strong>Always</strong> exercise every planned set is already left and right. Set this on the exercise or its machine; see <a href="/help/logging/#left-right">Left and right sets</a>.</p>
   <ul>
     <li>One rep target or range applies to each arm, so the target reads "8-10 each arm".</li>
     <li>Starting the workout carries the mark onto the sets you log, and the last-session values fill the left and right fields.</li>
@@ -207,11 +225,11 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>In the exercise's <strong>Progression</strong> section, turn on <strong>Raise the target when you reach it</strong> and set <strong>Add N rep(s) each time</strong>. After a workout where you reached the target, the next one asks for that many more. Miss it and the next workout asks for the same number again.</p>
 
   <h3 id="rest-per-set">Rest per set</h3>
-  <p>Tap <strong>+ Rest time</strong> beside <strong>+ rep range</strong> and <strong>+ Effort target</strong> on a set to give it its own rest. The set then shows a <strong>Rest: 5:00</strong> chip. Type the time (5, 0, 0 reads 5:00) or pick a preset.</p>
+  <p>Tap <strong>⋮</strong> on a set, then <strong>Rest after this set</strong>, and pick a time. <strong>Other</strong> lets you type one (5, 0, 0 reads 5:00). The line under the set then shows <strong>Rest 5:00</strong>. <strong>Same as the lift</strong> removes it again.</p>
   <p>Mark only the sets that differ. Set <strong>Rest between sets</strong> once on the exercise (see <a href="#per-exercise-overrides">Per-exercise settings</a>) and every set without its own rest uses it. A 5/3/1 top set can rest 5:00 while the other sets rest 2:00.</p>
   <ul>
-    <li><strong>Duplicate set</strong> copies the rest, and <strong>Add set</strong> starts from the last set of its kind, rest included.</li>
-    <li>When you mark a set as a warm-up, Badger offers once to use 1:00 after every warm-up. A warm-up with no rest of its own rests for the exercise's warm-up rest, then the warm-up default in Settings, then 1:00.</li>
+    <li><strong>Copy</strong> and <strong>Fill down</strong> copy the rest, and <strong>Add set</strong> starts from the last set of its kind, rest included.</li>
+    <li>For warm-ups, tap <strong>⋮</strong> on one and pick <strong>Both warm-ups</strong> (or <strong>All 3 warm-ups</strong>) to set the rest after each of them. A warm-up with no rest of its own rests for the exercise's warm-up rest, then the warm-up default in Settings, then 1:00.</li>
     <li>A set that belongs to one week of a program keeps its own rest. A set set to <strong>Every week</strong> has one rest for all weeks.</li>
     <li>In a superset the rest runs when a round ends, so a member's rest counts only on the set that closes the round.</li>
   </ul>
