@@ -42,7 +42,7 @@ const navLinks = mainNav.map((l) => ({ ...l, active: l.match(path) }));
       <a class="btn-accent" href="/#download">Get the app</a>
 
       <!-- Phone menu: a native disclosure, so it works without script and keeps
-           keyboard and screen-reader behavior. Shown at 640px and below, where
+           keyboard and screen-reader behavior. Shown at 680px and below, where
            the four links and the search icon above do not fit. The small script below only closes it. -->
       <details class="nav-menu">
         <summary class="nav-menu-btn">
@@ -247,7 +247,7 @@ const navLinks = mainNav.map((l) => ({ ...l, active: l.match(path) }));
     border-color: var(--text-muted);
   }
 
-  /* The phone menu is hidden above 640px, where the links fit. */
+  /* The phone menu is hidden above 680px, where the links fit. */
   .nav-menu {
     display: none;
   }
@@ -348,9 +348,9 @@ const navLinks = mainNav.map((l) => ({ ...l, active: l.match(path) }));
     border-top: 1px solid var(--hair);
   }
 
-  /* Under 640px the links do not fit beside the wordmark, button and toggle,
+  /* At 680px and below the links do not fit beside the wordmark, button and toggle,
      so they move into the Menu disclosure. The footer carries the full index. */
-  @media (max-width: 640px) {
+  @media (max-width: 680px) {
     .nav-menu {
       display: block;
     }

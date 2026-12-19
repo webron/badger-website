@@ -1377,3 +1377,130 @@ def app_store_ratings() -> dict:
         "countries": rated,
         "failed": failed,
     }
+
+
+# --- Watch betas -------------------------------------------------------------
+
+# The TestFlight group behind the public link on /watch-beta/apple.
+WATCH_BETA_GROUP = "Watch beta"
+# Wear builds take the phone build number plus 100000. 100056 was the first one
+# on the public beta track; every watch build before it was internal only.
+WEAR_FIRST_CODE = 100000
+WEAR_FIRST_BETA_CODE = 100056
+WEAR_BETA_TRACK = "wear:beta"
+# Play only says what a track serves today, and a watch can sit on an older build
+# for weeks, so every code seen on the beta track is remembered here.
+WEAR_BETA_CODES_PATH = os.path.expanduser(
+    "~/Development/badger-artifacts/site-stats/wear-beta-codes.json")
+
+
+def _wear_beta_codes(current: set[int], path: str) -> set[int]:
+    """Every code that has been on the beta track: the recorded ones plus today's."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            recorded = {int(c) for c in json.load(fh)}
+    except FileNotFoundError:
+        recorded = set()
+    codes = recorded | current | {WEAR_FIRST_BETA_CODE}
+    if codes != recorded:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(sorted(codes), fh)
+    return codes
+
+
+def apple_watch_beta() -> dict:
+    """How many people joined the TestFlight watch beta, and how many installed it.
+
+    Live, no lag. A tester is ACCEPTED after joining and INSTALLED once a build
+    is on a device; Apple does not say whether the watch half was installed too.
+    """
+    conf = _asc_config()
+    if "error" in conf:
+        return conf
+    try:
+        headers = {"Authorization": f"Bearer {_asc_token(conf)}"}
+    except Exception as exc:  # noqa: BLE001
+        return {"error": f"App Store auth failed: {exc}"}
+
+    query = urllib.parse.urlencode(
+        {"filter[app]": ASC_APP_ID, "filter[name]": WATCH_BETA_GROUP})
+    try:
+        groups = [g for g in _get_json(f"{ASC_API}/v1/betaGroups?{query}", headers)["data"]
+                  if g["attributes"].get("name") == WATCH_BETA_GROUP]
+        if not groups:
+            # A renamed group must not read as an empty beta.
+            return {"error": f'TestFlight has no group named "{WATCH_BETA_GROUP}".'}
+        joined = installed = 0
+        url = (f"{ASC_API}/v1/betaGroups/{groups[0]['id']}/betaTesters"
+               "?limit=200&fields%5BbetaTesters%5D=state")
+        while url:
+            payload = _get_json(url, headers)
+            for tester in payload["data"]:
+                state = tester["attributes"].get("state")
+                joined += state in ("ACCEPTED", "INSTALLED")
+                installed += state == "INSTALLED"
+            url = payload.get("links", {}).get("next")
+    except urllib.error.HTTPError as exc:
+        return {"error": f"TestFlight returned HTTP {exc.code}."}
+    except urllib.error.URLError as exc:
+        return {"error": f"TestFlight unreachable: {exc.reason}"}
+    return {"joined": joined, "installed": installed}
+
+
+def wear_beta(codes_path: str = WEAR_BETA_CODES_PATH) -> dict:
+    """Watches with a Wear OS build installed, on the newest day Play has filed.
+
+    The report lists a build only on days it has something to say, so the day
+    comes from the whole file and a build with no row that day counts as zero.
+    Only builds that have been on the beta track count. The rest are kept apart:
+    internal builds run on our own watches.
+    """
+    if not os.path.exists(PLAY_KEY_PATH):
+        return {"error": f"No Play reporting key at {PLAY_KEY_PATH}."}
+    try:
+        from _google_auth import access_token
+        token = access_token(PLAY_KEY_PATH, PLAY_SCOPE)
+    except Exception as exc:  # noqa: BLE001
+        return {"error": f"Play auth failed: {exc}"}
+
+    _, today = utc_window(1)
+    # Early in a month its file may not exist yet, so fall back to the one before.
+    months = _months_between(today.replace(day=1) - timedelta(days=1), today)
+    rows: list[dict] = []
+    for month in reversed(months):
+        name = f"stats/installs/installs_{PLAY_PACKAGE}_{month}_app_version.csv"
+        try:
+            rows = _play_csv(_gcs_object(PLAY_BUCKET, name, token))
+        except urllib.error.HTTPError as exc:
+            if exc.code != 404:
+                return {"error": f"Play's per-build report returned HTTP {exc.code}."}
+        except urllib.error.URLError as exc:
+            return {"error": f"Play reports unreachable: {exc.reason}"}
+        if rows:
+            break
+    if not rows:
+        return {"error": "Play has no per-build report for this month or last."}
+
+    beta = play_releases(WEAR_BETA_TRACK)
+    if "error" in beta:
+        return {"error": f"Could not tell which watch builds are the beta. {beta['error']}"}
+    try:
+        beta_codes = _wear_beta_codes({r["code"] for r in beta["releases"]}, codes_path)
+    except (OSError, ValueError, TypeError) as exc:
+        return {"error": f"{codes_path} could not be used: {exc}"}
+
+    day = max(r["Date"] for r in rows)
+    builds = []
+    for row in rows:
+        code = int(row.get("App Version Code") or 0)
+        active = int(row.get("Active Device Installs") or 0)
+        if row["Date"] == day and code >= WEAR_FIRST_CODE and active:
+            builds.append({"code": code, "active": active,
+                           "beta": code in beta_codes})
+    return {
+        "day": day,
+        "beta": sum(b["active"] for b in builds if b["beta"]),
+        "other": sum(b["active"] for b in builds if not b["beta"]),
+        "builds": sorted(builds, key=lambda b: -b["code"]),
+    }
