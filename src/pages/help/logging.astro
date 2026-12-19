@@ -87,6 +87,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p id="set-tick">The tick sits on the right of each set row, or on the left if you used Badger before version 1.1.20. Switch sides in <a href="/help/settings/#set-tick">Settings → Logging sets → Set tick</a>.</p>
   <p>Sets your routine planned, and sets copied from a past workout, are ticked the same way in both. If you came from FitNotes, Badger starts with the way you logged there. Change it any time in <a href="/help/settings/#save-set">Settings → Logging sets → Save set</a>.</p>
   <p>In Log as you go, Save set keeps you on the exercise, so you can do as many sets as you like and move on when you're ready. Ticking the last of the sets you planned still moves you to the next exercise.</p>
+  <p id="exercise-done">When you finish an exercise, its rows fold into one line, such as "Bench Press, 4 sets done", and the next exercise slides in. Tap the line to move on sooner. With <strong>Auto-advance to next exercise</strong> off, you stay where you are and the rows stay open.</p>
   <ul>
     <li><strong>Edit a set:</strong> tap its row to load it into the fields. The line <strong>Editing set 2</strong> shows which one. Change it and tap <strong>Update</strong>; the boxes clear and the next waiting set is selected. To change it back, edit it again. To add a new set with those numbers instead, tap <strong>New set instead</strong>. Tap the row again to let go without saving.</li>
     <li><strong>Change the weight for the rest:</strong> log or edit a working set at a new weight, and the waiting sets after it that still had the old weight follow it. <strong>Weight updated on 2 later sets</strong> appears with <strong>Undo</strong>. Sets you gave their own weight, warmups and done sets keep theirs.</li>
@@ -167,6 +168,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <h3 id="records">Personal records</h3>
   <p>The first time you log an exercise, nothing is a record yet: the set reads <strong>First time</strong> instead. Records start with your next workout of that exercise. See <a href="/help/progress/#first-time">The first time you log an exercise</a>.</p>
   <p>When a working set beats your best for that exercise, a trophy badge appears on the set row, a message pops up at the bottom of the screen, and the phone buzzes if haptics are on.</p>
+  <p>Before you start, a muted PR mark beside a lift on the <a href="/help/routines/#starting">routine log preview</a> means a record is in reach: its checked sets would be a record.</p>
   <p>Records are kept separately per <a href="/help/gyms/#bar-prs">bar</a>. <a href="#left-right-counts">Left and right work</a> has its own records. While an <a href="/help/gyms/#accessories-and-records">accessory</a> is attached to an exercise, every set of it stays out of records; clear the accessories and those sets count again. An accessory never changes a weight, the plate math or the stepper. What counts as a best is explained under <a href="/help/progress/#prs">Personal records</a>.</p>
 
   <h2 id="set-details">Set type, warmups and effort</h2>
@@ -440,6 +442,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong>Finish workout</strong> ends it and opens the summary sheet, where you can add a note and rate the session.</li>
     <li><strong>Not yet</strong> puts the card away. A <strong>Finish</strong> button joins the bar at the bottom, so you can add a set or an exercise and finish when you're ready. Badger asks once per workout.</li>
   </ul>
+  <p>One line on the card names the best thing from the workout: a record, else more weight than last time, else more reps, such as "Bench Press: 2 more reps than last time". There is no line when nothing beat last time, after a deload week, or in a shortened workout.</p>
   <p>The card doesn't block anything: you can still edit or untick a set. Untick the last set and the card goes away. To skip the question, change <a href="/help/settings/#after-last-planned-set">After the last planned set</a> in Settings.</p>
   <p>A free workout has no plan, so there's no card. <strong>Finish</strong> is in the bar from the first set you tick.</p>
 
