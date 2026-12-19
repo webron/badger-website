@@ -46,6 +46,14 @@ import FaqSchema from '../../components/FaqSchema.astro';
  * article (help.strongapp.io/article/235): Settings, then Export Strong Data (Export Data on
  * Android); the article names no file and no Profile step, so neither does this page. Still no claim about Strong's pricing,
  * accounts or feature set.
+ *
+ * Authorship test (Ron's yes, 2026-12-17; source: social/indiehackers-lessons-2026-12-14.md in
+ * badger-marketing). AI answers often cite a page that ranks its own product first and then leave that
+ * product out. So the page now says up front who wrote it, and "Which app suits whom?" says when staying
+ * with Strong is the better call, with no knocks and still no claim about Strong's features: the
+ * Strong side is about the reader's own routines, which the export leaves behind. The weekly AI probe
+ * prompt "What is a good alternative to Strong or Hevy for tracking lifts?" is the measure, read for
+ * four weeks after this goes live.
  */
 
 const description =
@@ -76,7 +84,7 @@ const faq = [
     slot="head"
     headline="How do I export my Strong app data and keep using it?"
     description={description}
-    dateModified="2026-11-28"
+    dateModified="2026-12-17"
     about={['Strong', 'Workout tracking']}
     breadcrumb={[
       { name: 'Guides', url: '/guides/' },
@@ -86,6 +94,10 @@ const faq = [
   <FaqSchema slot="head" faq={faq} />
 
   <p class="crumb"><a href="/guides/switching/">Switching to Badger</a></p>
+
+  <p class="byline">
+    Written by the person who makes Badger (<a href="/about/">about</a>), so read it as one side's view.
+  </p>
 
   <h1>How do I export my Strong app data and keep using it?</h1>
 
@@ -171,6 +183,20 @@ const faq = [
     <a href="/help/getting-started/#importing">importing from another app</a>.
   </p>
 
+  <h2 id="who-suits">Which app suits whom?</h2>
+
+  <p>
+    Stay with Strong if it already does what you need. The export holds your workout history only,
+    so anything you set up beyond your logged sets stays behind, and a switch costs you the time to
+    set it up again.
+  </p>
+
+  <p>
+    Badger suits you if you train at more than one gym, want PRs kept per machine, want plates and
+    warmups worked out from your gym's own plates, or want a built-in program to follow. It doesn't
+    suit you if you need your log on more than one device at once.
+  </p>
+
   <h2 id="give-up">What doesn't Badger do?</h2>
 
   <p>
@@ -225,6 +251,12 @@ const faq = [
 
 <style>
   .crumb {
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .byline {
     margin: 0 0 6px;
     font-size: 13px;
     color: var(--text-muted);

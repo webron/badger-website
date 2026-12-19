@@ -32,8 +32,8 @@ from _apple_analytics import installs_and_deletions  # noqa: E402
 from _stats_sources import (  # noqa: E402
     search_console_detail,
     STORE_EVENTS, app_store, app_store_listing, app_store_ratings,
-    app_store_reviews, goatcounter, play, play_error_counts, play_quality, play_ratings, play_releases,
-    search_console,
+    app_store_reviews, apple_watch_beta, goatcounter, play, play_error_counts, play_quality, play_ratings, play_releases,
+    search_console, wear_beta,
 )
 from _rival_watch import panel as build_rivals  # noqa: E402
 from _search_health import bing_health, google_health  # noqa: E402
@@ -633,8 +633,11 @@ def ios_deletions_section(days: int) -> str:
 
 
 def error_label(code: str) -> str:
-    """An error code as the reader should see it: HTTP 429, or TimeoutError as is."""
-    return f"HTTP {code}" if code.isdigit() else code
+    """An error code as the reader should see it.
+
+    HTTP 429, HTTP 429 insufficient_quota, or TimeoutError as is.
+    """
+    return f"HTTP {code}" if code.split(" ")[0].isdigit() else code
 
 
 def build_ai_answers() -> str:
@@ -831,6 +834,35 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:8px}
 """
 
 
+def build_watch_betas() -> str:
+    """Who is on each watch beta. Either store can fail without hiding the other."""
+    parts = ["<h3>Apple Watch (TestFlight)</h3>"]
+    apple = guarded(apple_watch_beta, "TestFlight watch beta")
+    if "error" in apple:
+        parts.append(f'<p class="error">{esc(apple["error"])}</p>')
+    else:
+        parts.append(f'<p class="figure">{apple["joined"]}<span> joined, '
+                     f'{apple["installed"]} installed</span></p>')
+
+    parts.append("<h3>Wear OS (Play open testing)</h3>")
+    wear = guarded(wear_beta, "Wear OS beta")
+    if "error" in wear:
+        parts.append(f'<p class="error">{esc(wear["error"])}</p>')
+    else:
+        word = "watch" if wear["beta"] == 1 else "watches"
+        parts.append(f'<p class="figure">{wear["beta"]}<span> {word} with the beta, '
+                     f'as of {esc(wear["day"])}</span></p>')
+        parts.append(f'<p class="sub">Play files this a few days late. '
+                     f'{wear["other"]} more on builds that were never on the beta track, '
+                     f'such as our own test watch, not counted above.</p>')
+        if wear["builds"]:
+            parts.append(rows_table(
+                ["Watches", "Build", "Track"],
+                [[esc(b["active"]), esc(b["code"]), "beta" if b["beta"] else "not beta"]
+                 for b in wear["builds"]], ""))
+    return panel("Watch betas", "", "".join(parts))
+
+
 def build_rivals_safe() -> str:
     try:
         return build_rivals()
@@ -860,6 +892,7 @@ def main() -> None:
         build_search_health(),
         build_play(days),
         build_app_store(days),
+        build_watch_betas(),
         build_ai_answers_safe(),
         build_rivals_safe(),
     ])

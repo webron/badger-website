@@ -152,6 +152,57 @@ class AnalyticsFlow(unittest.TestCase):
         stack.append(mock.patch.object(aa.src, "_get_bytes", return_value=payload))
         self.assertEqual(self.run_with(stack)["deletes"], 4)
 
+    def test_an_event_repeated_in_later_daily_files_is_counted_once(self):
+        # Apple's daily files overlap: each repeats the last few days of events.
+        # One deletion on d0 appears in the files processed d1, d2 and d3, and
+        # the newest file also carries a new deletion on d2.
+        import datetime as dt
+        today = aa.src.utc_window(28)[1]
+        d0, d1, d2, d3 = ((today - dt.timedelta(days=n)).isoformat() for n in (3, 2, 1, 0))
+        files = {
+            "i1": tsv([(d0, "Delete", 1, "AE")]),
+            "i2": tsv([(d0, "Delete", 1, "AE")]),
+            "i3": tsv([(d0, "Delete", 1, "AE"), (d2, "Delete", 1, "DE")]),
+        }
+
+        def fake_list(url, token):
+            if "/instances" in url:
+                return [{"id": "i1", "attributes": {"processingDate": d1}},
+                        {"id": "i2", "attributes": {"processingDate": d2}},
+                        {"id": "i3", "attributes": {"processingDate": d3}}]
+            inst = url.split("/analyticsReportInstances/")[1].split("/")[0]
+            return [{"attributes": {"url": f"https://example.test/{inst}"}}]
+
+        stack = self.patched(
+            [{"id": "1", "attributes": {"accessType": "ONGOING"}}],
+            _find_reports={"return_value": [{"id": "r1"}]},
+            _list_all={"side_effect": fake_list})
+        stack.append(mock.patch.object(
+            aa.src, "_get_bytes", side_effect=lambda url, h: files[url.rsplit("/", 1)[1]]))
+        out = self.run_with(stack)
+        self.assertEqual(out["deletes"], 2)
+        self.assertEqual(dict(out["territories"]), {"AE": 1, "DE": 1})
+
+    def test_the_ongoing_report_wins_over_the_snapshot_for_the_same_event_day(self):
+        day = aa.src.utc_window(28)[1].isoformat()
+        files = {"snap": tsv([(day, "Delete", 3, "US")]),
+                 "ongo": tsv([(day, "Delete", 1, "US")])}
+
+        def fake_list(url, token):
+            if "/instances" in url:
+                rid = url.split("/analyticsReports/")[1].split("/")[0]
+                return [{"id": rid, "attributes": {"processingDate": day}}]
+            inst = url.split("/analyticsReportInstances/")[1].split("/")[0]
+            return [{"attributes": {"url": f"https://example.test/{inst}"}}]
+
+        stack = self.patched(
+            [{"id": "1", "attributes": {"accessType": "ONGOING"}}],
+            _find_reports={"return_value": [{"id": "snap"}, {"id": "ongo"}]},
+            _list_all={"side_effect": fake_list})
+        stack.append(mock.patch.object(
+            aa.src, "_get_bytes", side_effect=lambda url, h: files[url.rsplit("/", 1)[1]]))
+        self.assertEqual(self.run_with(stack)["deletes"], 1)
+
     def test_report_name_matches_on_its_stem(self):
         self.assertTrue(aa._is_our_report("App Store Installations and Deletions Standard"))
         self.assertFalse(aa._is_our_report("App Store Downloads"))
