@@ -21,7 +21,7 @@ export const DEFAULT_PLATES = {
     { weight: 1.25, color: '#AEB4BC', quantity: 2 },
   ],
   lb: [
-    { weight: 55, color: '#DC2626', quantity: 4 },
+    { weight: 55, color: '#DC2626', quantity: 4, enabled: false },
     { weight: 45, color: '#2563EB', quantity: 4 },
     { weight: 35, color: '#F0A500', quantity: 4 },
     { weight: 25, color: '#16A34A', quantity: 4 },

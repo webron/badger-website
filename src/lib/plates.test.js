@@ -167,21 +167,22 @@ test('the animation example: 147.5 kg on a 20 kg bar is 25, 25, 10, 2.5, 1.25 a 
   assert.deepEqual(expandPlates(r.platesPerSide).map((p) => p.weight), [25, 25, 10, 2.5, 1.25]);
 });
 
-test('pounds defaults: 225 lb on a 45 lb bar is 55 + 35 a side, since the app set has 55s', () => {
+// The 55s are on the list but start off, as in the app from 1.1.23.
+const with55s = DEFAULT_PLATES.lb.map((p) => ({ ...p, enabled: true }));
+
+test('pounds defaults: 225 lb on a 45 lb bar is 2x45 a side', () => {
   const r = dual(225, DEFAULT_BAR.lb, DEFAULT_PLATES.lb);
   assert.equal(r.isExact, true);
-  assert.deepEqual(plateMap(r), { 55: 1, 35: 1 });
+  assert.deepEqual(plateMap(r), { 45: 2 });
 });
 
-test('pounds without 55s: 225 lb is 2x45 a side', () => {
-  const plates = DEFAULT_PLATES.lb.map((p) => (p.weight === 55 ? { ...p, quantity: 0 } : p));
-  assert.deepEqual(plateMap(dual(225, DEFAULT_BAR.lb, plates)), { 45: 2 });
+test('pounds with the 55s turned on: 225 lb is 55 + 35 a side', () => {
+  assert.deepEqual(plateMap(dual(225, DEFAULT_BAR.lb, with55s)), { 55: 1, 35: 1 });
 });
 
-test('pounds defaults: 315 lb uses a 55 first, as the app does', () => {
-  // (315 - 45) / 2 = 135 a side: 2x55, then 25.
-  const r = dual(315, DEFAULT_BAR.lb, DEFAULT_PLATES.lb);
-  assert.deepEqual(plateMap(r), { 55: 2, 25: 1 });
+test('pounds defaults: 315 lb is 3x45 a side, and 2x55 + 25 with the 55s on', () => {
+  assert.deepEqual(plateMap(dual(315, DEFAULT_BAR.lb, DEFAULT_PLATES.lb)), { 45: 3 });
+  assert.deepEqual(plateMap(dual(315, DEFAULT_BAR.lb, with55s)), { 55: 2, 25: 1 });
 });
 
 test('greedy is kept even where another mix would be exact (the app does the same)', () => {
@@ -258,8 +259,10 @@ test('default plates and bars match the app source', { skip: models ? false : 'b
       color: `#${m[2]}`,
       quantity: Number(m[3]),
     }));
-  assert.deepEqual(parse(block('_defaultKgPlates')), DEFAULT_PLATES.kg);
-  assert.deepEqual(parse(block('_defaultLbsPlates')), DEFAULT_PLATES.lb);
+  // appTag predates 1.1.23, which turned the lb 55 off, so the on/off state is left out here.
+  const sizes = (list) => list.map(({ weight, color, quantity }) => ({ weight, color, quantity }));
+  assert.deepEqual(parse(block('_defaultKgPlates')), sizes(DEFAULT_PLATES.kg));
+  assert.deepEqual(parse(block('_defaultLbsPlates')), sizes(DEFAULT_PLATES.lb));
   assert.match(models, /get defaults => PlateCalculatorConfig\(\s*defaultBarWeightKg: 20,/);
   assert.match(models, /get defaultsLbs => PlateCalculatorConfig\(\s*defaultBarWeightKg: 45,/);
 });

@@ -62,9 +62,20 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
 
   <h2 id="warmup-calc">Warm-up calculator</h2>
   <p>On the training screen, type your working weight, then tap the set type beside <strong>SET</strong> (it reads Working) and pick <strong>Warm-up calculator</strong>. It builds a warm-up ramp up to that weight and, when you confirm, adds the sets you keep to the start of your set list. With the weight box empty, it ramps to your last working set.</p>
-  <p>Pick <strong>Percent</strong> or <strong>Plates</strong>, set how many warm-up sets you want, and uncheck any you don't want. Three sets on Percent gives the classic 40% × 8, 60% × 5, 80% × 3.</p>
-  <p>Each set is rounded to a load your equipment can make (the gym's plates for a barbell or plate-loaded machine, the stack increment for a selectorized one) and never goes above your working weight. Two sets that round to the same weight merge into one. If the exercise already has warmup sets, the button reads <strong>Replace warmup sets</strong>.</p>
-  <p>Set your usual style and number of warm-up sets in <strong>Settings → Logging sets</strong>. If a routine already plans warmup sets, Badger uses those.</p>
+  <p>Set how many warm-up sets you want, and uncheck any you don't. If the exercise already has warmup sets, the button reads <strong>Replace warmup sets</strong>.</p>
+  <p>Set your usual style and number of warm-up sets in <strong>Settings → Logging sets</strong>, or for one exercise on its edit screen. If a routine already plans warmup sets, Badger uses those.</p>
+
+  <h3 id="warmup-simple">Simple or Percent</h3>
+  <p>On a barbell or a plate-loaded machine, pick how the weights are worked out:</p>
+  <ul>
+    <li><strong>Simple</strong> gives weights that are quick to load: your 45s, plus one 25 a side if needed (20s and a 10 in kg). Two sets before a 225 lb squat are 95 × 8 and 185 × 3. The plates for each side show under the weight.</li>
+    <li><strong>Percent</strong> follows exact percentages, rounded down to your plates. Three sets are 40% × 8, 60% × 5 and 80% × 3.</li>
+  </ul>
+  <p>Simple suggests the empty bar only before lighter work, up to about 185 lb on a 45 lb bar. The number of sets stops going up when there are no more easy weights to add.</p>
+  <p>Weight stacks, dumbbells and kettlebells have one style: percentages, rounded to a weight your stack or rack has.</p>
+
+  <h3 id="floor-lifts">Lifts that start on the floor</h3>
+  <p>A deadlift warm-up never starts with the empty bar. The first set has a 45 on each side, or a 25 when the working weight is too light for that. This is on for the built-in Deadlift, Sumo Deadlift, Trap Bar Deadlift, Pendlay Row and Sumo Deadlift High Pull. For another exercise, turn on <strong>Starts on the floor</strong> on its edit screen.</p>
 
   <h2 id="deload">Deload</h2>
   <p>Deload watches for signs of built-up fatigue and schedules a lighter week. It's off until you turn it on in <strong>Settings → Coaching → Deload</strong>. You can still start a deload week yourself with it off.</p>
