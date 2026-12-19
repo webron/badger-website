@@ -135,6 +135,14 @@ const programCopy: ProgramCopy[] = [
       'Two full-body days, A and B, that you alternate three times a week, with only dumbbells and a bench. Most sets are 8 to 12 reps. There is no rule to set up: when every set reaches the top of its reps, add a little weight next time.',
   },
   {
+    slug: 'rep-waves-3-day',
+    title: 'Rep Waves (3-Day)',
+    level: 'Intermediate',
+    cadence: '3 days a week',
+    blurb:
+      'Three full-body days on machines and dumbbells, with no barbell. The exercises stay the same all the way through, and for variety the reps on the seven main lifts change every week: 10 to 12, then 8 to 10 a little heavier, then 6 to 8 heavier again. After the third week the weight goes up and the waves start over. The smaller lifts stay at 10 to 15 reps, or 8 to 12 on two of them, and add weight when every set reaches the top. The last lift of each day ends with a drop set.',
+  },
+  {
     slug: 'ppl-ul-5-day',
     title: 'Push / Pull / Legs + Upper / Lower',
     level: 'Intermediate',
@@ -198,6 +206,7 @@ const guideFor: Record<string, { href: string; label: string; extra?: { href: st
   '531-beginners': { href: '/help/routines/#531-beginners', label: '5/3/1 for Beginners in Badger' },
   phul: { href: '/help/routines/#phul', label: 'PHUL in Badger' },
   'dumbbell-full-body-3-day': { href: '/help/routines/#dumbbell-full-body', label: 'Dumbbell Full Body in Badger' },
+  'rep-waves-3-day': { href: '/help/routines/#rep-waves', label: 'Rep Waves in Badger' },
   'full-body-3-day': { href: '/guides/upper-lower-app/#three-days', label: 'Full body in Badger' },
 };
 
@@ -262,7 +271,7 @@ const progressCards = [
 ];
 
 const description =
-  'Fourteen starter programs as .badger files you can import into Badger, from StrongLifts 5x5 and GZCLP to 5/3/1, nSuns and push/pull/legs, with spreadsheets.';
+  'Fifteen starter programs as .badger files you can import into Badger, from StrongLifts 5x5 and GZCLP to 5/3/1, nSuns and push/pull/legs, with spreadsheets.';
 ---
 
 <BaseLayout title="Programs" fullTitle="Programs: GZCLP, 5/3/1, nSuns, Madcow and more - Badger" description={description}>
@@ -277,11 +286,11 @@ const description =
     </p>
     <ul class="intro-points">
       <li>
-        All fourteen are also built into the app, under You &rarr; Routines, on a new install.
+        All fifteen are also built into the app, under You &rarr; Routines, on a new install.
       </li>
       <li>
         Already using Badger? Full Body Starter is added to your routine list when you update, and
-        5/3/1 for Beginners, PHUL and Dumbbell Full Body (3-Day) are added when you update to 1.1.21.
+        5/3/1 for Beginners, PHUL and Dumbbell Full Body (3-Day) are added when you update to 1.1.21, and Rep Waves (3-Day) when you update to 1.1.23.
         For any other program, import the file.
       </li>
       <li>
@@ -308,7 +317,7 @@ const description =
     </ul>
 
     <div class="rule-ink section-rule"></div>
-    <p class="caps section-label">Fourteen programs, ready to import</p>
+    <p class="caps section-label">Fifteen programs, ready to import</p>
 
     <ul class="programs">
       {
@@ -390,10 +399,10 @@ const description =
     <div class="rule-ink section-rule"></div>
     <p class="caps section-label">How the programs progress</p>
     <p class="notyet-lede">
-      Where a program has a rule for what happens next session, Badger runs it for you. Seven of these
+      Where a program has a rule for what happens next session, Badger runs it for you. Eight of these
       programs come with their rules already set up in the app: <strong>StrongLifts 5x5</strong>,{' '}
       <strong>Starting Strength</strong>, <strong>GZCLP</strong>, <strong>5/3/1 BBB</strong>, <strong>5/3/1 for Beginners</strong>,{' '}
-      <strong>nSuns 531LP</strong> and <strong>Madcow 5x5</strong>. The{' '}
+      <strong>nSuns 531LP</strong>, <strong>Madcow 5x5</strong> and <strong>Rep Waves (3-Day)</strong>. The{' '}
       <a href="/badger-format/#progression">file format</a> lists the keys a rule is written with.
     </p>
 

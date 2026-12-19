@@ -42,7 +42,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li>The increment shows in your unit: 2.5 kg if you log in kilos, 5 lbs in pounds, the figures the program itself uses.</li>
     <li>Each exercise in a routine day can have one rule. If you tap <strong>Replace exercise</strong> in its <strong>⋮</strong> menu, you can keep the rule for the new exercise, with its progress started fresh, or replace without it. A built-in program's rule stays with its slot in the program, so its exercise is replaced without the rule. See <a href="/help/routines/#replace-exercise">Replace an exercise</a>.</li>
   </ul>
-  <p>Seven of the <a href="/help/routines/#programs">built-in programs</a> come with their rules already written.</p>
+  <p>Eight of the <a href="/help/routines/#programs">built-in programs</a> come with their rules already written.</p>
 
   <h3 id="writing-a-rule">Write a rule</h3>
   <ol>
@@ -202,6 +202,16 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <h3 id="rotating-exercises">Rotate exercises by week</h3>
   <p>To change which lift you do each week (a board press one week, a good morning the next), add each variation as its own exercise in the day and put all its sets in its week.</p>
   <p>An exercise whose sets all belong to other weeks is left out of that week's preview and workout. An exercise with no planned sets shows up every week.</p>
+
+  <h3 id="rep-wave-rule">Rep waves</h3>
+  <p>A rep waves rule moves the working weight once per cycle while the reps change every week. <a href="/help/routines/#rep-waves">Rep Waves (3-Day)</a> uses it on its seven main lifts. Week 1 is the working weight, and weeks 2 and 3 are 105% and 110% of it.</p>
+  <ul>
+    <li>After each cycle, the working weight goes up by the step: 2.5 kg, or 5 kg on Leg Press and Smith Machine Squat. In pounds that is 5 lb and 10 lb.</li>
+    <li>If the last set of a week reaches 15 reps, the weight goes up by 5 kg (10 lb), or 7.5 kg (15 lb) on those two.</li>
+    <li>If the last set of a week falls short of its minimum, the weight holds until the cycle ends.</li>
+    <li>After 3 misses in a row, it drops 10%.</li>
+  </ul>
+  <p>Tap any number in the sentence to change it. The smaller lifts in the program use <a href="#double-progression">double progression</a>: the weight goes up when every set reaches the top of its reps.</p>
 
   <h2 id="stages">Stage ladders</h2>
   <p>A stage ladder moves you to a lighter set scheme when you stall. StrongLifts goes 5×5 → 3×5 → 1×5. GZCLP's T1 goes 5×3+ → 6×2+ → 10×1+, and its T2 goes 3×10 → 3×8 → 3×6.</p>
