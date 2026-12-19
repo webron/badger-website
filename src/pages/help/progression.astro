@@ -116,7 +116,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li>Open the exercise's planned sets in the routine.</li>
     <li>On a set, tap <strong>+ % of max</strong> and enter the percentage.</li>
   </ol>
-  <p>The percentage replaces the weight field. Tap <strong>Use a weight instead</strong> and the weight you last typed comes back. The percentage controls appear when the exercise has a rule, when the day is waved, or when the set already uses them.</p>
+  <p>The percentage replaces the weight field. Tap <strong>Use a weight instead</strong> and the weight you last typed comes back. You can use percentages on any exercise you lift weight for, except assisted ones.</p>
   <p>On the preview:</p>
   <ul>
     <li>The weight is rounded to your gym's plates, the bar you have pinned, the machine's step size, and whether the machine is logged per side. The <a href="/help/tools/">plate calculator</a> and the warm-up calculator round the same way.</li>
@@ -124,6 +124,10 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li>Until the exercise has a training max, the preview shows <strong>Set a training max to use this rule</strong>. Tap it to open the <a href="#training-max">Set your training maxes</a> sheet for that lift.</li>
   </ul>
   <p>Percentage and plain-weight sets can sit in the same day. The routine's weight source and history scope don't apply to a percentage set.</p>
+
+  <h3 id="fixed-training-max">A training max that stays put</h3>
+  <p>Percentage sets don't need a progression rule. Tap <strong>Set a training max</strong> above the sets, or under the exercise on the routine detail screen, and type the number. With no rule of its own, the lift reads <em>The training max stays where you set it</em>, and it moves only when you change it.</p>
+  <p>To raise it on a schedule, use <strong>Add to the max</strong> in <a href="/help/routines/#fill-weeks">Fill weeks</a>, or add a <a href="#rules">rule</a>.</p>
 
   <h3 id="percent-of-another-lift">A percentage of another lift</h3>
   <p>To base a variation on the lift it assists, such as close-grip bench at 80% of your bench, pick that lift in the <strong>Percent of</strong> row.</p>
@@ -133,7 +137,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   </ol>
   <ul>
     <li>The percentages now follow that lift's training max or top set. Change the bench's training max and the close-grip weights follow it the same session.</li>
-    <li>The lift you pick needs its own progression rule. Without one it has no number to lend, and the preview says so.</li>
+    <li>The lift you pick needs a training max or a progression rule. Until it has one, the preview says so and asks for its training max.</li>
     <li>Remove that lift from the routine and the row reads <strong>Not in this routine</strong>. The percentages go back to the variation's own number.</li>
     <li>This shares the number only. To share the number and the miss count, see <a href="#progressing-together">Lifts that progress together</a>.</li>
   </ul>
@@ -152,6 +156,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li>On the routine detail screen, open the day's <strong>Day options</strong> and set <strong>Wave</strong> to the number of weeks.</li>
     <li>In each exercise's planned sets, pick the week for every set. Tap <strong>Every week</strong> for a set that belongs in all of them, such as accessory work.</li>
   </ol>
+  <p>To write one week and copy it to the others with a step per week, use <a href="/help/routines/#fill-weeks">Fill weeks</a>. It sets the wave for you.</p>
   <p>To turn the wave off, set it below two weeks.</p>
 
   <h3 id="which-week">Which week the routine is on</h3>

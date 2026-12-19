@@ -17,8 +17,25 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li>Tap the day, then tap <strong>Add exercise</strong>. Tap each exercise you want for the day so it gets a check mark, then tap <strong>Add 3 exercises</strong> (the button counts your picks). They're added in the order you tapped them. Your picks stay checked while you search or switch category chips, and the <strong>Recent</strong> list at the top shows what you've logged lately. Each exercise starts with three empty sets. An exercise you added before this change, with no sets, starts its workout with three empty sets filled in from your last workout.</li>
     <li>Tap an exercise row to <a href="#predefined-sets">plan its sets</a>: fill them in, or add and remove sets. Removing a planned set offers <strong>Undo</strong>.</li>
   </ol>
-  <p>Have a plan written down? Your AI can turn it into a Badger routine. See <a href="/guides/ai/#prompts">Use your own AI</a>.</p>
+  <p>Have a program as text, a photo or a link? See <a href="#paste-a-routine">Paste a routine from an AI</a>. Typing one in yourself? <a href="#fill-weeks">Fill weeks</a> and <a href="#copy-sets">Copy sets to</a> save most of the typing.</p>
   <p>To turn workouts you've already logged into a routine, see <a href="#create-from-history">Create a routine from your history</a>.</p>
+  <h3 id="paste-a-routine">Paste a routine from an AI</h3>
+  <p>An AI you already use can turn a program from a photo, a web page or a spreadsheet into a routine you paste into Badger.</p>
+  <ol>
+    <li>Go to <strong>You → Routines</strong>, tap <strong>+</strong>, then tap <strong>Paste from an AI</strong>.</li>
+    <li>Tap <strong>Copy the prompt</strong>. Paste it into your AI and add your program as text, a photo or a link.</li>
+    <li>Copy the AI's whole reply, come back to Badger and tap <strong>Paste the reply</strong>.</li>
+    <li>Check the preview, then tap <strong>Import</strong>. The routine opens.</li>
+  </ol>
+  <ul>
+    <li>The prompt explains how to write a routine for Badger and lists the names of your exercises, so the program lands on lifts you already have. It holds nothing else about your training.</li>
+    <li>Badger sends nothing. You choose the AI and what to give it.</li>
+    <li>The preview names every exercise that would be <strong>New in your library</strong>, and anything it has to skip. If something is wrong, tap <strong>Copy this for the AI</strong>, paste it into the same chat, and paste the new reply.</li>
+    <li>Compare the result with your program before you train. An AI can misread a number.</li>
+    <li>Did the AI give you a <code>.badger</code> file instead of text? Tap <strong>Got a file instead? Open it</strong>.</li>
+    <li>For a program based on percentages, set each lift's <a href="/help/progression/#training-max">training max</a> after the import.</li>
+  </ul>
+
   <h3 id="replace-exercise">Replace an exercise</h3>
   <p>To change an exercise later, open its <strong>⋮ menu</strong> and tap <strong>Replace exercise</strong>. If the exercise has a <a href="/help/progression/#rules">progression rule</a>, Badger asks what happens to the rule after you pick the new exercise:</p>
   <ul>
@@ -89,10 +106,36 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong>Rest time</strong> - How long to rest after this set. See <a href="#rest-per-set">Rest per set</a>.</li>
     <li><strong>Set type</strong> - Makes the set a drop set, myo-reps or rest-pause. See <a href="/help/set-types/#in-routines">Plan them in a routine</a>.</li>
     <li><strong>RPE, RIR or To failure</strong> - How hard the set should feel. See <a href="#intensity-targets">Intensity targets</a>.</li>
-    <li><strong>Percentage</strong>, <strong>driver</strong> and <strong>week</strong> - Progression controls, shown when the exercise has a rule or the day is waved. See <a href="/help/progression/">Progression</a>.</li>
+    <li><strong>Percentage</strong>, <strong>driver</strong> and <strong>week</strong> - A set can be a percentage of a training max on any exercise you lift weight for, except assisted ones. Driver and week show when the exercise has a rule or the day is waved. See <a href="/help/progression/">Progression</a>.</li>
   </ul>
   <p><strong>Add set</strong> starts a new set as a copy of the last one of its kind: a working set copies the last working set, and <strong>Add warm-up</strong> copies the last warm-up. Change what differs.</p>
   <p>On a timed exercise, type the digits of the time: <strong>2</strong>, <strong>0</strong>, <strong>0</strong>, <strong>0</strong> reads <strong>20:00</strong>, a twenty-minute ride. See <a href="/help/logging/#duration-entry">Typing a duration</a>.</p>
+
+  <h3 id="fill-weeks">Fill weeks</h3>
+  <p>Write week 1 of a program and let Badger fill in the rest.</p>
+  <ol>
+    <li>Open the exercise's planned sets and enter the sets of week 1.</li>
+    <li>Tap <strong>Fill weeks…</strong> under the list and set the number of weeks, from 2 to 12.</li>
+    <li>Under <strong>Each week</strong>, pick how much to add: <strong>Same</strong>, one of the amounts, or <strong>Other</strong> to type your own.</li>
+    <li>Check the table. You can type over the number or the reps of any later week.</li>
+    <li>If you used percentages, <strong>Add to the max after week 4</strong> (the number follows your weeks) raises the training max each time the weeks start again. <strong>Nothing</strong> leaves it where you set it.</li>
+    <li>Tap <strong>Fill 4 weeks</strong>.</li>
+  </ol>
+  <ul>
+    <li>The other weeks get the same sets as week 1, with their rest times, effort targets and warm-ups. Warm-ups keep their own numbers.</li>
+    <li>Sets you already had in later weeks are replaced. The sheet says how many before you confirm, and <strong>Undo</strong> brings them back.</li>
+    <li>The day becomes a <a href="/help/progression/#waves">waved day</a>. If another exercise on the day already has its own weeks, the number of weeks is fixed to match it.</li>
+    <li>An exercise with a <a href="/help/progression/#rules">progression rule</a> keeps it.</li>
+  </ul>
+
+  <h3 id="copy-sets">Copy sets to other exercises</h3>
+  <p>When several lifts share a plan, write it once. Open the planned sets of the finished exercise, tap <strong>Copy sets to…</strong>, check the exercises that should get them and tap <strong>Copy to 3 exercises</strong> (the button counts your picks).</p>
+  <ul>
+    <li><strong>All still blank</strong> checks every exercise in the routine that has no plan yet.</li>
+    <li>All weeks are copied, with reps, percentages, rest times and effort targets. The sets that were there are replaced, with <strong>Undo</strong>.</li>
+    <li>Weights are copied only to the same exercise on another day, because the same weight rarely suits another lift.</li>
+    <li>An exercise that can't take the sets is grayed out and says why, for example <em>Has its own progression rule</em>.</li>
+  </ul>
 
   <h3 id="rep-ranges">Rep ranges</h3>
   <p>Tap <strong>+ rep range</strong> under a working set and set the top end. The target then reads "8-10" in the editor, on the routine log preview, above the set recorder while you train, and on the workout summary.</p>
