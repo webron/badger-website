@@ -116,7 +116,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li>Pick one: setting RPE, RIR or To failure clears the other two.</li>
     <li>Targets are whole numbers, matching how you log RPE. A half-step target in an imported file rounds up.</li>
     <li>Warmups can't have a target.</li>
-    <li>The target is a guide while you log. The app never changes your weight because of it. The one place Badger compares it with what you logged is <a href="/help/progression/#hold-after-all-out-set">Hold after an all-out set</a>, if you turn it on.</li>
+    <li>The target is a guide while you log. The one place Badger compares it with what you logged is <a href="/help/progression/#hold-after-all-out-set">Hold after an all-out set</a>, if you turn it on.</li>
     <li>If you log in RPE, a target saved as RIR shows as RPE: RIR 2 reads as RPE 8, and the effort box starts there. A target saved as RPE is never converted.</li>
     <li>A number you log that only repeats the plan's target is not counted as a sign of fatigue by <a href="/help/tools/#deload">deload</a> or <a href="/help/progress/#plateau-effort">plateau</a> checks. Log a different number, or To failure, and it counts.</li>
   </ul>
@@ -433,7 +433,8 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <h3 id="program-effort">Effort targets in built-in programs</h3>
   <p><strong>Seven programs come with an effort target on their sets.</strong> <strong>Full Body Starter</strong> is RIR 3. <strong>PPL 6-Day</strong>, <strong>Upper/Lower 4-Day</strong>, <strong>Full Body 3-Day</strong>, <strong>PPL + Upper/Lower 5-Day</strong>, <strong>PHUL</strong> and <strong>Dumbbell Full Body (3-Day)</strong> are RIR 2, and RIR 1 on the small lifts such as lateral raises, curls, calf raises and leg extensions. The first time one shows on the training screen, a card explains <a href="/help/logging/#rpe-rir">RIR</a>.</p>
   <p>A program you already trained with or edited keeps its sets as they are. Use <a href="#how-hard">How hard</a> to fill it.</p>
-  <p>The seven programs whose <a href="/help/progression/#rules">rules</a> set the weight (StrongLifts 5×5, Starting Strength, GZCLP, 5/3/1 BBB, 5/3/1 for Beginners, nSuns 531LP and Madcow 5×5) have no effort numbers. Each lift has a short note instead, such as how hard to push a set marked +. These notes are guidance. The app never changes your weight because of an effort number.</p>
+  <p>The seven programs whose <a href="/help/progression/#rules">rules</a> set the weight (StrongLifts 5×5, Starting Strength, GZCLP, 5/3/1 BBB, 5/3/1 for Beginners, nSuns 531LP and Madcow 5×5) have no effort numbers. Each lift has a short note instead, such as how hard to push a set marked +. These notes are guidance.</p>
+  <p>An effort number changes your weight in one case only. With <a href="/help/progression/#hold-after-all-out-set">Hold after an all-out set</a> on, a set that was harder than its target keeps your weight where it is. It is off until you turn it on.</p>
 
   <div class="callout">
     <strong>Note:</strong> Built-in programs use standard exercise names. If you've renamed or customized exercises, you may need to swap them in the routine after installing.
