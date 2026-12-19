@@ -61,7 +61,7 @@ export const WEEKDAY = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Frida
  * Start a sheet: title, source line, links, and the Setup block holding the unit
  * and rounding settings. Returns the grid and the next free row.
  */
-export function startSheet({ payload, appVersion, slug, pageUrl, title, widths, settings = true }) {
+export function startSheet({ payload, appVersion, slug, pageUrl, title, widths, settings = true, bar = true }) {
   const g = new Grid('Plan');
   g.title = title;
   g.widths = widths;
@@ -94,12 +94,15 @@ export function startSheet({ payload, appVersion, slug, pageUrl, title, widths, 
   g.set(SETTINGS_ROW.step, 2, 'Your smallest plate jump, both sides together. Type your own number over it.', {
     s: 'note',
   });
-  g.set(SETTINGS_ROW.bar, 0, 'Bar weight', { s: 'bold' });
-  g.set(SETTINGS_ROW.bar, 1, DEFAULT_BAR.kg, {
-    f: `IF(${UNIT}="lb",${DEFAULT_BAR.lb},${DEFAULT_BAR.kg})`,
-    s: 'input',
-  });
-  g.set(SETTINGS_ROW.bar, 2, 'A percentage set never comes out lighter than the bar.', { s: 'note' });
+  // A machine program has no bar, so its sheet leaves this row out.
+  if (bar) {
+    g.set(SETTINGS_ROW.bar, 0, 'Bar weight', { s: 'bold' });
+    g.set(SETTINGS_ROW.bar, 1, DEFAULT_BAR.kg, {
+      f: `IF(${UNIT}="lb",${DEFAULT_BAR.lb},${DEFAULT_BAR.kg})`,
+      s: 'input',
+    });
+    g.set(SETTINGS_ROW.bar, 2, 'A percentage set never comes out lighter than the bar.', { s: 'note' });
+  }
   g.set(
     10,
     0,

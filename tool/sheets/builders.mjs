@@ -4,16 +4,17 @@
 // to a seeded program shows up in the sheet the next time the generator runs.
 //
 // Families, picked by the progression scheme the file carries:
+//   rep_wave       Rep Waves: the reps change each week, the weight moves once per cycle
 //   wave_531       5/3/1 Boring But Big (4-week wave) and 5/3/1 for Beginners (3-week wave, FSL)
 //   nsuns_t1/t2    nSuns 531LP: percentages of a training max that moves weekly
 //   madcow_weekly  Madcow 5x5: percentages of a top set that moves weekly
 //   gzclp_t1/t2/t3 GZCLP: stage ladders, adds weight when every set is met
 //   linear         StrongLifts 5x5, Starting Strength: add weight each session
-//   (none)         the other five programs: a plan with a weight log
+//   (none)         the other programs: a plan with a weight log
 
 import { ref } from './grid.mjs';
 import {
-  snap, percentLoad, percentF, nextWorking, nextF, incF, unitF, WEEKDAY,
+  snap, snapF, percentLoad, percentF, nextWorking, nextF, incF, unitF, WEEKDAY,
   startSheet, sectionBar, headerRow, textLines,
 } from './common.mjs';
 import { describeSets, ruleBlocks, successIncrementKg, num, pairText } from './rules.mjs';
@@ -731,10 +732,138 @@ function build531Beginners(ctx) {
   return g;
 }
 
+// ── Rep Waves ────────────────────────────────────────────────────────────────
+// Seven main lifts run a three-week wave on one WORKING weight (week 1 is that
+// weight, the later weeks are a percentage of it), and the working weight moves
+// once per cycle. The smaller lifts run double progression, one row each. Machines
+// have no bar, so the sheet has no bar row and a load is never floored at one.
+
+// Example working weights for the machine lifts, kg and lb.
+const REP_WAVE_START = {
+  'Leg Press': [100, 225],
+  'Chest Press Machine': [40, 90],
+  'Seated Cable Row': [40, 90],
+  'Lat Pulldown': [50, 110],
+  'Shoulder Press Machine': [30, 65],
+  'Smith Machine Squat': [60, 135],
+  'Machine Row': [40, 90],
+};
+const SMALL_START = {
+  'Leg Curl (Seated)': [30, 65],
+  'Leg Press Calf Raise': [60, 135],
+  'Cable Overhead Tricep Extension': [20, 45],
+  'Dumbbell Romanian Deadlift': [20, 45],
+  'Leg Extension': [30, 65],
+  'Pec Deck / Chest Fly Machine': [30, 65],
+  'Cable Curl': [20, 45],
+  'Calf Raise (Seated)': [30, 65],
+  'Incline Dumbbell Bench Press': [20, 45],
+  'Machine Lateral Raise': [10, 25],
+};
+
+/** The amount a rule adds when the key set reaches its rep target (the 15-rep bonus). */
+const repBonusKg = (progression) =>
+  progression.clauses.find((c) => c.action === 'add_absolute' && c.trigger === 'driver_reps_at_least')?.amount ?? null;
+
+const dropText = (sets) => {
+  const d = sets.find((s) => s.set_style === 'drop');
+  return d ? `Last set is a drop set: ${d.planned_steps ?? 1} drops of ${d.drop_percent ?? 20}%` : '';
+};
+
+function buildRepWaves(ctx) {
+  const { payload } = ctx;
+  const widths = [34, 18, 18, 16, 16, 16];
+  const { g, row: top } = startSheet({ ...ctx, widths, bar: false });
+  let r = top;
+  r = textLines(g, r, [
+    'Three days a week on machines and dumbbells. The seven main lifts run a three-week wave: the reps change every week, and the weight goes up after the third week.',
+    'Type the working weight for each main lift. That is the weight for week 1. Weeks 2 and 3 are worked out from it. Later cycles assume you reached the minimum reps on the last set every week.',
+  ], 'note') + 1;
+
+  const wd = (day) => (day.scheduled_days?.[0] ? ` (${WEEKDAY[day.scheduled_days[0]]})` : '');
+  const mains = payload.days.flatMap((day) => day.exercises.filter((e) => e.progression?.scheme === 'rep_wave').map((e) => ({ day, e })));
+  for (const { day, e } of mains) {
+    const bump = successIncrementKg(e.progression);
+    const bonus = repBonusKg(e.progression);
+    sectionBar(g, r, `${day.name}${wd(day)}: ${e.exercise_name}`, widths.length);
+    r += 1;
+    headerRow(g, r, ['', '', '', 'Cycle 1', 'Cycle 2', 'Cycle 3']);
+    r += 1;
+    const wRow = r;
+    const bumpRow = r + 1;
+    const [startKg, startLb] = REP_WAVE_START[e.exercise_name] ?? [40, 90];
+    g.set(wRow, 0, 'Working weight', { s: 'bold' });
+    exampleInput(g, wRow, 3, [startKg, startLb]);
+    g.set(bumpRow, 0, 'Goes up by (each cycle)', { s: 'bold' });
+    g.set(bumpRow, 3, bump, { f: incF(bump), s: 'input' });
+    let prev = startKg;
+    const working = [startKg];
+    for (let k = 1; k < CYCLES; k++) {
+      prev = nextWorking(prev, bump);
+      working.push(prev);
+      g.set(wRow, 3 + k, prev, { f: nextF(ref(wRow, 2 + k), ref(bumpRow, 3, 'rc')), s: 'calc' });
+    }
+    r += 2;
+    if (bonus != null) {
+      g.set(r, 0, 'Goes up by, if the last set reaches 15 reps', { s: 'bold' });
+      g.set(r, 3, bonus, { f: incF(bonus), s: 'calc' });
+      r += 1;
+    }
+    headerRow(g, r, ['Week', 'Reps', '% of working weight', '', '', '']);
+    r += 1;
+    weeksFor(e.predefined_sets).forEach((sets, wi) => {
+      const pct = sets[0].percent_of_reference;
+      g.set(r, 0, `Week ${wi + 1}`, { s: 'bold' });
+      g.set(r, 1, describeSets(sets), { s: 'muted' });
+      if (pct != null) g.set(r, 2, pct, { s: 'pct' });
+      for (let k = 0; k < CYCLES; k++) {
+        const w = ref(wRow, 3 + k, 'r');
+        if (pct == null) g.set(r, 3 + k, working[k], { f: ref(wRow, 3 + k), s: 'calc' });
+        else g.set(r, 3 + k, snap((working[k] * pct) / 100), { f: snapF(`${w}*${ref(r, 2, 'c')}/100`), s: 'calc' });
+      }
+      r += 1;
+    });
+    r += 1;
+  }
+
+  // The smaller lifts: one row per lift, with a lift on two days sharing a row.
+  const smalls = new Map();
+  for (const day of payload.days) {
+    for (const e of day.exercises.filter((x) => x.progression?.scheme !== 'rep_wave')) {
+      const key = e.progression_group_key ?? `${day.name}/${e.exercise_name}`;
+      if (!smalls.has(key)) smalls.set(key, { e, days: [] });
+      smalls.get(key).days.push(day.name);
+    }
+  }
+  sectionBar(g, r, 'The smaller lifts', widths.length);
+  r += 1;
+  r = textLines(g, r, [
+    'These stay at the same reps every week. Add the amount when every set reaches the top of its reps.',
+  ], 'note');
+  headerRow(g, r, ['Lift', 'Sets × reps', 'Start', 'Adds', 'Last set']);
+  r += 1;
+  for (const { e, days } of smalls.values()) {
+    g.set(r, 0, `${e.exercise_name} (${days.join(', ')})`, { s: 'bold' });
+    g.set(r, 1, describeSets(e.predefined_sets), { s: 'muted' });
+    exampleInput(g, r, 2, SMALL_START[e.exercise_name] ?? [20, 45]);
+    const inc = e.progression ? successIncrementKg(e.progression) : null;
+    const amount = inc ?? e.progression?.clauses.find((c) => c.action === 'add_absolute')?.amount;
+    if (amount != null) g.set(r, 3, amount, { f: incF(amount), s: 'input' });
+    const drop = dropText(e.predefined_sets);
+    if (drop) g.set(r, 4, drop, { s: 'note' });
+    r += 1;
+  }
+  r += 1;
+
+  writeRules(g, r, payload, widths.length);
+  return g;
+}
+
 export function builderFor(payload) {
   const schemes = new Set(
     payload.days.flatMap((d) => d.exercises.map((e) => e.progression?.scheme).filter(Boolean)),
   );
+  if (schemes.has('rep_wave')) return buildRepWaves;
   if (schemes.has('wave_531')) {
     const beginners = payload.days.some((d) => d.exercises.filter((e) => e.progression?.scheme === 'wave_531').length > 1);
     return beginners ? build531Beginners : build531;

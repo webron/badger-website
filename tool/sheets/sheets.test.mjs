@@ -50,7 +50,7 @@ const lbVariant = (grid) => {
 // ── 1. Built from the app's files ───────────────────────────────────────────
 
 test('every program in the gallery gets an xlsx and a csv', () => {
-  assert.equal(slugs.length, 14);
+  assert.equal(slugs.length, 15);
   for (const slug of slugs) {
     assert.ok(built[slug].xlsx.length > 1000, slug);
     assert.ok(built[slug].csv.startsWith(`${payloadOf(slug).routine.name} spreadsheet`), slug);
@@ -238,7 +238,7 @@ before(() => {
   if (!soffice) return;
   const inputs = {};
   for (const slug of slugs) inputs[`kg-${slug}`] = built[slug].grid;
-  for (const slug of ['531-bbb', 'madcow-5x5', 'nsuns-531lp', 'gzclp', 'stronglifts-5x5', 'starting-strength']) {
+  for (const slug of ['531-bbb', 'madcow-5x5', 'nsuns-531lp', 'gzclp', 'stronglifts-5x5', 'starting-strength', 'rep-waves-3-day']) {
     inputs[`lb-${slug}`] = lbVariant(built[slug].grid);
   }
   inputs['nsuns-inputs'] = nsunsWithInputs();
@@ -371,6 +371,35 @@ test('StrongLifts and GZCLP add the app\'s paired increments in pounds', { skip 
   // Column 1 is Barbell Back Squat (T1): +5 kg a week from 60, +10 lb from 135.
   assert.deepEqual([0, 1, 2].map((i) => num(calc['kg-gzclp'], wk + i, 1)), [60, 65, 70]);
   assert.deepEqual([0, 1, 2].map((i) => num(calc['lb-gzclp'], wk + i, 1)), [135, 145, 155]);
+});
+
+test('Rep Waves: three weeks of reps, 105% and 110% of the working weight, drop sets and the 15-rep step', () => {
+  const csv = built['rep-waves-3-day'].csv;
+  for (const reps of ['3 × 10-12', '3 × 8-10', '3 × 6-8']) assert.ok(csv.includes(reps), reps);
+  const pcts = new Set(cellsOf(built['rep-waves-3-day'].grid).filter((c) => c.s === 'pct').map((c) => c.v));
+  assert.deepEqual([...pcts].sort(), [105, 110]);
+  assert.match(csv, /Last set is a drop set: 2 drops of 20%/);
+  assert.match(csv, /"Leg Press, Smith Machine Squat"[\s\S]{0,200}?add 5 kg \/ 10 lb[\s\S]{0,200}?add 7\.5 kg \/ 15 lb/);
+  assert.match(csv, /After 3 misses in a row, take 10% off the weight/);
+  assert.doesNotMatch(csv, /Bar weight/);
+});
+
+test('Rep Waves: weeks 2 and 3 round to the plate from the working weight, and each cycle adds the app\'s pair', { skip }, () => {
+  const grid = built['rep-waves-3-day'].grid;
+  const press = findRow(grid, 'Day A (Monday): Leg Press');
+  const work = findRow(grid, 'Working weight', press);
+  const wk1 = findRow(grid, 'Week 1', press);
+  const kg = calc['kg-rep-waves-3-day'];
+  const lb = calc['lb-rep-waves-3-day'];
+  // 100 kg: 105% is 105 and 110% is 110. Cycle 2 is 105 (+5 kg on the leg press):
+  // 110.25 rounds to 110 and 115.5 to 115 on the 2.5 kg step.
+  assert.deepEqual([0, 1, 2].map((i) => num(kg, wk1 + i, 3)), [100, 105, 110]);
+  assert.deepEqual([3, 4, 5].map((c) => num(kg, work, c)), [100, 105, 110]);
+  assert.deepEqual([0, 1, 2].map((i) => num(kg, wk1 + i, 4)), [105, 110, 115]);
+  // 225 lb: 236.25 is 235, and 247.5 is exactly half way, so the app's tie goes
+  // down to 245. Cycle 2 adds the 5 kg pair, 10 lb.
+  assert.deepEqual([0, 1, 2].map((i) => num(lb, wk1 + i, 3)), [225, 235, 245]);
+  assert.deepEqual([3, 4, 5].map((c) => num(lb, work, c)), [225, 235, 245]);
 });
 
 void weekRow;
