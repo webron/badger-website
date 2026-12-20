@@ -30,6 +30,7 @@ const TRIGGERS = {
   consecutive_failures_at_least: (c) =>
     `After ${c.count} misses in a row`,
   all_sets_met: () => 'When every set is met',
+  all_sets_top_of_range: () => 'When every set reaches the top of its reps',
   any_set_missed: () => 'When you miss a set',
   stage_is_last: () => 'After failing at the last stage',
   on_last_stage: () => 'On the last stage (the test session)',
@@ -73,6 +74,14 @@ function actionText(c) {
   }
 }
 
+// A scheme can word a trigger its own way. Everything else keeps the shared text,
+// so the sheets of the other programs do not change.
+const SCHEME_TRIGGERS = {
+  rep_wave: {
+    cycle_missed_minimum: () => 'When the last set of a week fell short of its minimum this cycle',
+  },
+};
+
 function triggerKey(c) {
   return JSON.stringify([c.trigger, c.count, c.reps_min, c.reps_max]);
 }
@@ -84,7 +93,7 @@ function triggerKey(c) {
 export function ruleSentences(progression) {
   const groups = [];
   for (const c of progression.clauses) {
-    const make = TRIGGERS[c.trigger];
+    const make = SCHEME_TRIGGERS[progression.scheme]?.[c.trigger] ?? TRIGGERS[c.trigger];
     if (!make) throw new Error(`Unknown progression trigger: ${c.trigger}`);
     const last = groups[groups.length - 1];
     if (last && last.key === triggerKey(c)) last.actions.push(actionText(c));

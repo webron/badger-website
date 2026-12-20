@@ -1,0 +1,115 @@
+Rep Waves (3-Day) spreadsheet
+"Built from the Rep Waves (3-Day) program as Badger 1.1.22 exports it. The sets, reps and rules are the app's, and weights are worked out the way the app works them out."
+Run this program in Badger: https://badger.fit/programs/
+Get the app: https://badger.fit/#download
+How the rules work: https://badger.fit/help/progression/
+
+Setup
+Unit (kg or lb),kg
+Round loads to the nearest,"=IF($B$8=""lb"",5,2.5)","Your smallest plate jump, both sides together. Type your own number over it."
+
+"Yellow cells are yours to fill in. The numbers in them are examples, so type your own over them."
+
+"Three days a week on machines and dumbbells. The seven main lifts run a three-week wave: the reps change every week, and the weight goes up after the third week."
+Type the working weight for each main lift. That is the weight for week 1. Weeks 2 and 3 are worked out from it. Later cycles assume you reached the minimum reps on the last set every week.
+
+Day A (Monday): Leg Press
+,,,Cycle 1,Cycle 2,Cycle 3
+Working weight,,,"=IF($B$8=""lb"",225,100)","=MAX(ROUNDUP((D18+$D$19)/$B$9-0.5,0)*$B$9,D18+$B$9)","=MAX(ROUNDUP((E18+$D$19)/$B$9-0.5,0)*$B$9,E18+$B$9)"
+Goes up by (each cycle),,,"=IF($B$8=""lb"",10,5)"
+"Goes up by, if the last set reaches 15 reps",,,"=IF($B$8=""lb"",15,7.5)"
+Week,Reps,% of working weight
+Week 1,3 × 10-12,,=D18,=E18,=F18
+Week 2,3 × 8-10,105,"=ROUNDUP((D$18*$C23/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((E$18*$C23/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((F$18*$C23/100)/$B$9-0.5,0)*$B$9"
+Week 3,3 × 6-8,110,"=ROUNDUP((D$18*$C24/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((E$18*$C24/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((F$18*$C24/100)/$B$9-0.5,0)*$B$9"
+
+Day A (Monday): Chest Press Machine
+,,,Cycle 1,Cycle 2,Cycle 3
+Working weight,,,"=IF($B$8=""lb"",90,40)","=MAX(ROUNDUP((D28+$D$29)/$B$9-0.5,0)*$B$9,D28+$B$9)","=MAX(ROUNDUP((E28+$D$29)/$B$9-0.5,0)*$B$9,E28+$B$9)"
+Goes up by (each cycle),,,"=IF($B$8=""lb"",5,2.5)"
+"Goes up by, if the last set reaches 15 reps",,,"=IF($B$8=""lb"",10,5)"
+Week,Reps,% of working weight
+Week 1,3 × 10-12,,=D28,=E28,=F28
+Week 2,3 × 8-10,105,"=ROUNDUP((D$28*$C33/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((E$28*$C33/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((F$28*$C33/100)/$B$9-0.5,0)*$B$9"
+Week 3,3 × 6-8,110,"=ROUNDUP((D$28*$C34/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((E$28*$C34/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((F$28*$C34/100)/$B$9-0.5,0)*$B$9"
+
+Day A (Monday): Seated Cable Row
+,,,Cycle 1,Cycle 2,Cycle 3
+Working weight,,,"=IF($B$8=""lb"",90,40)","=MAX(ROUNDUP((D38+$D$39)/$B$9-0.5,0)*$B$9,D38+$B$9)","=MAX(ROUNDUP((E38+$D$39)/$B$9-0.5,0)*$B$9,E38+$B$9)"
+Goes up by (each cycle),,,"=IF($B$8=""lb"",5,2.5)"
+"Goes up by, if the last set reaches 15 reps",,,"=IF($B$8=""lb"",10,5)"
+Week,Reps,% of working weight
+Week 1,3 × 10-12,,=D38,=E38,=F38
+Week 2,3 × 8-10,105,"=ROUNDUP((D$38*$C43/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((E$38*$C43/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((F$38*$C43/100)/$B$9-0.5,0)*$B$9"
+Week 3,3 × 6-8,110,"=ROUNDUP((D$38*$C44/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((E$38*$C44/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((F$38*$C44/100)/$B$9-0.5,0)*$B$9"
+
+Day B (Wednesday): Lat Pulldown
+,,,Cycle 1,Cycle 2,Cycle 3
+Working weight,,,"=IF($B$8=""lb"",110,50)","=MAX(ROUNDUP((D48+$D$49)/$B$9-0.5,0)*$B$9,D48+$B$9)","=MAX(ROUNDUP((E48+$D$49)/$B$9-0.5,0)*$B$9,E48+$B$9)"
+Goes up by (each cycle),,,"=IF($B$8=""lb"",5,2.5)"
+"Goes up by, if the last set reaches 15 reps",,,"=IF($B$8=""lb"",10,5)"
+Week,Reps,% of working weight
+Week 1,3 × 10-12,,=D48,=E48,=F48
+Week 2,3 × 8-10,105,"=ROUNDUP((D$48*$C53/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((E$48*$C53/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((F$48*$C53/100)/$B$9-0.5,0)*$B$9"
+Week 3,3 × 6-8,110,"=ROUNDUP((D$48*$C54/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((E$48*$C54/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((F$48*$C54/100)/$B$9-0.5,0)*$B$9"
+
+Day B (Wednesday): Shoulder Press Machine
+,,,Cycle 1,Cycle 2,Cycle 3
+Working weight,,,"=IF($B$8=""lb"",65,30)","=MAX(ROUNDUP((D58+$D$59)/$B$9-0.5,0)*$B$9,D58+$B$9)","=MAX(ROUNDUP((E58+$D$59)/$B$9-0.5,0)*$B$9,E58+$B$9)"
+Goes up by (each cycle),,,"=IF($B$8=""lb"",5,2.5)"
+"Goes up by, if the last set reaches 15 reps",,,"=IF($B$8=""lb"",10,5)"
+Week,Reps,% of working weight
+Week 1,3 × 10-12,,=D58,=E58,=F58
+Week 2,3 × 8-10,105,"=ROUNDUP((D$58*$C63/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((E$58*$C63/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((F$58*$C63/100)/$B$9-0.5,0)*$B$9"
+Week 3,3 × 6-8,110,"=ROUNDUP((D$58*$C64/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((E$58*$C64/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((F$58*$C64/100)/$B$9-0.5,0)*$B$9"
+
+Day C (Friday): Smith Machine Squat
+,,,Cycle 1,Cycle 2,Cycle 3
+Working weight,,,"=IF($B$8=""lb"",135,60)","=MAX(ROUNDUP((D68+$D$69)/$B$9-0.5,0)*$B$9,D68+$B$9)","=MAX(ROUNDUP((E68+$D$69)/$B$9-0.5,0)*$B$9,E68+$B$9)"
+Goes up by (each cycle),,,"=IF($B$8=""lb"",10,5)"
+"Goes up by, if the last set reaches 15 reps",,,"=IF($B$8=""lb"",15,7.5)"
+Week,Reps,% of working weight
+Week 1,3 × 10-12,,=D68,=E68,=F68
+Week 2,3 × 8-10,105,"=ROUNDUP((D$68*$C73/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((E$68*$C73/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((F$68*$C73/100)/$B$9-0.5,0)*$B$9"
+Week 3,3 × 6-8,110,"=ROUNDUP((D$68*$C74/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((E$68*$C74/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((F$68*$C74/100)/$B$9-0.5,0)*$B$9"
+
+Day C (Friday): Machine Row
+,,,Cycle 1,Cycle 2,Cycle 3
+Working weight,,,"=IF($B$8=""lb"",90,40)","=MAX(ROUNDUP((D78+$D$79)/$B$9-0.5,0)*$B$9,D78+$B$9)","=MAX(ROUNDUP((E78+$D$79)/$B$9-0.5,0)*$B$9,E78+$B$9)"
+Goes up by (each cycle),,,"=IF($B$8=""lb"",5,2.5)"
+"Goes up by, if the last set reaches 15 reps",,,"=IF($B$8=""lb"",10,5)"
+Week,Reps,% of working weight
+Week 1,3 × 10-12,,=D78,=E78,=F78
+Week 2,3 × 8-10,105,"=ROUNDUP((D$78*$C83/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((E$78*$C83/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((F$78*$C83/100)/$B$9-0.5,0)*$B$9"
+Week 3,3 × 6-8,110,"=ROUNDUP((D$78*$C84/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((E$78*$C84/100)/$B$9-0.5,0)*$B$9","=ROUNDUP((F$78*$C84/100)/$B$9-0.5,0)*$B$9"
+
+The smaller lifts
+These stay at the same reps every week. Add the amount when every set reaches the top of its reps.
+Lift,Sets × reps,Start,Adds,Last set
+"Leg Curl (Seated) (Day A, Day C)",3 × 10-15,"=IF($B$8=""lb"",65,30)","=IF($B$8=""lb"",5,2.5)"
+Leg Press Calf Raise (Day A),3 × 10-15,"=IF($B$8=""lb"",135,60)","=IF($B$8=""lb"",5,2.5)"
+Cable Overhead Tricep Extension (Day A),3 × 10-15,"=IF($B$8=""lb"",45,20)","=IF($B$8=""lb"",5,2.5)",Last set is a drop set: 2 drops of 20%
+Dumbbell Romanian Deadlift (Day B),3 × 8-12,"=IF($B$8=""lb"",45,20)","=IF($B$8=""lb"",5,2.5)"
+Leg Extension (Day B),3 × 10-15,"=IF($B$8=""lb"",65,30)","=IF($B$8=""lb"",5,2.5)"
+Pec Deck / Chest Fly Machine (Day B),3 × 10-15,"=IF($B$8=""lb"",65,30)","=IF($B$8=""lb"",5,2.5)"
+Cable Curl (Day B),3 × 10-15,"=IF($B$8=""lb"",45,20)","=IF($B$8=""lb"",5,2.5)",Last set is a drop set: 2 drops of 20%
+Incline Dumbbell Bench Press (Day C),3 × 8-12,"=IF($B$8=""lb"",45,20)","=IF($B$8=""lb"",5,2.5)"
+Calf Raise (Seated) (Day C),3 × 10-15,"=IF($B$8=""lb"",65,30)","=IF($B$8=""lb"",5,2.5)"
+Machine Lateral Raise (Day C),3 × 10-15,"=IF($B$8=""lb"",25,10)","=IF($B$8=""lb"",5,2.5)",Last set is a drop set: 2 drops of 20%
+
+The rules
+"Leg Press, Smith Machine Squat"
+"After 3 misses in a row, take 10% off the weight."
+"When the last set of a week fell short of its minimum this cycle, hold the weight."
+"At the end of a cycle, add 5 kg / 10 lb to the weight."
+"When the key set gets 15 or more reps, add 7.5 kg / 15 lb to the weight."
+"Otherwise, hold the weight."
+"Chest Press Machine, Seated Cable Row, Lat Pulldown, Shoulder Press Machine, Machine Row"
+"After 3 misses in a row, take 10% off the weight."
+"When the last set of a week fell short of its minimum this cycle, hold the weight."
+"At the end of a cycle, add 2.5 kg / 5 lb to the weight."
+"When the key set gets 15 or more reps, add 5 kg / 10 lb to the weight."
+"Otherwise, hold the weight."
+"Leg Curl (Seated), Leg Press Calf Raise, Cable Overhead Tricep Extension, Dumbbell Romanian Deadlift, Leg Extension, Pec Deck / Chest Fly Machine, Cable Curl, Incline Dumbbell Bench Press, Calf Raise (Seated), Machine Lateral Raise"
+"When every set reaches the top of its reps, add 2.5 kg / 5 lb to the weight."
+"Otherwise, hold the weight."

@@ -6,7 +6,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <h1>Routines</h1>
 
   <p>A routine is a saved set of training days, each with its exercises and planned sets. Start a workout from a routine and Badger fills in the exercises and starting weights for you.</p>
-  <p>Want a ready-made program instead? Badger includes 14, and it can <a href="#choose-a-program">help you choose one</a>.</p>
+  <p>Want a ready-made program instead? Badger includes 15, and it can <a href="#choose-a-program">help you choose one</a>.</p>
 
   <hr />
 
@@ -480,8 +480,8 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <hr />
 
   <h2 id="programs">Built-in programs</h2>
-  <p>Badger includes 14 programs in 3 folders. A new install has all of them. If you've used Badger a while, <strong>Full Body Starter</strong> was added when you updated, and <strong>5/3/1 for Beginners</strong>, <strong>PHUL</strong> and <strong>Dumbbell Full Body (3-Day)</strong> are added when you update to 1.1.21.</p>
-  <p>Download any other from the <a href="/programs/">Programs</a> page, or add rules to a routine you already have with <a href="/help/progression/#set-up-progression">Set up progression</a>. Seven of the programs come with <a href="/help/progression/#rules">progression rules</a> already written.</p>
+  <p>Badger includes 15 programs in 3 folders. A new install has all of them. If you've used Badger a while, <strong>Full Body Starter</strong> was added when you updated, and <strong>5/3/1 for Beginners</strong>, <strong>PHUL</strong> and <strong>Dumbbell Full Body (3-Day)</strong> are added when you update to 1.1.21, and <strong>Rep Waves (3-Day)</strong> when you update to 1.1.23.</p>
+  <p>Download any other from the <a href="/programs/">Programs</a> page, or add rules to a routine you already have with <a href="/help/progression/#set-up-progression">Set up progression</a>. Eight of the programs come with <a href="/help/progression/#rules">progression rules</a> already written.</p>
 
   <p>In <strong>You → Routines</strong>, each program shows its days a week, level and sets a day, such as <strong>3 days a week · Beginner · 13 sets a day</strong>. If the days differ, the sets are an average. Below that are a one-line description and the equipment it needs: Barbell, Squat rack, Machines or Dumbbells.</p>
 
@@ -492,6 +492,8 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li>Read the program under <strong>Start with this</strong>, and the two under <strong>Or one of these</strong>. Each one says why it's there. Change an answer at any time to see another.</li>
     <li>Tap <strong>See the program</strong>, then <strong>Set as active routine</strong>.</li>
   </ol>
+  <p><strong>Rep Waves (3-Day)</strong> is the first pick when your weights have stalled (<strong>Not anymore</strong>) and you train with <strong>Machines, dumbbells</strong>.</p>
+  <p>It is one of the other two when you answer <strong>I'm new</strong> or <strong>Yes</strong> with machines and dumbbells. It is also one of the other two with a <strong>Full gym</strong> when you answer <strong>Not anymore</strong>, <strong>2 or 3</strong> days and <strong>Building muscle</strong>.</p>
   <p>On a new install, the last setup page also has <strong>Help me choose a program</strong> if you picked <strong>I'm new</strong>.</p>
   <p>Your answers aren't saved. Only built-in programs are suggested, so your own routines don't come up. If you deleted a program, Badger links to <a href="/programs/">Programs</a>, where you can download it again.</p>
 
@@ -507,6 +509,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <ul>
     <li><strong>GZCLP</strong> - Cody Lefever's three-tier program: heavy compounds (T1), medium compounds (T2) and accessory work (T3). T1 runs 5×3 (last set as many reps as you can), then 6×2, then 10×1, and a miss at 10×1 leads to a <a href="/help/progression/#rep-max-test">5-rep max test</a> that restarts 5×3. T2 runs 3×10, then 3×8, then 3×6. T3 is 3×15 with the last set as many reps as you can, and the weight goes up once that set reaches 25. T1 and T2 have their own <a href="/help/progression/#stages">stage ladder</a>; T3's rule has none. New copies rest 3:00 after T1, 2:00 after T2 and 1:00 after T3.</li>
     <li><strong>5/3/1 BBB</strong> - Wendler's 5/3/1 main sets, then Boring But Big 5×10 on the same lift (press on Press Day, deadlift on Deadlift Day, bench on Bench Day, squat on Squat Day), both as percentages of one <a href="/help/progression/#training-max">training max</a> on a four-week <a href="/help/progression/#waves">wave</a>. Week 4 (the deload) still includes the 5×10. Badger asks for each training max when you make the program active; the rule raises it at the end of each cycle unless the plus set came up short. If you added 5/3/1 BBB before 1.1.15, your copy keeps its original pairing (bench on Press Day, squat on Deadlift Day, press on Bench Day, deadlift on Squat Day).</li>
+    <li><strong>Rep Waves (3-Day)</strong> - Three full-body days a week (Monday, Wednesday and Friday) on machines, cables and dumbbells, with no barbell. The reps on the main lifts change every week, for variety. <a href="#rep-waves">Details below</a>.</li>
     <li><strong>nSuns 531LP</strong> - A long percentage ramp each session off a training max, with one <a href="/help/progression/#driver-set">driver set</a> whose reps decide the week's increment.</li>
     <li><strong>Madcow 5×5</strong> - Weekly progression. Every set is a percentage of the lift's top set, and all three days of a lift <a href="/help/progression/#progressing-together">share that number</a>. It deloads 10% after two missed weeks.</li>
   </ul>
@@ -521,8 +524,21 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li id="dumbbell-full-body"><strong>Dumbbell Full Body (3-Day)</strong> - Two full-body days, Day A and Day B, that you alternate three times a week, with only dumbbells and a bench. Most sets are 8 to 12 reps. It has no progression rule: when every set reaches the top of its reps, add a little weight next time.</li>
   </ul>
 
+  <h3 id="rep-waves">Rep Waves (3-Day)</h3>
+  <p>Rep Waves (3-Day) is in Intermediate Programs: three full-body days a week on machines, cables and dumbbells, with no barbell. The exercises stay the same. For variety, the main lifts change reps every week in a three-week <a href="/help/progression/#waves">wave</a>.</p>
+  <ul>
+    <li>Main lifts: Leg Press, Chest Press Machine, Seated Cable Row, Lat Pulldown, Shoulder Press Machine, Smith Machine Squat and Machine Row.</li>
+    <li>Week 1 is 10 to 12 reps. Week 2 is 8 to 10 reps at 105% of your working weight. Week 3 is 6 to 8 reps at 110%. Each is 3 sets, stopping with about 2 reps left.</li>
+    <li>On light weights, two weeks can round to the same weight. Then go by effort: stop with about 2 reps left, even if that is more reps than the plan says.</li>
+    <li>The working weight goes up once per cycle, after week 3, if the last set of every week reached at least the bottom of its range. It goes up 5 lb (2.5 kg), or 10 lb (5 kg) on Leg Press and Smith Machine Squat. Then the waves start again (see the <a href="/help/progression/#rep-wave-rule">rep waves rule</a>).</li>
+    <li>If the last set reaches 15 reps in week 1 or 2, the weight goes up right away: 10 lb (5 kg), or 15 lb (7.5 kg) on those two. Three missed weeks in a row take 10% off.</li>
+    <li>The smaller lifts stay at 10 to 15 reps (8 to 12 on Incline Dumbbell Bench Press and Dumbbell Romanian Deadlift) and add weight when every set reaches the top.</li>
+    <li>The last lift of each day (Cable Overhead Tricep Extension, Cable Curl and Machine Lateral Raise) ends with a drop set of 2 drops of 20%.</li>
+  </ul>
+
   <h3 id="program-effort">Effort targets in built-in programs</h3>
-  <p><strong>Seven programs come with an effort target on their sets.</strong> <strong>Full Body Starter</strong> is RIR 3. <strong>PPL 6-Day</strong>, <strong>Upper/Lower 4-Day</strong>, <strong>Full Body 3-Day</strong>, <strong>PPL + Upper/Lower 5-Day</strong>, <strong>PHUL</strong> and <strong>Dumbbell Full Body (3-Day)</strong> are RIR 2, and RIR 1 on the small lifts such as lateral raises, curls, calf raises and leg extensions. The first time one shows on the training screen, a card explains <a href="/help/logging/#rpe-rir">RIR</a>.</p>
+  <p><strong>Eight programs come with an effort target on their sets.</strong> <strong>Full Body Starter</strong> is RIR 3.</p>
+  <p><strong>PPL 6-Day</strong>, <strong>Upper/Lower 4-Day</strong>, <strong>Full Body 3-Day</strong>, <strong>PPL + Upper/Lower 5-Day</strong>, <strong>PHUL</strong>, <strong>Dumbbell Full Body (3-Day)</strong> and <strong>Rep Waves (3-Day)</strong> are RIR 2, and RIR 1 on the small lifts such as lateral raises, curls, calf raises and leg extensions. The first time one shows on the training screen, a card explains <a href="/help/logging/#rpe-rir">RIR</a>.</p>
   <p>A program you already trained with or edited keeps its sets as they are. Use <a href="#how-hard">How hard</a> to fill it.</p>
   <p>The seven programs whose <a href="/help/progression/#rules">rules</a> set the weight (StrongLifts 5×5, Starting Strength, GZCLP, 5/3/1 BBB, 5/3/1 for Beginners, nSuns 531LP and Madcow 5×5) have no effort numbers. Each lift has a short note instead, such as how hard to push a set marked +. These notes are guidance.</p>
   <p>An effort number changes your weight in one case only. With <a href="/help/progression/#hold-after-all-out-set">Hold after an all-out set</a> on, a set that was harder than its target keeps your weight where it is. It is off until you turn it on.</p>
