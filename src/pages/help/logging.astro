@@ -91,6 +91,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <ul>
     <li><strong>Edit a set:</strong> tap its row to load it into the fields. The line <strong>Editing set 2</strong> shows which one. Change it and tap <strong>Update</strong>; the boxes clear and the next waiting set is selected. To change it back, edit it again. To add a new set with those numbers instead, tap <strong>New set instead</strong>. Tap the row again to let go without saving.</li>
     <li><strong>Change the weight for the rest:</strong> log or edit a working set at a new weight, and the waiting sets after it that still had the old weight follow it. <strong>Weight updated on 2 later sets</strong> appears with <strong>Undo</strong>. Sets you gave their own weight, warmups and done sets keep theirs.</li>
+    <li><strong>Lower the weight after a bad set:</strong> miss your planned reps by 2 or more and a line appears above your sets, such as <strong>Set 1: 5 of 8 reps</strong> with a <strong>Use 55 kg</strong> button. See <a href="#lighter-weight">A lighter weight after missed reps</a>.</li>
     <li><strong>Delete a set:</strong> tap its row and tap <strong>Delete</strong>. The set goes at once, and <a href="#undo-deletes">Undo</a> brings it back.</li>
     <li><strong>Repeat a set:</strong> tap the <strong>Repeat last</strong> chip below your sets. It names the set it will copy, such as a weight and reps or a duration, along with its RPE or RIR.</li>
   </ul>
@@ -415,6 +416,16 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>A short set is a real set. Aiming for 8 and getting 6? Log the 6. It counts toward volume, shows in your history and feeds plateau and deload detection. On a routine workout, the summary marks it as under plan.</p>
   <p>Skipping the last set left on an exercise, or using <strong>Skip remaining sets</strong>, moves you to the next exercise that still has work, the same as completing it. If nothing is left, the workout finishes. Turn off <strong>Auto-advance to next exercise</strong> in <strong>Settings → Logging sets</strong> to stay put.</p>
   <p>The first time you skip an exercise before doing any of its sets, Badger stays on it and offers to swap it for another; close that card to move on.</p>
+
+  <h3 id="lighter-weight">A lighter weight after missed reps</h3>
+  <p>When a working set ends 2 or more reps under the plan, Badger can offer a lighter weight for the sets you have left. Planned 8 reps at 60 kg and got 5? A line above your sets reads <strong>Set 1: 5 of 8 reps</strong>, with a <strong>Use 55 kg</strong> button.</p>
+  <ul>
+    <li><strong>Tap Use</strong> and the waiting sets that still had the old weight change to the new one. <strong>Undo</strong> puts them back. Sets you gave their own weight keep it, and your routine does not change.</li>
+    <li><strong>Tap the X</strong> and the line stays away for that exercise until your next workout. If you do nothing, no weight changes.</li>
+    <li><strong>How the weight is chosen:</strong> Badger estimates from the set you just did what you can lift for the planned reps, then rounds down to a weight your equipment can load. On an assisted machine, or a lift where you add weight to your body, it offers one step easier instead.</li>
+    <li><strong>When it stays quiet:</strong> sets with no planned reps, sets planned as a percentage (such as 5/3/1), drop sets and other special set types, and when the next lighter weight you can load would be too big a drop. If you logged reps in reserve that make up the difference, it takes that as a set you chose to stop.</li>
+  </ul>
+  <p>To turn it off, use <strong>Settings → Coaching → Offer a lighter weight after missed reps</strong>.</p>
 
   <h2 id="rep-target">Total rep target</h2>
   <p>Set a total number of reps for an exercise, such as 30 pull-ups, and split them over as many sets as you like. Open the <strong>⋮ menu</strong> on the training screen and tap <strong>Rep target…</strong>.</p>
