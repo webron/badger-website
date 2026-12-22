@@ -148,10 +148,14 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>If sets are already logged, Badger asks <strong>Switch logged sets?</strong> first. They keep the fields both types share and show a dash for the rest.</p>
   <p>A workout starts in the type the routine slot pins. With none pinned it uses the type you logged last time, then the exercise's default.</p>
 
+  <h3 id="per-dumbbell">Dumbbells and kettlebells</h3>
+  <p>Enter the weight of one, even when you hold two. Two 50 lb dumbbells are logged as <strong>50</strong>. The weight label says so: <strong>PER DUMBBELL (LBS)</strong> or <strong>PER KETTLEBELL (LBS)</strong>.</p>
+  <p>Volume counts one as well. Imported sets keep the numbers from your old app, so if you logged both dumbbells there, those sets look twice as heavy.</p>
+
   <h3 id="per-side">Weight per side</h3>
   <p>When an exercise or its machine is set to per side, the weight label reads <strong>WEIGHT (LBS / SIDE)</strong>, and your sets read <strong>90 lbs &times; 8 /side</strong> in your history, on the workout summary and in the exercise's log.</p>
   <p>Badger stores the number you typed. Totals, volume, estimated 1RM and records use it as-is. Older sets have no /side mark.</p>
-  <p>Set it on a plate-loaded machine under <a href="/help/gyms/#machines">How weight is logged</a>, or on the exercise under <strong>Weight is logged as</strong> for when you use no machine. The machine's setting wins when both have one. Dumbbells and kettlebells don't have this setting, since their weight is always per hand.</p>
+  <p>Set it on a plate-loaded machine under <a href="/help/gyms/#machines">How weight is logged</a>, or on the exercise under <strong>Weight is logged as</strong> for when you use no machine. The machine's setting wins when both have one. Dumbbells and kettlebells don't have this setting: their weight is always <a href="#per-dumbbell">the weight of one</a>.</p>
   <p>A routine's weight column shows the same label, naming the machine: <strong>WEIGHT (LBS / SIDE &middot; CYBEX LEG PRESS)</strong>.</p>
 
   <h3 id="context-chips">Machine, attachment, grip and bar</h3>
