@@ -6,7 +6,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <h1>Routines</h1>
 
   <p>A routine is a saved set of training days, each with its exercises and planned sets. Start a workout from a routine and Badger fills in the exercises and starting weights for you.</p>
-  <p>Want a ready-made program instead? Badger includes 15, and it can <a href="#choose-a-program">help you choose one</a>.</p>
+  <p>Want a ready-made program instead? Badger includes 16, and it can <a href="#choose-a-program">help you choose one</a>.</p>
 
   <hr />
 
@@ -480,18 +480,20 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <hr />
 
   <h2 id="programs">Built-in programs</h2>
-  <p>Badger includes 15 programs in 3 folders. A new install has all of them. If you've used Badger a while, <strong>Full Body Starter</strong> was added when you updated, and <strong>5/3/1 for Beginners</strong>, <strong>PHUL</strong> and <strong>Dumbbell Full Body (3-Day)</strong> are added when you update to 1.1.21, and <strong>Rep Waves (3-Day)</strong> when you update to 1.1.23.</p>
+  <p>Badger includes 16 programs in 3 folders. A new install has all of them. If you've used Badger a while, <strong>Full Body Starter</strong> was added when you updated, and <strong>5/3/1 for Beginners</strong>, <strong>PHUL</strong> and <strong>Dumbbell Full Body (3-Day)</strong> are added when you update to 1.1.21, and <strong>Rep Waves (3-Day)</strong> and <strong>Bodyweight Full Body (3-Day)</strong> when you update to 1.1.23.</p>
   <p>Download any other from the <a href="/programs/">Programs</a> page, or add rules to a routine you already have with <a href="/help/progression/#set-up-progression">Set up progression</a>. Eight of the programs come with <a href="/help/progression/#rules">progression rules</a> already written.</p>
 
   <p>In <strong>You → Routines</strong>, each program shows its days a week, level and sets a day, such as <strong>3 days a week · Beginner · 13 sets a day</strong>. If the days differ, the sets are an average. Below that are a one-line description and the equipment it needs: Barbell, Squat rack, Machines or Dumbbells.</p>
+  <p>A program that needs none of these says <strong>No equipment</strong>.</p>
 
   <h3 id="choose-a-program">Help me choose a program</h3>
   <ol>
     <li>Go to <strong>You → Routines</strong> and tap <strong>Help me choose</strong> at the top.</li>
-    <li>Answer the questions. There are two to four, about your progress, your equipment, your days and your goal. Badger only asks what can change the answer.</li>
+    <li>Give one to four quick answers. The first question is what you can train with. Progress, days and goal follow only when they matter.</li>
     <li>Read the program under <strong>Start with this</strong>, and the two under <strong>Or one of these</strong>. Each one says why it's there. Change an answer at any time to see another.</li>
     <li>Tap <strong>See the program</strong>, then <strong>Set as active routine</strong>.</li>
   </ol>
+  <p>Tap <strong>No equipment</strong> and the result shows at once: <a href="#bodyweight-full-body">Bodyweight Full Body (3-Day)</a>. Also listed: Dumbbell Full Body (for dumbbells) and Full Body Starter (for a gym).</p>
   <p><strong>Rep Waves (3-Day)</strong> is the first pick when your weights have stalled (<strong>Not anymore</strong>) and you train with <strong>Machines, dumbbells</strong>.</p>
   <p>It is one of the other two when you answer <strong>I'm new</strong> or <strong>Yes</strong> with machines and dumbbells. It is also one of the other two with a <strong>Full gym</strong> when you answer <strong>Not anymore</strong>, <strong>2 or 3</strong> days and <strong>Building muscle</strong>.</p>
   <p>On a new install, the last setup page also has <strong>Help me choose a program</strong> if you picked <strong>I'm new</strong>.</p>
@@ -500,6 +502,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <h3>Beginner</h3>
   <ul>
     <li id="full-body-starter"><strong>Full Body Starter</strong> - Two full-body days, Day A and Day B, that you alternate three times a week, on machines and dumbbells. Most exercises are 3 sets of 10 to 12 reps. It has no training max and no progression rule: when a set feels easy at the top of its reps, add a little weight next time.</li>
+    <li id="bodyweight-full-body"><strong>Bodyweight Full Body (3-Day)</strong> - Two full-body days, Day A and Day B, with no equipment. <a href="#bodyweight-program">Details below</a>.</li>
     <li id="531-beginners"><strong>5/3/1 for Beginners</strong> - Three full-body barbell days a week (Squat / Bench, Deadlift / Press, Bench / Squat), two main lifts a day. The main sets run a three-week <a href="/help/progression/#waves">wave</a> of one <a href="/help/progression/#training-max">training max</a>: 65, 75 and 85% for 5, then 70, 80 and 90% for 3, then 75, 85 and 95% for 5, 3 and 1. The last set each week is as many reps as you can. After the main sets come 5 sets of 5 at the first set's weight. Each lift keeps one training max across its days. The rule raises it after each three-week cycle, by 2.5 kg for bench and press and 5 kg for squat and deadlift, unless the last set came up short. There is no deload week. Each day ends with three assistance exercises, 5 sets of 10. Badger asks for each training max when you make the program active.</li>
     <li><strong>StrongLifts 5×5</strong> - Two alternating full-body days (A and B), 5 sets of 5 on the major compound lifts. Adds weight every session you complete, drops 10% after three misses in a row, and moves down a <a href="/help/progression/#stages">stage ladder</a> (5×5, 3×5, 1×5) as you stall. New copies rest 3:00 after work sets and 1:30 after warm-ups.</li>
     <li><strong>Starting Strength</strong> - Similar to StrongLifts, with slightly different exercises and 3×5 progression. When you stall, its rule halves your increment instead of deloading you.</li>
@@ -536,9 +539,19 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li>The last lift of each day (Cable Overhead Tricep Extension, Cable Curl and Machine Lateral Raise) ends with a drop set of 2 drops of 20%.</li>
   </ul>
 
+  <h3 id="bodyweight-program">Bodyweight Full Body (3-Day)</h3>
+  <p>Bodyweight Full Body (3-Day) is in Beginner Programs and needs a floor, a wall and a doorway. Back work is lighter without a pull-up bar, so use a bar if you have one.</p>
+  <ul>
+    <li><strong>Day A:</strong> Bodyweight Squat 3 sets of 12 to 20, Push-Up 3 of 6 to 15, Doorway Row 3 of 10 to 15, Single-Leg Glute Bridge 3 of 8 to 15, and Plank 2 of 45 seconds.</li>
+    <li><strong>Day B:</strong> Reverse Lunge 3 sets of 8 to 12, Pike Push-Up 3 of 5 to 12, Doorway Row 3 of 10 to 15, Single-Leg Glute Bridge 3 of 8 to 15, Superman Hold 2 of 30 seconds and Side Plank 2 of 30 seconds.</li>
+    <li>On the Doorway Row, hold the door frame, never the door. If you have a pull-up bar, <a href="#alternatives">swap</a> to Pull-Up or Negative Pull-Up on Day A, or Chin-Up on Day B.</li>
+    <li>Add reps first. Once you reach the top of the reps a few sessions running, Badger can offer a <a href="/help/progression/#bodyweight-progress">harder version</a>.</li>
+  </ul>
+
   <h3 id="program-effort">Effort targets in built-in programs</h3>
-  <p><strong>Eight programs come with an effort target on their sets.</strong> <strong>Full Body Starter</strong> is RIR 3.</p>
+  <p><strong>Nine programs come with an effort target on their sets.</strong> <strong>Full Body Starter</strong> is RIR 3.</p>
   <p><strong>PPL 6-Day</strong>, <strong>Upper/Lower 4-Day</strong>, <strong>Full Body 3-Day</strong>, <strong>PPL + Upper/Lower 5-Day</strong>, <strong>PHUL</strong>, <strong>Dumbbell Full Body (3-Day)</strong> and <strong>Rep Waves (3-Day)</strong> are RIR 2, and RIR 1 on the small lifts such as lateral raises, curls, calf raises and leg extensions. The first time one shows on the training screen, a card explains <a href="/help/logging/#rpe-rir">RIR</a>.</p>
+  <p><strong>Bodyweight Full Body (3-Day)</strong> is RIR 2 on every set of reps. Its timed holds have no effort number.</p>
   <p>A program you already trained with or edited keeps its sets as they are. Use <a href="#how-hard">How hard</a> to fill it.</p>
   <p>The seven programs whose <a href="/help/progression/#rules">rules</a> set the weight (StrongLifts 5×5, Starting Strength, GZCLP, 5/3/1 BBB, 5/3/1 for Beginners, nSuns 531LP and Madcow 5×5) have no effort numbers. Each lift has a short note instead, such as how hard to push a set marked +. These notes are guidance.</p>
   <p>An effort number changes your weight in one case only. With <a href="/help/progression/#hold-after-all-out-set">Hold after an all-out set</a> on, a set that was harder than its target keeps your weight where it is. It is off until you turn it on.</p>

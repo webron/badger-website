@@ -47,6 +47,14 @@ const programCopy: ProgramCopy[] = [
       'Two full-body days, A and B, that you alternate three times a week, on machines and dumbbells. There is no training max and no rule to set up: most exercises are 3 sets of 10 to 12, and when a set feels easy at the top of its reps, you add a little weight next time. A good first program if the barbell lifts feel like a lot.',
   },
   {
+    slug: 'bodyweight-full-body-3-day',
+    title: 'Bodyweight Full Body (3-Day)',
+    level: 'Beginner',
+    cadence: '3 days a week',
+    blurb:
+      'Two full-body days, A and B, that you alternate three times a week, with no equipment. It needs a floor, a wall and a doorway. Back work is lighter without a pull-up bar, so use a bar if you have one. On the Doorway Row, hold the door frame, never the door. There is no rule to set up: add reps first, then move to a harder version.',
+  },
+  {
     slug: 'stronglifts-5x5',
     title: 'StrongLifts 5x5',
     level: 'Beginner',
@@ -207,6 +215,7 @@ const guideFor: Record<string, { href: string; label: string; extra?: { href: st
   phul: { href: '/help/routines/#phul', label: 'PHUL in Badger' },
   'dumbbell-full-body-3-day': { href: '/help/routines/#dumbbell-full-body', label: 'Dumbbell Full Body in Badger' },
   'rep-waves-3-day': { href: '/help/routines/#rep-waves', label: 'Rep Waves in Badger' },
+  'bodyweight-full-body-3-day': { href: '/help/routines/#bodyweight-program', label: 'Bodyweight Full Body in Badger' },
   'full-body-3-day': { href: '/guides/upper-lower-app/#three-days', label: 'Full body in Badger' },
 };
 
@@ -271,7 +280,7 @@ const progressCards = [
 ];
 
 const description =
-  'Fifteen starter programs as .badger files you can import into Badger, from StrongLifts 5x5 and GZCLP to 5/3/1, nSuns and push/pull/legs, with spreadsheets.';
+  'Sixteen starter programs as .badger files you can import into Badger, from StrongLifts 5x5 and GZCLP to 5/3/1, nSuns and push/pull/legs, with spreadsheets.';
 ---
 
 <BaseLayout title="Programs" fullTitle="Programs: GZCLP, 5/3/1, nSuns, Madcow and more - Badger" description={description}>
@@ -286,11 +295,11 @@ const description =
     </p>
     <ul class="intro-points">
       <li>
-        All fifteen are also built into the app, under You &rarr; Routines, on a new install.
+        All sixteen are also built into the app, under You &rarr; Routines, on a new install.
       </li>
       <li>
         Already using Badger? Full Body Starter is added to your routine list when you update, and
-        5/3/1 for Beginners, PHUL and Dumbbell Full Body (3-Day) are added when you update to 1.1.21, and Rep Waves (3-Day) when you update to 1.1.23.
+        5/3/1 for Beginners, PHUL and Dumbbell Full Body (3-Day) are added when you update to 1.1.21, and Rep Waves (3-Day) and Bodyweight Full Body (3-Day) when you update to 1.1.23.
         For any other program, import the file.
       </li>
       <li>
@@ -317,7 +326,7 @@ const description =
     </ul>
 
     <div class="rule-ink section-rule"></div>
-    <p class="caps section-label">Fifteen programs, ready to import</p>
+    <p class="caps section-label">Sixteen programs, ready to import</p>
 
     <ul class="programs">
       {
