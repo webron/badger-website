@@ -634,9 +634,14 @@ function buildGeneric(ctx) {
   const { g, row: top } = startSheet({ ...ctx, widths, settings: false });
   let r = top;
   // This program carries no weight rule, so unit and rounding are not used.
+  // The no-equipment program logs reps and holds, and its exercise notes carry
+  // how to stay safe in a doorway, so they are printed with each day.
+  const noGear = ctx.slug === 'bodyweight-full-body-3-day';
   r = textLines(g, r, [
     payload.routine.notes,
-    'Write the weight you used for each exercise in the week columns. Use the same unit all the way down.',
+    noGear
+      ? 'Write the reps or seconds you did for each exercise in the week columns.'
+      : 'Write the weight you used for each exercise in the week columns. Use the same unit all the way down.',
   ], 'note') + 1;
   for (const day of payload.days) {
     const wd = day.scheduled_days?.[0] ? ` (${WEEKDAY[day.scheduled_days[0]]})` : '';
@@ -649,6 +654,11 @@ function buildGeneric(ctx) {
       g.set(r, 1, describeSets(e.predefined_sets), { s: 'muted' });
       for (let w = 0; w < LOG_WEEKS; w++) g.set(r, 2 + w, '', { s: 'input' });
       r += 1;
+    }
+    if (noGear) {
+      for (const e of day.exercises.filter((x) => x.notes_override)) {
+        g.set(r++, 0, `${e.exercise_name}: ${e.notes_override}`, { s: 'note' });
+      }
     }
     r += 1;
   }
