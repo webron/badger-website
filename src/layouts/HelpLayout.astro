@@ -82,7 +82,7 @@ const nextLinks = (next ?? defaultNext(currentPath)).slice(0, 3);
        the nav follows the article and the rails are gone, so the title is the first thing
        under the breadcrumb on a phone. -->
   <div class="hl-shell">
-    <main class="hl-main">
+    <main class="hl-main" id="main">
       <HelpSidebar currentPath={currentPath} title={title} part="crumb" />
 
       <article class="prose hl-article" data-pagefind-weight={searchWeight}>
@@ -152,10 +152,96 @@ const nextLinks = (next ?? defaultNext(currentPath)).slice(0, 3);
     }
   </div>
 
+  <!-- Below 1100px there is no rail, and a long page leaves its contents far behind. This
+       button follows the reader once the inline list has scrolled away and opens the same
+       list. The script fills it, so without JavaScript it stays hidden. -->
+  {
+    showToc && (
+      <details class="toc-float" hidden>
+        <summary>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+            <path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+          On this page
+        </summary>
+        <nav class="toc-float-panel" aria-label="On this page"></nav>
+      </details>
+    )
+  }
+
   <Footer />
 </BaseLayout>
 
 <script>
+  // The contents, following the reader: the section on screen is marked in the rail and in
+  // the floating list.
+  const inline = document.querySelector<HTMLDetailsElement>('.toc-inline');
+  const float = document.querySelector<HTMLDetailsElement>('.toc-float');
+  const panel = float?.querySelector<HTMLElement>('.toc-float-panel');
+  if (inline && float && panel) {
+    panel.append(inline.querySelector('ol')!.cloneNode(true));
+    const lists = [document.querySelector('.toc-rail'), panel].filter((l): l is HTMLElement => !!l);
+    const links = lists.map((l) => [...l.querySelectorAll<HTMLAnchorElement>('a')]);
+    const targets = links[0].map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+    let current = -1;
+
+    const mark = (i: number) => {
+      if (i === current) return;
+      current = i;
+      links.forEach((set, l) =>
+        set.forEach((a, j) => {
+          if (j === i) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+          // Keep the marked row in view when the rail itself scrolls, without moving the page.
+          const box = lists[l].closest('.hl-right') as HTMLElement | null;
+          if (j === i && box && box.scrollHeight > box.clientHeight) {
+            const r = a.getBoundingClientRect();
+            const b = box.getBoundingClientRect();
+            if (r.top < b.top || r.bottom > b.bottom) box.scrollTop += r.top - b.top - b.height / 3;
+          }
+        }),
+      );
+    };
+
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const line = window.innerHeight * 0.25;
+      let i = -1;
+      targets.forEach((t, j) => {
+        if (t && t.getBoundingClientRect().top <= line) i = j;
+      });
+      mark(i);
+      const past = inline.getBoundingClientRect().bottom < 0;
+      const footer = document.querySelector('.site-footer')?.getBoundingClientRect().top ?? Infinity;
+      const show = past && footer > window.innerHeight - 40;
+      if (!show) float.open = false;
+      float.hidden = !show;
+    };
+    const queue = () => {
+      if (!queued) requestAnimationFrame(update);
+      queued = true;
+    };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
+
+    panel.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a')) float.open = false;
+    });
+    float.addEventListener('toggle', () => {
+      if (float.open) panel.querySelector('[aria-current]')?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    });
+    document.addEventListener('click', (e) => {
+      if (!float.contains(e.target as Node)) float.open = false;
+    });
+    float.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !float.open) return;
+      float.open = false;
+      float.querySelector('summary')?.focus();
+    });
+  }
+
   // The heading link still does its normal job (jump to the section, put the
   // #fragment in the address bar). It also copies the full URL, which is what
   // a reader clicking it almost always wants.
@@ -280,6 +366,98 @@ const nextLinks = (next ?? defaultNext(currentPath)).slice(0, 3);
   .next-steps a:focus-visible {
     outline: 2px solid var(--accent-ink);
     outline-offset: 2px;
+  }
+
+  .toc-rail li a[aria-current] {
+    color: var(--accent-ink);
+    font-weight: 600;
+    border-left-color: var(--accent-ink);
+  }
+
+  /* Narrow: the contents again, one tap away wherever the reader is. */
+  .toc-float {
+    position: fixed;
+    z-index: 40;
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+
+  .toc-float summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: max-content;
+    margin-left: auto;
+    min-height: 44px;
+    padding: 0 16px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: 999px;
+    box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.4);
+  }
+
+  .toc-float summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .toc-float summary:focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
+
+  .toc-float-panel {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    width: min(340px, calc(100vw - 28px));
+    max-height: 60vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 6px 0;
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: 14px;
+    box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.5);
+  }
+
+  /* The list is cloned in by the script, so it carries no scope of its own. */
+  .toc-float-panel :global(ol) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .toc-float-panel :global(a) {
+    display: block;
+    padding: 11px 16px;
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--text);
+    text-decoration: none;
+    border-left: 3px solid transparent;
+  }
+
+  .toc-float-panel :global(a[aria-current]) {
+    color: var(--accent-ink);
+    font-weight: 600;
+    border-left-color: var(--accent-ink);
+  }
+
+  @media (min-width: 1100px) {
+    .toc-float {
+      display: none;
+    }
+  }
+
+  @media print {
+    .toc-float {
+      display: none;
+    }
   }
 
   /* Narrow: one disclosure inside the article, under the first paragraph or the glance box. */
