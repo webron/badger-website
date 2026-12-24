@@ -149,9 +149,9 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     watch asks for permission to read heart rate.
   </p>
   <ul>
-    <li><strong>What we read:</strong> your heart rate from the watch's sensor, only while a workout you started in Badger is running, and only when no other app is tracking a workout on the watch.</li>
+    <li><strong>What we read:</strong> your heart rate from the watch's sensor, only while a workout you started in Badger is running, and only when no other app is tracking a workout on the watch. If the watch cannot reach your phone when the workout ends, it stops reading by itself after about half an hour.</li>
     <li><strong>Where it goes:</strong> only to your own phone, over Google's Wear OS link between your two devices. That link can pass through Google's servers when the watch is not connected to your phone directly. None of it is sent to us, and Badger does not write it to Health Connect.</li>
-    <li><strong>What we keep:</strong> one heart rate per set, stored with that set on your phone and included in your backups in the same way as your weights and reps. The other readings are held in memory only, never saved, and dropped after the sets have their numbers.</li>
+    <li><strong>What we keep:</strong> one heart rate per set, stored with that set on your phone and included in your backups in the same way as your weights and reps. The other readings are held in memory only and never saved. They are gone when the Badger app on your phone closes, or when you turn the switch off.</li>
   </ul>
   <p>
     Turning the switch off stops the readings. Heart rates already saved with your sets stay there.
