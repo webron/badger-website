@@ -274,13 +274,11 @@ const groups = [
     white-space: nowrap;
   }
 
-  /* The pair does not fit side by side on a phone; the tail drops under the
-     title rather than shredding it. Same reasoning as the homepage spread. */
+  /* On a phone the pair does not fit side by side, and under the title the same
+     line 26 times over only makes the list longer. The whole row is the link. */
   @media (max-width: 560px) {
-    .guide-row__head {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 2px;
+    .guide-row__go {
+      display: none;
     }
   }
 

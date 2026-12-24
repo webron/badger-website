@@ -443,35 +443,31 @@ const crumbCurrent = isSectionIndex ? crumbSection.label : currentRow?.label ?? 
     --pagefind-ui-tag: var(--panel);
     --pagefind-ui-border-width: 1px;
     --pagefind-ui-border-radius: 6px;
-    --pagefind-ui-font: inherit;
+    --pagefind-ui-font: var(--font-sans);
   }
 
-  /* The search field is a ruled line, not a box: pagefind ships a pill input, so
-     the box has to be unset explicitly rather than just re-colored. It also
-     pins an explicit height off --pagefind-ui-scale, which leaves a lot of dead
-     air around a 13px field; height:auto hands sizing back to the padding.
-     .help-search-wrap reserves the resulting height, so re-measure it if any of
-     these numbers move. */
+  /* A 48px box with 16px text: the one control on /help/, so it has to look like
+     a field and be easy to hit. 16px also stops iOS zooming the page on focus.
+     Pagefind sizes its pill off --pagefind-ui-scale, so height, padding and the
+     two parts it positions inside the field (magnifier, clear button) are set
+     here. .help-search-wrap reserves the same 48px. */
   #help-search .pagefind-ui__search-input {
-    height: auto;
-    background: transparent;
-    border: none;
-    border-bottom: 1.5px solid var(--outline);
-    border-radius: 0;
-    padding: 7px 2px 7px 22px;
-    font-size: 13px;
+    height: 48px;
+    box-sizing: border-box;
+    background: var(--surface);
+    border: 1px solid var(--text-muted);
+    border-radius: 8px;
+    padding: 0 68px 0 42px;
+    font-size: 16px;
     font-weight: 400;
     color: var(--text);
   }
 
-  /* Pagefind draws the magnifier as an absolutely-positioned pseudo-element
-     inset for its pill. On a ruled line it belongs at the left edge, and the
-     input pads to clear it. */
   #help-search .pagefind-ui__form::before {
-    left: 1px;
-    top: 50%;
-    width: 13px;
-    height: 13px;
+    left: 15px;
+    top: 24px;
+    width: 16px;
+    height: 16px;
     transform: translateY(-50%);
     opacity: 0.8;
   }
@@ -482,18 +478,18 @@ const crumbCurrent = isSectionIndex ? crumbSection.label : currentRow?.label ?? 
   }
 
   #help-search .pagefind-ui__search-input:focus {
-    outline: none;
-    border-bottom-color: var(--accent);
-    box-shadow: 0 1px 0 0 var(--accent);
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 1px;
   }
 
-  /* Pagefind draws its own magnifier as a background image on the form and its
-     clear button as absolutely-positioned text; both are sized off the pill. */
   #help-search .pagefind-ui__search-clear {
+    top: 2px;
+    right: 2px;
+    height: 44px;
+    padding: 0 14px;
     background: transparent;
-    color: var(--text-muted);
-    font-size: 12px;
-    padding: 0 2px;
+    color: var(--text-secondary);
+    font-size: 14px;
   }
 
   #help-search .pagefind-ui__search-clear:hover {
@@ -510,13 +506,16 @@ const crumbCurrent = isSectionIndex ? crumbSection.label : currentRow?.label ?? 
      left end of a 736px field, with the article showing through beside it and
      every excerpt wrapping at three words. Left and right resolve against
      .help-search-wrap, which is position: relative for exactly this. Top is
-     left unset so the panel keeps its static position under the field. */
+     left unset so the panel keeps its static position under the field. The
+     margin is reset because .prose indents every list, and this is an <ol>. */
   #help-search .pagefind-ui__results {
     position: absolute;
     z-index: 50;
     left: 0;
     right: 0;
+    margin: 0;
     width: auto;
+    max-width: none;
     background: var(--surface);
     border: 1px solid var(--outline);
     border-radius: 8px;
@@ -535,7 +534,9 @@ const crumbCurrent = isSectionIndex ? crumbSection.label : currentRow?.label ?? 
   }
 
   #help-search .pagefind-ui__result {
-    padding: 0.5rem 0.75rem;
+    margin: 0;
+    padding: 0.625rem 1rem;
+    border-top: none;
     border-bottom: 1px solid var(--hair);
   }
 
@@ -544,7 +545,7 @@ const crumbCurrent = isSectionIndex ? crumbSection.label : currentRow?.label ?? 
   }
 
   #help-search .pagefind-ui__result-title {
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
     color: var(--text);
   }
 
@@ -553,7 +554,7 @@ const crumbCurrent = isSectionIndex ? crumbSection.label : currentRow?.label ?? 
   }
 
   #help-search .pagefind-ui__result-excerpt {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     color: var(--text-secondary);
   }
 
@@ -576,6 +577,9 @@ const crumbCurrent = isSectionIndex ? crumbSection.label : currentRow?.label ?? 
   }
 
   #help-search .pagefind-ui__message {
+    height: auto;
+    margin: 0;
+    padding: 0 0 8px;
     font-size: 0.8125rem;
     color: var(--text-secondary);
   }
@@ -583,15 +587,13 @@ const crumbCurrent = isSectionIndex ? crumbSection.label : currentRow?.label ?? 
 
 <style>
   /* The field is the first thing under the lede on /help/. Pagefind ships this div
-     empty and injects the input at runtime, so the height is reserved up front: the
-     field is a ruled line sized by its own padding (7px + 20.8px line-box + 7px +
-     1.5px rule = 36.3px). Re-measure if the field's padding, font-size or the
-     --pagefind-ui-scale change. position: relative is the containing block of the
-     absolutely positioned results panel. */
+     empty and injects the input at runtime, so its height is reserved up front.
+     position: relative is the containing block of the absolutely positioned
+     results panel. */
   .help-search-wrap {
     margin: 0 0 24px;
     position: relative;
-    min-height: 36.3px;
+    min-height: 48px;
   }
 
   /* ---- Breadcrumb: the only thing above the title on a phone ---- */
