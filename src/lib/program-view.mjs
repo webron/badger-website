@@ -54,7 +54,7 @@ export function kitText(kit) {
 export const HAVE = [
   { id: 'barbell', label: 'Barbell, rack and bench', covers: ['barbell'] },
   { id: 'dumbbells', label: 'Dumbbells and bench', covers: ['dumbbells'] },
-  { id: 'home', label: 'Barbell, dumbbells, pull-up and dip bars', covers: ['barbell', 'dumbbells', 'bars'] },
+  { id: 'home', label: 'Barbell, rack, bench, dumbbells, pull-up and dip bars', covers: ['barbell', 'dumbbells', 'bars'] },
   { id: 'no-barbell', label: 'Gym without a barbell', covers: ['dumbbells', 'machines', 'bars'] },
   { id: 'gym', label: 'Full gym', covers: ['barbell', 'dumbbells', 'machines', 'bars'] },
 ];
