@@ -54,7 +54,7 @@ export function kitText(kit) {
 export const HAVE = [
   { id: 'barbell', label: 'Barbell, rack and bench', covers: ['barbell'] },
   { id: 'dumbbells', label: 'Dumbbells and bench', covers: ['dumbbells'] },
-  { id: 'home', label: 'Barbell, dumbbells and pull-up bar', covers: ['barbell', 'dumbbells', 'bars'] },
+  { id: 'home', label: 'Barbell, dumbbells, pull-up and dip bars', covers: ['barbell', 'dumbbells', 'bars'] },
   { id: 'no-barbell', label: 'Gym without a barbell', covers: ['dumbbells', 'machines', 'bars'] },
   { id: 'gym', label: 'Full gym', covers: ['barbell', 'dumbbells', 'machines', 'bars'] },
 ];
@@ -108,7 +108,10 @@ function variants(exercise) {
 /** A later step of a stage ladder. A step with warm-up sets of its own is GZCLP's retest. */
 function stageText(sets, all) {
   if (all.some((s) => s.is_warmup)) return `a test set of ${sets[0].reps}`;
-  return setsText(sets.map((s) => ({ ...s, is_amrap: false })));
+  // Reps in full, last one with its plus: "last set 2+" inside a list of stages reads badly.
+  const last = sets[sets.length - 1];
+  const plain = setsText(sets.map((s) => ({ ...s, is_amrap: false })));
+  return last.is_amrap && !plain.includes(',') ? `${plain} (last set ${repsOf(last)})` : setsText(sets);
 }
 
 const list = (items) =>

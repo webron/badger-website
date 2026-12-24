@@ -35,7 +35,7 @@ test('a wave is told week by week, and a stage ladder by what comes after a stal
   assert.equal(view('stronglifts-5x5').sessions[0].exercises[0].sets, '5 x 5\nIf it stalls, 3 x 5 and 1 x 5');
   assert.equal(
     view('gzclp').sessions[0].exercises[0].sets,
-    '5 x 3, last set 3+\nIf it stalls, 6 x 2, 10 x 1 and a test set of 5',
+    '5 x 3, last set 3+\nIf it stalls, 6 x 2 (last set 2+), 10 x 1 (last set 1+) and a test set of 5',
   );
 });
 
