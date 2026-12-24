@@ -1,43 +1,35 @@
-# Astro Starter Kit: Minimal
+# badger.fit
 
-```sh
-npm create astro@latest -- --template minimal
-```
+The website for [Badger](https://badger.fit), a workout tracker for iPhone and Android. It is a
+static [Astro](https://astro.build) site on GitHub Pages: the home page, help, guides, programs,
+calculators and legal pages.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+**Pushing `main` publishes the site.** There is no staging step. Work on a branch.
 
-## 🚀 Project Structure
+## Commands
 
-Inside of your Astro project, you'll see the following folders and files:
+Astro needs the Node version in `engines` in `package.json`, or newer.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+| Command | What it does |
+| :-- | :-- |
+| `npm run dev` | Local preview at `localhost:4321` |
+| `npm run build` | Builds the site and its search index into `dist/` |
+| `npm run test:anchors` | Unit tests: links, heading ids, navigation and the calculators' math |
+| `node tool/check-dist-links.mjs` | After a build, checks every internal link and `#anchor` |
+| `node tool/lighthouse-budget.mjs / /programs/` | After a build, checks pages against the Lighthouse budgets |
+| `npm run sheets` | Regenerates the program spreadsheets from the `.badger` files |
+| `npm run test:sheets` | Checks that the committed spreadsheets are current |
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Where things are
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+| Path | Contents |
+| :-- | :-- |
+| `src/pages/` | One file per page |
+| `src/layouts/` | The page shell, and the help and guide layout with its sidebar and contents |
+| `src/lib/` | Logic that has tests: navigation, heading ids, plate math, calculators, program files |
+| `src/components/` | Header, footer, search, and the home page's sections |
+| `src/styles/` | Theme colors, type and the shared `prose` styles |
+| `public/programs/` | The programs people download, exported by the app |
+| `tool/` | Checks, spreadsheet and image builders, and reports |
 
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+`CLAUDE.md` has the rules for publishing, copy, and keeping help in step with the app.
