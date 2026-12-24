@@ -3,6 +3,7 @@ import BadgerMark from './BadgerMark.astro';
 import SiteSearch from './SiteSearch.astro';
 import Stripe from './Stripe.astro';
 import { mainNav, searchHref, strip } from '../lib/wayfinding.mjs';
+import { appStoreUrl, campaignFor, playUrl } from '../store-links';
 
 interface Props {
   currentPath?: string;
@@ -10,6 +11,8 @@ interface Props {
 
 const { currentPath = '' } = Astro.props;
 const path = strip(currentPath);
+// Where "Get the app" goes on a phone (src/lib/store-events.js).
+const campaign = campaignFor(Astro.url.pathname);
 const navLinks = mainNav.map((l) => ({ ...l, active: l.match(path) }));
 ---
 
@@ -40,7 +43,13 @@ const navLinks = mainNav.map((l) => ({ ...l, active: l.match(path) }));
         </svg>
       </a>
 
-      <a class="btn-accent" href="/#download">Get the app</a>
+      <a
+        class="btn-accent"
+        href="/#download"
+        data-get-app
+        data-app-store={appStoreUrl(campaign)}
+        data-play={playUrl(campaign)}>Get the app</a
+      >
 
       <!-- Phone menu: a native disclosure, so it works without script and keeps
            keyboard and screen-reader behavior. Shown at 680px and below, where
@@ -141,6 +150,10 @@ const navLinks = mainNav.map((l) => ({ ...l, active: l.match(path) }));
       apply();
     }
   });
+</script>
+
+<script>
+  import '../lib/store-events.js';
 </script>
 
 <style>
