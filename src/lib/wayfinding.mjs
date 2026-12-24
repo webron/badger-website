@@ -8,16 +8,17 @@
 export const strip = (p) => (p || '').replace(/\/$/, '') || '/';
 
 // The four header entries. `match` decides the current-section state, so Programs
-// lights on its own page and Guides also lights on the two calculators.
+// lights on its own page. Tools took the glossary's place on 2026-12-23: the glossary is one tap
+// away in the footer, the sidebar and search, and the help links its terms.
 export const mainNav = [
   { href: '/help/', label: 'Help', match: (p) => p === '/help' || p.startsWith('/help/') },
   {
     href: '/guides/',
     label: 'Guides',
-    match: (p) => p === '/guides' || p.startsWith('/guides/') || p === '/tools/531-calculator' || p === '/tools/plate-calculator',
+    match: (p) => p === '/guides' || p.startsWith('/guides/'),
   },
   { href: '/programs/', label: 'Programs', match: (p) => p === '/programs' },
-  { href: '/glossary/', label: 'Glossary', match: (p) => p === '/glossary' },
+  { href: '/tools/', label: 'Tools', match: (p) => p === '/tools' || p.startsWith('/tools/') },
 ];
 
 // Where "Search" in the phone menu and the header search icon go: the field at the top of the help index.
@@ -31,6 +32,7 @@ export const footerGroups = [
       { href: '/help/', label: 'Help' },
       { href: '/guides/', label: 'Guides' },
       { href: '/programs/', label: 'Programs' },
+      { href: '/tools/', label: 'Tools' },
       { href: '/glossary/', label: 'Glossary' },
       { href: '/badger-format/', label: '.badger file format' },
     ],
@@ -59,7 +61,8 @@ export const footerGroups = [
 export function sectionOf(p) {
   p = strip(p);
   if (p === '/help' || p.startsWith('/help/')) return 'help';
-  if (p === '/guides' || p.startsWith('/guides/') || p.startsWith('/tools/')) return 'guides';
+  if (p === '/guides' || p.startsWith('/guides/')) return 'guides';
+  if (p === '/tools' || p.startsWith('/tools/')) return 'tools';
   if (['/glossary', '/badger-format', '/programs', '/changelog'].includes(p)) return 'reference';
   return null;
 }

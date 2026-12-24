@@ -1,0 +1,377 @@
+---
+import HelpLayout from '../../layouts/HelpLayout.astro';
+import ArticleSchema from '../../components/ArticleSchema.astro';
+import FaqSchema from '../../components/FaqSchema.astro';
+import programFile from '../../../public/programs/madcow-5x5.badger?raw';
+import { DEFAULT_BAR, formatWeight as f } from '../../lib/plates.js';
+import { commonPlates } from '../../lib/tool-gear.js';
+import { extractMadcow } from '../../lib/strength.js';
+import { madcowWeekHtml, madcowTopsHtml, MADCOW_NAMES, MADCOW_WEEKS } from '../../lib/tools-view.js';
+import '../../styles/tools.css';
+
+/**
+ * Madcow 5x5 calculator, 2026-12-23. Static page, no server.
+ *
+ * The days, percentages and weekly step are read from public/programs/madcow-5x5.badger at build
+ * time (extractMadcow throws if its shape changes), so the page cannot disagree with the routine
+ * Badger ships. The top set grows 2.5% a week unrounded and each load is rounded to the plates, as
+ * in the app and in the spreadsheet (tool/sheets/builders.mjs). strength.test.js holds it to the
+ * two-week sheet on guides/madcow-app.astro.
+ *
+ * "Reach your current 5-rep max in week 4": Madcow's own write-up,
+ * violentzen.com/MadCow/5x5_Program/Linear_5x5.htm (loaded 2026-12-23), "Put your current 5 rep
+ * maxes at week 4"; it also says people get stuck early because they start too high. Working back
+ * divides by 1.025 per week, which the write-up calls the exact way.
+ *
+ * Compatibility only, never affiliation.
+ */
+const program = extractMadcow(JSON.parse(programFile));
+const lifts = ['mc-200', 'mc-1', 'mc-45', 'mc-96', 'mc-40'];
+if (program.lifts.some((l) => !lifts.includes(l.key)) || program.lifts.length !== lifts.length) {
+  throw new Error('madcow-5x5.badger: the lifts changed, update MADCOW_NAMES');
+}
+const EXAMPLE = {
+  tops: { 'mc-200': 120, 'mc-1': 85, 'mc-45': 75, 'mc-96': 55, 'mc-40': 140 },
+  week: 1,
+  matchWeek: 4,
+  unit: 'kg',
+};
+const gear = { bar: DEFAULT_BAR.kg, plates: commonPlates('kg') };
+const weeks = Array.from({ length: MADCOW_WEEKS }, (_, i) => i + 1);
+
+const description =
+  'Madcow 5x5 calculator for kg and lb. Enter your 5-rep maxes and get every set of the medium, light and heavy day for twelve weeks, rounded to your plates.';
+
+const faq = [
+  {
+    q: 'What if I do not know my 5-rep max?',
+    a: 'Use the heaviest weight you have done for 5 in the last few weeks. If you only have a set of another length, the one-rep max calculator lists what it predicts for 5 reps. Take a little off if you are unsure.',
+  },
+  {
+    q: 'What do I do when I miss a set?',
+    a: 'In the Badger routine, one miss holds the top set where it is for another week. Miss two weeks in a row and it drops 10%.',
+  },
+  {
+    q: 'Why does the weight stay the same some weeks?',
+    a: 'The step is 2.5% of the top set, and the bar moves in 2.5 kg or 5 lb steps unless you have smaller plates. On a light lift such as the press, two weeks of steps can round to the same weight. Fractional plates fix that: add them on the plate calculator.',
+  },
+  {
+    q: 'Can I do the workouts on other days?',
+    a: 'Yes. Keep the order and a rest day between them. The medium day sets up the light day, and the light day rests you for the heavy one.',
+  },
+];
+---
+
+<HelpLayout
+  title="Madcow 5x5 calculator"
+  description={description}
+  next={[
+    { href: '/guides/madcow-app/', label: 'Madcow 5x5 in Badger', note: 'How the program runs in the app.' },
+    { href: '/programs/', label: 'Programs', note: 'Download the Madcow file or spreadsheet.' },
+    { href: '/#download', label: 'Get the app', note: 'App Store and Google Play.' },
+  ]}
+>
+  <ArticleSchema
+    slot="head"
+    headline="Madcow 5x5 calculator"
+    description={description}
+    dateModified="2026-12-23"
+    about={['Madcow 5x5', 'Weekly progression']}
+    breadcrumb={[{ name: 'Tools', url: '/tools/' }]}
+  />
+  <FaqSchema slot="head" faq={faq} />
+
+  <h1>Madcow 5x5 calculator</h1>
+
+  <p>
+    Enter your current 5-rep max for each lift and get every set of every day. Week 1 starts about 7%
+    lighter, you match your 5-rep max in week 4, and each week after that is a new best.
+  </p>
+
+  <div class="pc" id="calculator">
+    <form id="mc-form" hidden>
+      <div class="tool-row mc-lifts">
+        {lifts.map((key) => (
+          <div class="pc-field">
+            <label for={`mc-in-${key}`}>{MADCOW_NAMES[key as keyof typeof MADCOW_NAMES]}</label>
+            <div class="pc-input">
+              <input id={`mc-in-${key}`} data-lift={key} type="text" inputmode="decimal" autocomplete="off" value={f(EXAMPLE.tops[key as keyof typeof EXAMPLE.tops])} />
+              <span class="pc-u" aria-hidden="true">kg</span>
+            </div>
+          </div>
+        ))}
+        <fieldset class="pc-field">
+          <legend>Unit</legend>
+          <div class="pc-seg">
+            <label><input type="radio" name="mc-unit" value="kg" checked /><span>kg</span></label>
+            <label><input type="radio" name="mc-unit" value="lb" /><span>lb</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="pc-field mc-match">
+        <label for="mc-match">These weights are</label>
+        <select id="mc-match" class="pc-select">
+          <option value="4" selected>my 5-rep maxes, to reach in week 4</option>
+          <option value="1">my top sets for week 1</option>
+        </select>
+      </div>
+    </form>
+    <script is:inline>
+      // Shown while the page is still parsing, so nothing below it moves later (CLS 0).
+      document.getElementById('mc-form').hidden = false;
+    </script>
+    <p class="pc-hint mc-plates">
+      <span id="mc-plates">Loads are rounded to common gym plates.</span> <a href="/tools/plate-calculator/">Change the bar or plates</a> on the plate calculator.
+    </p>
+    <noscript><p class="pc-hint">These numbers are an example. To type your own weights, turn on JavaScript.</p></noscript>
+  </div>
+
+  <h2 id="week">Your sets, week by week</h2>
+
+  <div class="mc-pick" id="mc-pick" hidden>
+    <button type="button" id="mc-prev" aria-label="Previous week">&minus;</button>
+    <label for="mc-week" class="sr-only">Week</label>
+    <select id="mc-week" class="pc-select">
+      {weeks.map((w) => <option value={w}>Week {w}</option>)}
+    </select>
+    <button type="button" id="mc-next" aria-label="Next week">+</button>
+  </div>
+  <script is:inline>
+    document.getElementById('mc-pick').hidden = false;
+  </script>
+
+  <div id="mc-days" set:html={madcowWeekHtml({ program, ...EXAMPLE, gear })} />
+  <p class="sr-only" id="mc-status" role="status"></p>
+
+  <h2 id="tops">How does the top set grow?</h2>
+
+  <p>
+    By {program.step}% a week on every lift, as long as you make all the sets. This is Monday's last
+    set for squat, bench and row, and Wednesday's for press and deadlift.
+  </p>
+
+  <div class="mc-tops" id="mc-tops" set:html={madcowTopsHtml({ program, ...EXAMPLE, gear })} />
+
+  <h2 id="how">How is each day worked out?</h2>
+
+  <ul>
+    <li><strong>Monday, medium:</strong> squat, bench and row, five sets of 5 climbing from 50% to 100% of the top set.</li>
+    <li><strong>Wednesday, light:</strong> squat stops at 75%. Press and deadlift climb from 62.5% to 100%.</li>
+    <li>
+      <strong>Friday, heavy:</strong> four sets of 5 up to 87.5%, a set of 3 at 102.5%, then a lighter
+      set of 8 at 75%. The set of 3 is the weight you do for 5 next Monday.
+    </li>
+  </ul>
+
+  <h2 id="start">Why start below your 5-rep max?</h2>
+
+  <p>
+    The lighter weeks are a run-up. The original write-up puts your current 5-rep max in week 4, and
+    says people who get stuck early started too heavy. If your 5-rep max is a guess, guess low.
+  </p>
+
+  <h2 id="badger">Can Badger keep track of this?</h2>
+
+  <p>
+    Yes. The routine comes with the app, under
+    <strong>You &rarr; Routines &rarr; Intermediate Programs</strong>. Type your first top sets once,
+    and each session after that opens with the weights filled in. When you make your sets, the whole
+    week moves up. See <a href="/guides/madcow-app/">Madcow 5x5 in Badger</a>.
+  </p>
+
+  <h2 id="questions">Questions</h2>
+
+  {faq.map((item) => (
+    <>
+      <h3>{item.q}</h3>
+      <p>{item.a}</p>
+    </>
+  ))}
+
+  <h2 id="trademark">About the name</h2>
+
+  <p class="fineprint">
+    Madcow 5x5 is named after the lifter who wrote it up online. In
+    <a href="https://www.violentzen.com/MadCow/table_of_contents_intro.htm" rel="noopener">that write-up</a>
+    the author credits the work of Bill Starr, Mark Rippetoe and Glenn Pendlay. Badger is not affiliated
+    with, endorsed by or connected to any of them.
+  </p>
+
+  <script id="program-data" type="application/json" is:inline set:html={JSON.stringify(program)} />
+</HelpLayout>
+
+<script>
+  import { parseWeight, formatWeight } from '../../lib/plates.js';
+  import { startUnit, gearFor } from '../../lib/tool-gear.js';
+  import { madcowWeekHtml, madcowTopsHtml, MADCOW_WEEKS } from '../../lib/tools-view.js';
+
+  type Unit = 'kg' | 'lb';
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const program = JSON.parse($('program-data').textContent || '{}');
+  const inputs = [...document.querySelectorAll<HTMLInputElement>('input[data-lift]')];
+  const units = [...document.querySelectorAll<HTMLInputElement>('input[name="mc-unit"]')];
+  const match = $<HTMLSelectElement>('mc-match');
+  const weekSel = $<HTMLSelectElement>('mc-week');
+  const prev = $<HTMLButtonElement>('mc-prev');
+  const next = $<HTMLButtonElement>('mc-next');
+  const EXAMPLE: Record<Unit, Record<string, string>> = {
+    kg: Object.fromEntries(inputs.map((i) => [i.dataset.lift!, i.value])),
+    lb: { 'mc-200': '265', 'mc-1': '185', 'mc-45': '165', 'mc-96': '120', 'mc-40': '315' },
+  };
+
+  // What was typed, per unit, so switching units and back loses nothing. Kept in memory
+  // only: the privacy page names what the site saves in the browser, and this is not on it.
+  const typed: Partial<Record<Unit, Record<string, string>>> = {};
+
+  let unit: Unit = 'kg';
+
+  function render() {
+    const tops: Record<string, number> = {};
+    for (const el of inputs) {
+      const w = parseWeight(el.value);
+      const ok = el.value.trim() === '' || w > 0;
+      el.setAttribute('aria-invalid', String(!ok));
+      if (w > 0) tops[el.dataset.lift!] = w;
+    }
+    const week = Number(weekSel.value);
+    prev.disabled = week <= 1;
+    next.disabled = week >= MADCOW_WEEKS;
+    const input = { program, tops, week, matchWeek: Number(match.value), gear: gearFor(unit), unit };
+    const some = Object.keys(tops).length > 0;
+    $('mc-days').innerHTML = some ? madcowWeekHtml(input) : '<p class="tool-note">Enter at least one lift above to see its sets.</p>';
+    $('mc-tops').innerHTML = some ? madcowTopsHtml(input) : '';
+  }
+
+  function setUnit(u: Unit) {
+    unit = u;
+    units.forEach((r) => (r.checked = r.value === u));
+    document.querySelectorAll('.pc-u').forEach((el) => (el.textContent = u));
+    const values = typed[u] ?? EXAMPLE[u];
+    inputs.forEach((el) => (el.value = values[el.dataset.lift!] ?? ''));
+    $('mc-plates').textContent = gearFor(u).own ? 'Loads are rounded to the plates you set.' : 'Loads are rounded to common gym plates.';
+    render();
+  }
+
+  function setWeek(w: number) {
+    weekSel.value = String(Math.min(MADCOW_WEEKS, Math.max(1, w)));
+    render();
+    $('mc-status').textContent = `Week ${weekSel.value}`;
+  }
+
+  $('mc-form').addEventListener('submit', (e) => e.preventDefault());
+  inputs.forEach((el) => {
+    el.addEventListener('focus', () => el.select());
+    el.addEventListener('input', () => {
+      typed[unit] = Object.fromEntries(inputs.map((i) => [i.dataset.lift!, i.value]));
+      render();
+    });
+  });
+  match.addEventListener('change', render);
+  weekSel.addEventListener('change', () => setWeek(Number(weekSel.value)));
+  prev.addEventListener('click', () => setWeek(Number(weekSel.value) - 1));
+  next.addEventListener('click', () => setWeek(Number(weekSel.value) + 1));
+  units.forEach((r) => r.addEventListener('change', () => setUnit(r.value as Unit)));
+
+  setUnit(startUnit());
+</script>
+
+<style is:global>
+  .mc-lifts {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  }
+  .mc-match {
+    margin-top: 14px;
+  }
+  .prose .mc-plates {
+    margin: 14px 0 0;
+  }
+
+  .mc-pick {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 180px) 48px;
+    gap: 8px;
+    margin: 0 0 18px;
+  }
+  .mc-pick[hidden] {
+    display: none;
+  }
+  .mc-pick button {
+    height: 48px;
+    font: inherit;
+    font-size: 22px;
+    line-height: 1;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--text-muted);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .mc-pick button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .mc-pick button:focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 1px;
+  }
+
+  .mc-day {
+    margin: 0 0 22px;
+  }
+  .prose .mc-day h3 {
+    margin: 0;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .mc-day h3 span {
+    font-family: var(--font-sans);
+    font-size: 0.8em;
+    font-weight: 400;
+    color: var(--text-secondary);
+  }
+  .mc-lift {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--hair);
+  }
+  .prose .mc-lift h4 {
+    margin: 0 0 4px;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  /* Six columns at any width: the sets of a day line up under each other. */
+  .prose .mc-lift ol {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .prose .mc-lift li {
+    margin: 0;
+    padding: 0;
+  }
+  .mc-lift strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .mc-lift li span {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .mc-lift .mc-top strong {
+    color: var(--accent-ink);
+  }
+  .prose .mc-tops .tool-table th,
+  .prose .mc-tops .tool-table td {
+    padding-right: 4px;
+  }
+  .fineprint {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+</style>

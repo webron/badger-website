@@ -12,7 +12,7 @@
     "astro": "astro",
     "sheets": "node tool/sheets/index.mjs",
     "test:sheets": "node --test tool/sheets/*.test.mjs",
-    "test:anchors": "node --test src/lib/heading-anchors.test.mjs src/lib/wayfinding.test.mjs src/lib/link-integrity.test.mjs src/lib/plates.test.js src/lib/gzclp-ladder.test.mjs"
+    "test:anchors": "node --test src/lib/heading-anchors.test.mjs src/lib/wayfinding.test.mjs src/lib/link-integrity.test.mjs src/lib/plates.test.js src/lib/plates-mini.test.js src/lib/strength.test.js src/lib/program-view.test.mjs src/lib/store-events.test.js src/lib/531.test.js src/lib/gzclp-ladder.test.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.5",

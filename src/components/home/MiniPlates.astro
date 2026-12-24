@@ -1,0 +1,257 @@
+---
+/**
+ * The first "between sets" card on the homepage: a plate calculator a visitor can use,
+ * where a screenshot of one used to be. Same math as the app and the full calculator
+ * (src/lib/plates.js), drawn like the app's plate sheet, in the theme of the screens
+ * beside it (the opposite of the page: the --rb-* tokens in src/styles/home.css).
+ *
+ * The plates are the app's default sets with two sizes left out in pounds: 55s and 15s.
+ * Most US racks have neither, and with a 55 in the list 225 lb loads as 55 + 35 instead
+ * of the two 45s everyone expects. The full calculator keeps the app's exact list and
+ * lets the reader switch sizes on and off.
+ */
+import { calculatePlates, DEFAULT_BAR, DEFAULT_PLATES } from '../../lib/plates.js';
+import { miniHtml, MINI_LEFT_OUT } from '../../lib/plates-mini.js';
+
+const first = { target: 225, bar: DEFAULT_BAR.lb, unit: 'lb' };
+const html = miniHtml(
+  calculatePlates({
+    targetWeight: first.target,
+    barWeight: first.bar,
+    plates: DEFAULT_PLATES.lb.filter((p) => !MINI_LEFT_OUT.lb.includes(p.weight)),
+  }),
+  first,
+);
+---
+
+<div class="mp" data-mini-plates>
+  <p class="mp-title" id="mp-title">Plate calculator</p>
+  <div class="mp-controls" role="group" aria-labelledby="mp-title">
+    <div class="mp-field">
+      <button type="button" class="mp-step" data-step="-1" aria-label="Less weight" disabled>&minus;</button>
+      <input
+        id="mp-target"
+        class="mp-input"
+        type="text"
+        inputmode="decimal"
+        autocomplete="off"
+        maxlength="6"
+        value={first.target}
+        aria-label="Target weight"
+        disabled
+      />
+      <button type="button" class="mp-step" data-step="1" aria-label="More weight" disabled>+</button>
+    </div>
+    <button type="button" class="mp-unit" data-unit aria-label="Unit: pounds. Switch to kilograms" disabled>lb</button>
+  </div>
+  <div class="mp-out" data-out aria-live="polite" set:html={html} />
+</div>
+
+<script>
+  import { calculatePlates, parseWeight, formatWeight, DEFAULT_BAR, DEFAULT_PLATES } from '../../lib/plates.js';
+  import { miniHtml, MINI_LEFT_OUT } from '../../lib/plates-mini.js';
+
+  const root = document.querySelector<HTMLElement>('[data-mini-plates]');
+  if (root) {
+    type Unit = 'kg' | 'lb';
+    const input = root.querySelector<HTMLInputElement>('.mp-input')!;
+    const unitBtn = root.querySelector<HTMLButtonElement>('[data-unit]')!;
+    const out = root.querySelector<HTMLElement>('[data-out]')!;
+    const EXAMPLE: Record<Unit, number> = { kg: 100, lb: 225 };
+    // One step is the smallest pair of plates most racks have.
+    const STEP: Record<Unit, number> = { kg: 2.5, lb: 5 };
+    const MAX = 9999;
+    let unit: Unit = 'lb';
+
+    const render = () => {
+      const target = parseWeight(input.value);
+      const bar = DEFAULT_BAR[unit];
+      input.setAttribute('aria-invalid', String(input.value.trim() !== '' && Number.isNaN(target)));
+      const plates = DEFAULT_PLATES[unit].filter((p) => !MINI_LEFT_OUT[unit].includes(p.weight));
+      out.innerHTML = miniHtml(
+        Number.isNaN(target) ? null : calculatePlates({ targetWeight: target, barWeight: bar, plates }),
+        { target, bar, unit },
+      );
+    };
+
+    root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const now = parseWeight(input.value);
+        const from = Number.isNaN(now) ? EXAMPLE[unit] : now;
+        input.value = formatWeight(Math.min(MAX, Math.max(0, from + Number(b.dataset.step) * STEP[unit])));
+        render();
+      }),
+    );
+    input.addEventListener('input', render);
+    unitBtn.addEventListener('click', () => {
+      const was = unit;
+      unit = unit === 'lb' ? 'kg' : 'lb';
+      // Swap the example for the other unit's; keep a number the visitor typed.
+      if (parseWeight(input.value) === EXAMPLE[was]) input.value = String(EXAMPLE[unit]);
+      unitBtn.textContent = unit;
+      unitBtn.setAttribute(
+        'aria-label',
+        unit === 'lb' ? 'Unit: pounds. Switch to kilograms' : 'Unit: kilograms. Switch to pounds',
+      );
+      render();
+    });
+
+    // Drawn disabled, so without JavaScript nothing looks like it should work.
+    root.querySelectorAll<HTMLInputElement | HTMLButtonElement>('input, button').forEach((el) => (el.disabled = false));
+  }
+</script>
+
+<style is:global>
+  .mp {
+    display: flex;
+    flex-direction: column;
+    /* The shape of the crops beside it, so the three cards line up. */
+    aspect-ratio: 580 / 600;
+    padding: 7% 6.5% 6%;
+    background: var(--rb-surface);
+    color: var(--rb-text);
+  }
+
+  .mp-title {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .mp-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .mp-field {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    border: 1.5px solid var(--rb-outline);
+    border-radius: 12px;
+    background: var(--rb-variant);
+  }
+
+  .mp-field:focus-within {
+    border-color: var(--rb-accent-ink);
+  }
+
+  .mp-step,
+  .mp-unit {
+    flex: none;
+    width: 48px;
+    height: 52px;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 11px;
+    font: inherit;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--rb-accent-ink);
+    cursor: pointer;
+  }
+
+  .mp-unit {
+    width: 56px;
+    height: auto;
+    border: 1.5px solid var(--rb-accent-ink);
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .mp-step:disabled,
+  .mp-unit:disabled {
+    cursor: default;
+  }
+
+  .mp-step:not(:disabled):hover,
+  .mp-unit:not(:disabled):hover {
+    background: color-mix(in srgb, var(--rb-accent-ink) 14%, transparent);
+  }
+
+  .mp-input {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 100%;
+    padding: 0;
+    background: none;
+    border: 0;
+    text-align: center;
+    font: inherit;
+    font-size: 28px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--rb-text);
+    opacity: 1;
+    -webkit-text-fill-color: currentColor;
+  }
+
+  .mp-input:focus {
+    outline: none;
+  }
+
+  .mp-step:focus-visible,
+  .mp-unit:focus-visible {
+    outline: 2px solid var(--rb-accent-ink);
+    outline-offset: 2px;
+  }
+
+  .mp-out {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .mp-draw {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    height: 104px;
+  }
+
+  .mp-plate {
+    flex: 0 1 13px;
+    height: calc(var(--h) * 1%);
+    background: var(--c);
+    border: 1px solid color-mix(in srgb, var(--rb-text) 45%, transparent);
+    border-radius: 3px;
+  }
+
+  .mp-shaft {
+    flex: none;
+    width: 56px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--rb-outline);
+  }
+
+  .mp-side {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mp-k,
+  .mp-sum {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--rb-secondary);
+  }
+
+  .mp-k {
+    margin-top: 6px;
+  }
+
+  .mp-sum {
+    margin-top: 4px;
+  }
+</style>

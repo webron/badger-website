@@ -6,6 +6,7 @@ import StoreBadges from '../components/StoreBadges.astro';
 import HomeScreen from '../components/home/HomeScreen.astro';
 import RestBar from '../components/home/RestBar.astro';
 import Crop from '../components/home/Crop.astro';
+import MiniPlates from '../components/home/MiniPlates.astro';
 import '../styles/home.css';
 import { APP_STORE_URL, INSTAGRAM_URL, PLAY_URL } from '../store-links';
 
@@ -15,14 +16,29 @@ import { APP_STORE_URL, INSTAGRAM_URL, PLAY_URL } from '../store-links';
 const description =
   'Badger is a workout and strength tracker for Android and iOS. Log a set and the rest timer starts, the plates are counted and your program picks the weights.';
 
-// The four importers. They link to the guide for each app: these pages answer a
-// question someone arrives with, and a crawler reads internal links from the
-// homepage as a statement of what matters on the site.
+// The importers in the app's own order (Import from another app). The first four link to
+// the guide for each app: these pages answer a question someone arrives with, and a
+// crawler reads internal links from the homepage as a statement of what matters on the
+// site. Fitbod, Lyfta and "any CSV" have no guide, so they go to their steps in the help.
 const importers = [
   { href: '/guides/fitnotes-alternative/', app: 'FitNotes' },
   { href: '/guides/strong-alternative/', app: 'Strong' },
   { href: '/guides/hevy-alternative/', app: 'Hevy' },
   { href: '/guides/moving-from-stronglifts/', app: 'StrongLifts' },
+  { href: '/help/getting-started/#importing-fitbod', app: 'Fitbod' },
+  { href: '/help/getting-started/#importing-lyfta', app: 'Lyfta' },
+  { href: '/help/getting-started/#importing-csv', app: 'Any CSV file' },
+];
+
+// What a session needs beyond sets and rest. Every line is a claim about the released app
+// and says what its help page says; the names match src/pages/guides/overview.astro.
+const alsoIn = [
+  { href: '/help/gyms/', name: 'Every gym you train at', text: 'Its machines, bars and plates. Records can stay separate per machine.' },
+  { href: '/help/set-types/', name: 'Supersets, drop sets, myo-reps', text: 'Rest-pause and left and right sets too, each logged the way you did it.' },
+  { href: '/help/routines/#swap-exercise', name: 'A swap when the rack is taken', text: 'Lifts for the same muscle that your gym has the equipment for.' },
+  { href: '/help/goals/', name: 'Goals per lift', text: 'Set 100 kg for a single or a two-minute plank and see what is left.' },
+  { href: '/guides/machines-and-cardio/', name: 'Cardio', text: 'Distance, time and pace for running, rowing and the bike.' },
+  { href: '/help/body/', name: 'Body weight, tape and photos', text: 'With a 7-day average that smooths out a heavy morning.' },
 ];
 
 // The "Find your path" group of src/components/HelpSidebar.astro, minus its first item
@@ -97,6 +113,13 @@ const structuredData = {
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(structuredData)} />
 
+  <!-- The hero phone, in the theme the page opens in. Only where it is above the fold: on a
+       phone it sits under the text and must not compete with the fonts. See HomeScreen. -->
+  <Fragment slot="head">
+    <link rel="preload" as="image" type="image/webp" href="/assets/screenshots/home/training-slate.webp" media="(min-width: 881px) and (prefers-color-scheme: light)" />
+    <link rel="preload" as="image" type="image/webp" href="/assets/screenshots/home/training-paper.webp" media="(min-width: 881px) and (prefers-color-scheme: dark)" />
+  </Fragment>
+
   <Header currentPath={Astro.url.pathname} />
 
   <main class="home" id="main">
@@ -132,9 +155,9 @@ const structuredData = {
 
         <div class="hero-phone">
           <HomeScreen
-            hero
             name="training"
-            alt="Training screen for Flat Barbell Bench Press with the sets already logged below the weight and reps boxes"
+            alt="Training screen for the back squat on a Madcow day: set 1 done at 50 kg, set 2 up next at 62.5 kg for 5, and the heavier sets listed below"
+            altPaper="Training screen for the dumbbell lateral raise: set 1 done at 35 lbs for 14, set 2 up next at 32.5 lbs for 13"
           />
           <RestBar />
           <div class="lockchip" aria-hidden="true">
@@ -153,24 +176,20 @@ const structuredData = {
         <div class="cards">
           <article class="card">
             <div class="shot">
-              <Crop
-                name="tools"
-                alt="Plate calculator showing 225 lbs on a 45 lb bar, with the plates for each side"
-                width={580}
-                height={600}
-              />
+              <MiniPlates />
             </div>
             <h3>Plates, counted.</h3>
             <p>
-              Type 225 and see what goes on each side, from the plates your gym has. Barbell,
-              machine or single-lever.
+              Try it: type a weight and see what goes on each side. In the app it counts the plates
+              your gym has. <a href="/tools/plate-calculator/">Full calculator</a>
             </p>
           </article>
           <article class="card">
             <div class="shot">
               <Crop
                 name="timer"
-                alt="Set timer counting down 47 seconds for a plank"
+                alt="Set timer counting down for a plank, with 24 seconds left"
+                altPaper="A plank being timed, 47 seconds in"
                 width={580}
                 height={580}
               />
@@ -185,7 +204,8 @@ const structuredData = {
             <div class="shot">
               <Crop
                 name="last"
-                alt="Set 2 on the training screen. The line above the weight and reps reads Plan: 14, Last: 13 at 32.5 lbs, RIR 2, 6 days ago. The fields show 32.5 lbs and 13 reps."
+                alt="Set 3 on the training screen. The line above the weight and reps reads Plan: 1+, Last: 5 at 75 kg, 5 weeks ago. The fields show 80 kg and 1+ reps."
+                altPaper="Set 2 on the training screen. The line above the weight and reps reads Plan: 14, Last: 13 at 32.5 lbs, RIR 2, 6 days ago. The fields show 32.5 lbs and 13 reps."
                 width={580}
                 height={600}
               />
@@ -247,11 +267,29 @@ const structuredData = {
       </div>
     </section>
 
+    <section class="sec" aria-labelledby="also-h">
+      <div class="wrap">
+        <div class="head center">
+          <h2 id="also-h">The rest of your training.</h2>
+          <div class="stripe"></div>
+        </div>
+        <ul class="ledger">
+          {alsoIn.map((a) => (
+            <li>
+              <a href={a.href}>{a.name}</a>
+              <span>{a.text}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="ledger-more"><a href="/guides/overview/">Everything Badger does</a></p>
+      </div>
+    </section>
+
     <section class="sec">
       <div class="wrap history">
         <h2>Bring your history with you.</h2>
         <div class="stripe"></div>
-        <p class="lede">Import your log from these four apps and pick up where you left off.</p>
+        <p class="lede">Import your log from another app and pick up where you left off.</p>
         <ul class="imports">
           {importers.map((i) => <li><a href={i.href}>{i.app}</a></li>)}
         </ul>

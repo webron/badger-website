@@ -37,10 +37,17 @@ A .badger file is a single JSON text file you can read in any text editor. It ho
 - [Starting Strength in Badger](https://badger.fit/guides/starting-strength-app/): The Starting Strength routine with alternating A and B days, weight added each session, and the stall rule.
 - [Push/pull/legs in Badger](https://badger.fit/guides/push-pull-legs-app/): The 6-day and 5-day push/pull/legs routines, what each day holds, and how Badger suggests the next weight.
 - [Upper/lower in Badger](https://badger.fit/guides/upper-lower-app/): The 4-day upper/lower routine with two strength days and two muscle-size days, plus the 3-day full body option.
-- [5/3/1 calculator](https://badger.fit/tools/531-calculator/): Set weights for the four-week 5/3/1 wave and Boring But Big from a training max or a recent best set, with the next cycle's max.
-- [Plate calculator](https://badger.fit/tools/plate-calculator/): The plates for each side of the bar for a target weight in kg or lb, heaviest first, from the plates you have, with what is left over when they can't make it exactly.
 - [Use your own AI](https://badger.fit/guides/ai/): How to hand an AI your CSV export or a routine file, prompts to start from, and how to import the routine it writes back.
 - [Exporting data](https://badger.fit/help/settings/#export): What the CSV export contains and how to read its columns.
+
+## Calculators
+
+- [All calculators](https://badger.fit/tools/): The list, in kg and lb.
+- [Plate calculator](https://badger.fit/tools/plate-calculator/): The plates for each side of the bar for a target weight in kg or lb, heaviest first, from the plates you have, with what is left over when they can't make it exactly.
+- [Warm-up calculator](https://badger.fit/tools/warmup-calculator/): One to six warm-up sets for a working weight, with reps and plates.
+- [One-rep max calculator](https://badger.fit/tools/one-rep-max-calculator/): An estimated max from one set by the Epley formula, the best weight for 1 to 12 reps, and 50 to 100% rounded to the plates.
+- [5/3/1 calculator](https://badger.fit/tools/531-calculator/): Set weights for the four-week 5/3/1 wave and Boring But Big from a training max or a recent best set, with the next cycle's max.
+- [Madcow 5x5 calculator](https://badger.fit/tools/madcow-calculator/): Every set of the medium, light and heavy day for twelve weeks, from current 5-rep maxes.
 
 ## Help
 

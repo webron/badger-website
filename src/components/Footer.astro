@@ -96,7 +96,7 @@ const year = new Date().getUTCFullYear();
     display: grid;
     grid-template-columns: max-content auto;
     column-gap: 22px;
-    row-gap: 8px;
+    row-gap: 0;
     justify-content: center;
     align-items: baseline;
   }
@@ -119,11 +119,12 @@ const year = new Date().getUTCFullYear();
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-start;
-    gap: 4px 22px;
+    gap: 0 22px;
   }
 
   .footer-links a {
-    font-size: 13px;
+    font-size: 14px;
+    line-height: 32px;
     color: var(--text-muted);
     text-decoration: none;
   }
@@ -213,7 +214,7 @@ const year = new Date().getUTCFullYear();
     }
 
     .footer-row-links {
-      gap: 4px 16px;
+      gap: 0 18px;
       justify-content: center;
     }
 

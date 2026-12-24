@@ -1,7 +1,9 @@
 ---
 import BadgerMark from './BadgerMark.astro';
+import SiteSearch from './SiteSearch.astro';
 import Stripe from './Stripe.astro';
 import { mainNav, searchHref, strip } from '../lib/wayfinding.mjs';
+import { appStoreUrl, campaignFor, playUrl } from '../store-links';
 
 interface Props {
   currentPath?: string;
@@ -9,6 +11,8 @@ interface Props {
 
 const { currentPath = '' } = Astro.props;
 const path = strip(currentPath);
+// Where "Get the app" goes on a phone (src/lib/store-events.js).
+const campaign = campaignFor(Astro.url.pathname);
 const navLinks = mainNav.map((l) => ({ ...l, active: l.match(path) }));
 ---
 
@@ -32,14 +36,20 @@ const navLinks = mainNav.map((l) => ({ ...l, active: l.match(path) }));
         ))
       }
 
-      <a class="nav-search" href={searchHref} aria-label="Search help and guides" title="Search help and guides">
+      <a class="nav-search" href={searchHref} data-site-search aria-label="Search" title="Search (press /)">
         <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false">
           <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.9"></circle>
           <line x1="15.5" y1="15.5" x2="20.5" y2="20.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></line>
         </svg>
       </a>
 
-      <a class="btn-accent" href="/#download">Get the app</a>
+      <a
+        class="btn-accent"
+        href="/#download"
+        data-get-app
+        data-app-store={appStoreUrl(campaign)}
+        data-play={playUrl(campaign)}>Get the app</a
+      >
 
       <!-- Phone menu: a native disclosure, so it works without script and keeps
            keyboard and screen-reader behavior. Shown at 680px and below, where
@@ -67,7 +77,7 @@ const navLinks = mainNav.map((l) => ({ ...l, active: l.match(path) }));
               ))
             }
             <li class="nav-menu-search">
-              <a class="nav-menu-link" href={searchHref}>Search help and guides</a>
+              <a class="nav-menu-link" href={searchHref} data-site-search>Search</a>
             </li>
           </ul>
         </div>
@@ -83,6 +93,7 @@ const navLinks = mainNav.map((l) => ({ ...l, active: l.match(path) }));
   </nav>
 </header>
 <Stripe class="header-stripe" />
+<SiteSearch />
 
 <script is:inline>
   // Close the phone menu on a link tap (a same-page link such as Search on the
@@ -139,6 +150,10 @@ const navLinks = mainNav.map((l) => ({ ...l, active: l.match(path) }));
       apply();
     }
   });
+</script>
+
+<script>
+  import '../lib/store-events.js';
 </script>
 
 <style>
@@ -234,6 +249,27 @@ const navLinks = mainNav.map((l) => ({ ...l, active: l.match(path) }));
     border-radius: 8px;
     color: var(--text-secondary);
     cursor: pointer;
+  }
+
+  /* The controls are drawn 30px tall; this makes the area that takes a tap 44px. */
+  #theme-toggle,
+  .nav-search,
+  .nav-menu-btn,
+  .nav-right .btn-accent {
+    position: relative;
+  }
+
+  #theme-toggle::after,
+  .nav-search::after,
+  .nav-menu-btn::after,
+  .nav-right .btn-accent::after {
+    content: '';
+    position: absolute;
+    inset: -7px -4px;
+  }
+
+  .nav-link {
+    padding-block: 12px;
   }
 
   .nav-search:focus-visible {
