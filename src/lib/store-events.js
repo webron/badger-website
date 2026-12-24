@@ -12,14 +12,15 @@ export function phoneStore(userAgent) {
 if (typeof document !== 'undefined') {
   // "Get the app" goes to the two badges on the home page. On a phone there is only one store that
   // fits, so the link goes there. The addresses are written into the header at build time and name
-  // the page they are on, like the badges' own. Without JavaScript the link works as before.
+  // the page they are on, like the badges' own. The taps get their own event names, so the badge
+  // counts stay comparable with the weeks before 2026-12-24. Without JavaScript the link works as before.
   const button = document.querySelector('[data-get-app]');
   const store = phoneStore(navigator.userAgent);
   const url = store && button?.getAttribute(store === 'ios' ? 'data-app-store' : 'data-play');
   if (url) {
     for (const link of document.querySelectorAll('a[href="/#download"]')) {
       link.setAttribute('href', url);
-      link.setAttribute('data-store-event', store === 'ios' ? 'store-appstore' : 'store-play');
+      link.setAttribute('data-store-event', store === 'ios' ? 'get-app-appstore' : 'get-app-play');
     }
   }
 
