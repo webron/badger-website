@@ -1,0 +1,244 @@
+---
+import HelpLayout from '../../layouts/HelpLayout.astro';
+import ArticleSchema from '../../components/ArticleSchema.astro';
+import FaqSchema from '../../components/FaqSchema.astro';
+import { DEFAULT_BAR, formatWeight as f } from '../../lib/plates.js';
+import { commonPlates } from '../../lib/tool-gear.js';
+import { warmupHtml } from '../../lib/tools-view.js';
+import '../../styles/tools.css';
+
+/**
+ * Warm-up calculator, 2026-12-23. Static page, no server.
+ *
+ * The math is src/lib/strength.js, a port of the app's generator at v1.1.22
+ * (warmup_generator.dart): Percent ramps 40 to 80% of the working weight, Plates 45 to 85%, reps
+ * fall from 8 to 3, every set floored to a load the plates make, sets on the same load merged.
+ * The app offers 1 to 6 sets and starts at 2 (app_settings.dart); this page starts at 3, the
+ * classic 40/60/80.
+ *
+ * App claims, checked 2026-12-23 against help/tools.astro #warmup-calc and help/settings.astro
+ * (v1.1.22).
+ */
+const EXAMPLE = { weight: 100, scheme: 'percent', count: 3, unit: 'kg' };
+const gear = { bar: DEFAULT_BAR.kg, plates: commonPlates('kg') };
+const COUNTS = [1, 2, 3, 4, 5, 6];
+
+const description =
+  'Warm-up set calculator for kg and lb. Enter your working weight and get the warm-up sets, with reps and the plates for each side of the bar.';
+
+const faq = [
+  {
+    q: 'How many warm-up sets do I need?',
+    a: 'Two or three for most lifts, and more as the weight goes up, because each jump gets bigger. The first lift of the day needs the most. A later lift that uses the same muscles often needs one.',
+  },
+  {
+    q: 'Do warm-up sets count toward my volume?',
+    a: 'Usually not. They get you ready and should not tire you. Badger leaves them out of your volume, records and graphs.',
+  },
+  {
+    q: 'How long should I rest between warm-up sets?',
+    a: 'Changing the plates is often rest enough. Take longer before the first working set. In Badger, warm-up sets have their own rest time, 1 minute unless you change it.',
+  },
+  {
+    q: 'Should I start with the empty bar?',
+    a: 'It is a good first set for a lift that feels stiff, or when you are learning it. The calculator does not add one unless your first set is that light, so do it before the sets listed here.',
+  },
+];
+---
+
+<HelpLayout
+  title="Warm-up calculator"
+  description={description}
+  next={[
+    { href: '/tools/plate-calculator/', label: 'Plate calculator', note: 'Set the plates your gym has.' },
+    { href: '/help/tools/#warmup-calc', label: 'Warm-up calculator in Badger', note: 'It adds the sets to your workout.' },
+    { href: '/#download', label: 'Get the app', note: 'App Store and Google Play.' },
+  ]}
+>
+  <ArticleSchema
+    slot="head"
+    headline="What warm-up sets should you do?"
+    description={description}
+    dateModified="2026-12-23"
+    about={['Warming up', 'Barbell training']}
+    breadcrumb={[{ name: 'Tools', url: '/tools/' }]}
+  />
+  <FaqSchema slot="head" faq={faq} />
+
+  <h1>What warm-up sets should you do?</h1>
+
+  <p>
+    Three sets do for most lifts: 40% of your working weight for 8 reps, 60% for 5 and 80% for 3.
+    Type your working weight for the sets and the plates, rounded down to what the bar can hold.
+  </p>
+
+  <div class="pc" id="calculator">
+    <form id="wu-form" hidden>
+      <div class="tool-row">
+        <div class="pc-field">
+          <label for="wu-weight">Working weight</label>
+          <div class="pc-input">
+            <input id="wu-weight" type="text" inputmode="decimal" autocomplete="off" value={f(EXAMPLE.weight)} />
+            <span class="pc-u" aria-hidden="true">kg</span>
+          </div>
+        </div>
+        <div class="pc-field">
+          <label for="wu-bar">Bar</label>
+          <div class="pc-input">
+            <input id="wu-bar" type="text" inputmode="decimal" autocomplete="off" value={f(gear.bar)} />
+            <span class="pc-u" aria-hidden="true">kg</span>
+          </div>
+        </div>
+        <fieldset class="pc-field">
+          <legend>Unit</legend>
+          <div class="pc-seg">
+            <label><input type="radio" name="wu-unit" value="kg" checked /><span>kg</span></label>
+            <label><input type="radio" name="wu-unit" value="lb" /><span>lb</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="tool-row wu-choices">
+        <fieldset class="pc-field">
+          <legend>Style</legend>
+          <div class="pc-seg">
+            <label><input type="radio" name="wu-scheme" value="percent" checked /><span class="wu-wide">Percent</span></label>
+            <label><input type="radio" name="wu-scheme" value="plates" /><span class="wu-wide">Plates</span></label>
+          </div>
+        </fieldset>
+        <div class="pc-field">
+          <label for="wu-count">Warm-up sets</label>
+          <select id="wu-count" class="pc-select">
+            {COUNTS.map((n) => <option value={n} selected={n === EXAMPLE.count}>{n}</option>)}
+          </select>
+        </div>
+      </div>
+    </form>
+    <script is:inline>
+      // Shown while the page is still parsing, so nothing below it moves later (CLS 0).
+      document.getElementById('wu-form').hidden = false;
+    </script>
+    <div class="tool-out" id="wu-out" aria-live="polite" set:html={warmupHtml({ ...EXAMPLE, gear })} />
+    <p class="pc-hint wu-plates">
+      <span id="wu-plates">Uses common gym plates.</span> <a href="/tools/plate-calculator/">Change the plates</a> on the plate calculator.
+    </p>
+    <noscript><p class="pc-hint">This is an example. Turn on JavaScript to type your own weight.</p></noscript>
+  </div>
+
+  <h2 id="styles">What is the difference between Percent and Plates?</h2>
+
+  <ul>
+    <li>
+      <strong>Percent</strong> goes from 40% to 80% of the working weight. The jump to your first
+      working set is bigger, and the warm-up costs you less.
+    </li>
+    <li>
+      <strong>Plates</strong> goes from 45% to 85%. The last warm-up is closer to the real thing,
+      which some people prefer on heavy days.
+    </li>
+  </ul>
+
+  <p>Both spread the sets evenly between those two ends.</p>
+
+  <h2 id="how">How are the sets worked out?</h2>
+
+  <ol>
+    <li>Take the percentages for the number of sets you chose.</li>
+    <li>Round each one down to a load the bar and plates can make. Nothing goes under the bar itself.</li>
+    <li>Drop a set that lands on the same weight as the one before it.</li>
+    <li>Set the reps, from 8 on the first set down to 3 on the last.</li>
+  </ol>
+
+  <h2 id="badger">Can Badger add the warm-ups to my workout?</h2>
+
+  <p>
+    Yes. Type your working weight on the training screen, tap the set type beside
+    <strong>SET</strong> and pick <strong>Warm-up calculator</strong>. Keep the sets you want, and
+    Badger puts them at the start of your set list.
+  </p>
+  <p>
+    It rounds to the plates of the gym you are in, or to the stack on a machine. Your usual style
+    and number of sets are in <strong>Settings &rarr; Logging sets</strong>, and any exercise can
+    have its own. See <a href="/help/tools/#warmup-calc">Warm-up calculator</a> in the help.
+  </p>
+
+  <h2 id="questions">Questions</h2>
+
+  {faq.map((item) => (
+    <>
+      <h3>{item.q}</h3>
+      <p>{item.a}</p>
+    </>
+  ))}
+</HelpLayout>
+
+<script>
+  import { parseWeight, formatWeight } from '../../lib/plates.js';
+  import { startUnit, gearFor, saveGear } from '../../lib/tool-gear.js';
+  import { warmupHtml } from '../../lib/tools-view.js';
+
+  type Unit = 'kg' | 'lb';
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const weight = $<HTMLInputElement>('wu-weight');
+  const bar = $<HTMLInputElement>('wu-bar');
+  const count = $<HTMLSelectElement>('wu-count');
+  const out = $('wu-out');
+  const units = [...document.querySelectorAll<HTMLInputElement>('input[name="wu-unit"]')];
+  const schemes = [...document.querySelectorAll<HTMLInputElement>('input[name="wu-scheme"]')];
+  const START = { kg: 100, lb: 225 };
+  let unit: Unit = 'kg';
+
+  function render() {
+    const w = parseWeight(weight.value);
+    const b = parseWeight(bar.value);
+    weight.setAttribute('aria-invalid', String(weight.value.trim() !== '' && !(w > 0)));
+    bar.setAttribute('aria-invalid', String(Number.isNaN(b)));
+    if (!(w > 0) || Number.isNaN(b)) {
+      out.innerHTML = `<p class="tool-note">Type ${w > 0 ? "the bar's weight" : 'your working weight'} in ${unit}, like ${w > 0 ? formatWeight(gearFor(unit).bar) : START[unit]}.</p>`;
+      return;
+    }
+    const scheme = schemes.find((s) => s.checked)!.value;
+    out.innerHTML = warmupHtml({ weight: w, scheme, count: Number(count.value), gear: { ...gearFor(unit), bar: b }, unit });
+  }
+
+  function setUnit(next: Unit) {
+    if (parseWeight(weight.value) === START[unit]) weight.value = String(START[next]);
+    unit = next;
+    units.forEach((u) => (u.checked = u.value === next));
+    document.querySelectorAll('.pc-u').forEach((el) => (el.textContent = next));
+    const gear = gearFor(next);
+    bar.value = formatWeight(gear.bar);
+    $('wu-plates').textContent = gear.own ? 'Uses the plates you set.' : 'Uses common gym plates.';
+    render();
+  }
+
+  $('wu-form').addEventListener('submit', (e) => e.preventDefault());
+  weight.addEventListener('input', render);
+  weight.addEventListener('focus', () => weight.select());
+  bar.addEventListener('input', () => {
+    const b = parseWeight(bar.value);
+    if (!Number.isNaN(b)) saveGear(unit, b);
+    render();
+  });
+  count.addEventListener('change', render);
+  schemes.forEach((s) => s.addEventListener('change', render));
+  units.forEach((u) =>
+    u.addEventListener('change', () => {
+      saveGear(u.value as Unit);
+      setUnit(u.value as Unit);
+    }),
+  );
+  setUnit(startUnit());
+</script>
+
+<style is:global>
+  .wu-choices {
+    grid-template-columns: auto minmax(84px, 1fr);
+  }
+  .pc-seg .wu-wide {
+    min-width: 0;
+    padding: 0 14px;
+  }
+  .prose .wu-plates {
+    margin: 14px 0 0;
+  }
+</style>

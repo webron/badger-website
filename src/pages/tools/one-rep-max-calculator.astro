@@ -1,0 +1,257 @@
+---
+import HelpLayout from '../../layouts/HelpLayout.astro';
+import ArticleSchema from '../../components/ArticleSchema.astro';
+import FaqSchema from '../../components/FaqSchema.astro';
+import { DEFAULT_BAR, formatWeight as f } from '../../lib/plates.js';
+import { commonPlates } from '../../lib/tool-gear.js';
+import { estimatedOneRm, weightForReps } from '../../lib/strength.js';
+import { oneRmHtml, repsHtml, percentHtml, round1 } from '../../lib/tools-view.js';
+import '../../styles/tools.css';
+
+/**
+ * One-rep max calculator, 2026-12-23. Static page, no server.
+ *
+ * The math is src/lib/strength.js, a port of the app's own at v1.1.22: Epley from one_rm.dart
+ * (weight x (1 + reps / 30), a single is itself) and the percent-of-max table from
+ * percent_of_max.dart (5% steps, nearest load the plates make, a tie to the lighter one).
+ * The tables ship filled in for the example, so the page reads the same without JavaScript.
+ *
+ * App claims, checked 2026-12-23 against help/tools.astro and help/progress.astro (v1.1.22):
+ * You -> Calculators has 1RM and Percent of max; the 1RM calculator is also in the training
+ * screen's menu; the estimated 1RM graph per exercise. "Most accurate between 2 and 10 reps" is
+ * the glossary's wording.
+ */
+const EXAMPLE = { weight: 100, reps: 5, unit: 'kg' };
+const max = estimatedOneRm(EXAMPLE.weight, EXAMPLE.reps);
+const gear = { bar: DEFAULT_BAR.kg, plates: commonPlates('kg') };
+
+const description =
+  'One-rep max calculator for kg and lb. Enter a set to get your estimated max, your best weight for 1 to 12 reps, and every percentage with the plates to load.';
+
+const faq = [
+  {
+    q: 'What is the Epley formula?',
+    a: 'One-rep max = weight x (1 + reps / 30). A set of 200 lb for 6 reps gives 200 x 1.2 = 240 lb. For a single rep, the max is the weight you lifted.',
+  },
+  {
+    q: 'Why do other calculators give a different number?',
+    a: 'They use another formula, such as Brzycki or Lombardi. The results are close for sets of 2 to 10 reps and drift apart above that. Pick one and stay with it, so the change over time means something.',
+  },
+  {
+    q: 'Should I test my one-rep max or estimate it?',
+    a: 'For planning, an estimate from a hard set of 3 to 5 is enough, and you can take a new one every week. A true max is worth testing when the single itself is the point, such as before a meet.',
+  },
+  {
+    q: 'Which max do percentage programs use?',
+    a: 'Many use a training max, a number a little below your real one. For 5/3/1 the usual advice is 85 to 90% of your one-rep max. The 5/3/1 calculator takes a recent set and works it out for you.',
+  },
+];
+---
+
+<HelpLayout
+  title="One-rep max calculator"
+  description={description}
+  next={[
+    { href: '/tools/warmup-calculator/', label: 'Warm-up calculator', note: 'The sets to do before the heavy ones.' },
+    { href: '/tools/531-calculator/', label: '5/3/1 calculator', note: 'Turn a recent set into four weeks.' },
+    { href: '/#download', label: 'Get the app', note: 'App Store and Google Play.' },
+  ]}
+>
+  <ArticleSchema
+    slot="head"
+    headline="What is your one-rep max?"
+    description={description}
+    dateModified="2026-12-23"
+    about={['One-repetition maximum', 'Strength training']}
+    breadcrumb={[{ name: 'Tools', url: '/tools/' }]}
+  />
+  <FaqSchema slot="head" faq={faq} />
+
+  <h1>What is your one-rep max?</h1>
+
+  <p>
+    Multiply the weight by one plus the reps divided by 30. A set of {f(EXAMPLE.weight)} kg for {EXAMPLE.reps}
+    comes to about {round1(max)} kg. Type a recent hard set below, and the tables under it follow.
+  </p>
+
+  <div class="pc" id="calculator">
+    <form id="rm-form" hidden>
+      <div class="tool-row">
+        <div class="pc-field">
+          <label for="rm-weight">Weight</label>
+          <div class="pc-input">
+            <input id="rm-weight" type="text" inputmode="decimal" autocomplete="off" value={f(EXAMPLE.weight)} />
+            <span class="pc-u" aria-hidden="true">kg</span>
+          </div>
+        </div>
+        <div class="pc-field">
+          <label for="rm-reps">Reps</label>
+          <div class="pc-input">
+            <input id="rm-reps" type="text" inputmode="numeric" autocomplete="off" value={EXAMPLE.reps} />
+          </div>
+        </div>
+        <fieldset class="pc-field">
+          <legend>Unit</legend>
+          <div class="pc-seg">
+            <label><input type="radio" name="rm-unit" value="kg" checked /><span>kg</span></label>
+            <label><input type="radio" name="rm-unit" value="lb" /><span>lb</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </form>
+    <script is:inline>
+      // Shown while the page is still parsing, so nothing below it moves later (CLS 0).
+      document.getElementById('rm-form').hidden = false;
+    </script>
+    <div class="tool-out" id="rm-out" aria-live="polite" set:html={oneRmHtml(EXAMPLE.weight, EXAMPLE.reps, EXAMPLE.unit)} />
+    <noscript><p class="pc-hint">This is an example. Turn on JavaScript to type your own set.</p></noscript>
+  </div>
+
+  <h2 id="reps">What could you lift for more reps?</h2>
+
+  <p>
+    The same formula run backward: the best weight your estimated max predicts at each rep count.
+    Use it to pick a weight when a plan changes from sets of 5 to sets of 8.
+  </p>
+
+  <div id="rm-reps-table" set:html={repsHtml(max, EXAMPLE.unit)} />
+
+  <h2 id="percentages">What does each percentage weigh?</h2>
+
+  <p>
+    Every 5% from your max down to half of it, rounded to the nearest weight the bar can hold, with
+    the plates for each side.
+  </p>
+
+  <form class="rm-bar" id="rm-bar-form" hidden>
+    <div class="pc-field">
+      <label for="rm-bar">Bar</label>
+      <div class="pc-input">
+        <input id="rm-bar" type="text" inputmode="decimal" autocomplete="off" value={f(gear.bar)} />
+        <span class="pc-u" aria-hidden="true">kg</span>
+      </div>
+    </div>
+    <p class="pc-hint">
+      <span id="rm-plates">Uses common gym plates.</span> <a href="/tools/plate-calculator/">Change the plates</a> on the plate calculator.
+    </p>
+  </form>
+  <script is:inline>
+    document.getElementById('rm-bar-form').hidden = false;
+  </script>
+
+  <div id="rm-percent-table" set:html={percentHtml(max, gear, EXAMPLE.unit)} />
+
+  <h2 id="accuracy">How accurate is the estimate?</h2>
+
+  <p>
+    Good enough to plan with, and best from a hard set of 2 to 10 reps. Above 10, how well you
+    handle long sets counts for more than strength does, and the number gets rough.
+  </p>
+  <p>
+    It also assumes you had little left. If you stopped with 3 reps to spare, add those 3 to the
+    reps you type in.
+  </p>
+
+  <h2 id="badger">Does Badger work this out for you?</h2>
+
+  <p>
+    Yes, from every working set you log. Each weight-and-reps exercise has an
+    <a href="/help/progress/#graphs">estimated 1RM graph</a>, and a set that beats your best estimate
+    is a <a href="/help/progress/#prs">personal record</a>, with more weight or with more reps.
+  </p>
+  <p>
+    Both tables are in the app too. Open <strong>You &rarr; Calculators</strong> for
+    <a href="/help/tools/#calculators">1RM</a> and <a href="/help/tools/#percent-of-max">Percent of max</a>,
+    which rounds to the bar and plates of your gym.
+  </p>
+
+  <h2 id="questions">Questions</h2>
+
+  {faq.map((item) => (
+    <>
+      <h3>{item.q}</h3>
+      <p>{item.a}</p>
+    </>
+  ))}
+</HelpLayout>
+
+<script>
+  import { parseWeight, formatWeight } from '../../lib/plates.js';
+  import { startUnit, gearFor, saveGear } from '../../lib/tool-gear.js';
+  import { estimatedOneRm } from '../../lib/strength.js';
+  import { oneRmHtml, repsHtml, percentHtml } from '../../lib/tools-view.js';
+
+  type Unit = 'kg' | 'lb';
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const weight = $<HTMLInputElement>('rm-weight');
+  const reps = $<HTMLInputElement>('rm-reps');
+  const bar = $<HTMLInputElement>('rm-bar');
+  const out = $('rm-out');
+  const units = [...document.querySelectorAll<HTMLInputElement>('input[name="rm-unit"]')];
+  const START = { kg: 100, lb: 225 };
+  const MAX_REPS = 30;
+  let unit: Unit = 'kg';
+
+  function render() {
+    const w = parseWeight(weight.value);
+    const r = Number(reps.value.trim() || NaN);
+    const b = parseWeight(bar.value);
+    const okW = w > 0;
+    const okR = Number.isInteger(r) && r >= 1 && r <= MAX_REPS;
+    weight.setAttribute('aria-invalid', String(weight.value.trim() !== '' && !okW));
+    reps.setAttribute('aria-invalid', String(reps.value.trim() !== '' && !okR));
+    bar.setAttribute('aria-invalid', String(Number.isNaN(b)));
+    // A half-typed number leaves the tables as they are.
+    if (!okW || !okR) {
+      const what = !okW ? `a weight in ${unit}, like ${formatWeight(START[unit])}` : `the reps as a whole number from 1 to ${MAX_REPS}`;
+      out.innerHTML = `<p class="tool-note">Type ${what}.</p>`;
+      return;
+    }
+    const max = estimatedOneRm(w, r);
+    out.innerHTML = oneRmHtml(w, r, unit);
+    $('rm-reps-table').innerHTML = repsHtml(max, unit);
+    if (!Number.isNaN(b)) $('rm-percent-table').innerHTML = percentHtml(max, { ...gearFor(unit), bar: b }, unit);
+  }
+
+  function setUnit(next: Unit) {
+    if (parseWeight(weight.value) === START[unit]) weight.value = String(START[next]);
+    unit = next;
+    units.forEach((u) => (u.checked = u.value === next));
+    document.querySelectorAll('.pc-u').forEach((el) => (el.textContent = next));
+    const gear = gearFor(next);
+    bar.value = formatWeight(gear.bar);
+    $('rm-plates').textContent = gear.own ? 'Uses the plates you set.' : 'Uses common gym plates.';
+    render();
+  }
+
+  document.querySelectorAll('#rm-form, #rm-bar-form').forEach((el) => el.addEventListener('submit', (e) => e.preventDefault()));
+  [weight, reps].forEach((el) => {
+    el.addEventListener('input', render);
+    el.addEventListener('focus', () => el.select());
+  });
+  bar.addEventListener('input', () => {
+    const b = parseWeight(bar.value);
+    if (!Number.isNaN(b)) saveGear(unit, b);
+    render();
+  });
+  units.forEach((u) =>
+    u.addEventListener('change', () => {
+      saveGear(u.value as Unit);
+      setUnit(u.value as Unit);
+    }),
+  );
+  setUnit(startUnit());
+</script>
+
+<style>
+  .rm-bar {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 14px;
+    align-items: end;
+    margin: 0 0 14px;
+  }
+  .rm-bar[hidden] {
+    display: none;
+  }
+</style>

@@ -1,0 +1,191 @@
+/* Shared by the calculators in src/pages/tools/: the card, its fields and the kg/lb switch.
+   Each page imports this file and adds what only it needs. */
+
+.pc {
+  margin: 24px 0 8px;
+  padding: 18px;
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  background: var(--surface);
+}
+/* Fields in a row. They wrap when a phone runs out of width. */
+.tool-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.tool-row + .tool-row {
+  margin-top: 14px;
+}
+.pc-field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.pc-field label,
+.pc-field legend,
+.pc-add > label {
+  display: block;
+  margin-bottom: 4px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.pc-input {
+  position: relative;
+}
+.pc-input input {
+  box-sizing: border-box;
+  width: 100%;
+  /* A fixed height, so the 24 px target, the 20 px bar and the 48 px kg/lb switch line up. */
+  height: 48px;
+  line-height: normal;
+  padding: 0 40px 0 12px;
+  font: inherit;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--text-muted);
+  border-radius: 6px;
+}
+.pc-input .pc-u {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  /* Fixed box, so the kg to lb swap after load moves nothing (Lighthouse counts it as CLS). */
+  width: 2ch;
+  text-align: left;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.pc-input input:focus {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 1px;
+}
+.pc-input input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+.pc-seg {
+  display: inline-flex;
+  border: 1px solid var(--text-muted);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.pc-seg label {
+  margin: 0;
+  position: relative;
+}
+.pc-seg input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+}
+.pc-seg span {
+  display: grid;
+  place-items: center;
+  min-width: 52px;
+  min-height: 46px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.pc-seg input:checked + span {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.pc-seg input:focus-visible + span {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: -3px;
+}
+
+.prose .pc-hint {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin: 4px 0 10px;
+}
+
+/* A choice of a few, in the shape of the native controls around it. */
+.pc-select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 48px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--text-muted);
+  border-radius: 6px;
+}
+.pc-select:focus {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 1px;
+}
+
+/* The one number a tool exists to give. */
+.tool-out {
+  margin-top: 18px;
+}
+.prose .tool-answer {
+  margin: 0;
+  color: var(--text);
+}
+.tool-answer strong {
+  display: block;
+  font-size: clamp(2.2rem, 9vw, 3rem);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.tool-answer .tool-u {
+  font-size: 0.5em;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.tool-answer .tool-k {
+  color: var(--text-secondary);
+}
+.prose .tool-note {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* Result tables: numbers line up, and rows are tall enough to read between sets. */
+.prose table.tool-table {
+  width: 100%;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.prose .tool-table th,
+.prose .tool-table td {
+  padding: 9px 10px 9px 0;
+  vertical-align: baseline;
+}
+.prose .tool-table tbody th {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+  border-bottom: 1px solid var(--hair);
+}
+.prose .tool-table td strong {
+  color: var(--text);
+  white-space: nowrap;
+}
+.prose .tool-table .tool-dim {
+  color: var(--text-muted);
+}
+.prose .tool-table tr.tool-work > * {
+  color: var(--accent-ink);
+}
+.prose .tool-table tr.tool-work strong {
+  color: var(--accent-ink);
+}

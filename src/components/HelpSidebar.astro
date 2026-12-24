@@ -13,7 +13,7 @@ const { currentPath, title = '', part = 'nav' } = Astro.props;
 const here = strip(currentPath);
 
 // One group per topic, in the order a new user meets them, with "Getting
-// started" on top. Each group has a `section` (help, guides or reference): the
+// started" on top. Each group has a `section` (help, guides, tools or reference): the
 // reader's own section is listed first. An item without a '#' is a PAGE row; an
 // item with one is an anchor row that belongs to the page row above it. Anchor
 // rows only show inside the open group, and the open group is the one holding
@@ -212,7 +212,6 @@ const nav = [
       { href: `/guides/stronglifts-5x5-tracker/`, label: 'StrongLifts 5x5' },
       { href: `/guides/gzclp-app/`, label: 'GZCLP' },
       { href: `/guides/531-app/`, label: '5/3/1 Boring But Big' },
-      { href: `/tools/531-calculator/`, label: '5/3/1 calculator' },
       { href: `/guides/nsuns-app/`, label: 'nSuns 531LP' },
       { href: `/guides/madcow-app/`, label: 'Madcow 5x5' },
       { href: `/guides/starting-strength-app/`, label: 'Starting Strength' },
@@ -224,10 +223,21 @@ const nav = [
     label: 'More guides',
     section: 'guides',
     items: [
-      { href: `/tools/plate-calculator/`, label: 'Plate calculator' },
       { href: `/guides/workout-tracker-no-subscription/`, label: 'No subscription' },
       { href: `/guides/ai/`, label: 'Use your own AI' },
       { href: `/guides/overview/`, label: 'Everything Badger does' },
+    ],
+  },
+  {
+    label: 'Calculators',
+    section: 'tools',
+    items: [
+      { href: `/tools/`, label: 'All calculators' },
+      { href: `/tools/plate-calculator/`, label: 'Plate calculator' },
+      { href: `/tools/warmup-calculator/`, label: 'Warm-up calculator' },
+      { href: `/tools/one-rep-max-calculator/`, label: 'One-rep max calculator' },
+      { href: `/tools/531-calculator/`, label: '5/3/1 calculator' },
+      { href: `/tools/madcow-calculator/`, label: 'Madcow 5x5 calculator' },
     ],
   },
   {
@@ -305,8 +315,8 @@ const isCurrent = (item) => isPageRow(item) && strip(item.href) === here;
 // the rest keep the order above (a stable sort).
 const section = sectionOf(here);
 const pagesOf = (g) => g.items.filter(isPageRow);
-const sectionLinks = { help: { href: '/help/', label: 'Help' }, guides: { href: '/guides/', label: 'Guides' }, reference: { href: null, label: 'Reference' } };
-const sections = ['help', 'guides', 'reference']
+const sectionLinks = { help: { href: '/help/', label: 'Help' }, guides: { href: '/guides/', label: 'Guides' }, tools: { href: '/tools/', label: 'Tools' }, reference: { href: null, label: 'Reference' } };
+const sections = ['help', 'guides', 'tools', 'reference']
   .sort((a, b) => Number(b === section) - Number(a === section))
   .map((s) => ({ ...sectionLinks[s], groups: nav.filter((g) => g.section === s) }));
 // A section whose only group carries its own name (Reference) takes no heading,
@@ -317,8 +327,8 @@ const anchorsOf = (g, item) => (isCurrent(item) && section === 'help' ? g.items.
 
 // Breadcrumb: the section, then this page. The two index pages are the section.
 const currentRow = nav.flatMap((g) => g.items).find(isCurrent);
-const crumbSection = section === 'help' ? { href: '/help/', label: 'Help' } : section === 'guides' ? { href: '/guides/', label: 'Guides' } : null;
-const isSectionIndex = here === '/help' || here === '/guides';
+const crumbSection = section && sectionLinks[section].href ? sectionLinks[section] : null;
+const isSectionIndex = ['/help', '/guides', '/tools'].includes(here);
 const crumbCurrent = isSectionIndex ? crumbSection.label : currentRow?.label ?? title;
 ---
 
