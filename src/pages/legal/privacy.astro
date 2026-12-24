@@ -13,8 +13,9 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     do leave your device on their own: your iPhone's backup to your own iCloud, and your
     Android phone's own backup to your own Google account, if you have that turned on.
     Both go straight to a cloud account only you control, never to a server of ours. If you turn
-    on music controls for a Wear OS watch, details of what is playing also go to that watch. This
-    policy explains what is stored, what leaves the device and where it goes, and your
+    on music controls for a Wear OS watch, details of what is playing also go to that watch. If you turn on
+    heart rate for that watch, its readings come to your phone. Both use Google's Wear OS link
+    between your devices. This policy explains what is stored, what leaves the device and where it goes, and your
     rights. Everything below describes the app unless it says otherwise; the
     <a href="#website">About this website</a> section covers badger.fit itself, which is
     a separate thing with separate answers.
@@ -23,7 +24,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <h2>Data stored on your device</h2>
   <p>The following is stored on your phone and is never sent to us:</p>
   <ul>
-    <li>Workouts, sets, and exercises (including weight, reps, distance, duration, RPE, RIR, whether a set went to failure, notes, comments, and - if you switch it on - the end-of-set heart rate read from Apple Health or Health Connect).</li>
+    <li>Workouts, sets, and exercises (including weight, reps, distance, duration, RPE, RIR, whether a set went to failure, notes, comments, and - if you switch it on - the end-of-set heart rate read from Apple Health, Health Connect or your Wear OS watch).</li>
     <li>Routines, routine days, and predefined sets.</li>
     <li>Body measurements and body-weight history, including any weigh-ins imported from Apple Health or Health Connect. Imported readings are saved in Badger's local database exactly like ones you type in, so they behave the same way everywhere else in the app - including in backups, except iCloud backups (see below).</li>
     <li>Daily macros (protein, calories and carbs, one row per day, with the name of the food app they came from), if you turn on Macros and read them from Apple Health or Health Connect. They are saved in Badger's local database. They are included in your backups, except iCloud backups (see below).</li>
@@ -141,12 +142,29 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     remove the access completely, turn Badger off in Android's Notification access screen.
   </p>
 
+  <h2>Heart rate on your watch (opt-in, Wear OS)</h2>
+  <p>
+    If you use Badger on a Wear OS watch, you can turn on <em>Track heart rate on the watch during
+    workouts</em> in the phone app. It is <strong>off by default</strong>. When you turn it on, the
+    watch asks for permission to read heart rate.
+  </p>
+  <ul>
+    <li><strong>What we read:</strong> your heart rate from the watch's sensor, only while a workout you started in Badger is running, and only when no other app is tracking a workout on the watch.</li>
+    <li><strong>Where it goes:</strong> only to your own phone, over Google's Wear OS link between your two devices. That link can pass through Google's servers when the watch is not connected to your phone directly. None of it is sent to us, and Badger does not write it to Health Connect.</li>
+    <li><strong>What we keep:</strong> one heart rate per set, stored with that set on your phone and included in your backups in the same way as your weights and reps. The other readings are held in memory only, never saved, and dropped after the sets have their numbers.</li>
+  </ul>
+  <p>
+    Turning the switch off stops the readings. Heart rates already saved with your sets stay there.
+    To remove the permission, use the watch's own settings.
+  </p>
+
   <h2>Device permissions</h2>
   <ul>
     <li><strong>Camera and photos</strong> - requested only when you choose to add a photo to a machine or attachment or take a progress photo, and only at that moment. Badger reads the single image you pick; it does not browse, index, or upload your photo library. Decline, and everything except equipment photos and the progress photo camera works exactly as before.</li>
     <li><strong>Face ID or fingerprint</strong> - used only if you turn on <em>Lock progress photos</em>. The check happens on your phone, and Badger never sees your face or fingerprint.</li>
     <li><strong>Notifications</strong> - used for the rest timer, the set timer, the active-workout notification, and the workout reminders you schedule yourself. All of them are local notifications raised by the app on your own device; none involve a server.</li>
     <li><strong>Health data</strong> - requested only when you turn on one of the Apple Health / Health Connect switches described above, and only for the specific categories that switch needs. Decline, and everything else in Badger works exactly as before.</li>
+    <li><strong>Heart rate (Wear OS watch)</strong> - requested on the watch only when you turn on <em>Track heart rate on the watch during workouts</em>, and used only as described above. Decline, and the switch turns itself off; everything else works exactly as before.</li>
     <li><strong>Notification access (Android)</strong> - requested only when you turn on <em>Music controls on your watch</em>, and used only for the music details described above. Decline, and everything else in Badger works exactly as before.</li>
   </ul>
 
