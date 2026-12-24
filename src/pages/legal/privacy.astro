@@ -84,6 +84,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     each is a separate switch in Settings, and each also has to be granted in the health
     app's own permission screen - for that one thing only, so allowing heart rate does not
     give Badger your weight history. No switch alone moves any data.
+    The Apple Watch beta is separate and has <a href="#apple-watch-beta">its own section</a>.
   </p>
   <ul>
     <li><strong>Writing workouts</strong> - when you turn this on, each finished workout is
@@ -168,9 +169,9 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     You can refuse any of them and still follow your workout on the watch.
   </p>
   <ul>
-    <li><strong>What the watch measures:</strong> heart rate and active calories, only while that session runs. It ends when you finish or discard the workout. If the watch cannot reach your phone, it ends by itself after about half an hour.</li>
-    <li><strong>What is saved:</strong> if <em>writing workouts</em> is on in the phone app, the watch saves the finished workout to Apple Health with its start and end times, and the heart rate and active calories the watch measured. The calories are Apple's measurement, and Badger adds no estimate of its own. If the switch is off, Badger saves no workout. Readings your watch took during the session can still be in Apple Health.</li>
-    <li><strong>Where it goes:</strong> to Apple Health on your own devices. The watch app does not show these readings, send them to the phone app or keep its own copy. It tells the phone app only when the session started and ended and whether the workout was saved. The workout you are doing is sent from your phone to your watch so the watch can show it. None of it is sent to us.</li>
+    <li><strong>What the watch measures:</strong> heart rate and active calories, only while that session runs. It ends when you finish or discard the workout. If the watch loses your phone during a workout, it normally ends by itself after about half an hour.</li>
+    <li><strong>What is saved:</strong> if <em>writing workouts</em> is on in the phone app and the watch hears from your phone that you finished, it saves the workout to Apple Health with its start and end times, and the heart rate and active calories the watch measured. The calories are Apple's measurement, and Badger adds no estimate of its own. If the switch is off, or the session ended for another reason, the watch saves no workout. Readings your watch took during the session can still be in Apple Health.</li>
+    <li><strong>Where it goes:</strong> to Apple Health on your own devices. The watch app does not show these readings, send them to the phone app or keep its own copy. About the session, it tells the phone app only which workout it was, when it started and ended, and whether it was saved. The workout you are doing is sent from your phone to your watch so the watch can show it, and what you tap there, such as a finished set, is sent back to your phone. None of it is sent to us.</li>
   </ul>
   <p>
     To remove the permissions, use Apple Health's own settings for Badger.
@@ -181,7 +182,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong>Camera and photos</strong> - requested only when you choose to add a photo to a machine or attachment or take a progress photo, and only at that moment. Badger reads the single image you pick; it does not browse, index, or upload your photo library. Decline, and everything except equipment photos and the progress photo camera works exactly as before.</li>
     <li><strong>Face ID or fingerprint</strong> - used only if you turn on <em>Lock progress photos</em>. The check happens on your phone, and Badger never sees your face or fingerprint.</li>
     <li><strong>Notifications</strong> - used for the rest timer, the set timer, the active-workout notification, and the workout reminders you schedule yourself. All of them are local notifications raised by the app on your own device; none involve a server.</li>
-    <li><strong>Health data</strong> - requested only when you turn on one of the Apple Health / Health Connect switches described above, and only for the specific categories that switch needs. Decline, and everything else in Badger works exactly as before.</li>
+    <li><strong>Health data (on your phone)</strong> - requested only when you turn on one of the Apple Health / Health Connect switches described above, and only for the specific categories that switch needs. Decline, and everything else in Badger works exactly as before.</li>
     <li><strong>Heart rate (Wear OS watch)</strong> - requested on the watch only when you turn on <em>Track heart rate on the watch during workouts</em>, and used only as described above. Decline, and the switch turns itself off; everything else works exactly as before.</li>
     <li><strong>Workouts, heart rate and active calories (Apple Watch beta)</strong> - requested on the watch the first time a workout session starts there, and used only as described above. Decline, and you can still follow your workout on the watch.</li>
     <li><strong>Notification access (Android)</strong> - requested only when you turn on <em>Music controls on your watch</em>, and used only for the music details described above. Decline, and everything else in Badger works exactly as before.</li>
