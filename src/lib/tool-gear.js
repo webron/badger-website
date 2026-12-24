@@ -22,9 +22,11 @@ const usable = (list) =>
   list.every((p) => p?.weight > 0 && Number.isInteger(p.quantity));
 
 /** The plate calculator saves its whole list on any change, so a list may still be the defaults.
-    The lb 55 is off by default, so on and off are compared too. */
+    The lb 55 is off by default, so on and off are compared too. Lists saved before that have no
+    `enabled` until a plate is switched, so a missing one is not a change. */
 const same = (p, d) =>
-  p.weight === d.weight && p.quantity === d.quantity && (p.enabled !== false) === (d.enabled !== false);
+  p.weight === d.weight && p.quantity === d.quantity &&
+  (p.enabled === undefined || p.enabled === (d.enabled !== false));
 const untouched = (list, unit) =>
   list.length === DEFAULT_PLATES[unit].length && list.every((p, i) => same(p, DEFAULT_PLATES[unit][i]));
 

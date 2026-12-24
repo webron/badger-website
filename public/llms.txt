@@ -16,10 +16,10 @@ A .badger file is a single JSON text file you can read in any text editor. It ho
 - [Full Body Starter](https://badger.fit/programs/full-body-starter.badger): Beginner.
 - [StrongLifts 5x5](https://badger.fit/programs/stronglifts-5x5.badger): Beginner.
 - [Starting Strength](https://badger.fit/programs/starting-strength.badger): Beginner.
-- [Dumbbell Full Body, 3 days](https://badger.fit/programs/dumbbell-full-body-3-day.badger): Beginner.
+- [Dumbbell Full Body, 3 days](https://badger.fit/programs/dumbbell-full-body-3-day.badger): Any level.
 - [Bodyweight Full Body, 3 days](https://badger.fit/programs/bodyweight-full-body-3-day.badger): Beginner.
 - [5/3/1 for Beginners](https://badger.fit/programs/531-beginners.badger): Beginner.
-- [Full Body, 3 days](https://badger.fit/programs/full-body-3-day.badger): Beginner.
+- [Full Body, 3 days](https://badger.fit/programs/full-body-3-day.badger): Any level.
 - [GZCLP](https://badger.fit/programs/gzclp.badger): Late beginner.
 - [5/3/1 Boring But Big](https://badger.fit/programs/531-bbb.badger): Intermediate.
 - [nSuns 531LP](https://badger.fit/programs/nsuns-531lp.badger): Intermediate.
