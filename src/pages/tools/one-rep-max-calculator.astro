@@ -177,7 +177,7 @@ const faq = [
 
 <script>
   import { parseWeight, formatWeight } from '../../lib/plates.js';
-  import { startUnit, gearFor, saveGear } from '../../lib/tool-gear.js';
+  import { startUnit, gearFor } from '../../lib/tool-gear.js';
   import { estimatedOneRm } from '../../lib/strength.js';
   import { oneRmHtml, repsHtml, percentHtml } from '../../lib/tools-view.js';
 
@@ -213,13 +213,16 @@ const faq = [
     if (!Number.isNaN(b)) $('rm-percent-table').innerHTML = percentHtml(max, { ...gearFor(unit), bar: b }, unit);
   }
 
+  // A changed bar, per unit, for this visit only.
+  const bars: Partial<Record<Unit, number>> = {};
+
   function setUnit(next: Unit) {
     if (parseWeight(weight.value) === START[unit]) weight.value = String(START[next]);
     unit = next;
     units.forEach((u) => (u.checked = u.value === next));
     document.querySelectorAll('.pc-u').forEach((el) => (el.textContent = next));
     const gear = gearFor(next);
-    bar.value = formatWeight(gear.bar);
+    bar.value = formatWeight(bars[next] ?? gear.bar);
     $('rm-plates').textContent = gear.own ? 'Uses the plates you set.' : 'Uses common gym plates.';
     render();
   }
@@ -231,15 +234,10 @@ const faq = [
   });
   bar.addEventListener('input', () => {
     const b = parseWeight(bar.value);
-    if (!Number.isNaN(b)) saveGear(unit, b);
+    if (!Number.isNaN(b)) bars[unit] = b;
     render();
   });
-  units.forEach((u) =>
-    u.addEventListener('change', () => {
-      saveGear(u.value as Unit);
-      setUnit(u.value as Unit);
-    }),
-  );
+  units.forEach((u) => u.addEventListener('change', () => setUnit(u.value as Unit)));
   setUnit(startUnit());
 </script>
 

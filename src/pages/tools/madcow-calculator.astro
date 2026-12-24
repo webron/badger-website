@@ -202,11 +202,10 @@ const faq = [
 
 <script>
   import { parseWeight, formatWeight } from '../../lib/plates.js';
-  import { startUnit, gearFor, saveGear } from '../../lib/tool-gear.js';
+  import { startUnit, gearFor } from '../../lib/tool-gear.js';
   import { madcowWeekHtml, madcowTopsHtml, MADCOW_WEEKS } from '../../lib/tools-view.js';
 
   type Unit = 'kg' | 'lb';
-  const STORE = 'badger.madcow-calculator.v1';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const program = JSON.parse($('program-data').textContent || '{}');
   const inputs = [...document.querySelectorAll<HTMLInputElement>('input[data-lift]')];
@@ -220,16 +219,9 @@ const faq = [
     lb: { 'mc-200': '265', 'mc-1': '185', 'mc-45': '165', 'mc-96': '120', 'mc-40': '315' },
   };
 
-  // What was typed, per unit, so a lifter can come back next week. It stays in this browser.
-  let saved: { typed?: Partial<Record<Unit, Record<string, string>>>; match?: string; week?: number } = {};
-  try {
-    saved = JSON.parse(localStorage.getItem(STORE) || '{}') || {};
-  } catch {}
-  const save = () => {
-    try {
-      localStorage.setItem(STORE, JSON.stringify(saved));
-    } catch {}
-  };
+  // What was typed, per unit, so switching units and back loses nothing. Kept in memory
+  // only: the privacy page says the site stores nothing that outlives a visit.
+  const typed: Partial<Record<Unit, Record<string, string>>> = {};
 
   let unit: Unit = 'kg';
 
@@ -254,7 +246,7 @@ const faq = [
     unit = u;
     units.forEach((r) => (r.checked = r.value === u));
     document.querySelectorAll('.pc-u').forEach((el) => (el.textContent = u));
-    const values = saved.typed?.[u] ?? EXAMPLE[u];
+    const values = typed[u] ?? EXAMPLE[u];
     inputs.forEach((el) => (el.value = values[el.dataset.lift!] ?? ''));
     $('mc-plates').textContent = gearFor(u).own ? 'Loads are rounded to the plates you set.' : 'Loads are rounded to common gym plates.';
     render();
@@ -262,8 +254,6 @@ const faq = [
 
   function setWeek(w: number) {
     weekSel.value = String(Math.min(MADCOW_WEEKS, Math.max(1, w)));
-    saved.week = Number(weekSel.value);
-    save();
     render();
     $('mc-status').textContent = `Week ${weekSel.value}`;
   }
@@ -272,28 +262,16 @@ const faq = [
   inputs.forEach((el) => {
     el.addEventListener('focus', () => el.select());
     el.addEventListener('input', () => {
-      saved.typed = { ...saved.typed, [unit]: Object.fromEntries(inputs.map((i) => [i.dataset.lift!, i.value])) };
-      save();
+      typed[unit] = Object.fromEntries(inputs.map((i) => [i.dataset.lift!, i.value]));
       render();
     });
   });
-  match.addEventListener('change', () => {
-    saved.match = match.value;
-    save();
-    render();
-  });
+  match.addEventListener('change', render);
   weekSel.addEventListener('change', () => setWeek(Number(weekSel.value)));
   prev.addEventListener('click', () => setWeek(Number(weekSel.value) - 1));
   next.addEventListener('click', () => setWeek(Number(weekSel.value) + 1));
-  units.forEach((r) =>
-    r.addEventListener('change', () => {
-      saveGear(r.value as Unit);
-      setUnit(r.value as Unit);
-    }),
-  );
+  units.forEach((r) => r.addEventListener('change', () => setUnit(r.value as Unit)));
 
-  if (saved.match === '1' || saved.match === '4') match.value = saved.match;
-  if (saved.week && saved.week >= 1 && saved.week <= MADCOW_WEEKS) weekSel.value = String(saved.week);
   setUnit(startUnit());
 </script>
 

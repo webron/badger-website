@@ -1,5 +1,6 @@
-// The unit, bar and plates the calculators share, kept in this browser under the plate
-// calculator's key. Set your gym's plates there once and every tool rounds to them.
+// The unit, bar and plates the calculators share: whatever the plate calculator has saved,
+// else the defaults. Read only. The privacy page says the site stores nothing that outlives a
+// visit, so no calculator but that one writes here.
 import { DEFAULT_PLATES, DEFAULT_BAR } from './plates.js';
 import { MINI_LEFT_OUT } from './plates-mini.js';
 
@@ -39,14 +40,4 @@ export function gearFor(unit) {
   const own = usable(list) && !untouched(list, unit);
   const bar = saved.bar?.[unit];
   return { bar: Number.isFinite(bar) && bar >= 0 ? bar : DEFAULT_BAR[unit], plates: own ? list : commonPlates(unit), own };
-}
-
-/** Keep the unit, and a bar when one is given. The plates belong to the plate calculator. */
-export function saveGear(unit, bar) {
-  try {
-    const saved = read();
-    saved.unit = unit;
-    if (Number.isFinite(bar)) saved.bar = { ...saved.bar, [unit]: bar };
-    localStorage.setItem(STORE, JSON.stringify(saved));
-  } catch {}
 }
