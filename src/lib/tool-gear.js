@@ -1,6 +1,6 @@
 // The unit, bar and plates the calculators share: whatever the plate calculator has saved,
-// else the defaults. Read only. The privacy page says the site stores nothing that outlives a
-// visit, so no calculator but that one writes here.
+// else the defaults. Read only: the privacy page names the plate calculator as the one tool that
+// saves anything, so no other calculator writes here.
 import { DEFAULT_PLATES, DEFAULT_BAR } from './plates.js';
 import { MINI_LEFT_OUT } from './plates-mini.js';
 
