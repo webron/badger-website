@@ -91,7 +91,9 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
       <em>when it started and when it ended</em>, and nothing else. There is deliberately
       no calorie estimate: a strength-training calorie figure cannot account for rest,
       body composition, or effort, so it would be a guess presented as a measurement.
-      Badger does not write exercises, weights, reps, or notes.</li>
+      Badger does not write exercises, weights, reps, or notes. The Apple Watch beta is different:
+      a workout it saves can also hold heart rate and active calories that the watch measured
+      (see <a href="#apple-watch-beta">Apple Watch beta</a>).</li>
     <li><strong>Reading body weight</strong> - when you turn this on, Badger reads body-weight
       readings from your health store and saves them in your local body tracker as ordinary
       entries. This switch asks for body weight only; heart rate and food have their own switches.
@@ -106,8 +108,8 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
       used to work out that one number and are then discarded - Badger does not keep a copy
       of your heart-rate history, and does not store any other health measurement. Reading
       happens only when a workout finishes and when you open its summary shortly afterwards;
-      there is no background monitoring, and Badger never writes heart rate back to your
-      health store.</li>
+      there is no background monitoring, and the phone app never writes heart rate back to your
+      health store. The Apple Watch beta works differently (see <a href="#apple-watch-beta">below</a>).</li>
     <li><strong>Reading macros</strong> - when you turn this on, Badger reads the daily
       protein, calories and carbohydrate totals that one food app of your choice has saved to your
       health store, and keeps one row per day in its local database, with the name of that app.
@@ -158,6 +160,22 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     To remove the permission, use the watch's own settings.
   </p>
 
+  <h2 id="apple-watch-beta">Apple Watch beta (TestFlight only)</h2>
+  <p>
+    This section applies only if you test Badger's Apple Watch app through TestFlight. When you start a
+    workout, the watch app runs a workout session, which keeps it on your wrist until you finish. The
+    first time, the watch asks for permission to save workouts and to read heart rate and active calories.
+    You can refuse any of them and still follow your workout on the watch.
+  </p>
+  <ul>
+    <li><strong>What the watch measures:</strong> heart rate and active calories, only while that session runs. It ends when you finish or discard the workout. If the watch cannot reach your phone, it ends by itself after about half an hour.</li>
+    <li><strong>What is saved:</strong> if <em>writing workouts</em> is on in the phone app, the watch saves the finished workout to Apple Health with its start and end times, and the heart rate and active calories the watch measured. The calories are Apple's measurement, and Badger adds no estimate of its own. If the switch is off, Badger saves no workout. Readings your watch took during the session can still be in Apple Health.</li>
+    <li><strong>Where it goes:</strong> to Apple Health on your own devices. The watch app does not show these readings, send them to the phone app or keep its own copy. It tells the phone app only when the session started and ended and whether the workout was saved. The workout you are doing is sent from your phone to your watch so the watch can show it. None of it is sent to us.</li>
+  </ul>
+  <p>
+    To remove the permissions, use Apple Health's own settings for Badger.
+  </p>
+
   <h2>Device permissions</h2>
   <ul>
     <li><strong>Camera and photos</strong> - requested only when you choose to add a photo to a machine or attachment or take a progress photo, and only at that moment. Badger reads the single image you pick; it does not browse, index, or upload your photo library. Decline, and everything except equipment photos and the progress photo camera works exactly as before.</li>
@@ -165,6 +183,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong>Notifications</strong> - used for the rest timer, the set timer, the active-workout notification, and the workout reminders you schedule yourself. All of them are local notifications raised by the app on your own device; none involve a server.</li>
     <li><strong>Health data</strong> - requested only when you turn on one of the Apple Health / Health Connect switches described above, and only for the specific categories that switch needs. Decline, and everything else in Badger works exactly as before.</li>
     <li><strong>Heart rate (Wear OS watch)</strong> - requested on the watch only when you turn on <em>Track heart rate on the watch during workouts</em>, and used only as described above. Decline, and the switch turns itself off; everything else works exactly as before.</li>
+    <li><strong>Workouts, heart rate and active calories (Apple Watch beta)</strong> - requested on the watch the first time a workout session starts there, and used only as described above. Decline, and you can still follow your workout on the watch.</li>
     <li><strong>Notification access (Android)</strong> - requested only when you turn on <em>Music controls on your watch</em>, and used only for the music details described above. Decline, and everything else in Badger works exactly as before.</li>
   </ul>
 
