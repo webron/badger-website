@@ -12,10 +12,12 @@ test('strip drops one trailing slash, keeps the root, and tolerates empty input'
   assert.equal(strip(undefined), '/');
 });
 
-test('Guides lights up on the calculators, Programs only on its own page', () => {
+test('Tools lights up on every calculator, Programs only on its own page', () => {
   const by = Object.fromEntries(mainNav.map((n) => [n.label, n.match]));
-  assert.equal(by.Guides('/tools/531-calculator'), true);
-  assert.equal(by.Guides('/tools/plate-calculator'), true);
+  assert.equal(by.Tools('/tools'), true);
+  assert.equal(by.Tools('/tools/plate-calculator'), true);
+  assert.equal(by.Guides('/tools/plate-calculator'), false);
+  assert.equal(by.Tools('/help/tools'), false);
   assert.equal(by.Guides('/guides/ai'), true);
   assert.equal(by.Guides('/guides'), true);
   assert.equal(by.Programs('/programs'), true);
@@ -25,7 +27,8 @@ test('Guides lights up on the calculators, Programs only on its own page', () =>
 test('a path lights exactly one header entry, and prefix lookalikes light none', () => {
   const lit = (p) => mainNav.filter((n) => n.match(p)).map((n) => n.label);
   assert.deepEqual(lit('/help/logging'), ['Help']);
-  assert.deepEqual(lit('/glossary'), ['Glossary']);
+  assert.deepEqual(lit('/help/tools'), ['Help']);
+  assert.deepEqual(lit('/glossary'), []);
   assert.deepEqual(lit('/helpful'), []);
   assert.deepEqual(lit('/guidesx'), []);
   assert.deepEqual(lit('/'), []);
@@ -34,7 +37,8 @@ test('a path lights exactly one header entry, and prefix lookalikes light none',
 test('sectionOf buckets pages and gives legal and unknown pages none', () => {
   assert.equal(sectionOf('/help/'), 'help');
   assert.equal(sectionOf('/help/body/'), 'help');
-  assert.equal(sectionOf('/tools/531-calculator/'), 'guides');
+  assert.equal(sectionOf('/tools/531-calculator/'), 'tools');
+  assert.equal(sectionOf('/tools/'), 'tools');
   assert.equal(sectionOf('/guides/ai'), 'guides');
   assert.equal(sectionOf('/glossary/'), 'reference');
   assert.equal(sectionOf('/changelog'), 'reference');

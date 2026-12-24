@@ -23,13 +23,17 @@
  *  - The time is 52dp / w800 / -1dp tracking / tabular, in a 56dp-tall line box.
  *  - Last 10 seconds: amber digits, amber drain, amber edge, 10% amber wash.
  *  - Rest over: the card fills with the accent and loses its edge. There is no
- *    -15 there, so the column grows left; "REST OVER" sits over "Set 4 is up"
+ *    -15 there, so the column grows left; "REST OVER" sits over "Set 2 is up"
  *    (20dp / w800), both centered in it. +15 is outlined in white, Done is the
  *    same filled tile as Skip, and the foot is an empty strip (white at 15%).
  *
  * The card takes the theme of the screen it sits on (the opposite of the page);
  * see the --rb-* tokens in src/styles/home.css. It is decoration, so aria-hidden.
  * With prefers-reduced-motion it stays on the running state.
+ *
+ * "Set 2" is what both captures under it show: set 1 ticked, set 2 highlighted. The
+ * slate capture has the app's own running bar in it, in the same place, and this card
+ * covers it, so keep `bottom` in step with the image if the capture changes.
  */
 ---
 
@@ -40,7 +44,7 @@
         <span class="rb-btn rb-step rb-lead-btn">&minus;15</span>
         <div class="rb-col">
           <div class="rb-label">
-            <span class="rb-lead" data-label>Rest</span><span class="rb-hint" data-hint>{' · then set 4'}</span>
+            <span class="rb-lead" data-label>Rest</span><span class="rb-hint" data-hint>{' · then set 2'}</span>
           </div>
           <div class="rb-line"><span class="rb-time" data-time>1:54</span></div>
         </div>
@@ -82,7 +86,7 @@
         card.dataset.state = 'over';
         label.textContent = 'Rest over';
         hint.hidden = true;
-        time.textContent = 'Set 4 is up';
+        time.textContent = 'Set 2 is up';
         tile.textContent = 'Done';
         drain.style.width = '0%';
         return;
@@ -120,7 +124,7 @@
     position: absolute;
     left: -22px;
     right: -22px;
-    bottom: 15%;
+    bottom: 9.6%;
     pointer-events: none;
     user-select: none;
   }

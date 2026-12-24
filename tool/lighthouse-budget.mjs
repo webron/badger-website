@@ -42,7 +42,16 @@ if (await answers()) {
 // cannot leave a child holding the port.
 const server = spawn('node_modules/.bin/astro', ['preview', '--port', String(PORT)], { stdio: 'ignore', detached: true });
 server.on('error', (e) => { console.error(`Could not start astro preview: ${e.message}`); process.exit(2); });
-const stop = () => { try { process.kill(-server.pid); } catch {} };
+// When an AI agent runs this, Astro 7 moves the preview into a process of its own that the group
+// kill cannot reach, and one left running blocks every later preview of this checkout. So the
+// server on OUR port is also stopped by the pid Astro records.
+const stop = () => {
+  try { process.kill(-server.pid); } catch {}
+  try {
+    const { pid, port } = JSON.parse(readFileSync('.astro/preview.json', 'utf8'));
+    if (port === PORT) process.kill(pid);
+  } catch {}
+};
 process.on('exit', stop);
 
 async function waitForServer() {
@@ -50,7 +59,7 @@ async function waitForServer() {
     if (await answers()) return;
     await new Promise((r) => setTimeout(r, 500));
   }
-  throw new Error(`astro preview did not answer on port ${PORT} within 30 s`);
+  throw new Error(`astro preview did not answer on port ${PORT} within 30 s. Is another preview of this checkout running? (npx astro preview status)`);
 }
 
 const out = mkdtempSync(join(tmpdir(), 'lh-'));

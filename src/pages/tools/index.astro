@@ -1,0 +1,137 @@
+---
+import HelpLayout from '../../layouts/HelpLayout.astro';
+
+/**
+ * The calculators' index, 2026-12-23. One row per tool, in the order you meet them in a workout.
+ * The rows reuse the guides index's ledger shape. The app claims in the last section were checked
+ * against help/tools.astro (v1.1.22).
+ */
+const everyLift = [
+  {
+    href: '/tools/plate-calculator/',
+    title: 'Plate calculator',
+    blurb: 'Type a target weight and see which plates go on each side of the bar. Set the plates your gym has, and the warm-up, one-rep max and Madcow calculators use them too.',
+  },
+  {
+    href: '/tools/warmup-calculator/',
+    title: 'Warm-up calculator',
+    blurb: 'From your working weight to one to six lighter sets, each with reps and plates.',
+  },
+  {
+    href: '/tools/one-rep-max-calculator/',
+    title: 'One-rep max calculator',
+    blurb: 'Turn a set of 5 into an estimated max, your best weight for 1 to 12 reps, and every percentage from 50 to 100.',
+  },
+];
+const programs = [
+  {
+    href: '/tools/531-calculator/',
+    title: '5/3/1 calculator',
+    blurb: 'Every set of the four-week wave from a training max or a recent set, plus Boring But Big and the next cycle.',
+  },
+  {
+    href: '/tools/madcow-calculator/',
+    title: 'Madcow 5x5 calculator',
+    blurb: 'Twelve weeks of medium, light and heavy days from your 5-rep maxes.',
+  },
+  {
+    href: '/programs/',
+    title: 'Program spreadsheets',
+    blurb: 'An Excel file and a CSV for each of sixteen programs, with the weights worked out from your starting numbers.',
+    go: 'See the programs',
+  },
+];
+const groups = [
+  { id: 'every-lift', label: 'For any lift', rows: everyLift },
+  { id: 'programs', label: 'For a program', rows: programs },
+];
+---
+
+<HelpLayout
+  title="Strength training calculators"
+  description="Plate, warm-up, one-rep max, 5/3/1 and Madcow 5x5 calculators in kg and lb. They round to weights you can load and run in your browser."
+  toc={false}
+  next={[
+    { href: '/help/tools/', label: 'Tools in Badger', note: 'The calculators in the app.' },
+    { href: '/programs/', label: 'Programs', note: 'Sixteen to download.' },
+    { href: '/#download', label: 'Get the app', note: 'App Store and Google Play.' },
+  ]}
+>
+  <h1>Strength training calculators</h1>
+  <p>
+    Work out the plates, the warm-up or the whole program before you get to the gym. Everything is in
+    kg or lb, rounds to weights you can load, and sends nothing you type anywhere.
+  </p>
+
+  {groups.map((g) => (
+    <>
+      <h2 id={g.id}>{g.label}</h2>
+      <ul class="tool-rows">
+        {g.rows.map((r) => (
+          <li>
+            <a class="tool-link" href={r.href}>
+              <span class="tool-link__head">
+                <span class="tool-link__title">{r.title}</span>
+                <span class="tool-link__go" aria-hidden="true">{r.go ?? 'Open'} &rarr;</span>
+              </span>
+              <span class="tool-link__blurb">{r.blurb}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  ))}
+
+  <h2 id="badger">Doing this in the middle of a workout?</h2>
+  <p>
+    Badger does it on the training screen, with your gym's plates and the weight you are about to
+    lift already filled in. A program there works out its own weights after every session. See
+    <a href="/help/tools/">Tools and calculators</a> and <a href="/help/progression/">Progression</a>.
+  </p>
+</HelpLayout>
+
+<style is:global>
+  .prose .tool-rows {
+    list-style: none;
+    margin: 0 0 26px;
+    padding: 0;
+  }
+  .prose .tool-rows li {
+    margin: 0;
+  }
+  .prose .tool-link {
+    display: block;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--hair);
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 0.12s;
+  }
+  .prose .tool-link:hover {
+    background: color-mix(in srgb, var(--accent) 7%, transparent);
+  }
+  .tool-link__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .tool-link__title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent-ink);
+  }
+  .tool-link:hover .tool-link__title {
+    text-decoration: underline;
+  }
+  .tool-link__go {
+    flex: none;
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+  .tool-link__blurb {
+    display: block;
+    margin-top: 3px;
+    color: var(--text-secondary);
+  }
+</style>

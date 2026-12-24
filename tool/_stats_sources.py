@@ -28,12 +28,17 @@ GC_SITE = "https://badgerfit.goatcounter.com"
 GC_TOKEN_PATH = os.path.expanduser("~/.config/goatcounter/token")
 
 # The store-link click events, named by data-store-event in
-# src/components/StoreBadges.astro. Renaming one there means renaming it here.
+# src/components/StoreBadges.astro and src/lib/store-events.js. Renaming one there
+# means renaming it here. The get-app pair is "Get the app" tapped on a phone, which
+# opens the store directly. Until that shipped (December 2026) it went to the badges,
+# so compare the sum of all four with earlier weeks.
 # store-testflight is retired but kept, so taps recorded before the App Store
 # listing existed do not silently vanish from the history.
 STORE_EVENTS = {
     "store-appstore": "App Store",
     "store-play": "Google Play",
+    "get-app-appstore": "Get the app, iPhone",
+    "get-app-play": "Get the app, Android",
     "store-testflight": "TestFlight (retired)",
 }
 

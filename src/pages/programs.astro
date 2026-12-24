@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { programView, HAVE } from '../lib/program-view.mjs';
 
 /**
  * The program gallery (M-web-4, spec: badger-fit
@@ -17,6 +18,10 @@ import { join } from 'node:path';
  *
  * The counts and the app version below are read from the files at build time,
  * so this page cannot drift from what it is handing out.
+ *
+ * 2026-12-23: a table to compare the programs, three filters over it, and every session's sets on
+ * the page. All of it is read from the files by src/lib/program-view.mjs, so it describes what the
+ * download holds. Each program's heading has its slug as an id (/programs/#gzclp).
  *
  * The closing section explains how the rule-bearing programs progress and
  * keeps one email link for program requests (the site counts page views and
@@ -53,6 +58,14 @@ const programCopy: ProgramCopy[] = [
     cadence: '3 days a week',
     blurb:
       'Two full-body days, A and B, that you alternate three times a week, with no equipment. It needs a floor, a wall and a doorway. Back work is lighter without a pull-up bar, so use a bar if you have one. On the Doorway Row, hold the door frame, never the door. There is no rule to set up: add reps first, then move to a harder version.',
+  },
+  {
+    slug: 'dumbbell-full-body-3-day',
+    title: 'Dumbbell Full Body (3-Day)',
+    level: 'Any level',
+    cadence: '3 days a week',
+    blurb:
+      'Two full-body days, A and B, that you alternate three times a week, with only dumbbells and a bench. Most sets are 8 to 12 reps. There is no rule to set up: when every set reaches the top of its reps, add a little weight next time.',
   },
   {
     slug: 'stronglifts-5x5',
@@ -119,6 +132,14 @@ const programCopy: ProgramCopy[] = [
       'The usual step after StrongLifts stops working: a heavy day, a light day and a medium day each week, with the lighter days written as percentages of the heavy one so the whole week moves together when the top set does. Progress is weekly instead of per session.',
   },
   {
+    slug: 'rep-waves-3-day',
+    title: 'Rep Waves (3-Day)',
+    level: 'Intermediate',
+    cadence: '3 days a week',
+    blurb:
+      'Three full-body days on machines and dumbbells, with no barbell. The exercises stay the same all the way through, and for variety the reps on the seven main lifts change every week: 10 to 12, then 8 to 10 a little heavier, then 6 to 8 heavier again. After the third week the weight goes up and the waves start over. The smaller lifts stay at 10 to 15 reps, or 8 to 12 on two of them, and add weight when every set reaches the top. The last lift of each day ends with a drop set.',
+  },
+  {
     slug: 'upper-lower-4-day',
     title: 'Upper / Lower',
     level: 'Intermediate',
@@ -133,22 +154,6 @@ const programCopy: ProgramCopy[] = [
     cadence: '4 days a week',
     blurb:
       'Power Hypertrophy Upper Lower. Heavy upper and lower days early in the week, sets of 3 to 5 on the main lifts, then an upper and a lower day of 8 to 12 reps later in the week. There is no rule to set up: when every set reaches the top of its reps, add a little weight next time.',
-  },
-  {
-    slug: 'dumbbell-full-body-3-day',
-    title: 'Dumbbell Full Body (3-Day)',
-    level: 'Any level',
-    cadence: '3 days a week',
-    blurb:
-      'Two full-body days, A and B, that you alternate three times a week, with only dumbbells and a bench. Most sets are 8 to 12 reps. There is no rule to set up: when every set reaches the top of its reps, add a little weight next time.',
-  },
-  {
-    slug: 'rep-waves-3-day',
-    title: 'Rep Waves (3-Day)',
-    level: 'Intermediate',
-    cadence: '3 days a week',
-    blurb:
-      'Three full-body days on machines and dumbbells, with no barbell. The exercises stay the same all the way through, and for variety the reps on the seven main lifts change every week: 10 to 12, then 8 to 10 a little heavier, then 6 to 8 heavier again. After the third week the weight goes up and the waves start over. The smaller lifts stay at 10 to 15 reps, or 8 to 12 on two of them, and add weight when every set reaches the top. The last lift of each day ends with a drop set.',
   },
   {
     slug: 'ppl-ul-5-day',
@@ -168,30 +173,9 @@ const programCopy: ProgramCopy[] = [
   },
 ];
 
-interface ProgramFile {
-  sessions: number;
-  exercises: number;
-  sets: number;
-  bytes: number;
-  appVersion: string;
-}
-
-function readProgram(slug: string): ProgramFile {
-  const raw = readFileSync(`${filesDir}/${slug}.badger`, 'utf8');
-  const parsed = JSON.parse(raw);
-  const days = parsed.payload.days as any[];
-  const exercises = days.reduce((n, d) => n + d.exercises.length, 0);
-  const sets = days.reduce(
-    (n, d) => n + d.exercises.reduce((m: number, e: any) => m + e.predefined_sets.length, 0),
-    0,
-  );
-  return {
-    sessions: days.length,
-    exercises,
-    sets,
-    bytes: Buffer.byteLength(raw, 'utf8'),
-    appVersion: parsed.app_version,
-  };
+function readProgram(slug: string) {
+  const parsed = JSON.parse(readFileSync(`${filesDir}/${slug}.badger`, 'utf8'));
+  return { ...programView(parsed.payload), appVersion: parsed.app_version as string };
 }
 
 // The guide that goes with each program, where one exists. 5/3/1 also has a
@@ -219,7 +203,14 @@ const guideFor: Record<string, { href: string; label: string; extra?: { href: st
   'full-body-3-day': { href: '/guides/upper-lower-app/#three-days', label: 'Full body in Badger' },
 };
 
-const programs = programCopy.map((p) => ({ ...p, file: readProgram(p.slug), guide: guideFor[p.slug] }));
+const programs = programCopy.map((p) => ({
+  ...p,
+  days: p.cadence[0],
+  // "Late beginner" sits between the two and "Any level" covers both, so they turn up for either.
+  levels: ['Late beginner', 'Any level'].includes(p.level) ? 'beginner intermediate' : p.level.toLowerCase(),
+  file: readProgram(p.slug),
+  guide: guideFor[p.slug],
+}));
 // Files are regenerated per release, so a newer program can sit beside older exports.
 const appVersions = [...new Set(programs.map((p) => p.file.appVersion))].sort();
 const appVersion = appVersions.join(' and ');
@@ -247,8 +238,6 @@ if (!filesCarryRules) {
       'from a rule-bearing build to hand the rules out with the files.',
   );
 }
-
-const fmtSize = (bytes: number) => `${(bytes / 1024).toFixed(1)} KB`;
 
 // How the rule-bearing programs progress, in four short cards. The detail
 // lives on /help/progression/; each card links to its section there.
@@ -286,107 +275,149 @@ const description =
 <BaseLayout title="Programs" fullTitle="Programs: GZCLP, 5/3/1, nSuns, Madcow and more - Badger" description={description}>
   <Header currentPath={Astro.url.pathname} />
 
-  <main class="doc">
+  <main class="doc" id="main">
     <span class="kicker">Starter routines</span>
     <h1>Programs</h1>
     <p class="lede">
-      Each of these is a <code>.badger</code> file: a routine you download, open on your phone, and
-      import into Badger in one step.
+      Sixteen lifting programs, each as a file that Badger imports in one step and as a spreadsheet
+      that works out your weights. All of them are also built into the app, under You &rarr; Routines.
     </p>
-    <ul class="intro-points">
-      <li>
-        All sixteen are also built into the app, under You &rarr; Routines, on a new install.
-      </li>
-      <li>
-        Already using Badger? Full Body Starter is added to your routine list when you update, and
-        5/3/1 for Beginners, PHUL and Dumbbell Full Body (3-Day) are added when you update to 1.1.21, and Rep Waves (3-Day) and Bodyweight Full Body (3-Day) when you update to 1.1.23.
-        For any other program, import the file.
-      </li>
-      <li>
-        {
-          filesCarryRules
-            ? 'Where a program has a rule for what happens next session (drop 10% after three misses, add 2.5 kg when every set lands), the rule comes with the file.'
-            : 'The files below carry sets, reps and structure. The progression rules that go with these programs are in the copies built into the app; the downloads here do not carry them yet.'
-        }
-      </li>
-      <li>
-        Every program also has a spreadsheet, as Excel and as CSV for Google Sheets. Enter your
-        starting numbers and it works out the weights for each set.
-      </li>
-    </ul>
-    <p class="sub">You can also use a file to:</p>
-    <ul class="uses">
-      <li>read a program before you commit to it</li>
-      <li>edit it before you import it</li>
-      <li>send it to a training partner</li>
-      <li>
-        give it to an AI as a worked example of the <a href="/badger-format/">file format</a> (the
-        <a href="/guides/ai/">Use your own AI</a> guide has the prompts)
-      </li>
-    </ul>
 
     <div class="rule-ink section-rule"></div>
-    <p class="caps section-label">Sixteen programs, ready to import</p>
+    <h2 class="caps section-label" id="compare">Which one fits your week?</h2>
 
-    <ul class="programs">
+    <form class="finder" id="finder" hidden>
+      <div>
+        <label for="f-days">Days a week</label>
+        <select id="f-days">
+          <option value="">Any</option>
+          {[...new Set(programs.map((p) => p.days))].sort().map((d) => <option value={d}>{d}</option>)}
+        </select>
+      </div>
+      <div>
+        <label for="f-level">Experience</label>
+        <select id="f-level">
+          <option value="">Any</option>
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+        </select>
+      </div>
+      <div class="finder-wide">
+        <label for="f-have">Equipment you have</label>
+        <select id="f-have">
+          <option value="">Any</option>
+          {HAVE.map((h) => <option value={h.id}>{h.label}</option>)}
+        </select>
+      </div>
+    </form>
+    <!-- Shown before the table is laid out, so revealing it moves nothing (layout shift 0.097). -->
+    <script is:inline>document.getElementById('finder').hidden = false;</script>
+
+    <table class="compare">
+      <caption class="sr-only">The programs side by side</caption>
+      <thead>
+        <tr>
+          <th scope="col">Program</th>
+          <th scope="col">Days</th>
+          <th scope="col" class="wide">Level</th>
+          <th scope="col">Equipment</th>
+          <th scope="col" class="wide">Weight goes up</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          programs.map((p) => (
+            <tr data-program={p.slug} data-days={p.days} data-level={p.levels} data-have={p.file.enough.join(' ')}>
+              <th scope="row">
+                <a href={`#${p.slug}`}>{p.title}</a>
+              </th>
+              <td class="tnum">{p.days}</td>
+              <td class="wide">{p.level}</td>
+              <td>{p.file.kit}</td>
+              <td class="wide">{p.file.increase}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p class="note finder-status" id="finder-status" role="status"></p>
+    <button class="finder-clear" id="finder-clear" type="button" hidden>Show all {programs.length}</button>
+
+    <div class="rule-ink section-rule"></div>
+    <h2 class="caps section-label" id="all">The programs</h2>
+
+    <ul class="programs programs-all">
       {
         programs.map((p) => (
-          <li class="program">
+          <li class="program" id={p.slug} data-entry={p.slug}>
             <div class="program-head">
-              <h2>{p.title}</h2>
+              <h3>{p.title}</h3>
               <span class="program-tag">
                 {p.level} &middot; {p.cadence}
               </span>
             </div>
-            <p class="program-meta tnum">
-              {p.file.sessions} {p.file.sessions === 1 ? 'session' : 'sessions'} &middot;{' '}
-              {p.file.exercises} exercises &middot; {p.file.sets} sets &middot;{' '}
-              {fmtSize(p.file.bytes)}
-            </p>
             <p class="program-blurb">{p.blurb}</p>
-            {p.guide && (
-              <p class="program-get">
-                Guide:{' '}
+            <details class="sessions">
+              <summary>
+                <span class="sessions-t">See every set</span>{' '}
+                <span class="sessions-n tnum">
+                  {p.file.sessions.length === 1
+                    ? `1 session, ${p.file.setsEach} sets`
+                    : `${p.file.sessions.length} sessions, ${p.file.setsEach} sets each`}
+                </span>
+              </summary>
+              <div class="sessions-grid">
+                {p.file.sessions.map((d) => (
+                  <div class="session">
+                    <h4>{d.name}</h4>
+                    <ul>
+                      {d.exercises.map((e) => (
+                        <li>
+                          <span class="session-ex">{e.name}</span> <span class="session-sets tnum">{e.sets.replaceAll(' x ', '\u00a0x\u00a0')}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </details>
+            <div class="program-get">
+              <a class="download-btn" href={`/programs/${p.slug}.badger`} download>
+                Download for Badger<span class="sr-only">: {p.title}</span>
+              </a>
+              <a class="download" href={`/programs/sheets/${p.slug}-spreadsheet.xlsx`} download>
+                Excel<span class="sr-only"> spreadsheet: {p.title}</span>
+              </a>
+              <a class="download" href={`/programs/sheets/${p.slug}-spreadsheet.csv`} download>
+                Google Sheets (CSV)<span class="sr-only">: {p.title}</span>
+              </a>
+              {p.guide && (
                 <a class="download" href={p.guide.href}>
                   {p.guide.label}
                 </a>
-                {p.guide.extra && (
-                  <>
-                    {' '}
-                    <a class="download" href={p.guide.extra.href}>
-                      {p.guide.extra.label}
-                    </a>
-                  </>
-                )}
-              </p>
-            )}
-            <p class="program-get">
-              <a class="download-btn" href={`/programs/${p.slug}.badger`} download>
-                Download {p.slug}.badger
-              </a>
-            </p>
-            <p class="program-get">
-              Spreadsheet:{' '}
-              <a class="download download-sheet" href={`/programs/sheets/${p.slug}-spreadsheet.xlsx`} download>
-                Excel
-              </a>
-              {' '}
-              <a class="download download-sheet" href={`/programs/sheets/${p.slug}-spreadsheet.csv`} download>
-                CSV for Google Sheets
-              </a>
-            </p>
+              )}
+              {p.guide?.extra && (
+                <a class="download" href={p.guide.extra.href}>
+                  {p.guide.extra.label}
+                </a>
+              )}
+            </div>
           </li>
         ))
       }
     </ul>
 
     <p class="note">
+      "5+" means as many reps as you can, and at least 5. A stall is when you miss your reps, and the
+      app's rule decides when that changes the sets.
+    </p>
+    <p class="note">
       Exported from Badger <span class="tnum">{appVersion}</span>, schema{' '}
       <code>share/v1</code>.
     </p>
 
     <div class="rule-ink section-rule"></div>
-    <p class="caps section-label">How to import one</p>
+    <h2 class="caps section-label" id="import">How to import one</h2>
     <ol class="steps">
       <li>Download the file on the phone you train with. It saves like any other download.</li>
       <li>
@@ -400,18 +431,38 @@ const description =
         yours arrives as "(imported)".
       </li>
     </ol>
+    <ul class="intro-points">
+      <li>
+        {
+          filesCarryRules
+            ? 'Where a program has a rule for what happens next session (drop 10% after three misses, add 2.5 kg when every set lands), the rule comes with the file.'
+            : 'The files carry sets, reps and structure. The progression rules that go with these programs are in the copies built into the app; the downloads here do not carry them yet.'
+        }
+      </li>
+      <li>
+        A new install has all sixteen. If you had Badger before 1.1.23, updating adds Rep Waves (3-Day)
+        and Bodyweight Full Body (3-Day). From before 1.1.21, it also adds Full Body Starter, 5/3/1 for
+        Beginners, PHUL and Dumbbell Full Body (3-Day). For any other program, import the file.
+      </li>
+      <li>
+        You can edit a file before you import it, send it to a training partner, or give it to an AI as
+        an example of the <a href="/badger-format/">file format</a>. The
+        <a href="/guides/ai/">Use your own AI</a> guide has the prompts.
+      </li>
+    </ul>
     <p class="note">
       More detail in <a href="/help/routines/#sharing">routines</a> and{' '}
       <a href="/help/settings/#data">your data</a>.
     </p>
 
     <div class="rule-ink section-rule"></div>
-    <p class="caps section-label">How the programs progress</p>
+    <h2 class="caps section-label" id="progress">How the programs progress</h2>
     <p class="notyet-lede">
-      Where a program has a rule for what happens next session, Badger runs it for you. Eight of these
-      programs come with their rules already set up in the app: <strong>StrongLifts 5x5</strong>,{' '}
-      <strong>Starting Strength</strong>, <strong>GZCLP</strong>, <strong>5/3/1 BBB</strong>, <strong>5/3/1 for Beginners</strong>,{' '}
-      <strong>nSuns 531LP</strong>, <strong>Madcow 5x5</strong> and <strong>Rep Waves (3-Day)</strong>. The{' '}
+      Eight of these programs come with rules for the next session, and Badger runs them for you:{' '}
+      <strong>StrongLifts 5x5</strong>, <strong>Starting Strength</strong>, <strong>GZCLP</strong>,{' '}
+      <strong>5/3/1 Boring But Big</strong>, <strong>5/3/1 for Beginners</strong>,{' '}
+      <strong>nSuns 531LP</strong>, <strong>Madcow 5x5</strong> and{' '}
+      <strong>Rep Waves (3-Day)</strong>. The{' '}
       <a href="/badger-format/#progression">file format</a> lists the keys a rule is written with.
     </p>
 
@@ -420,7 +471,7 @@ const description =
         progressCards.map((n) => (
           <li class="program">
             <div class="program-head">
-              <h2>{n.title}</h2>
+              <h3>{n.title}</h3>
             </div>
             <p class="program-blurb">
               {n.body}{' '}
@@ -445,6 +496,49 @@ const description =
   <Footer />
 </BaseLayout>
 
+<script>
+  // The finder narrows the table and the entries under it together. Without JavaScript the form
+  // stays hidden and everything is listed.
+  const form = document.querySelector<HTMLFormElement>('#finder')!;
+  const status = document.querySelector<HTMLElement>('#finder-status')!;
+  const clear = document.querySelector<HTMLButtonElement>('#finder-clear')!;
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-program]')];
+  const pick = (id: string) => form.querySelector<HTMLSelectElement>(id)!;
+  const days = pick('#f-days');
+  const level = pick('#f-level');
+  const have = pick('#f-have');
+
+  function apply() {
+    let shown = 0;
+    for (const row of rows) {
+      const fits =
+        (!days.value || row.dataset.days === days.value) &&
+        (!level.value || row.dataset.level!.split(' ').includes(level.value)) &&
+        (!have.value || row.dataset.have!.split(' ').includes(have.value));
+      row.hidden = !fits;
+      document.getElementById(row.dataset.program!)!.hidden = !fits;
+      if (fits) shown++;
+    }
+    const on = Boolean(days.value || level.value || have.value);
+    status.textContent = !on
+      ? ''
+      : shown
+        ? `${shown} of ${rows.length} programs`
+        : 'None of these fit all of that. Try one choice fewer.';
+    clear.hidden = !on;
+  }
+
+  form.addEventListener('change', apply);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  clear.addEventListener('click', () => {
+    form.reset();
+    apply();
+    days.focus();
+  });
+  // The browser puts a reader's choices back when they return to the page.
+  window.addEventListener('pageshow', apply);
+</script>
+
 <style>
   /* The shared page grid (--page-max, --page-pad, --read-max in global.css):
      one left edge on every page, with the text in a reading column. */
@@ -456,6 +550,14 @@ const description =
 
   .doc > * {
     max-width: var(--read-max);
+  }
+
+  /* The table and the program entries use the whole page grid. */
+  .doc > .compare,
+  .doc > .finder,
+  .doc > .section-rule,
+  .doc > .programs-all {
+    max-width: none;
   }
 
   .kicker {
@@ -480,14 +582,6 @@ const description =
     max-width: 60ch;
   }
 
-  .sub {
-    margin: 12px 0 0;
-    font-size: 14.5px;
-    line-height: 1.7;
-    color: var(--text-secondary);
-    max-width: 62ch;
-  }
-
   .section-rule {
     margin-top: 42px;
   }
@@ -500,6 +594,228 @@ const description =
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+
+  h2.section-label {
+    font-weight: 700;
+    scroll-margin-top: 12px;
+  }
+
+  /* ── Finder and comparison table ─────────────────────────────── */
+  .finder {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.6fr;
+    gap: 12px;
+    margin: 16px 0 0;
+  }
+  .finder[hidden] {
+    display: none;
+  }
+  .finder label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .finder select {
+    box-sizing: border-box;
+    width: 100%;
+    height: 46px;
+    padding: 0 10px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--text-muted);
+    border-radius: 6px;
+  }
+  .finder select:focus {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 1px;
+  }
+
+  .compare {
+    width: 100%;
+    margin: 26px 0 0;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--text-secondary);
+  }
+  .compare th,
+  .compare td {
+    padding: 11px 14px 11px 0;
+    text-align: left;
+    vertical-align: baseline;
+    border-bottom: 1px solid var(--hair);
+  }
+  .compare thead th {
+    padding-top: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--ink);
+  }
+  .compare .wide {
+    white-space: nowrap;
+  }
+  .compare tbody th {
+    font-weight: 600;
+  }
+  .compare tbody th a {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--accent-ink) 45%, transparent);
+  }
+  .compare tbody th a:hover {
+    text-decoration-color: var(--accent-ink);
+  }
+  .compare tr[hidden],
+  .program[hidden] {
+    display: none;
+  }
+  .finder-status:empty {
+    display: none;
+  }
+  .finder-clear {
+    margin: 10px 0 0;
+    min-height: 44px;
+    padding: 0 14px;
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--accent-ink);
+    background: transparent;
+    border: 1px solid var(--outline);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .finder-clear[hidden] {
+    display: none;
+  }
+
+  /* ── Sessions ────────────────────────────────────────────────── */
+  .sessions {
+    margin: 10px 0 0;
+  }
+  .sessions summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 8px;
+    min-height: 44px;
+    cursor: pointer;
+    font-size: 14.5px;
+    list-style: none;
+  }
+  .sessions summary::-webkit-details-marker {
+    display: none;
+  }
+  .sessions summary::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    margin: 0 3px 0 2px;
+    border: solid var(--accent-ink);
+    border-width: 0 2px 2px 0;
+    transform: rotate(-45deg);
+    transition: transform 0.12s;
+  }
+  .sessions[open] summary::before {
+    transform: rotate(45deg);
+  }
+  .sessions-t {
+    font-weight: 600;
+    color: var(--accent-ink);
+  }
+  .sessions-n {
+    color: var(--text-muted);
+  }
+  .sessions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    gap: 18px 32px;
+    padding: 8px 0 10px;
+  }
+  .session h4 {
+    margin: 0;
+    padding-bottom: 5px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    border-bottom: 2px solid var(--ink);
+  }
+  .session ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .session li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+    padding: 7px 0;
+    font-size: 14.5px;
+    line-height: 1.45;
+    border-bottom: 1px solid var(--hair);
+  }
+  .session-ex {
+    color: var(--text);
+  }
+  .session-sets {
+    white-space: pre-line;
+    color: var(--text-secondary);
+  }
+
+  /* With room to spare, a program's downloads stand beside its text. */
+  @media (min-width: 1000px) {
+    .programs-all .program {
+      display: grid;
+      grid-template-columns: minmax(0, var(--read-max)) minmax(0, 1fr);
+      column-gap: 72px;
+      align-items: start;
+    }
+    .programs-all .program > * {
+      grid-column: 1;
+    }
+    .programs-all .program[hidden] {
+      display: none;
+    }
+    .programs-all .program > .program-get {
+      grid-column: 2;
+      grid-row: 1 / span 4;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      margin: 0;
+    }
+    .programs-all .download-btn {
+      margin-bottom: 6px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sessions summary::before {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .finder {
+      grid-template-columns: 1fr 1fr;
+    }
+    .finder-wide {
+      grid-column: 1 / -1;
+    }
+    /* Level and the increase are in each program's own entry below. */
+    .compare .wide {
+      display: none;
+    }
   }
 
   /* Ledger rows, not cards: a hairline under each program and nothing boxed. */
@@ -517,7 +833,7 @@ const description =
 
   /* The program name is the entry's title, so it takes the serif. The numbers
      under it never do. */
-  .program h2 {
+  .program h3 {
     margin: 0;
     font-family: var(--font-serif);
     font-weight: 600;
@@ -536,12 +852,6 @@ const description =
     white-space: nowrap;
   }
 
-  .program-meta {
-    margin: 6px 0 0;
-    font-size: 12.5px;
-    color: var(--text-muted);
-  }
-
   .program-blurb {
     margin: 8px 0 0;
     font-size: 14.5px;
@@ -550,26 +860,30 @@ const description =
     max-width: 62ch;
   }
 
+  .program {
+    scroll-margin-top: 12px;
+  }
+
+  /* One row of actions: the file, then the other ways to have the program. */
   .program-get {
-    margin: 10px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 18px;
+    margin: 12px 0 0;
   }
 
   .download {
-    font-size: 13.5px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 14.5px;
     font-weight: 600;
     color: var(--accent-ink);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
     text-decoration-color: color-mix(in srgb, var(--accent-ink) 45%, transparent);
-  }
-
-  /* Secondary downloads stay text links, with a 44px tall tap area. */
-  .download-sheet {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding-inline: 4px;
   }
 
   .download:hover {
@@ -591,8 +905,8 @@ const description =
     text-decoration: none;
   }
 
-  .doc p a.download-btn,
-  .doc p a.download-btn:hover {
+  .doc li a.download-btn,
+  .doc li a.download-btn:hover {
     text-decoration: none;
   }
 
@@ -641,20 +955,6 @@ const description =
     line-height: 1.65;
     color: var(--text-muted);
     max-width: 62ch;
-  }
-
-  .uses {
-    list-style: disc;
-    margin: 6px 0 0 20px;
-    padding: 0;
-    font-size: 14.5px;
-    line-height: 1.7;
-    color: var(--text-secondary);
-    max-width: 62ch;
-  }
-
-  .uses li::marker {
-    color: var(--text-muted);
   }
 
   .notyet-lede {

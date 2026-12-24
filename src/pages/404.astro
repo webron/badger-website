@@ -13,7 +13,7 @@ import Footer from '../components/Footer.astro';
  * of them.
  *
  * Deliberately short. Someone here is lost, not browsing: name what happened,
- * then hand them the five places worth going. No app pitch - the CTA is on
+ * then hand them the six places worth going. No app pitch - the CTA is on
  * every page they might land on next.
  */
 
@@ -26,6 +26,7 @@ const destinations = [
   },
   { href: '/guides/', label: 'Guides', note: 'Short walkthroughs. Pick the one that sounds like you.' },
   { href: '/programs/', label: 'Programs', note: 'The built-in programs and what each one asks of you.' },
+  { href: '/tools/', label: 'Tools', note: 'Plate, warm-up, one-rep max, 5/3/1 and Madcow calculators.' },
   { href: '/glossary/', label: 'Glossary', note: 'The words the app uses, defined.' },
 ];
 ---
@@ -38,7 +39,7 @@ const destinations = [
 
   <Header currentPath={Astro.url.pathname} />
 
-  <main class="doc">
+  <main class="doc" id="main">
     <span class="kicker">Error 404</span>
     <h1>That page is not here.</h1>
     <p class="lede">
