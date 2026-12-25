@@ -274,11 +274,16 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <ul>
     <li><strong>Add or take off time:</strong> tap <strong>+15</strong> or <strong>-15</strong>. A <strong>-15</strong> that would pass zero ends the rest.</li>
     <li><strong>Last 10 seconds:</strong> the countdown turns amber. The sound waits for zero.</li>
-    <li><strong>At zero:</strong> the card reads <strong>Rest over</strong> and names your next set, such as "Set 4 is up". Tap <strong>+15</strong> for more rest or <strong>Done</strong> to close it. Left alone, it closes after 5 seconds.</li>
+    <li><strong>At zero:</strong> the card reads <strong>Rest over</strong> and names your next set, such as "Set 4 is up". Tap <strong>+15</strong> for more rest or <strong>Done</strong> to close it. Left alone, it closes after 5 seconds, and the <a href="#since-set">time since your last set</a> takes its place.</li>
     <li><strong>Skip:</strong> the card reads <strong>Skipped</strong> for 4 seconds with an <strong>Undo</strong> button. Tap it and the rest comes back with the time it had left.</li>
-    <li><strong>Keyboard open:</strong> the card shrinks to a slim strip above the keys with the time, <strong>-15</strong>, <strong>+15</strong> and <strong>Skip</strong>.</li>
+    <li><strong>Keyboard open:</strong> the card shrinks to a slim strip above the keys with the time, <strong>-15</strong>, <strong>+15</strong> and <strong>Skip</strong>. It stays slim when the rest ends.</li>
   </ul>
-  <p>Tap the time to open the rest timer sheet: <strong>Stop</strong>, <strong>+30s</strong>, <strong>Restart</strong> from the full duration, or <a href="#rest-edit"><strong>Edit rest</strong></a>.</p>
+  <p>Tap the time to <a href="#rest-edit">change the rest</a> or start it again from the full duration.</p>
+
+  <h3 id="since-set">Time since your last set</h3>
+  <p>After a rest runs out, a slim strip counts up from your last set, such as <strong>1:52 since set 3</strong>. It makes no sound.</p>
+  <p>The strip goes away when you log a set, start another rest or a set timer, or finish your plan. It also goes after 10 minutes, or when you tap its <strong>&times;</strong>. It doesn't show after a rest you skipped, or when no rest ran.</p>
+  <p>If the rest ended while your phone was locked, the strip is there when you come back. The <a href="#lock-screen">lock screen</a> shows the same count.</p>
 
   <h3 id="rest-ladder">How long the rest is</h3>
   <p>Badger uses the first of these that has a value. Set the lower ones once and the higher ones only for the exceptions.</p>
@@ -312,7 +317,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   </ul>
 
   <h3 id="rest-edit">Change the rest mid-workout</h3>
-  <p>Tap the rest chip, or <strong>Edit rest</strong> on the running timer. Pick a time or type one (2, 0, 0 reads 2:00), choose where to <strong>Save to</strong> and tap <strong>Save</strong>. The sheet starts on the level that supplied the number, so you change what was in effect. Switch the choice first if you want something else.</p>
+  <p>Tap the rest chip, or the time on the rest card. Pick a time or type one (2, 0, 0 reads 2:00), choose where to <strong>Save to</strong> and tap <strong>Save</strong>. The sheet starts on the level that supplied the number, so you change what was in effect. Switch the choice first if you want something else.</p>
   <table>
     <thead>
       <tr><th>When you edit</th><th>It saves to</th><th>Other choices</th></tr>
@@ -328,7 +333,12 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   </table>
   <p>An edit made inside a routine stays in that routine: the exercise's own 1:30 stays for every other routine. A free workout has no routine, so the exercise default is the only level that lasts.</p>
   <p>Saving to a set updates the next rest in this workout too. If you had set a rest for just this workout, saving to a lasting level replaces it, so the new number shows right away.</p>
-  <p><strong>+30s</strong> and <strong>Skip</strong> on the running timer, and the presets in the timer sheet, change only the rest that is running. They save nothing.</p>
+  <p>When you open the sheet from the rest card, it has two more choices:</p>
+  <ul>
+    <li><strong>Just this rest</strong>, last under <strong>Save to</strong>, changes only the rest that is running and saves nothing. The new length counts from when the rest started, so a length that has already passed ends the rest.</li>
+    <li><strong>Start this rest again</strong> restarts the rest from its full duration.</li>
+  </ul>
+  <p><strong>-15</strong>, <strong>+15</strong> and <strong>Skip</strong> save nothing either.</p>
 
   <h2 id="tempo">Tempo</h2>
   <p>Tap the setup line, then <strong>Tempo</strong> in the Setup sheet, to set how fast you move: lower, hold at the bottom, lift, hold at the top, each 0 to 30 seconds. <strong>3-1-X-0</strong> is a 3-second lower, a 1-second hold, a fast lift and no hold at the top. </p>
@@ -368,7 +378,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <h2 id="lock-screen">Your workout on the lock screen</h2>
   <h3 id="live-activity">iPhone: Live Activity</h3>
   <p>On iOS 16.2 and later, your workout shows as a Live Activity on the lock screen, and in the Dynamic Island on models that have one. Tap it to go back to your workout.</p>
-  <p>Between sets it shows the exercise, the set you're on ("Set 3 of 4"), its target and how long you've been training. During rest it shows the countdown and the set that comes next, such as "Next: set 4, 80 kg &times; 8".</p>
+  <p>Between sets it shows the exercise, the set you're on ("Set 3 of 4"), its target and how long you've been training. During rest it shows the countdown and the set that comes next, such as "Next: set 4, 80 kg &times; 8". When the rest runs out, it counts the time <a href="#since-set">since your last set</a>, for up to 10 minutes.</p>
   <p>After the last set of an exercise it names the next exercise, such as "Next: Hip Adduction, 60 lbs &times; 15".</p>
   <p>A timed set shows its countdown, or counts up for a stopwatch, and reads "SET DONE" at the end.</p>
   <p>On iOS 17 and later the card has buttons:</p>
@@ -383,7 +393,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
 
   <h3 id="workout-notification">Android: workout notification</h3>
   <p>During a workout, a notification shows the exercise you're on and the set that's next, such as "Set 3 of 4 &middot; 85 kg &times; 8", so you can check it from the lock screen. It adds the elapsed time once the workout timer is running, and tapping it takes you back to that exercise.</p>
-  <p>It updates as you switch exercises, move through a superset and complete sets, and reads "No target set" when the exercise has no sets left. During rest it shows the countdown and the next set, then goes back to the set.</p>
+  <p>It updates as you switch exercises, move through a superset and complete sets, and reads "No target set" when the exercise has no sets left. During rest it shows the countdown and the next set. When the rest runs out, it counts the time <a href="#since-set">since your last set</a>, then goes back to the elapsed time.</p>
   <p>It has the same buttons as the iPhone card: <strong>-15 s</strong>, <strong>+15 s</strong> and <strong>Skip</strong> during rest, and <strong>Set done</strong> when a set is waiting to be ticked. They work without opening Badger.</p>
   <p>The notification stays on your phone. Android doesn't send ongoing notifications to a watch, so it doesn't appear on a Wear OS watch. The alert when a rest ends does.</p>
   <p>Turn it off in <strong>Settings → Notifications → Workout notification</strong>. Workouts logged for a past date don't get one.</p>
