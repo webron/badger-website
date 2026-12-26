@@ -274,16 +274,16 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <ul>
     <li><strong>Add or take off time:</strong> tap <strong>+15</strong> or <strong>-15</strong>. A <strong>-15</strong> that would pass zero ends the rest.</li>
     <li><strong>Last 10 seconds:</strong> the countdown turns amber. The sound waits for zero.</li>
-    <li><strong>At zero:</strong> the card reads <strong>Rest over</strong> and names your next set, such as "Set 4 is up". Tap <strong>+15</strong> for more rest or <strong>Done</strong> to close it. Left alone, it closes after 5 seconds, and the <a href="#since-set">time since your last set</a> takes its place.</li>
+    <li><strong>At zero:</strong> the card reads <strong>Rest over</strong> and names your next set, such as "Set 4 is up". Tap <strong>+15</strong> for more rest or <strong>Done</strong> to close it. Left alone, it closes after 5 seconds, and the <a href="#since-set">time since your last set</a> appears in the bottom bar.</li>
     <li><strong>Skip:</strong> the card reads <strong>Skipped</strong> for 4 seconds with an <strong>Undo</strong> button. Tap it and the rest comes back with the time it had left.</li>
     <li><strong>Keyboard open:</strong> the card shrinks to a slim strip above the keys with the time, <strong>-15</strong>, <strong>+15</strong> and <strong>Skip</strong>. It stays slim when the rest ends.</li>
   </ul>
   <p>Tap the time to <a href="#rest-edit">change the rest</a> or start it again from the full duration.</p>
 
   <h3 id="since-set">Time since your last set</h3>
-  <p>After a rest runs out, a slim strip counts up from your last set, such as <strong>1:52 since set 3</strong>. It makes no sound.</p>
-  <p>The strip goes away when you log a set, start another rest or a set timer, or finish your plan. It also goes after 10 minutes, or when you tap its <strong>&times;</strong>. It doesn't show after a rest you skipped, or when no rest ran.</p>
-  <p>If the rest ended while your phone was locked, the strip is there when you come back. The <a href="#lock-screen">lock screen</a> shows the same count.</p>
+  <p>After a rest runs out, the bar at the bottom of the screen counts up from your last set, such as <strong>1:52 since set 3</strong>. It makes no sound. When space is short, it shows a timer icon and the time.</p>
+  <p>The count goes away when you log a set, start another rest or a set timer, or finish your plan. It also goes after 10 minutes. It doesn't show after a rest you skipped, or when no rest ran.</p>
+  <p>If the rest ended while your phone was locked, the count is there when you come back. The <a href="#lock-screen">lock screen</a> shows the same count.</p>
 
   <h3 id="rest-ladder">How long the rest is</h3>
   <p>Badger uses the first of these that has a value. Set the lower ones once and the higher ones only for the exceptions.</p>
