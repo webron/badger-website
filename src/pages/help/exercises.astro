@@ -11,7 +11,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
 
   <h2 id="library">Exercise library</h2>
   <p>Open <strong>You → Exercise library</strong> to see every exercise you have in one alphabetical list.</p>
-  <p>Each row shows an equipment glyph, the exercise name, and its type and category underneath. A star means it's a favorite. Tap a row to open the exercise's page.</p>
+  <p>Each row shows an equipment glyph, the exercise name, and its equipment and main muscle underneath. A cardio exercise says Cardio, and anything not logged as weight and reps names its type too. A star means it's a favorite. Tap a row to open the exercise's page.</p>
   <p>Letter headings divide the list. Tap a letter in the strip down the right edge to jump to it, or drag your thumb along the strip to scrub through.</p>
 
   <h3 id="kettlebell">Kettlebell lifts</h3>
@@ -39,7 +39,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>Under the search box are the chips <strong>All</strong>, <strong>Favorites</strong>, and one per category. Tap <strong>Favorites</strong> for only your starred exercises, or a category chip for only that category. Once you <a href="#hide">hide</a> an exercise, a <strong>Hidden</strong> chip appears after Favorites.</p>
 
   <h3>Muscle filter</h3>
-  <p>Tap the <strong>muscle icon</strong> in the top bar. A body diagram sits above a scrollable list:</p>
+  <p>Tap the <strong>muscle icon</strong> at the end of the search row. A body diagram sits above a scrollable list:</p>
   <ul>
     <li>Tap a region on the diagram to filter by that muscle group.</li>
     <li>Tap a group header in the list to select the whole group.</li>
@@ -48,7 +48,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   </ul>
 
   <h3>Equipment filter</h3>
-  <p>Tap the <strong>equipment icon</strong> in the top bar to filter by barbell, dumbbell, cable, machine, bodyweight, kettlebell, band or other. The active filter shows as a pill below the search box.</p>
+  <p>Tap the <strong>equipment icon</strong> at the end of the search row to filter by barbell, dumbbell, cable, machine, bodyweight, kettlebell, band or other. The active filter shows as a pill below the search box.</p>
   <p>When your default gym has its <a href="/help/gyms/#equipment-here">Equipment here</a> ticks set, the same sheet offers a <strong>Fits &lt;gym&gt;</strong> chip. Tap it to see only exercises the gym can serve. Exercises with no equipment type set always show.</p>
   <p>An exercise with no equipment type shows an empty-bracket glyph on its row. Open the exercise and set the type to fix it.</p>
   <p>Search, chips, muscle filter and equipment filter all combine. Type "row", pick the Back chip and filter to cable, and you see only what matches all three.</p>
@@ -166,7 +166,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <h3 id="multiple-types">Give an exercise more than one type</h3>
   <p>An exercise can have several types, in order. The first is the default, and a new workout starts in it. Farmer's Walk, for example, logs Weight + Distance and also has Weight + Time.</p>
   <ul>
-    <li><strong>Add one:</strong> on the edit screen, tap <strong>+ Add another type</strong> under Exercise type and pick from the types not yet on the list. The field becomes <strong>Exercise Types</strong>.</li>
+    <li><strong>Add one:</strong> on the edit screen, tap <strong>+ Add another type</strong> under Exercise type and pick from the types not yet on the list. The field becomes <strong>Exercise types</strong>.</li>
     <li><strong>Change the default:</strong> drag a type to the top, or open its <strong>⋮</strong> menu and tap <strong>Make default</strong>.</li>
     <li><strong>Remove one:</strong> open its <strong>⋮</strong> menu and tap <strong>Remove</strong>. If workouts were logged as that type, Badger asks first. They keep the type, and history and records still show them. New workouts can't use it.</li>
   </ul>
@@ -175,7 +175,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>Built in: Farmer's Walk, Suitcase Carry, Overhead Carry, Yoke Walk, Sled Push and Sled Pull log Weight + Distance first and Weight + Time second. Plank, Side Plank, Wall Sit and Dead Hang gain Weight + Time. Log the added weight as <strong>+20 kg</strong>, or <strong>BW</strong> for none.</p>
 
   <h3 id="distance-unit-exercise">Distance unit for one exercise</h3>
-  <p>An exercise with a distance type has a <strong>Distance Unit</strong> field on its edit screen: <strong>Default</strong>, <strong>Kilometers (km)</strong>, <strong>Miles (mi)</strong>, <strong>Meters (m)</strong> or <strong>Feet (ft)</strong>. Default follows the app's distance unit.</p>
+  <p>An exercise with a distance type has a <strong>Distance unit</strong> field on its edit screen: <strong>Default</strong>, <strong>Kilometers (km)</strong>, <strong>Miles (mi)</strong>, <strong>Meters (m)</strong> or <strong>Feet (ft)</strong>. Default follows the app's distance unit.</p>
   <p>New sets log in the unit you pick. Sets you already logged keep their own unit, so a change affects new sets only. Carries and sleds start in meters for kilometer users and feet for miles users.</p>
 
   <h2 id="bodyweight">Bodyweight, weighted and assisted exercises</h2>
@@ -194,7 +194,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <h3>Manage categories</h3>
   <p>In the exercise library, open the <strong>⋮</strong> menu and tap <strong>Manage categories</strong>.</p>
   <ul>
-    <li>Tap <strong>New category</strong> to name it and pick a color. A custom category works everywhere a built-in one does, except the muscle heatmap, since it has no muscle group.</li>
+    <li>Tap <strong>+</strong> at the top to add a category, then name it and pick a color. A custom category works everywhere a built-in one does, except the muscle heatmap, since it has no muscle group.</li>
     <li>Tap the <strong>pencil icon</strong> to rename a category or change its color, built-in ones included.</li>
     <li>Drag a row's handle to reorder.</li>
     <li>Tap the <strong>trash icon</strong> to delete. Only an empty category can be deleted; if it still holds exercises, Badger tells you how many so you can move or delete them first. Deleting an empty one offers <strong>Undo</strong>.</li>
@@ -273,7 +273,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <h2 id="exercise-settings">Exercise settings</h2>
   <p>Open <strong>Exercise settings</strong> from the first item in the ⋮ menu on the training screen or on the exercise's page. The pencil on the notes card opens it at the notes. Changes apply to the exercise from now on, in every workout. The sections, in order:</p>
   <ul>
-    <li><strong>Exercise Type</strong> - at the top, when you open it from a workout and the exercise has more than one type. See <a href="/help/logging/#switch-type">Switch type in a workout</a>.</li>
+    <li><strong>Exercise type</strong> - at the top, when you open it from a workout and the exercise has more than one type. See <a href="/help/logging/#switch-type">Switch type in a workout</a>.</li>
     <li><strong>Logging</strong> - the rest timer switch, rest (working and warm-up), weight increment, <a href="/help/logging/#tempo">tempo</a> and <strong>Show grip and attachment while training</strong> (see <a href="/help/gyms/#grip-types">Grip</a>).</li>
     <li><strong>Weights</strong> - the bar or starting weight, per side, and the plate calculator mode.</li>
     <li><strong>Notes and instructions</strong> - your notes, your link and the built-in technique cues.</li>
