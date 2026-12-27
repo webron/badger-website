@@ -172,7 +172,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
 
   <h3 id="records">Personal records</h3>
   <p>The first time you log an exercise, nothing is a record yet: the set reads <strong>First time</strong> instead. Records start with your next workout of that exercise. See <a href="/help/progress/#first-time">The first time you log an exercise</a>.</p>
-  <p>When a working set beats your best for that exercise, a trophy badge appears on the set row, a message pops up at the bottom of the screen, and the phone buzzes if haptics are on.</p>
+  <p>When a working set beats your best for that exercise, a <strong>PR</strong> flag appears on the set row and the phone gives two short, rising taps if haptics are on. A set that reaches a goal feels the same.</p>
   <p>Before you start, a muted PR mark beside a lift on the <a href="/help/routines/#starting">routine log preview</a> means a record is in reach: its checked sets would be a record.</p>
   <p>Records are kept separately per <a href="/help/gyms/#bar-prs">bar</a>. <a href="#left-right-counts">Left and right work</a> has its own records. While an <a href="/help/gyms/#accessories-and-records">accessory</a> is attached to an exercise, every set of it stays out of records; clear the accessories and those sets count again. An accessory never changes a weight, the plate math or the stepper. What counts as a best is explained under <a href="/help/progress/#prs">Personal records</a>.</p>
 
@@ -266,6 +266,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>While a rest runs, a card floats at the bottom of the training screen, above the Exercises pill.</p>
   <p>The rest starts when you save a set. It doesn't start on its own after a cardio exercise (one in the Cardio category, or one logged as Distance + Time or Distance only). To start one by hand, tap the rest chip in the set header (such as <strong>Rest: 2:00 &middot; routine</strong>) and tap <strong>Start rest now</strong>. It runs the time shown and saves nothing.</p>
   <p>When the rest ends, Badger plays a sound, vibrates, or both. Choose which in <a href="/help/settings/#rest-timer">Settings → Timers and sounds</a>. New installs have vibration on, so the phone buzzes when a rest ends with Badger on screen. If you installed Badger earlier, your setting stays as it was.</p>
+  <p>With the rest timer on screen, no notification drops down over your workout when the rest ends. It goes quietly into the notification list instead. If you have a watch connected, or Badger can't tell, the notification shows as usual so your wrist gets it.</p>
   <p id="rest-earbuds">With earbuds or headphones in, the sound plays in your ears even with the phone on silent or vibrate, and a little softer than through the speaker. Music dips while it plays and keeps going. On an iPhone, a call or another app that takes the audio means you get the notification instead, which on silent only buzzes.</p>
   <p>The first time a rest or set timer runs, Badger asks to send notifications. Tap <strong>Allow</strong> to get an alert when a timer ends with the phone locked, or <strong>Not now</strong> to skip it.</p>
 
@@ -473,7 +474,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>The clock at the top of Today only counts. <strong>End</strong> or <strong>Finish</strong> is what stops it.</p>
 
   <h3 id="plan-done">When the plan is done</h3>
-  <p>Tick the last planned set of a routine workout and a <strong>Plan done</strong> card rises above the bar at the bottom of the screen. It shows the day, the sets you did and the time so far. The workout keeps running, and the last set gets its rest like any other.</p>
+  <p>Tick the last planned set of a routine workout and a <strong>Plan done</strong> card rises above the bar at the bottom of the screen. It shows the day, the sets you did and the time so far. The workout keeps running, and the last set gets its rest like any other. If something from today stands out, one line names it, such as a record and the set it beat: "85 kg × 5, up from 82.5 kg × 5".</p>
   <ul>
     <li><strong>Finish workout</strong> ends it and opens the summary sheet, where you can add a note and rate the session.</li>
     <li><strong>Not yet</strong> puts the card away. A <strong>Finish</strong> button joins the bar at the bottom, so you can add a set or an exercise and finish when you're ready. Badger asks once per workout.</li>
@@ -483,6 +484,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>A free workout has no plan, so there's no card. <strong>Finish</strong> is in the bar from the first set you tick.</p>
 
   <h3 id="resume-after-finish">Ended it by mistake</h3>
+  <p>On your first workout after 14 days or more away, the summary sheet says so: "Back after 20 days". When a <a href="/help/getting-started/#comeback-steps">comeback in steps</a> is over, the next normal workout says "Back at full weights".</p>
   <p>The summary sheet has <strong>Resume</strong> at the top. Tap it and the workout carries on as if it never stopped: the clock, the rest timer and the lock-screen notification come back.</p>
   <p><strong>End</strong> and <strong>End workout</strong> finish the workout at once, with no message afterward. To go back, tap <strong>Resume</strong> on the <strong>Done today</strong> card or <strong>Resume workout</strong> on its summary (<a href="#resuming">more below</a>).</p>
   <p>Apple Health, Health Connect and your backup get the workout when you tap <strong>Done</strong> on the summary sheet, or right away after <strong>End</strong> or <strong>End workout</strong>. If you resume and end it again, Health keeps the first length: it can't be changed there, and a second session isn't added.</p>
