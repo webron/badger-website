@@ -58,7 +58,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>In each category, the exercises you have logged come first, newest first, each with the day you last did it ("last done Oct 14"). The rest of the category follows in A-Z order.</p>
   <p>The two buttons in the top bar are labeled <strong>Muscle</strong> and <strong>Equipment</strong>. They open the same filters as in the library.</p>
   <p>Under each name, a row shows the equipment and the main muscle, for example "Cable machine · Lats". An exercise that logs something other than weight and reps adds what it logs: "Bodyweight · Abs · Time".</p>
-  <p id="exercise-info">Tap a row to add the exercise straight away. To read about it first, tap the <strong>i</strong> button at the end of the row. A sheet shows the illustration (when there is one), how to do the exercise and the main muscles, with a button to add it. The picker for a routine day works the same way.</p>
+  <p id="exercise-info">Tap a row to add the exercise straight away. To read about it first, tap the <strong>i</strong> button at the end of the row. A sheet shows the <a href="#figure">3D figure</a> with form notes (or written instructions if there is none), the main muscles and a button to add it. The picker for a routine day works the same way.</p>
 
   <h2 id="favorites">Favorites</h2>
   <p>Open the <strong>⋮</strong> menu on an exercise's row and tap <strong>Favorite</strong>. A star appears on the row, and the <strong>Favorites</strong> chip shows only your starred exercises. Tap <strong>Unfavorite</strong> in the same menu to remove it.</p>
@@ -71,9 +71,10 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <h2 id="detail">The exercise page</h2>
   <p>An exercise's page leads with your history for it: every session you've logged, newest first.</p>
   <ul>
-    <li><strong>The record key</strong> at the top, beside the illustration, shows your best set and the estimated one-rep max it works out to. Tap it for the full progress screen, with the graph and the rest of your records.</li>
+    <li><strong>The record key</strong> at the top, beside the equipment picture, shows your best set and the estimated one-rep max it works out to. Tap it for the full progress screen, with the graph and the rest of your records.</li>
+    <li><strong>Form</strong> shows the exercise's <a href="#figure">3D figure</a> and form notes.</li>
     <li><strong>Muscles worked</strong> opens to an anatomy diagram of the primary and secondary muscles.</li>
-    <li><strong>Notes &amp; instructions</strong> shows your notes for the exercise and the built-in technique cues. Tap it once it's open to edit your notes. It appears only when there's something to show.</li>
+    <li><strong>Notes &amp; instructions</strong> shows your notes for the exercise and its instructions. On an exercise with a <a href="#figure">3D figure</a>, the built-in instructions are left out because <strong>Form</strong> covers them, and text you wrote stays. Tap it once it's open to edit your notes. It appears only when there's something to show.</li>
     <li id="link"><strong>Links</strong> shows the videos and articles you saved for the exercise. Tap one to open it in your browser or its app. It lists up to three, then a row that opens the full list. See <a href="#add-links">Links to videos and articles</a>.</li>
     <li>The <strong>pencil</strong> in the top bar opens the edit screen. <strong>⋮ → Exercise settings</strong> opens the exercise's <a href="#exercise-settings">settings</a>.</li>
   </ul>
@@ -82,6 +83,27 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>Save the videos and articles you use for an exercise, for example one for setup and one for the elbow path. Tap <strong>Add link</strong> on the exercise's edit screen or in its <a href="#exercise-settings">settings</a>, paste the address and type a short title. The title is optional: without one, Badger shows the site name.</p>
   <p>Drag the handle to change the order. Tap a link in the list to edit or remove it.</p>
   <p>During a workout, the <a href="/help/logging/#exercise-notes">notes card</a> shows a small links chip. With one link, the chip opens it. With several, it opens the list. Links open outside Badger, in your browser or the site's app. Badger doesn't load or preview them.</p>
+
+  <h2 id="figure">The 3D figure</h2>
+  <p>Nearly every built-in exercise has a 3D figure that does the lift, with notes on form. Find it in the <strong>Form</strong> section of <a href="#detail">the exercise page</a>, or behind the <strong>i</strong> button in the <a href="#picker">picker</a>.</p>
+  <p>The sheet behind the <strong>i</strong> button also opens from <strong>Watch the lift</strong> on the training screen's instructions card, and from <strong>About this exercise</strong> in the menu of an exercise in a routine.</p>
+  <p>Tap a row under the figure to play it:</p>
+  <ul>
+    <li><strong>Set up</strong>: how to get into position. A few exercises have no set-up row.</li>
+    <li><strong>The lift</strong>: the movement. Its form points light up one per rep. Tap a point to keep it lit, and tap it again to let go. The primary and secondary muscles are named here too.</li>
+    <li>After the set, or a failed rep: many exercises have a row such as <strong>Putting it down</strong> or <strong>If you fail a rep</strong>.</li>
+    <li><strong>Common mistakes</strong>: each one plays with a red X marking what goes wrong, then the fix.</li>
+  </ul>
+  <h3 id="figure-controls">Look around the figure</h3>
+  <p>A row with numbered steps opens when you tap it. Tap a step to play that step alone.</p>
+  <ul>
+    <li>Drag sideways to turn the figure and pinch to zoom. <strong>Reset view</strong> puts it back.</li>
+    <li><strong>Muscles</strong>, shown on <strong>The lift</strong>, colors the muscles worked on the figure.</li>
+    <li>The button under the figure pauses and plays it.</li>
+    <li><strong>Full screen</strong> lets you drag in any direction. It adds zoom buttons, buttons for parts of the body and arrows that go through the form step by step.</li>
+  </ul>
+  <p>On the exercise page, tap the <strong>Form</strong> heading to fold the section away. Badger remembers that for the exercise. If your phone is set to reduce or remove animations, the figure waits for you to tap <strong>Play</strong>.</p>
+  <p>The figure comes with the app, so it works offline. A phone that cannot draw it shows the same form points as words. Cardio such as walking, running, cycling and swimming has no figure, and neither does an exercise you made yourself.</p>
 
   <h2 id="creating">Create an exercise</h2>
   <p>Tap <strong>+</strong> in the exercise library.</p>
