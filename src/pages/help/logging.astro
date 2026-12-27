@@ -399,7 +399,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>Turn it off in <strong>Settings → Notifications → Workout notification</strong>. Workouts logged for a past date don't get one.</p>
 
   <h2 id="supersets">Supersets</h2>
-  <p>A superset is a group of exercises you alternate between. After you log a set of one, Badger switches to the next exercise in the group with no rest in between. After the last one in the round, the rest timer starts and you go back to the first exercise that still has sets left. The rest comes from the set that ends the round, using the usual order above.</p>
+  <p>A superset is a group of exercises you alternate between. After you log a set of one, Badger switches to the next exercise in the group. There's no rest in between unless you <a href="#superset-rest">set one</a>. After the last one in the round, the rest timer starts and you go back to the first exercise that still has sets left. The rest comes from the set that ends the round, using the usual order above.</p>
   <p>Grouped exercises show as a named, colored block in exercise lists, and the training screen shows the superset's name under the exercise name.</p>
 
   <h3>Create a superset</h3>
@@ -415,10 +415,21 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li>Rename it and pick its color.</li>
     <li>Drag exercises into the order you alternate in.</li>
     <li>Remove one exercise, with an Undo. A superset left with one exercise is removed.</li>
+    <li>Set a short <a href="#superset-rest">rest between exercises</a>.</li>
     <li>Add exercises.</li>
     <li>Dissolve it, with an Undo. Your logged sets aren't affected.</li>
   </ul>
   <p>The same editor works in a routine, and on a past workout from its summary: tap the superset header above an exercise card.</p>
+
+  <h3 id="superset-rest">Rest between exercises in a superset</h3>
+  <p>If you want a short breather before the next exercise, open the superset's editor and pick a time under <strong>Rest between exercises</strong>: 0:15, 0:30, 0:45, or <strong>Other</strong> for anything from 0:05 to 5:00. It's <strong>Off</strong> until you choose.</p>
+  <ul>
+    <li>When you complete a set, Badger switches to the next exercise and the rest timer runs for that time. It shows which exercise is next.</li>
+    <li>After the last exercise in the round, that exercise's own rest runs, as usual.</li>
+    <li>Warm-up sets don't start it.</li>
+    <li>Tap the time while it runs to open the superset's editor.</li>
+    <li>Set it in a routine to use it every time. A change during a workout is for that workout only.</li>
+  </ul>
 
   <h2 id="missed-vs-skipped">Skip a set, or log a short one</h2>
   <p>If you did the set but came up short, log what you did. If you didn't do it at all, skip it.</p>
