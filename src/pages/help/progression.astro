@@ -67,8 +67,10 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <h2 id="when-a-rule-acts">What the routine log preview shows</h2>
   <p>A rule proposes a weight on the routine log preview, before you start, and you can change it there. The routine's planned sets stay as they are.</p>
   <ul>
-    <li>The proposed weight is in the working sets. The line under them names the part of the rule that fired, for example <em>Rule met: all sets hit the plan last session &middot; tap edit to override</em>.</li>
-    <li>On a waved day, or with a training max, the line starts with where the number came from: <em>Week 2 of 4 &middot; from TM 135 lbs &middot; Rule met: the cycle finished &middot; tap edit to override</em>. A stage ladder shows <em>Stage 2 of 3</em> in place of the week.</li>
+    <li>The proposed weight is in the working sets. The line under them says what changed and why, for example <em>Up 2.5 kg: every set made its reps &middot; tap edit to override</em>.</li>
+    <li>On a waved day, or when the sets are a percentage of a training max, the line starts with where the number came from: <em>Week 1 of 4 &middot; from TM 135 lbs &middot; Training max up 5 lbs: the cycle finished &middot; tap edit to override</em>. A stage ladder shows <em>Stage 2 of 3</em> in place of the week.</li>
+    <li>If you lifted lighter than planned and made every rep, the weight holds and the line offers the next step from what you lifted: <em>Holding at 100. Last time you lifted 90.</em> with a <strong>Use 92.5</strong> button.</li>
+    <li>If you lifted heavier than planned, the normal step stands and one line says both: <em>Up 5 to 45. Last time you lifted 60.</em> with a <strong>Use 65</strong> button, the step from your lightest set. When the rule asks for more reps first, it reads <em>Holding at 40. Last time you lifted 60.</em> and the button offers that weight itself, <strong>Use 60</strong>. Your sets change only if you tap, and <strong>Undo</strong> takes it back.</li>
     <li>When a rule holds the weight, the line says why, for example <em>Holding: the driver set fell short of its rep target</em>. When the rule has nothing to do, there's no line.</li>
     <li>Reps come from the routine's plan. On a laddered program such as StrongLifts or GZCLP, a rule can also move you to the next <a href="#stages">stage</a>, a different set scheme already written into the routine.</li>
     <li>Nothing is recorded until you tap <strong>Start</strong>, so backing out and opening the preview again shows the same proposal.</li>
