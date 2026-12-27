@@ -148,13 +148,41 @@ import { APP_STORE_URL, PLAY_URL, TESTFLIGHT_URL } from '../../store-links';
   <p>Badger says how many will go, and saves a copy of your log on your phone first. To bring the import back, tap <strong>Restore previous data</strong> on the same page.</p>
 
   <h2 id="coming-back">Coming back after a break</h2>
-  <p>After six weeks or more without a workout, Today opens with a card: "Welcome back. It's been 9 weeks. Want to start lighter this week?"</p>
+  <p>After six weeks or more without a workout, Today opens with a card: "Welcome back. It's been 9 weeks. Want to build back up in 3 steps?" It shows the steps as bars.</p>
   <ul>
-    <li><strong>Start lighter</strong> - Begins a lighter week that runs for 7 days from that day. Each weight starts at 60% of what you last lifted, rounded to a load you can make, and each exercise keeps about half its working sets, rounded up. Every set gets the same reps: your routine's planned reps, or the count you did most often last time. An exercise you swap in starts lighter too. It works even if deload detection is off. To change the percentage or keep all your sets, go to <strong>Settings → Coaching → Deload → After a long break</strong>.</li>
+    <li><strong>Start lighter</strong> - Begins the first step. It works even if deload detection is off.</li>
+    <li><strong>Change</strong> - Pick the number of steps (1 to 4), the first step (40% to 70%), and whether to do fewer sets.</li>
     <li><strong>Not now</strong> - Closes the card. Nothing changes.</li>
   </ul>
   <p>The card shows once per break. If you train again and later take another six weeks off, it comes back.</p>
-  <p>During the lighter week, a banner on Today says when it ends. Tap <strong>End early</strong> to go back to full weights. Workouts that week are deload workouts: their summary shows no comparison with last time, and they don't move your program's progression. Your first normal workout after it compares with the last one before the break.</p>
+
+  <h3 id="comeback-steps">The steps</h3>
+  <p>A longer break starts lower and takes more steps:</p>
+  <ul>
+    <li><strong>6 to 11 weeks off</strong> - 60%, 75%, 90%, then full weights.</li>
+    <li><strong>12 to 25 weeks off</strong> - 50%, 65%, 75%, 90%, then full weights.</li>
+    <li><strong>26 weeks or more off</strong> - 50%, 60%, 70%, 80%. Then Badger asks how you want to go on.</li>
+  </ul>
+  <p>Each percentage is taken from what you last lifted and rounded to a load you can make. In the first step you do about half your working sets, rounded up. A plan with four steps does the same in the second. An exercise you swap in starts lighter too.</p>
+  <p>A step lasts at least 7 days, and it ends only once you've finished a workout in it. If you don't train, the step waits for you.</p>
+  <p>To start every comeback at another percentage, or to keep all your sets, go to <strong>Settings → Coaching → Deload → After a long break</strong>.</p>
+
+  <h3 id="comeback-running">While you build back up</h3>
+  <p>A box on Today shows the step you're on. Tap <strong>Details</strong> to see all the steps and when the next one starts:</p>
+  <ul>
+    <li><strong>Next step now</strong> - Move on without waiting.</li>
+    <li><strong>End early</strong> - Go back to full weights.</li>
+  </ul>
+  <p>For one workout at your normal weights, tap <strong>Use full weights</strong> before you start it.</p>
+  <p>Lighter workouts don't move your program's progression and never count as a miss. If your program runs in weeks, week 1 repeats during the comeback, and the cycle starts at week 1 after it. In the program's own light week, its light sets aren't cut a second time.</p>
+  <p>On assisted exercises, set the assistance yourself. Add more if you need it.</p>
+
+  <h3 id="comeback-80">Back to 80%</h3>
+  <p>After 26 weeks or more off, a card asks what to do once you've done the 80% step. Weights stay at 80% until you answer.</p>
+  <ul>
+    <li><strong>Go on to 90%</strong> - One more step, then full weights.</li>
+    <li><strong>Build from 80%</strong> - Make 80% your new starting point. Badger lists every weight in your routine that would change, old and new, and changes them only when you confirm.</li>
+  </ul>
   <h3 id="after-a-long-gap">Last time, and weight suggestions</h3>
   <ul>
     <li>The line above the weight field says how long ago you last did the exercise, for example "Last: 8 @ 80 kg, 14 weeks ago".</li>
