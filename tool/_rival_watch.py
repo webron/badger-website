@@ -89,6 +89,9 @@ PLAY_WATCHED = ("title", "description")
 # A page where more than this share of lines moved was redesigned, not edited;
 # listing hundreds of lines would bury the one that matters.
 REWRITE_SHARE = 0.4
+# A page built in the browser can answer with nothing but this. It never
+# changes, so without an error it would look watched and quiet forever.
+PLACEHOLDER = re.compile(r"(loading|please wait)\W*$", re.I)
 MAX_LINES = 5
 LINE_WIDTH = 150
 
@@ -266,6 +269,8 @@ def fetch_snapshot(prev: dict | None = None, get=_get) -> dict:
                 lines = page_lines(get(url))
                 if not lines:
                     raise ValueError("page has no text")
+                if all(PLACEHOLDER.match(x) for x in lines):
+                    raise ValueError("page only shows a loading message, not watched")
                 cur["pages"][url] = lines
             except Exception as e:  # noqa: BLE001
                 snap["errors"].append("%s %s: %s" % (name, url, _short(e)))
