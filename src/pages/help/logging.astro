@@ -73,24 +73,26 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>The notes heading reads <strong>Notes &middot; MachineName</strong>. Notes you wrote for the exercise in general appear in their own block, and the attachment's notes ("use the thick end") appear in the same card. Increment, rest, instructions and muscles apply to the exercise on every machine.</p>
 
   <h2 id="logging-a-set">Log a set</h2>
-  <p>The Track tab shows, from the top: the <a href="#context-chips">setup line</a>, the <a href="#plan-reference">Last line</a>, the <a href="#set-details">set header</a>, then the input fields with the effort box beside them and <strong>Save set</strong> underneath. Your logged sets are below.</p>
+  <p>The Track tab shows, from the top: the <a href="#context-chips">setup line</a>, the <a href="#plan-reference">Last line</a>, the <a href="#set-details">set header</a>, then the input fields with the effort box beside them and the log button underneath. Your logged sets are below.</p>
   <p>The fields follow the exercise type: weight and reps for a barbell lift, time for a plank. They start from the first working set of your last session of that exercise, and from zero if you've never done it.</p>
   <ol>
     <li>Enter the weight and reps (or time, distance) with the <strong>+/−</strong> buttons, or tap a field and type. Hold a button to keep counting; it speeds up the longer you hold.</li>
-    <li>Tap <strong>Save set</strong>.</li>
+    <li>Tap <strong>Log set</strong>. The button names the set you're on, such as <strong>Log set 2</strong>. It logs that set, starts your <a href="#rest-timer">rest timer</a> and checks for a record.</li>
   </ol>
-  <p id="logging-mode">What Save set does depends on how you log. Badger asks the first time you save a set in a workout, with a short picture of each way:</p>
+  <p id="logging-mode">With no planned set waiting, the button reads <strong>Save set</strong>. What it does depends on how you log. Badger asks the first time you save a set in a workout, with a short picture of each way:</p>
   <ul>
     <li><strong>Log as you go:</strong> Save set logs the set as done. It's ticked, your <a href="#rest-timer">rest timer</a> starts and Badger checks for a record. One tap per set.</li>
     <li><strong>Plan, then tick:</strong> Save set adds the set to your list, waiting. Tap the circle on its row when you've done it. That logs it, starts your rest timer and checks for a record.</li>
   </ul>
   <p id="set-tick">The tick sits on the right of each set row, or on the left if you used Badger before version 1.1.20. Switch sides in <a href="/help/settings/#set-tick">Settings → Logging sets → Set tick</a>.</p>
-  <p>Sets your routine planned, and sets copied from a past workout, are ticked the same way in both. If you came from FitNotes, Badger starts with the way you logged there. Change it any time in <a href="/help/settings/#save-set">Settings → Logging sets → Save set</a>.</p>
+  <p>Sets your routine planned, and sets copied from a past workout, are logged the same way in both: with <strong>Log set</strong>, or with the circle on any set's row. If you came from FitNotes, Badger starts with the way you logged there. Change it any time in <a href="/help/settings/#save-set">Settings → Logging sets → Save set</a>.</p>
   <p>In Log as you go, Save set keeps you on the exercise, so you can do as many sets as you like and move on when you're ready. Ticking the last of the sets you planned still moves you to the next exercise.</p>
   <p id="exercise-done">When you finish an exercise, its rows fold into one line, such as "Bench Press, 4 sets done", and the next exercise slides in. Tap the line to move on sooner. With <strong>Auto-advance to next exercise</strong> off, you stay where you are and the rows stay open.</p>
   <ul>
-    <li><strong>Edit a set:</strong> tap its row to load it into the fields. The line <strong>Editing set 2</strong> shows which one. Change it and tap <strong>Update</strong>; the boxes clear and the next waiting set is selected. To change it back, edit it again. To add a new set with those numbers instead, tap <strong>New set instead</strong>. Tap the row again to let go without saving.</li>
-    <li><strong>Change the weight for the rest:</strong> log or edit a working set at a new weight, and the waiting sets after it that still had the old weight follow it. <strong>Weight updated on 2 later sets</strong> appears with <strong>Undo</strong>. Sets you gave their own weight, warmups and done sets keep theirs.</li>
+    <li><strong>Edit a set:</strong> tap its row to load it into the fields. Change it and tap <strong>Update set 2</strong> (the button names the set). On a logged set, <strong>Editing set 2</strong> shows above the button, and <strong>New set instead</strong> adds a new set with those numbers. Tap the row again to let go.</li>
+    <li><strong>Change a set you haven't done:</strong> during a workout, tap its row, change the numbers, then tap another row. The new numbers are saved and the set still waits. To get the old ones back, tap the row again: a line such as <strong>Was 255 lbs &times; 7</strong> has a <strong>Put back</strong> button.</li>
+    <li><strong>Change the weight for the rest:</strong> log or edit a working set at a new weight, and the waiting sets after it that still had the old weight follow it. Sets you gave their own weight, warmups and done sets keep theirs. <strong>Weight updated on 2 later sets</strong> appears with <strong>Undo</strong>.</li>
+    <li><strong>Change the reps for the rest:</strong> new reps on a set you haven't done carry to later waiting sets that had the old reps. Logging a set doesn't change planned reps, and left and right sets keep their own.</li>
     <li><strong>Lower the weight after a bad set:</strong> miss your planned reps by 2 or more and a line appears above your sets, such as <strong>Set 1: 5 of 8 reps</strong> with a <strong>Use 55 kg</strong> button. See <a href="#lighter-weight">A lighter weight after missed reps</a>.</li>
     <li><strong>Delete a set:</strong> tap its row and tap <strong>Delete</strong>. The set goes at once, and <a href="#undo-deletes">Undo</a> brings it back.</li>
     <li><strong>Repeat a set:</strong> tap the <strong>Repeat last</strong> chip below your sets. It names the set it will copy, such as a weight and reps or a duration, along with its RPE or RIR.</li>
@@ -160,6 +162,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
 
   <h3 id="context-chips">Machine, attachment, grip and bar</h3>
   <p>The setup line above <strong>Last</strong> lists the machine, bar, attachment, grip, accessories and tempo you've set, such as <strong>Cable stack 2 &middot; Rope &middot; Neutral &middot; Tempo 3-1-X-0</strong>. With nothing set it reads <strong>Add setup</strong>. Tap it to open the <a href="/help/gyms/#setup-sheet">Setup sheet</a> and change any of them.</p>
+  <p><strong>Planned weights are from your other setup</strong> under this line means the waiting sets' weights were planned on another machine.</p>
   <ul>
     <li><strong><a href="/help/gyms/#grip-types">Grip</a></strong> and <strong><a href="/help/gyms/#attachments">attachment</a></strong> appear on cable exercises, and on any exercise where you turn on <strong>Show grip and attachment while training</strong>.</li>
     <li><strong><a href="/help/gyms/#picking-a-bar">Bar</a></strong> appears on a barbell exercise at a gym with bars. The bar feeds the plate calculator and your warmups, and records are kept per bar.</li>
@@ -264,7 +267,8 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
 
   <h2 id="rest-timer">Rest timer</h2>
   <p>While a rest runs, a card floats at the bottom of the training screen, above the Exercises pill.</p>
-  <p>The rest starts when you save a set. It doesn't start on its own after a cardio exercise (one in the Cardio category, or one logged as Distance + Time or Distance only). To start one by hand, tap the rest chip in the set header (such as <strong>Rest: 2:00 &middot; routine</strong>) and tap <strong>Start rest now</strong>. It runs the time shown and saves nothing.</p>
+  <p>The rest starts when you log a set. It doesn't start on its own after a cardio exercise (one in the Cardio category, or one logged as Distance + Time or Distance only). To start one by hand, tap the rest chip in the set header (such as <strong>Rest: 2:00 &middot; routine</strong>) and tap <strong>Start rest now</strong>. It runs the time shown and saves nothing.</p>
+  <p>Unticking a set also stops its rest.</p>
   <p>When the rest ends, Badger plays a sound, vibrates, or both. Choose which in <a href="/help/settings/#rest-timer">Settings → Timers and sounds</a>. New installs have vibration on, so the phone buzzes when a rest ends with Badger on screen. If you installed Badger earlier, your setting stays as it was.</p>
   <p>With the rest timer on screen, no notification drops down over your workout when the rest ends. It goes quietly into the notification list instead. If you have a watch connected, or Badger can't tell, the notification shows as usual so your wrist gets it.</p>
   <p id="rest-earbuds">With earbuds or headphones in, the sound plays in your ears even with the phone on silent or vibrate, and a little softer than through the speaker. Music dips while it plays and keeps going. On an iPhone, a call or another app that takes the audio means you get the notification instead, which on silent only buzzes.</p>
@@ -305,7 +309,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>To turn it back on, use the same switch, or save a rest to the exercise from the chip. Your old rest lengths are kept.</p>
 
   <h3 id="rest-chip">Where the number came from</h3>
-  <p>The rest chip in the set header shows the rest that starts when you save the set, and where it came from: <strong>Rest: 2:00 · routine</strong>. The running timer names the same source, such as <strong>After set 2 · Routine</strong>. Times read in minutes and seconds.</p>
+  <p>The rest chip in the set header shows the rest that starts when you log the set, and where it came from: <strong>Rest: 2:00 · routine</strong>. The running timer names the same source, such as <strong>After set 2 · Routine</strong>. Times read in minutes and seconds.</p>
   <ul>
     <li><strong>Rest: 3:00 · this workout</strong> - set for this exercise in this workout only.</li>
     <li><strong>Rest: 5:00 · this set</strong> - planned on the set.</li>
@@ -359,7 +363,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>A timed exercise (a plank, a carry) gets a timer for the set itself, started from the training screen. It keeps running when you lock the phone or switch apps.</p>
 
   <h3 id="stopwatch">Stopwatch or countdown</h3>
-  <p>Open the set timer and pick <strong>Stopwatch</strong> to count up until you stop. Stop fills in the time you held, and you tap <strong>Save set</strong> yourself.</p>
+  <p>Open the set timer and pick <strong>Stopwatch</strong> to count up until you stop. Stop fills in the time you held, and you tap <strong>Log set</strong> or <strong>Save set</strong> yourself.</p>
   <p>The sheet opens on Stopwatch when the Duration field is empty or holds a time the timer filled, in the mode you used last for that exercise. A routine target or a time you typed opens a countdown to that time instead. You can switch either way.</p>
   <p>Stopping a countdown early works the same way: it fills in what you held, not the target. A stop during the three-second count-in fills in nothing. On a left and right exercise, the first run fills Left and the next fills Right.</p>
 
@@ -469,7 +473,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>To plan a total in a routine, see <a href="/help/routines/#rep-target-plan">Plan by total reps</a>.</p>
 
   <h2 id="finishing">Finish a workout</h2>
-  <p>Tap <strong>End</strong> next to the timer at the top of Today and the workout summary opens. You can also tap <strong>End workout</strong> at the bottom of Today, or open the exercise list on the training screen and tap <strong>End workout</strong> in its last row. Once a workout has ended, those buttons read <strong>Summary</strong>.</p>
+  <p>Tap <strong>End</strong> next to the timer at the top of Today and the summary sheet opens. You can also tap <strong>End workout</strong> at the bottom of Today, or open the exercise list on the training screen and tap <strong>End workout</strong> in its last row. Once a workout has ended, those buttons read <strong>Summary</strong>.</p>
   <p>On a routine workout, you can <a href="/help/routines/#keep-changes">keep today's changes in the routine</a>: swaps, extra sets, added and removed exercises. It can also offer the heavier weights you lifted; see <a href="/help/progression/#auto-progress">Auto-progress routine weights</a>.</p>
   <p>The clock at the top of Today only counts. <strong>End</strong> or <strong>Finish</strong> is what stops it.</p>
 
@@ -486,11 +490,12 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <h3 id="resume-after-finish">Ended it by mistake</h3>
   <p>On your first workout after 14 days or more away, the summary sheet says so: "Back after 20 days". When a <a href="/help/getting-started/#comeback-steps">comeback in steps</a> is over, the next normal workout says "Back at full weights".</p>
   <p>The summary sheet has <strong>Resume</strong> at the top. Tap it and the workout carries on as if it never stopped: the clock, the rest timer and the lock-screen notification come back.</p>
-  <p><strong>End</strong> and <strong>End workout</strong> finish the workout at once, with no message afterward. To go back, tap <strong>Resume</strong> on the <strong>Done today</strong> card or <strong>Resume workout</strong> on its summary (<a href="#resuming">more below</a>).</p>
-  <p>Apple Health, Health Connect and your backup get the workout when you tap <strong>Done</strong> on the summary sheet, or right away after <strong>End</strong> or <strong>End workout</strong>. If you resume and end it again, Health keeps the first length: it can't be changed there, and a second session isn't added.</p>
+  <p><strong>End</strong>, <strong>End workout</strong> and <strong>Finish</strong> all open this sheet. After you tap <strong>Done</strong> on it, you can still <a href="#resuming">resume the workout</a>.</p>
+  <p>Apple Health, Health Connect and your backup get the workout when you tap <strong>Done</strong> on the summary sheet, or right away if you end it to start another workout. If you resume and end it again, Health keeps the first length: it can't be changed there, and a second session isn't added.</p>
 
-  <h3 id="unticked-sets">Sets you saved but didn't tick</h3>
-  <p>If some sets are saved but not ticked, Badger asks before it ends the workout. <strong>Leave them out</strong> ends it as it stands: the sets stay saved and unticked, and they don't count. <strong>Count them</strong> ticks them first. Close the sheet to keep going.</p>
+  <h3 id="unticked-sets">Sets with numbers but no tick</h3>
+  <p>If sets have numbers but no tick, Badger asks before it ends the workout: <strong>2 sets have numbers but aren't ticked, so they don't count yet.</strong></p>
+  <p><strong>Leave them out</strong> ends the workout as it stands. <strong>Count them</strong> ticks them first. With one set, the buttons read <strong>Leave it out</strong> and <strong>Count it</strong>. Close the question to keep going.</p>
 
   <h3 id="forgot-to-end">Forgot to end it</h3>
   <p>If a workout has no new completed set for 3 hours, or is still open the next day, Badger ends it at the time of your last completed set the next time you open the app. For a workout from today or yesterday, the duration, the Apple Health or Health Connect entry and your backup use that time. An older workout gets the same end time, but nothing is sent to Apple Health or Health Connect.</p>
