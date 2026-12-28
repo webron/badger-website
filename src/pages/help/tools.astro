@@ -94,11 +94,12 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   </ul>
 
   <h3>When the deload week starts</h3>
-  <p>When a trigger fires, your deload week starts at the beginning of next week (by your Week start setting). A banner on the Today screen shows where you are:</p>
+  <p>When a trigger fires, your deload week starts at the beginning of next week (by your Week start setting). A line on the Today screen shows where you are and what the week cuts:</p>
   <ul>
-    <li><strong>Scheduled</strong> (before the week starts) - "Deload week next week." You can dismiss it.</li>
-    <li><strong>Active</strong> (during the week) - Why the deload was suggested (for example, "It has been several weeks since your last deload") and when the week ends. This banner stays up all week.</li>
+    <li><strong>Scheduled</strong> - "Deload week starts" and the date, with a <strong>Cancel</strong> button.</li>
+    <li><strong>Active</strong> - "Deload week, through" and the last day, with an <strong>End</strong> button.</li>
   </ul>
+  <p>For a week that detection scheduled, the line also says why. It stays all week. <strong>End</strong> and <strong>Cancel</strong> ask before they do anything.</p>
 
   <h3>Automatic reductions</h3>
   <p>During an active deload week, starting a routine workout lightens its planned sets:</p>
@@ -125,10 +126,13 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   </ul>
   <p>You're asked once per deload week. After that, switch any workout with the <strong>Use full weights</strong> / <strong>Use deload</strong> toggle on the deload bar in the routine log preview.</p>
 
-  <h3>Start or end a deload yourself</h3>
-  <p>In <strong>Settings → Coaching → Deload</strong>:</p>
+  <h3 id="go-lighter">Start or end a deload yourself</h3>
+  <p>On Today, open the <strong>⋮</strong> menu beside <strong>Routine days</strong> and tap <strong>Go lighter</strong>. It works even with detection off, and your plan does not change.</p>
   <ul>
-    <li><strong>Start a deload week</strong> - Choose <strong>Start now</strong> (lighter for the rest of this week) or <strong>Next week</strong>. It works even with detection off.</li>
-    <li><strong>End deload</strong> - End an active or scheduled deload early and go back to normal weights.</li>
+    <li><strong>Just today</strong> - The same sets at about 90% of the weight. Your next routine day opens lighter. It isn't offered in a program's own light week.</li>
+    <li><strong>This week</strong> - A deload week for the rest of this calendar week.</li>
+    <li><strong>Next week</strong> - A deload week for all of next week.</li>
   </ul>
+  <p>To end or cancel a deload week, tap <strong>End</strong> or <strong>Cancel</strong> on Today and confirm.</p>
+  <p>In <strong>Settings → Coaching → Deload</strong> you can also use <strong>Start a deload week</strong> (<strong>Start now</strong> or <strong>Next week</strong>) and <strong>End deload</strong>. There, <strong>End deload</strong> ends it at once.</p>
 </HelpLayout>

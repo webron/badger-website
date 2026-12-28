@@ -12,10 +12,10 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
 
   <h2 id="creating">Create a routine</h2>
   <ol>
-    <li>Go to <strong>You → Routines</strong>, tap <strong>+</strong> and enter a name.</li>
-    <li>Tap the routine to open it, then tap <strong>Add day</strong>.</li>
+    <li>Go to <strong>You → Routines</strong>, tap <strong>+</strong> and enter a name. The new routine opens.</li>
+    <li>Tap <strong>Add day</strong>.</li>
     <li>Tap the day, then tap <strong>Add exercise</strong>. Tap each exercise you want for the day so it gets a check mark, then tap <strong>Add 3 exercises</strong> (the button counts your picks). They're added in the order you tapped them. Your picks stay checked while you search or switch category chips, and the <strong>Recent</strong> list at the top shows what you've logged lately. Each exercise starts with three empty sets. An exercise you added before this change, with no sets, starts its workout with three empty sets filled in from your last workout.</li>
-    <li>Tap an exercise row to <a href="#predefined-sets">plan its sets</a>: fill them in, or add and remove sets. Removing a planned set offers <strong>Undo</strong>.</li>
+    <li>Set the plan. After you add two or more exercises at once, <strong>Set sets and reps</strong> opens <a href="#quick-edit">Quick edit</a> for the whole day. Or tap an exercise row to <a href="#predefined-sets">plan its sets</a> one by one. Removing a planned set offers <strong>Undo</strong>.</li>
   </ol>
   <p>Have a program as text, a photo or a link? See <a href="#paste-a-routine">Paste a routine from an AI</a>. Typing one in yourself? <a href="#fill-weeks">Fill weeks</a> and <a href="#copy-sets">Copy sets to</a> save most of the typing.</p>
   <p>To turn workouts you've already logged into a routine, see <a href="#create-from-history">Create a routine from your history</a>.</p>
@@ -57,11 +57,12 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
 
   <h2 id="starting">Start a workout from a routine</h2>
   <ol>
-    <li>Make the routine active: open it and tap <strong>Set as active routine</strong> at the top. Its days appear on the Today screen. Only one routine is active at a time, so this replaces the one Today showed before.</li>
+    <li>Make the routine active: open it and tap <strong>Set as active routine</strong> at the top, then <strong>Go to Today</strong>. Its days appear on the Today screen. Only one routine is active at a time, so this replaces the one Today showed before.</li>
     <li>On the Today screen, tap a day. The <strong>routine log preview</strong> opens with the day's exercises and their sets.</li>
     <li>Uncheck any exercise you want to leave out, or tap <strong>Swap</strong> to replace one for this workout only.</li>
     <li>Tap <strong>Start</strong>.</li>
   </ol>
+  <p>To change the plan itself, tap <strong>Edit this day in the routine</strong> on the preview. When you come back after a change, the preview shows the new plan and drops the changes you had made on it. Your energy answer stays.</p>
   <p>A muted PR mark beside an exercise means a record is in reach: if you log its checked sets as planned, one of them would be a record. Uncheck the exercise, or change a weight, and the mark follows.</p>
   <p>During a <a href="/help/tools/#deload">deload week</a>, a deload bar at the top shows the reductions, with a toggle to use full weights for this workout. An exercise with a progression rule shows the weight its rule proposes; see <a href="/help/progression/#when-a-rule-acts">What the routine log preview shows</a>.</p>
 
@@ -128,8 +129,9 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li><strong>Rest after this set</strong> - How long to rest after this set. See <a href="#rest-per-set">Rest per set</a>.</li>
     <li><strong>Set type</strong> - Makes the set a drop set, myo-reps or rest-pause. See <a href="/help/set-types/#in-routines">Plan them in a routine</a>.</li>
     <li><strong>RPE, RIR or To failure</strong> - How hard the set should feel. See <a href="#intensity-targets">Intensity targets</a>.</li>
-    <li><strong>Percentage</strong>, <strong>driver</strong> and <strong>week</strong> - A set can be a percentage of a training max on any exercise you lift weight for, except assisted ones. Driver and week show when the exercise has a rule or the day is waved. See <a href="/help/progression/">Progression</a>.</li>
+    <li><strong>Percentage</strong>, <strong>driver</strong> and <strong>week</strong> - A set can be a percentage of a training max on any exercise you lift weight for, except assisted ones. Choosing <strong>% of max</strong> asks <strong>What percent?</strong> first. Driver and week show when the exercise has a rule or the day is waved. See <a href="/help/progression/">Progression</a>.</li>
   </ul>
+  <p>After you type the first reps, <strong>Use for all 3 sets</strong> copies them to the sets that are still blank. <strong>Rest between sets</strong>, above the folded settings, sets the rest for every set without its own.</p>
   <p><strong>Add set</strong> starts a new set as a copy of the last one of its kind: a working set copies the last working set, and <strong>Add warm-up</strong> copies the last warm-up. Change what differs.</p>
   <p>When the day has <a href="/help/progression/#waves">weeks</a>, the tabs above the sets pick which week you see. A set you add goes into the open week.</p>
   <p>On a timed exercise, type the digits of the time: <strong>2</strong>, <strong>0</strong>, <strong>0</strong>, <strong>0</strong> reads <strong>20:00</strong>, a twenty-minute ride. See <a href="/help/logging/#duration-entry">Typing a duration</a>.</p>
@@ -154,7 +156,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>Write week 1 of a program and let Badger fill in the rest.</p>
   <ol>
     <li>Open the exercise's planned sets and enter the sets of week 1.</li>
-    <li>Tap <strong>Fill weeks…</strong> under the list and set the number of weeks, from 2 to 12.</li>
+    <li>Tap <strong>Fill weeks…</strong> under the list and set the number of weeks, from 2 to 12. If the sets have no weight yet, tap <strong>Plan by % of max</strong> (or <strong>% of weight</strong>) to give them a percentage.</li>
     <li>Under <strong>Each week</strong>, pick how much to add: <strong>Same</strong>, one of the amounts, or <strong>Other</strong> to type your own.</li>
     <li>Check the table. You can type over the number or the reps of any later week.</li>
     <li>If you used percentages, <strong>Add to the max after week 4</strong> (the number follows your weeks) raises the training max each time the weeks start again. <strong>Nothing</strong> leaves it where you set it.</li>
@@ -177,7 +179,8 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   </ul>
 
   <h3 id="rep-ranges">Rep ranges</h3>
-  <p>Tap <strong>⋮</strong> on a working set, choose <strong>A range</strong> under Reps and set both ends. To use a range on every working set, tap the <strong>Reps</strong> heading above the sets and choose <strong>A range</strong> there. The target then reads "8-10" on the routine log preview, above the set recorder while you train, and on the workout summary.</p>
+  <p>Tap <strong>⋮</strong> on a working set and choose <strong>A range</strong> under Reps. Badger asks <strong>How many reps?</strong>: fill in <strong>From</strong> and <strong>To</strong>, then tap <strong>Save</strong>.</p>
+  <p>To use a range on every working set, tap the <strong>Reps</strong> heading above the sets and choose <strong>A range</strong> there. The question says how many sets it changes, such as <strong>Changes all 3 sets.</strong> The target then reads "8-10" on the routine log preview, above the set recorder while you train, and on the workout summary.</p>
   <p>The lower number is the one to hit: 8 reps or more on an "8-10" set meets the plan. Below 8 is under plan, marked on the summary with a small caret. Warmups can't have a range.</p>
   <p>A range is what the <a href="/help/progression/#double-progression">double progression</a> suggestion works from.</p>
 
@@ -243,9 +246,17 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   </ul>
   <p>While you train, the chip reads <strong>Rest: 5:00 · this set</strong>. Changing it mid-workout can save back to the set or to the exercise: see <a href="/help/logging/#rest-edit">Change the rest mid-workout</a>.</p>
 
-  <h3>Quick edit</h3>
-  <p><strong>Quick edit</strong>, next to <strong>Day options</strong> on each day card, puts every exercise on the day on one screen, with fields for its first working set: weight and reps, or whichever fields the exercise type uses. Tap <strong>−</strong> or <strong>+</strong>, or type a number. Each change saves by itself. Tap an exercise name to open its full set editor.</p>
-  <p>A rep range moves as one: <strong>+</strong> turns 8-10 into 9-11, and typing 10 makes it 10-12. For a single number or a wider range, tap the exercise name and change the set there.</p>
+  <h3 id="quick-edit">Quick edit</h3>
+  <p><strong>Quick edit</strong> sets a whole routine day on one screen. Open the routine and tap <strong>Quick edit</strong> on the day's card.</p>
+  <ul>
+    <li>Each exercise has <strong>−</strong> and <strong>+</strong> for the number of sets, fields such as weight and reps, and its rest between sets.</li>
+    <li>A number goes to every working set of that exercise, and the row says so, such as <strong>All 4 sets</strong>. Warm-ups stay as they are.</li>
+    <li>Reps take <strong>8</strong>, <strong>6-8</strong> or <strong>5+</strong>. A single number replaces the whole target: 8 typed over 6-8 means 8. An Android keyboard may offer no <strong>+</strong>, so set <a href="#amrap-targets">AMRAP</a> in the set's options.</li>
+    <li>A blank weight or reps uses your last workout.</li>
+    <li>Changes save when you leave a field. <strong>Undo</strong> brings back sets you removed.</li>
+    <li>An exercise whose sets differ, or that uses percentages, weekly plans or total reps, shows its plan with an <strong>Open</strong> button.</li>
+  </ul>
+  <p>Tap an exercise name to open its full set editor. Tap <strong>Done</strong> when you're finished.</p>
 
   <h3 id="per-exercise-overrides">Per-exercise settings in a routine</h3>
   <p>Each exercise in a routine also has settings of its own, separate from the planned sets:</p>
@@ -426,11 +437,11 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>Heavier weights are in the same list when <a href="/help/progression/#auto-progress">Auto-progress routine weights</a> is on. To stop the offer for everything else, turn off <a href="/help/settings/#keep-changes">Offer to keep changes</a>.</p>
 
   <h2>Duplicate a routine</h2>
-  <p>In the routine list, tap the routine's <strong>⋮</strong>, tap <strong>Duplicate</strong> and name the copy. It includes all days, exercises, planned sets and groups.</p>
+  <p>In the routine list, tap the routine's <strong>⋮</strong>, tap <strong>Duplicate</strong> and name the copy. It includes all days, exercises, planned sets and groups. The copy opens. A copy of a built-in program is listed under <strong>Your routines</strong>.</p>
   <p>Long-pressing a routine opens the same actions as its <strong>⋮</strong>.</p>
 
   <h2 id="duplicate-a-day">Duplicate a day</h2>
-  <p>When a new day repeats most of one you already have, such as a second upper-body day, copy it instead of entering it again. On the routine detail screen, tap the day's <strong>⋮</strong>, tap <strong>Duplicate day</strong> and name the copy. It appears right below the original, in the same routine.</p>
+  <p>When a new day repeats most of one you already have, such as a second upper-body day, copy it instead of entering it again. On the routine detail screen, tap the day's <strong>⋮</strong>, tap <strong>Duplicate day</strong> and name the copy. It goes at the end of the routine's days, and the page scrolls to it.</p>
   <p>The copy has the same exercises in the same order, the same supersets, and the same planned sets with their reps, weights and intensity targets. Progression rules come along too. Two things stay behind:</p>
   <ul>
     <li><strong>Scheduled weekdays.</strong> The copy starts unscheduled, so two days never land on the same weekday by accident. <a href="#schedule-a-day">Schedule it</a> yourself.</li>

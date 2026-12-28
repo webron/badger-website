@@ -23,7 +23,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   </ul>
   <p>Tap an entry to open its <a href={`#workout-details`}>details</a>. The <strong>⋮ menu</strong> on each entry has two shortcuts:</p>
   <ul>
-    <li><strong>Copy to today</strong> - copies this workout's exercises to a new workout today. Deselect any you don't want. (Not shown on today's entry.)</li>
+    <li><strong>Copy to today</strong> - copies this workout's exercises to a new workout today. Deselect any you don't want. A message says <strong>Copied to today</strong>, and <strong>Open Today</strong> takes you there. (Not shown on today's entry.)</li>
     <li><strong>Save as routine</strong> - saves the workout as a new routine day, with its exercises and set and rep counts filled in.</li>
   </ul>
 
@@ -47,14 +47,17 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
     <li>Tap <strong>Log a workout</strong> in the summary below the calendar.</li>
     <li>Choose how to fill it:
       <ul>
-        <li><strong>From a routine</strong> - pick a routine and day, then confirm the prefilled session.</li>
+        <li><strong>From a routine</strong> - pick a routine and day, check the sets, then tap <strong>Save 3 sets to Thu, Dec 24</strong> (the button counts your sets and names the day). The sets are saved as done and the workout summary opens. Blank sets are left out. For a day with a <a href="/help/routines/#rep-target-plan">total-reps exercise</a>, the button reads <strong>Open workout for Thu, Dec 24</strong> and you log on the training screen.</li>
         <li><strong>Manual entry</strong> - start an empty workout and add exercises yourself.</li>
         <li><strong>Copy from another day</strong> - copy an earlier session's exercises and sets onto this date.</li>
       </ul>
     </li>
   </ol>
-  <p>Future dates can't be logged. A backdated workout runs no timers, so its duration stays blank and no rest countdown fires while you enter sets. When you leave, you're back on that workout's summary.</p>
+  <p>Future dates can't be logged. A backdated workout runs no timers, so its duration stays blank and no rest countdown fires while you enter sets. After logging on the training screen, going back shows that workout's summary.</p>
   <p>To add to a past workout later, open its summary and tap <strong>Add exercises</strong>.</p>
+
+  <h3 id="delete-past">Delete a set or an exercise from a past workout</h3>
+  <p>Open the workout summary. To delete a set, tap it, then tap <strong>Delete set</strong>. To delete an exercise, tap its <strong>⋮</strong> menu, then <strong>Remove from workout</strong>. Both offer <strong>Undo</strong> on the message that follows.</p>
 
   <h2 id="filtering">Filter by category</h2>
   <p>Tap the filter icon in the top right, then tap category chips to turn them on or off. The list updates as you tap, and a dot on the filter icon shows a filter is active.</p>
