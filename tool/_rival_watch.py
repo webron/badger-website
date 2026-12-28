@@ -291,6 +291,19 @@ def _clip(text: str) -> str:
     return text if len(text) <= LINE_WIDTH else text[: LINE_WIDTH - 1] + "…"
 
 
+def _shown(lines: list[str]) -> list[str]:
+    """The first MAX_LINES non-blank lines, plus a count of the ones left out.
+
+    Without the count a long list looks complete, and what was cut goes unread.
+    """
+    lines = [x for x in lines if str(x).strip()]
+    shown = [_clip(x) for x in lines[:MAX_LINES]]
+    left = len(lines) - len(shown)
+    if left:
+        shown.append("(%d more line%s not shown)" % (left, "" if left == 1 else "s"))
+    return shown
+
+
 def _line_changes(old: str, new: str) -> tuple[list[str], list[str]]:
     a, b = old.splitlines(), new.splitlines()
     return _list_changes(a, b)
@@ -388,12 +401,12 @@ def diff_snapshots(old: dict, new: dict) -> list[dict]:
                     added, removed = _line_changes(a[f], b[f])
                     out.append({"rival": name, "source": label,
                                 "summary": "%s changed" % ("release notes" if f == "releaseNotes" else f),
-                                "added": [_clip(x) for x in added[:MAX_LINES]],
-                                "removed": [_clip(x) for x in removed[:MAX_LINES]]})
+                                "added": _shown(added),
+                                "removed": _shown(removed)})
         for r in skipped_releases(prev, cur):
             out.append({"rival": name, "source": "App Store",
                         "summary": "also released %s on %s" % (r["version"], r["date"]),
-                        "added": [_clip(x) for x in r["added"][:MAX_LINES]],
+                        "added": _shown(r["added"]),
                         "removed": []})
         for url, lines in (cur.get("pages") or {}).items():
             before = (prev.get("pages") or {}).get(url)
@@ -411,8 +424,8 @@ def diff_snapshots(old: dict, new: dict) -> list[dict]:
                             "added": [], "removed": []})
             else:
                 out.append({"rival": name, "source": where, "summary": "page text changed",
-                            "added": [_clip(x) for x in added[:MAX_LINES]],
-                            "removed": [_clip(x) for x in removed[:MAX_LINES]]})
+                            "added": _shown(added),
+                            "removed": _shown(removed)})
     return out
 
 
