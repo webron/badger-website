@@ -321,6 +321,17 @@ class Failures(unittest.TestCase):
         self.assertEqual(new["rivals"]["Hevy"]["ios"], old["rivals"]["Hevy"]["ios"])
         self.assertEqual(rw.diff_snapshots(old, new), [])
 
+    def test_page_with_only_a_loading_message_is_an_error(self):
+        for text in ("Loading...", "Loading\u2026", "Please wait"):
+            snap = rw.fetch_snapshot(get=fake_get(lines=(text,)))
+            self.assertTrue(any("loading message" in e for e in snap["errors"]), text)
+            self.assertTrue(all(not r["pages"] for r in snap["rivals"].values()), text)
+
+    def test_loading_among_real_text_is_fine(self):
+        for lines in (("Loading...", "Alpha"), ("Loading dock workouts",)):
+            snap = rw.fetch_snapshot(get=fake_get(lines=lines))
+            self.assertFalse(any("loading message" in e for e in snap["errors"]), lines)
+
     def test_unknown_app_id_is_an_error_not_silence(self):
         def get(url):
             return json.dumps({"results": []}) if "itunes" in url else fake_get()(url)
