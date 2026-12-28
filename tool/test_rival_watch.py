@@ -101,6 +101,17 @@ class Diffing(unittest.TestCase):
                  if c["rival"] == "Hevy" and c["summary"] == "release notes changed"][0]
         self.assertEqual(notes["added"], ["New widget"])
 
+    def test_long_notes_say_how_many_lines_are_left_out(self):
+        notes = "Fixed bugs\n\n" + "\n".join("item %d" % i for i in range(8))
+        changes = rw.diff_snapshots(self.snap(), self.snap(notes=notes))
+        c = [x for x in changes
+             if x["rival"] == "Hevy" and x["summary"] == "release notes changed"][0]
+        self.assertEqual(c["added"], ["item %d" % i for i in range(5)] + ["(3 more lines not shown)"])
+
+    def test_list_at_the_limit_has_no_count(self):
+        self.assertEqual(rw._shown(["a", "", "b", "c", "d", "e"]), ["a", "b", "c", "d", "e"])
+        self.assertEqual(rw._shown(list("abcdef"))[-1], "(1 more line not shown)")
+
     def test_rating_count_alone_is_not_a_change(self):
         self.assertEqual(rw.diff_snapshots(self.snap(count=1), self.snap(count=900)), [])
 
