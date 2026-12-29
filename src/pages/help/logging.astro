@@ -73,28 +73,31 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>The notes heading reads <strong>Notes &middot; MachineName</strong>. Notes you wrote for the exercise in general appear in their own block, and the attachment's notes ("use the thick end") appear in the same card. Increment, rest, instructions and muscles apply to the exercise on every machine.</p>
 
   <h2 id="logging-a-set">Log a set</h2>
-  <p>The Track tab shows, from the top: the <a href="#context-chips">setup line</a>, the <a href="#plan-reference">Last line</a>, the <a href="#set-details">set header</a>, then the input fields with the effort box beside them and the log button underneath. Your logged sets are below.</p>
+  <p>The Track tab shows, from the top: the <a href="#context-chips">setup line</a>, the <a href="#plan-reference">Last line</a>, the <a href="#set-details">set header</a>, then the input fields with the effort box beside them. Your sets are below, under the <strong>SETS</strong> line. The tick on a set row logs that set.</p>
   <p>The fields follow the exercise type: weight and reps for a barbell lift, time for a plank. They start from the first working set of your last session of that exercise, and from zero if you've never done it.</p>
   <ol>
     <li>Enter the weight and reps (or time, distance) with the <strong>+/−</strong> buttons, or tap a field and type. Hold a button to keep counting; it speeds up the longer you hold.</li>
-    <li>Tap <strong>Log set</strong>. The button names the set you're on, such as <strong>Log set 2</strong>. It logs that set, starts your <a href="#rest-timer">rest timer</a> and checks for a record.</li>
+    <li>Tap the tick on the set's row. That logs the set, starts your <a href="#rest-timer">rest timer</a> and checks for a record. If the reps are empty, Badger asks for them first.</li>
   </ol>
-  <p id="logging-mode">With no planned set waiting, the button reads <strong>Save set</strong>. What it does depends on how you log. Badger asks the first time you save a set in a workout, with a short picture of each way:</p>
+  <p id="logging-mode">When the fields belong to no row, as in a free workout, an <strong>Add set</strong> button shows under them. Badger asks how you want to log the first time you tap it, with a short picture of each way:</p>
   <ul>
-    <li><strong>Log as you go:</strong> Save set logs the set as done. It's ticked, your <a href="#rest-timer">rest timer</a> starts and Badger checks for a record. One tap per set.</li>
-    <li><strong>Plan, then tick:</strong> Save set adds the set to your list, waiting. Tap the circle on its row when you've done it. That logs it, starts your rest timer and checks for a record.</li>
+    <li><strong>Log as you go:</strong> Add set logs the set as done. It's ticked, your <a href="#rest-timer">rest timer</a> starts and Badger checks for a record. One tap per set.</li>
+    <li><strong>Plan, then tick:</strong> Add set adds the set to your list, waiting. Tap the tick on its row when you've done it. That logs it, starts your rest timer and checks for a record.</li>
   </ul>
   <p id="set-tick">The tick sits on the right of each set row, or on the left if you used Badger before version 1.1.20. Switch sides in <a href="/help/settings/#set-tick">Settings → Logging sets → Set tick</a>.</p>
-  <p>Sets your routine planned, and sets copied from a past workout, are logged the same way in both: with <strong>Log set</strong>, or with the circle on any set's row. If you came from FitNotes, Badger starts with the way you logged there. Change it any time in <a href="/help/settings/#save-set">Settings → Logging sets → Save set</a>.</p>
-  <p>In Log as you go, Save set keeps you on the exercise, so you can do as many sets as you like and move on when you're ready. Ticking the last of the sets you planned still moves you to the next exercise.</p>
+  <p>Sets your routine planned, and sets copied from a past workout, are logged with their tick in both. If you came from FitNotes, Badger starts with the way you logged there. Change it any time in <a href="/help/settings/#save-set">Settings → Logging sets → Add set</a>.</p>
+  <p>In Log as you go, Add set keeps you on the exercise, so you can do as many sets as you like and move on when you're ready. Ticking the last of the sets you planned still moves you to the next exercise. In a past or ended workout the button reads <strong>Save set</strong>.</p>
   <p id="exercise-done">When you finish an exercise, its rows fold into one line, such as "Bench Press, 4 sets done", and the next exercise slides in. Tap the line to move on sooner. With <strong>Auto-advance to next exercise</strong> off, you stay where you are and the rows stay open.</p>
   <ul>
-    <li><strong>Edit a set:</strong> tap its row to load it into the fields. Change it and tap <strong>Update set 2</strong> (the button names the set). On a logged set, <strong>Editing set 2</strong> shows above the button, and <strong>New set instead</strong> adds a new set with those numbers. Tap the row again to let go.</li>
-    <li><strong>Change a set you haven't done:</strong> during a workout, tap its row, change the numbers, then tap another row. The new numbers are saved and the set still waits. To get the old ones back, tap the row again: a line such as <strong>Was 255 lbs &times; 7</strong> has a <strong>Put back</strong> button.</li>
-    <li><strong>Change the weight for the rest:</strong> log or edit a working set at a new weight, and the waiting sets after it that still had the old weight follow it. Sets you gave their own weight, warmups and done sets keep theirs. <strong>Weight updated on 2 later sets</strong> appears with <strong>Undo</strong>.</li>
-    <li><strong>Change the reps for the rest:</strong> new reps on a set you haven't done carry to later waiting sets that had the old reps. Logging a set doesn't change planned reps, and left and right sets keep their own.</li>
+    <li><strong>Edit a logged set:</strong> tap its row. The <strong>SETS</strong> line reads <strong>EDITING SET 2</strong>, and the row shows the numbers as you change them. Tap its tick to save. <strong>Undo change</strong> puts the old numbers back before you save.</li>
+    <li><strong>Leave without the tick:</strong> moving to another row or exercise saves the change too. On a logged set a message such as <strong>Set 1 is now 270 &times; 7</strong> appears with <strong>Undo</strong>.</li>
+    <li><strong>Change a set you haven't done:</strong> tap its row and change the numbers. The row updates as you go, with a line such as <strong>Was 245 &times; 5-8</strong> under the new numbers. Move to another set and the change is kept, and the set still waits.</li>
+    <li><strong>Get the old numbers back:</strong> tap the row, then <strong>Back to 245 &times; 5-8</strong> on the <strong>SETS</strong> line.</li>
+    <li><strong>Add a set with other numbers:</strong> tap the selected row again. The numbers stay in the fields and <strong>Add set</strong> appears.</li>
+    <li><strong>Change the weight for the rest:</strong> log or edit a working set at a new weight, and the waiting sets after it that still had the old weight follow it. Sets you gave their own weight, warmups and done sets keep theirs. Editing a logged set also shows <strong>Weight updated on 2 later sets</strong> with <strong>Undo</strong>.</li>
+    <li><strong>Change the reps for the rest:</strong> new reps on a set you haven't done carry to later waiting sets that had the old reps, once you move on without logging it. Logging a set doesn't change planned reps, and left and right sets keep their own.</li>
     <li><strong>Lower the weight after a bad set:</strong> miss your planned reps by 2 or more and a line appears above your sets, such as <strong>Set 1: 5 of 8 reps</strong> with a <strong>Use 55 kg</strong> button. See <a href="#lighter-weight">A lighter weight after missed reps</a>.</li>
-    <li><strong>Delete a set:</strong> tap its row and tap <strong>Delete</strong>. The set goes at once, and <a href="#undo-deletes">Undo</a> brings it back.</li>
+    <li><strong>Skip or delete a set:</strong> swipe its row left and tap <strong>Skip</strong> or <strong>Delete</strong>. The <strong>⋮ menu</strong> has both for the selected set. Each shows a message with <a href="#undo-deletes">Undo</a>.</li>
     <li><strong>Repeat a set:</strong> tap the <strong>Repeat last</strong> chip below your sets. It names the set it will copy, such as a weight and reps or a duration, along with its RPE or RIR.</li>
   </ul>
 
@@ -363,7 +366,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>A timed exercise (a plank, a carry) gets a timer for the set itself, started from the training screen. It keeps running when you lock the phone or switch apps.</p>
 
   <h3 id="stopwatch">Stopwatch or countdown</h3>
-  <p>Open the set timer and pick <strong>Stopwatch</strong> to count up until you stop. Stop fills in the time you held, and you tap <strong>Log set</strong> or <strong>Save set</strong> yourself.</p>
+  <p>Open the set timer and pick <strong>Stopwatch</strong> to count up until you stop. Stop fills in the time you held, and you tap the set's tick yourself, or <strong>Add set</strong> when no set is waiting.</p>
   <p>The sheet opens on Stopwatch when the Duration field is empty or holds a time the timer filled, in the mode you used last for that exercise. A routine target or a time you typed opens a countdown to that time instead. You can switch either way.</p>
   <p>Stopping a countdown early works the same way: it fills in what you held, not the target. A stop during the three-second count-in fills in nothing. On a left and right exercise, the first run fills Left and the next fills Right.</p>
 
@@ -439,7 +442,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <h2 id="missed-vs-skipped">Skip a set, or log a short one</h2>
   <p>If you did the set but came up short, log what you did. If you didn't do it at all, skip it.</p>
   <ul>
-    <li><strong>Skip one set:</strong> tap its row, then tap <strong>Skip</strong>. Tap <strong>Unskip</strong> to undo.</li>
+    <li><strong>Skip one set:</strong> swipe its row left and tap <strong>Skip</strong>, or select it and pick <strong>Skip set 2</strong> (with its number) from the <strong>⋮ menu</strong>. <strong>Unskip</strong> in the same places brings it back. A logged set can only be deleted.</li>
     <li><strong>Skip the rest of an exercise:</strong> open the <strong>⋮ menu</strong>, or long-press the exercise in the <strong>Exercises</strong> list, and tap <strong>Skip remaining sets</strong>. Sets you already did stay done. Once nothing is left to skip, the same item reads <strong>Unskip exercise</strong> if some sets are skipped, and does not appear if every set is done.</li>
   </ul>
   <p>A skipped set stays on the training screen, struck through, and is left out of your history, totals and plateau detection. A routine's <a href="/help/progression/#rules">progression rule</a> and the <a href="/help/progression/#progressive-overload">progressive overload suggestion</a> count a skipped working set as a missed one: the weight doesn't go up, and the set counts toward the rule's misses. A skipped warm-up never counts.</p>
