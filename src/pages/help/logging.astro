@@ -91,10 +91,10 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <ul>
     <li><strong>Edit a logged set:</strong> tap its row. The <strong>SETS</strong> line reads <strong>EDITING SET 2</strong>, and the row shows the numbers as you change them. Tap its tick to save. <strong>Undo change</strong> puts the old numbers back before you save.</li>
     <li><strong>Leave without the tick:</strong> moving to another row or exercise saves the change too. On a logged set a message such as <strong>Set 1 is now 270 &times; 7</strong> appears with <strong>Undo</strong>.</li>
-    <li><strong>Change a set you haven't done:</strong> tap its row and change the numbers. The row updates as you go, with a line such as <strong>Was 245 &times; 5-8</strong> under the new numbers. Move to another set and the change is kept, and the set still waits.</li>
+    <li><strong>Change a set you haven't done:</strong> during a workout, tap its row and change the numbers. The row updates as you go, with a line such as <strong>Was 245 &times; 5-8</strong> under the new numbers. Move to another set and the change is kept, and the set still waits. In a past or ended workout, tap <strong>Save set</strong> to keep a change.</li>
     <li><strong>Get the old numbers back:</strong> tap the row, then <strong>Back to 245 &times; 5-8</strong> on the <strong>SETS</strong> line.</li>
     <li><strong>Add a set with other numbers:</strong> tap the selected row again. The numbers stay in the fields and <strong>Add set</strong> appears.</li>
-    <li><strong>Change the weight for the rest:</strong> log or edit a working set at a new weight, and the waiting sets after it that still had the old weight follow it. Sets you gave their own weight, warmups and done sets keep theirs. Editing a logged set also shows <strong>Weight updated on 2 later sets</strong> with <strong>Undo</strong>.</li>
+    <li><strong>Change the weight for the rest:</strong> log or edit a working set at a new weight, and the waiting sets after it that still had the old weight follow it. Sets you gave their own weight, warmups and done sets keep theirs. When editing a logged set changes later ones, the message says how many, with <strong>Undo</strong>.</li>
     <li><strong>Change the reps for the rest:</strong> new reps on a set you haven't done carry to later waiting sets that had the old reps, once you move on without logging it. Logging a set doesn't change planned reps, and left and right sets keep their own.</li>
     <li><strong>Lower the weight after a bad set:</strong> miss your planned reps by 2 or more and a line appears above your sets, such as <strong>Set 1: 5 of 8 reps</strong> with a <strong>Use 55 kg</strong> button. See <a href="#lighter-weight">A lighter weight after missed reps</a>.</li>
     <li><strong>Skip or delete a set:</strong> swipe its row left and tap <strong>Skip</strong> or <strong>Delete</strong>. The <strong>⋮ menu</strong> has both for the selected set. Each shows a message with <a href="#undo-deletes">Undo</a>.</li>
@@ -497,7 +497,7 @@ import HelpLayout from '../../layouts/HelpLayout.astro';
   <p>Apple Health, Health Connect and your backup get the workout when you tap <strong>Done</strong> on the summary sheet, or right away if you end it to start another workout. If you resume and end it again, Health keeps the first length: it can't be changed there, and a second session isn't added.</p>
 
   <h3 id="unticked-sets">Sets with numbers but no tick</h3>
-  <p>If you entered numbers for a set and didn't tick it, Badger asks before it ends the workout and lists each one, such as <strong>Flat Barbell Bench Press, set 1: 225 lbs &times; 7</strong>. Planned sets you never changed aren't on the list.</p>
+  <p>If you entered numbers for a set and didn't tick it, Badger asks before it ends the workout and lists them, such as <strong>Flat Barbell Bench Press, set 1: 225 lbs &times; 7</strong>. Planned sets you never changed aren't on the list.</p>
   <p><strong>Leave them out</strong> ends the workout as it stands. <strong>Count them</strong> ticks them first. With one set, the buttons read <strong>Leave it out</strong> and <strong>Count it</strong>. Close the question to keep going.</p>
 
   <h3 id="forgot-to-end">Forgot to end it</h3>
