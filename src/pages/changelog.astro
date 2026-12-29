@@ -29,6 +29,118 @@ const openCount = 3;
 
 const releases = [
   {
+    version: '1.2',
+    date: 'December 2026',
+    headline: 'Tick a set to log it, and see nearly every lift in 3D',
+    groups: [
+      {
+        title: 'The Track screen',
+        items: [
+          'Tick a set to log it. The big Log button is gone. When the fields belong to no set, as in a free workout, an Add set button shows under them.',
+          'Tap a logged set, change it and tick it to save. Untouched, a second tick takes the log back. A set you changed shows what it was, and you can get the old numbers back.',
+          'Swipe a set left for Skip and Delete. Both offer Undo, and the menu at the top has them too.',
+          'The fields stay in place while your sets scroll, and the plate calculator moved to the SETS line.',
+        ],
+      },
+      {
+        title: 'During a workout',
+        items: [
+          'Short on time: the time above Start says how long a routine day should take. Tap it to trim the day to 60, 45, 30 or 20 minutes, for today only.',
+          'When a set ends 2 or more reps under the plan, a line offers a lighter weight for the sets you have left. Turn it off in Settings, Coaching.',
+          'After a rest runs out, the bar at the bottom counts the time since your last set.',
+          'Supersets can have a short rest between exercises, not only after the round. A superset also moves as one block when you start it early.',
+          'Swap suggestions start with exercises that use the same movement.',
+          'New Simple warm-ups use weights that are quick to load, and you choose how many sets. Pick Simple in the warm-up sheet. With it, a deadlift warm-up skips the empty bar.',
+          '55 lb plates start turned off in new gyms. Gyms you already have keep theirs, and the plate calculator asks once whether they have them.',
+          'End a routine workout early, and the card on Today shows how many sets are left. Resume opens the first one. From the next day, open the workout to finish its sets.',
+          'A waiting set with no weight takes the weight of the last set you did.',
+          'Dumbbell and kettlebell weights now say they are for one: enter 50 for two 50 lb dumbbells.',
+          'End always opens the summary, with the sets you have left. If you typed numbers and didn\'t tick the set, Badger asks whether to count it.',
+          'Go lighter, in the menu beside Routine days on Today: the same sets with less weight for today, or a deload week this week or next. One line on Today says when a deload week runs or is coming.',
+          'A number you typed stays with its exercise through Swap and Replace.',
+        ],
+      },
+      {
+        title: 'Past workouts',
+        items: [
+          'A routine day logged for a past date saves its sets as done and opens the summary.',
+          'You can delete a set or an exercise from a past workout, and Copy to today says it worked.',
+        ],
+      },
+      {
+        title: 'Exercises',
+        items: [
+          'Nearly every built-in exercise has a 3D figure that shows the lift, its set-up and common mistakes. Turn it, zoom in, and see which muscles work. It works offline, and it is on the exercise page and behind the i button in the picker.',
+          'New exercises: Zercher Deadlift and Dumbbell Thruster. Guillotine Press is no longer in the library, because the bar comes down to the neck. If you used it, yours stays, with its history.',
+          'Better muscle tags on pushdowns, curls, squats, pull-ups, rows, pullovers, leg machines and shoulder presses. Exercises whose muscles you changed yourself stay exactly as you set them.',
+          'Some weekly set counts change with the tags. Dumbbell and barbell pullovers now count a full set for chest, the trap bar deadlift a full set for quads, the barbell front squat a full set for glutes, the wide-grip push-up half a set for triceps, and the machine and neutral-grip dumbbell shoulder presses half a set for back. Reverse wrist curls no longer count toward biceps.',
+          'Attachments and grips show as 3D pictures in the Setup sheet.',
+        ],
+      },
+      {
+        title: 'Programs and routines',
+        items: [
+          'Rep Waves (3-Day): a new built-in program on machines and dumbbells where the reps change every week.',
+          'Bodyweight Full Body (3-Day): a new built-in program that needs no equipment, just a floor, a wall and a doorway.',
+          'Quick edit sets a whole routine day on one page: sets, reps such as 8, 6-8 or 5+, weight and rest.',
+          'Help me choose, at the top of Routines, asks one to four quick questions and suggests a built-in program, with a reason.',
+          'Nine built-in programs come with effort targets, such as RIR 2. The How hard row fills or clears them for a whole routine. A program you already trained with or edited keeps its sets as they are.',
+          'Paste from an AI: copy Badger\'s prompt, give it to your AI with a program as text, a photo or a link, and paste the reply back as a routine.',
+          'Fill weeks writes the other weeks of a program from week 1, and Copy sets to reuses one lift\'s plan on other lifts.',
+          'Planned sets are one line per set. Everything else is behind the menu on each set, and you can change several sets at once.',
+          'Replace exercise can swap a lift on several days of a routine at once, with one Undo.',
+          'A routine, gym or exercise you create or duplicate from its list opens right away, and your own routines come before the built-in ones.',
+          'Planned sets ask for the numbers when you pick % of max or a range, and Set up progression shows a step for each lift.',
+        ],
+      },
+      {
+        title: 'Next weights',
+        items: [
+          'When you lift lighter than a program planned and make every rep, the weight holds, and a button offers the next step from what you lifted. When you lift heavier, the usual step still applies, and a button offers more if you tap.',
+          'The line under a proposed weight says what changed and why, for example Up 2.5 kg: every set made its reps.',
+          'First time on a lift: for a common barbell lift, a card suggests a starting weight. For other lifts it helps you find one with warm-ups.',
+          'A training max can start from a recent hard set, not only from a one-rep max.',
+        ],
+      },
+      {
+        title: 'Progress and coming back',
+        items: [
+          'New on Progress: Last 12 weeks. After about two months of training, see which muscles get more or fewer sets a week than before, with a chart for each.',
+          'Back after six weeks or more? Badger now offers to bring your weights back up in steps, over a few weeks.',
+          'A light week in your program is no longer cut twice by a deload.',
+        ],
+      },
+      {
+        title: 'Look and feel',
+        items: [
+          'Badger feels more like a journal: checks are drawn, skipped sets are crossed out and a finished exercise folds away. All of it turns off with your phone\'s Remove animations or Reduce Motion setting.',
+          'A check answers the moment you tap it, a record or goal has its own buzz, and the summary can welcome you back after a break.',
+          'Labels, sheet titles and lists look the same on every screen.',
+          'The muscle map colors the muscles a lift really uses.',
+        ],
+      },
+      {
+        title: 'Import',
+        items: [
+          'A shared file or a pasted routine now takes a safety backup first, and you can undo the import for 30 days, or until your next import.',
+        ],
+      },
+      {
+        title: 'Fixes',
+        items: [
+          'On Android, Badger no longer crashes when a workout or a rest ends right after it starts.',
+          'A set you tick just before leaving the training screen is saved.',
+          'Set done on the lock screen keeps working after a superset switches exercise.',
+          'A workout you ended by accident resumes at the next set.',
+          'Weight steps such as 1.25 stay as typed. Before, some screens saved 1.3. A step that was already saved as 1.3 has to be typed again.',
+          'The goal line names only goals that fit what you are logging, and a set on a linked exercise counts toward the goal there too.',
+          'Raising a training max at the end of a cycle no longer happens too early after you save a new rule.',
+          'A set timer that ends on a set you already logged no longer unticks it.',
+        ],
+      },
+    ],
+  },
+  {
     version: '1.1.22',
     date: 'December 2026',
     headline: 'See your macros next to your training, and set a training phase',
