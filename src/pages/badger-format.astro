@@ -335,6 +335,7 @@ const description =
       </thead>
       <tbody>
         <tr><td><code>name</code></td><td>string, required</td><td>Day name, for example "Push" or "Workout A".</td></tr>
+        <tr><td><code>notes</code></td><td>string</td><td>Notes for this day. Left out when the day has none. An older Badger ignores them.</td></tr>
         <tr>
           <td><code>scheduled_days</code></td>
           <td>array of integers</td>
@@ -1559,7 +1560,7 @@ const description =
 
   <ul>
     <li><strong>No history.</strong> No workouts, no logged sets, no PRs. To move your own history to a new phone, use a backup instead: see <a href="/help/phone-migration/">moving to a new phone</a>.</li>
-    <li><strong>No per-day notes, and no exercise-level notes.</strong> Routine notes and a slot's own <code>notes_override</code> travel; per-day notes and an exercise's own notes do not. In a gym file, notes on a machine, attachment, bar or accessory do travel. The setup cues you save against one exercise on one machine never do.</li>
+    <li><strong>No exercise-level notes.</strong> Routine notes, a day's <code>notes</code> and a slot's own <code>notes_override</code> travel; an exercise's own notes do not. In a gym file, notes on a machine, attachment, bar or accessory do travel. The setup cues you save against one exercise on one machine never do.</li>
     <li><strong>No default attachment or default bar</strong> on a slot (a slot's <code>default_grip_type</code> and <code>default_grip_width</code> do travel), and no superset group <strong>color</strong>; the recipient's palette assigns it. (An <a href="#accessory">accessory's</a> color does travel.)</li>
     <li>
       <strong>No training max, and no progress against a rule.</strong> A slot's
